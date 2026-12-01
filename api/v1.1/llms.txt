@@ -1,4 +1,4 @@
-# Trellis 1.1.0 — 테라스랩 디자인 시스템
+# Trellis 1.1.1 — 테라스랩 디자인 시스템
 
 > 테라스랩의 디자인 시스템. 테라스랩의 업무 제품과 테라스원 맞춤 구축이 함께 쓴다. 토큰(--tl-*) · React 컴포넌트 · 차트 · 모듈 타일. 이 문서는 설치된 패키지 버전과 같다. 최신판: https://trellis.terracelab.co.kr/llms.txt
 
@@ -26,6 +26,7 @@
 - [회사별 테마](guides/theme.md)
 - [원칙과 규칙](guides/principles.md)
 - [문구](guides/content.md)
+- [모션 원칙과 토큰](guides/motion.md)
 - [차트 고르기](guides/charts.md)
 - [폼 만들기](guides/forms.md)
 - [패턴](guides/patterns.md)
