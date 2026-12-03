@@ -1,6 +1,6 @@
 # 차트 고르기
 
-`@terracelab/trellis-react/charts`의 15종입니다. 질문에서 형식을, 형식에서 컴포넌트를 고릅니다.
+`@terracelab/trellis-react/charts`의 22종입니다. 질문에서 형식을, 형식에서 컴포넌트를 고릅니다.
 
 | 사용자의 질문 | 형식 | 컴포넌트 |
 | --- | --- | --- |
@@ -10,10 +10,17 @@
 | 양과 흐름을 같이? | 막대 + 선(다른 단위는 아래 차트) | [ComboChart](../components/ComboChart.md) |
 | 구성이 어떻게 바뀌나? | 쌓은 막대(3계열 이상) | [ComboChart](../components/ComboChart.md) `stacked` |
 | 범주별로 얼마나? | 막대(가로 · 세로, 한 색) | [BarList](../components/BarList.md) |
+| 두 값이 같이 움직이나? | 점(크기 = 세 번째 값, 묶음 색) | [ScatterChart](../components/ScatterChart.md) |
+| 값이 어떻게 퍼져 있나? | 구간 막대(한 색) + 기준선(평균 · 목표) | [Histogram](../components/Histogram.md) |
 | 전체에서 각각? | 한 줄 막대 · 도넛(5조각 이하) | [SegmentedBar](../components/SegmentedBar.md) · [Donut](../components/Donut.md) |
+| 항목이 많은 전체의 구성은? | 넓이 칸(6개 이상, 5개 이하는 Donut · SegmentedBar) | [Treemap](../components/Treemap.md) |
 | 날짜마다 얼마나? | 한 색 진하기 5단계 | [CalendarHeatmap](../components/CalendarHeatmap.md) |
+| 언제 · 어디에 몰리나? | 행 × 열 칸, 한 색 5단계 | [MatrixHeatmap](../components/MatrixHeatmap.md) |
+| 지역마다 얼마나? | 시도 타일, 한 색 5단계(경계 데이터 없음) | [RegionTileMap](../components/RegionTileMap.md) |
 | 더하고 빼서? | 워터폴(증가 빨강 · 감소 파랑) | [WaterfallChart](../components/WaterfallChart.md) |
+| 어디서 어디로 얼마나 흐르나? | 띠(굵기 = 값, 들어온 돈 빨강 · 나간 돈 파랑) | [SankeyChart](../components/SankeyChart.md) |
 | 단계마다 얼마나 남나? | 왼쪽 정렬 가로 막대(한 색) + 전환율 | [FunnelChart](../components/FunnelChart.md) |
+| 시작 묶음이 얼마나 남나? | 기수 × 기간 칸, 유지율 5단계(계단 모양) | [CohortChart](../components/CohortChart.md) |
 | 목표 · 한도 대비? | 링 하나 · 목표 막대 목록 | [RadialMeter](../components/RadialMeter.md) · [BulletBar](../components/BulletBar.md) |
 | 표 안에서 비교? | 칸 안 막대 · 조건부 색 | [DataBar](../components/DataBar.md) · [HeatCell](../components/HeatCell.md) |
 | 차트를 담을 카드 | 제목 · 부제 · 범례 · 표로 보기 | [ChartCard](../components/ChartCard.md) · [Legend](../components/Legend.md) |

@@ -30,7 +30,7 @@ Place five things from top to bottom. Users read the numbers, look at the trend 
 
 ## Which chart
 
-The table that picks a form from the question is in [Choosing a chart](charts.md). These four come up most on dashboards.
+The table that picks a form from the question is in [Choosing a chart](charts.md). These seven come up most on dashboards.
 
 | Question | Component | Note |
 | --- | --- | --- |
@@ -38,6 +38,9 @@ The table that picks a form from the question is in [Choosing a chart](charts.md
 | How many remain at each step | [FunnelChart](../components/FunnelChart.md) | Left-aligned bars in one color with step conversion (`conversion`) |
 | How does the mix change | [ComboChart](../components/ComboChart.md) `stacked` | Three or more series. From six series, everything after the fifth folds into other |
 | How far against the target | [BulletBar](../components/BulletBar.md) · [RadialMeter](../components/RadialMeter.md) | A BulletBar list for several items, a RadialMeter for one |
+| When do orders pile up | [MatrixHeatmap](../components/MatrixHeatmap.md) | Weekday × hour cells, one color in 5 shades. Set `max` to keep the color scale when the period changes |
+| How much per region | [RegionTileMap](../components/RegionTileMap.md) | 16 시도 (province) tiles. The table alternative follows 시도 code order |
+| Where did the costs go | [Treemap](../components/Treemap.md) | With 6 or more accounts. Account types use a constant `groupColors` map |
 
 Put a secondary measure in another unit (margin rate) in ComboChart `lower`. Do not split the axis in two. Pass `table` to every ChartCard to turn on the table view.
 

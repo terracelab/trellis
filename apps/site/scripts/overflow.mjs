@@ -52,10 +52,13 @@ const JSON_OUT = value('--json');
 /**
  * 알려진 자리. 이 안에서 찾은 것은 실패로 세지 않고 따로 적는다.
  * - 컴포넌트 목록의 미리보기 칸은 화면 조각을 줄여 넣고 넘치는 쪽을 일부러 자르고 흐린다(components.css data-crop)
+ * - 문서 묶음 페이지의 미리보기 칸도 예시를 고정 폭 무대에 그려 줄이고 넘치는 쪽을 자른다(ComponentPreview.tsx, D-164).
+ *   화면이 좁으면 예시 안의 좁은 화면 규칙이 무대 폭과 어긋나 안쪽이 잘린다. 컴포넌트 페이지의 같은 예시는 따로 검사된다
  * - AppShell 휴대폰 바의 brand는 행동 단추가 많으면 말줄임 없이 잘린다(backlog 2026-11-13)
  */
 const KNOWN = [
   ['.tl-site-gallery-well', '줄인 미리보기'],
+  ['.tl-site-preview', '묶음 미리보기'],
   ['.tl-app-shell__brand', 'AppShell brand(backlog)'],
 ];
 

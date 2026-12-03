@@ -14,6 +14,7 @@ import {
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COMPONENT_GROUPS, assertGroups } from '../src/component-groups.mjs';
 import { componentDescription, guideDescription } from './descriptions.mjs';
 import {
   GUIDES_EN,
@@ -132,7 +133,7 @@ function clean() {
     rmSync(join(base, 'changelog.md'), { force: true });
     if (existsSync(join(base, 'components')))
       for (const f of readdirSync(join(base, 'components')))
-        if (f !== 'index.mdx') rmSync(join(base, 'components', f));
+        if (f !== 'index.mdx') rmSync(join(base, 'components', f), { recursive: true });
   }
   rmSync(GENERATED, { recursive: true, force: true });
   rmSync(join(PUBLIC, 'api'), { recursive: true, force: true });
@@ -195,6 +196,43 @@ function components() {
       join(CONTENT, 'components', `${kebab(c.name)}.mdx`),
       `${front}\n${body}\n\n## 예시\n\n${examples}`,
     );
+  }
+}
+
+/**
+ * 묶음 페이지(docs/components/groups/<id>.mdx, 한 · 영). 본문은 ComponentGroup.astro가 그린다.
+ * 설명(meta description)은 묶음 이름 · 컴포넌트 수 · 소개 첫 문장이다
+ */
+function groups() {
+  assertGroups(manifest.components);
+  for (const [base, lang, up] of [
+    [CONTENT, 'ko', '../../../../../components'],
+    [CONTENT_EN, 'en', '../../../../../../components'],
+  ]) {
+    mkdirSync(join(base, 'components', 'groups'), { recursive: true });
+    for (const g of COMPONENT_GROUPS) {
+      const intro = g.intro[lang];
+      const first = intro.slice(0, intro.search(/[.]\s|$/) + 1);
+      const description =
+        lang === 'en'
+          ? `${g.en}: ${g.names.length} Trellis components with previews. ${first}`
+          : `Trellis ${g.ko} 컴포넌트 ${g.names.length}개를 미리보기와 함께 모았습니다. ${first}`;
+      writeFileSync(
+        join(base, 'components', 'groups', `${g.id}.mdx`),
+        [
+          '---',
+          `title: ${yaml(lang === 'en' ? g.en : g.ko)}`,
+          `description: ${yaml(description)}`,
+          'tableOfContents: false',
+          '---',
+          '',
+          `import ComponentGroup from '${up}/ComponentGroup.astro';`,
+          '',
+          `<ComponentGroup id="${g.id}"${lang === 'en' ? ' lang="en"' : ''} />`,
+          '',
+        ].join('\n'),
+      );
+    }
   }
 }
 
@@ -416,6 +454,7 @@ function api() {
 clean();
 guides();
 components();
+groups();
 changelog();
 guidesEn();
 componentsEn();

@@ -75,7 +75,7 @@ DS 레포 **내부** 스킬(`.claude/skills/ds/*`, pipeline.md §10 — new-comp
 
 - manifest가 스키마를 통과하고 `components.length === contracts 폴더 수`, 모든 `doc`·`story` 링크가 실제 파일·스토리 id를 가리킨다.
 - 컴포넌트 md에 spec 필수 절 11개가 다 있다(parity 스크립트와 같은 규칙).
-- 크기 한도: manifest 300 KB · llms-full 1.5 MB(D-134). 초과는 실패.
+- 크기 한도: manifest 340 KB(D-163) · llms-full 1.5 MB(D-134). 초과는 실패.
 - 생성물에 raw hex가 있어도 된다(토큰 **값** 표). 단 금칙어 0.
 
 ## 3. 사이트 `apps/docs`
@@ -88,7 +88,9 @@ DS 레포 **내부** 스킬(`.claude/skills/ds/*`, pipeline.md §10 — new-comp
 | `/` | **브랜드 페이지**: 히어로(미리보기 쇼케이스의 분자 지도·카드 월 재사용, D-37) · 원칙 6 · 토큰 한눈에(Light/Dark 스위치) · 컴포넌트 갤러리 · 제품 4(문구만) · 설치 CTA · Figma 링크 · 최신 버전 배지 | 사람이 씀 + `apps/preview` 조각 |
 | `/docs/guide/<slug>/` | 시작하기 · 원칙 · 문구 · 차트 고르기 · 패턴 · 에이전트 · 버전 · Figma(가이드 10편) | `guides/*.md` |
 | `/docs/components/` · `/docs/components/<kebab>/` | 목록 · 레퍼런스: Props 표 · 상태 · 접근성 · 예시(React 섬 라이브 + 코드) · (P1-04 뒤) Storybook 링크 | `components/<Name>.md` + manifest |
+| `/docs/components/groups/<id>/` | 묶음 16개의 한눈에 보기: 묶음 소개 · 같이 볼 가이드 · 컴포넌트마다 줄인 라이브 미리보기 + 이름 + 요약. 사이드바도 같은 묶음으로 나눈다(D-164) | `apps/docs/src/component-groups.mjs` + manifest |
 | `/docs/foundations/tokens/` · `/docs/foundations/modules/` | 토큰 표(견본이 테마를 따름) · 모듈 20과 타일 | manifest.tokens · modules · module-tiles |
+| `/docs/foundations/motion/` | 모션 카탈로그: 원칙 5 · 트랜지션 카드(움직이는 예시) · 토큰화 후보 표. 값은 지금 있는 토큰 + 임시 상수이고 토큰이 아니다(PD-11, D-161) | `apps/docs/src/motion/motion-catalog.ts` · `motion.provisional.ts` · manifest.tokens |
 | `/docs/changelog/` | 변경 이력 | `CHANGELOG.md` |
 | `/en/` · `/en/docs/…` | 영어판. 위 페이지와 같은 구조(§3.2) | `spec.en.md` · `docs/guides/en/*.md` · `apps/docs/src/i18n/` |
 | `/api/latest/*` · `/api/v<x.y>/*` | 동봉 문서 폴더 그대로(manifest.json · llms.txt · llms-full.txt · components · guides · tokens.md) | ① 그대로 |
@@ -113,7 +115,9 @@ DS 레포 **내부** 스킬(`.claude/skills/ds/*`, pipeline.md §10 — new-comp
 | --- | --- | --- |
 | `/en/docs/guide/<slug>/` | `docs/guides/en/<slug>.md`(한국어 가이드와 같은 이름) | 한국어 가이드 링크만 있는 쪽 + 경고 |
 | `/en/docs/components/<kebab>/` | `packages/contracts/src/<Name>/spec.en.md` + contract의 props 타입 · 기본값 · 필수 | Props 표(타입)와 예시만 있는 최소판 + 경고 |
+| `/en/docs/components/groups/<id>/` | `component-groups.mjs`의 `en` · `intro.en` · `guide.en` + `spec.en.md` 요약 | 요약만 한국어(manifest summary) |
 | `/en/docs/foundations/tokens/` · `modules/` | `apps/docs/src/i18n/tokens.en.json` · `modules.en.json` | 설명 빈 칸 · 한국어 모듈 이름 |
+| `/en/docs/foundations/motion/` | `motion-catalog.ts`의 영어 필드(`nameEn` · `usage.en` · `when.en` · `avoid.en` · `notes.en`) | 없음(타입이 두 언어를 요구한다) |
 | `/en/` · 컴포넌트 목록 · 토큰 · 모듈 머리말 | `apps/docs/src/content/docs/en/`(손으로 씀) | 없음 |
 | `/en/docs/changelog/` | changeset(한국어) 그대로. 번역하지 않는다고 쪽에 적는다 | 없음 |
 

@@ -311,6 +311,7 @@ CheckboxGroup(R-27)은 PR-08에서 만들었다(서비스 API 그대로 + select
 상태: 대기
 의존: 없음
 목표: AppShell 휴대폰 사용자 단추 접근성 이름(보이는 이니셜과 이름이 어긋나 axe label-content-name-mismatch), PersonLabel 공석 ↔ 사람 훅 순서, DeadlineStrip 넓은 칸 월 경계 날짜 겹침, ComboChart lower 음수 눈금 오류, AmountBreakdown activeKey의 +/− 줄 hint 다크 대비.
+옮김(2026-12-03, D-162): ComboChart lower 음수 눈금 오류는 트랙 H PH-08(ComboChart 자체 SVG 이식)이 재현 시험과 함께 고친다. 이 작업은 나머지 넷이다. PH-08이 2026-12-03에 고쳤다(재현 시험 `charts.test.tsx` "PR-47").
 완료 조건: 컴포넌트 작업 공통 DoD. 버그마다 재현 시험 하나.
 
 ### PR-48 블록 고침 여섯

@@ -1,3 +1,4 @@
+// 차트 계열 22종의 contract · 공통 타입 · 계산 코어(geom) · 시도 표. react `charts/index.ts`와 같은 순서다(D-162).
 export * from './_shared.js';
 export * from '../ChartCard/ChartCard.contract.js';
 export * from '../TrendChart/TrendChart.contract.js';
@@ -14,4 +15,13 @@ export * from '../BulletBar/BulletBar.contract.js';
 export * from '../DataBar/DataBar.contract.js';
 export * from '../HeatCell/HeatCell.contract.js';
 export * from './fold.js';
+export * from './geom/index.js';
 export * from '../FunnelChart/FunnelChart.contract.js';
+export * from '../ScatterChart/ScatterChart.contract.js';
+export * from '../Histogram/Histogram.contract.js';
+export * from '../MatrixHeatmap/MatrixHeatmap.contract.js';
+export * from '../CohortChart/CohortChart.contract.js';
+export * from '../Treemap/Treemap.contract.js';
+export * from '../SankeyChart/SankeyChart.contract.js';
+export * from './sido.js';
+export * from '../RegionTileMap/RegionTileMap.contract.js';

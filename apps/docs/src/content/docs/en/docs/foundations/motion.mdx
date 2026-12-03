@@ -1,0 +1,26 @@
+---
+title: Motion
+description: A catalog of the transitions used in apps and web services, each with a name and a moving example. Use it to choose what goes into Trellis and which values become motion tokens.
+tableOfContents: false
+---
+
+import MotionCatalog from '../../../../../components/motion/MotionCatalog.astro';
+import { withBase } from '../../../../../lib/site';
+
+This page collects the transitions used in apps and web services, each with a name and a moving example. Use it to choose what goes into Trellis and to decide motion tokens from the values used here. The list is not final. The tokens that exist today and how to use them are in <a href={withBase('/en/docs/guide/motion/')}>Motion principles and tokens</a>.
+
+## Motion principles
+
+1. **No motion without a purpose.** Motion explains a state change, a spatial relationship or feedback.
+2. **Respond to input within 100ms.** Press, hover and selection change within 100ms.
+3. **Decelerate on enter, accelerate on exit.** Exits are shorter than entrances.
+4. **The more often it is seen, the shorter and smaller.** A menu opened dozens of times a day takes 100ms. A bottom sheet opened now and then takes 300ms.
+5. **Follow the reduced motion setting.** Loops stop, and movement and scaling become fades.
+
+## Catalog
+
+Hover a card or press its play button to play it once. On a touch screen, press the picture. Motions that repeat by nature, such as loading, keep moving. Press a card to open a larger example with 0.25× speed, when to use it and when to avoid it.
+
+The durations and easings on the cards are provisional. Existing tokens are used first, and only the missing values are provisional. An item is core when Trellis has a matching component and optional when it does not. Four items that work screens seldom use are rare.
+
+<MotionCatalog lang="en" />

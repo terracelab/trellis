@@ -1,10 +1,12 @@
 // Trellis 문서 사이트 — https://trellis.terracelab.co.kr (D-41 Starlight · D-45 서브도메인)
 // 다른 주소에 올릴 때는 SITE_URL(원본) · SITE_BASE(경로, 예 /trellis/)로 받는다(D-148). 없으면 위 주소의 루트다.
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import { TRELLIS, robotsMeta } from '@terracelab/seo';
 import { defineConfig } from 'astro/config';
+import { COMPONENT_GROUPS, assertGroups, groupSlug, kebab } from './src/component-groups.mjs';
 
 /** 넓은 본문 표만 키보드로 스크롤하게 하는 작은 스크립트(src/markdown/table-scroll.js). 모든 페이지 head에 인라인 */
 const TABLE_SCROLL = readFileSync(
@@ -25,6 +27,31 @@ const OG_IMAGE = `${ORIGIN}${BASE}og.png`;
 
 /** 사이드바 라벨(한국어 → 영어). 영어 페이지 주소는 Starlight가 /en/…으로 바꿔 준다 */
 const item = (label, en, slug) => ({ label, translations: { en }, slug });
+
+/**
+ * 컴포넌트 사이드바: 전체 목록 + 용도별 묶음(src/component-groups.mjs). 묶음마다 첫 줄은 묶음 페이지(한눈에 보기)다. 묶음은 접어 두고,
+ * 지금 페이지가 든 묶음은 Starlight가 펼친다. 항목 이름은 페이지 제목(컴포넌트 이름)이다.
+ * manifest와 묶음이 어긋나면 여기서 멈춘다(dev · build · typecheck 모두)
+ */
+const MANIFEST = JSON.parse(
+  readFileSync(
+    createRequire(import.meta.url).resolve('@terracelab/trellis-react/docs/manifest.json'),
+    'utf8',
+  ),
+);
+assertGroups(MANIFEST.components);
+const componentSidebar = [
+  item('전체', 'All', 'docs/components'),
+  ...COMPONENT_GROUPS.map((g) => ({
+    label: g.ko,
+    translations: { en: g.en },
+    collapsed: true,
+    items: [
+      item('한눈에 보기', 'Overview', groupSlug(g.id)),
+      ...g.names.map((n) => ({ slug: `docs/components/${kebab(n)}` })),
+    ],
+  })),
+];
 
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://trellis.terracelab.co.kr',
@@ -85,13 +112,14 @@ export default defineConfig({
             item('원칙과 규칙', 'Principles and rules', 'docs/guide/principles'),
             item('문구', 'Content', 'docs/guide/content'),
             item('토큰', 'Tokens', 'docs/foundations/tokens'),
+            item('모션', 'Motion', 'docs/foundations/motion'),
             item('모듈과 타일', 'Modules and tiles', 'docs/foundations/modules'),
           ],
         },
         {
           label: '컴포넌트',
           translations: { en: 'Components' },
-          items: [{ autogenerate: { directory: 'docs/components' } }],
+          items: componentSidebar,
         },
         {
           label: '패턴',

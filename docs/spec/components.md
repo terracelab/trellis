@@ -252,7 +252,7 @@ contract 테스트(`packages/contracts/src/_testing/contractTest.ts`, 두 플랫
 
 ## 11. 차트 계열 (D-39)
 
-15종: `ChartCard`(컨테이너) · `TrendChart` · `ComboChart` · `BarList` · `WaterfallChart` · `Donut` · `SegmentedBar` · `CalendarHeatmap` · `Sparkline` · `Legend`(Recharts 3 래퍼) · `RadialMeter` · `BulletBar` · `DataBar` · `HeatCell` · `FunnelChart`(순수 SVG/div, 표 칸 · 단계용). 공통 규칙은 `packages/contracts/src/charts/README.md`, 선택 규칙은 아래.
+22종: `ChartCard`(컨테이너) · `TrendChart` · `ComboChart` · `BarList` · `WaterfallChart` · `Donut` · `SegmentedBar` · `CalendarHeatmap` · `Sparkline` · `Legend`(자체 SVG 차트) · `RadialMeter` · `BulletBar` · `DataBar` · `HeatCell` · `FunnelChart`(순수 SVG/div, 표 칸 · 단계용) · `ScatterChart` · `Histogram` · `MatrixHeatmap` · `CohortChart` · `Treemap` · `SankeyChart` · `RegionTileMap`(트랙 H, D-162). 공통 규칙은 `packages/contracts/src/charts/README.md`, 선택 규칙은 아래.
 
 | 사용자의 질문 | 형식 | 컴포넌트 |
 |---|---|---|
@@ -262,14 +262,21 @@ contract 테스트(`packages/contracts/src/_testing/contractTest.ts`, 두 플랫
 | 양과 흐름을 같이? | 막대 + 선(다른 단위는 아래 차트) | `ComboChart` |
 | 구성이 어떻게 바뀌나? | 쌓은 막대(3계열 이상, 6개부터 "기타") | `ComboChart` `stacked` |
 | 범주별로 얼마나? | 막대(가로·세로, 한 색) | `BarList` |
+| 두 값이 같이 움직이나? | 점(크기 = 세 번째 값, 묶음 색) | `ScatterChart` |
+| 값이 어떻게 퍼져 있나? | 구간 막대(한 색) + 기준선(평균 · 목표) | `Histogram` |
 | 전체에서 각각? | 한 줄 막대 · 도넛(≤ 5) | `SegmentedBar` · `Donut` |
+| 항목이 많은 전체의 구성은? | 넓이 칸(6개 이상, 5개 이하는 Donut · SegmentedBar) | `Treemap` |
 | 날짜마다 얼마나? | 한 색 진하기 5단계 | `CalendarHeatmap` |
+| 언제 · 어디에 몰리나? | 행 × 열 칸, 한 색 5단계 | `MatrixHeatmap` |
+| 지역마다 얼마나? | 시도 타일, 한 색 5단계(경계 데이터 없음) | `RegionTileMap` |
 | 더하고 빼서? | 워터폴(증가 빨강 · 감소 파랑) | `WaterfallChart` |
+| 어디서 어디로 얼마나 흐르나? | 띠(굵기 = 값, 들어온 돈 빨강 · 나간 돈 파랑) | `SankeyChart` |
 | 단계마다 얼마나 남나? | 왼쪽 정렬 가로 막대(한 색) + 전환율 | `FunnelChart` |
+| 시작 묶음이 얼마나 남나? | 기수 × 기간 칸, 유지율 5단계(계단 모양) | `CohortChart` |
 | 목표·한도 대비? | 링 하나 · 목표 막대 목록 | `RadialMeter` · `BulletBar` |
 | 표 안에서 비교? | 칸 안 막대 · 조건부 색 | `DataBar` · `HeatCell` |
 
 - 색: props는 `ChartColor` 슬롯(`series-1`~`series-5` · `compare` · `income` · `expense` · `success` · `warning` · `danger`)만. 토큰은 `color.chart.*`(§tokens.md 2). 계열은 항목에 고정, 순위 재채색 금지, 5개 초과는 "기타"(`foldSeries`, 회색 `compare`를 다섯째 옆에).
 - 축은 하나(이중 축 금지). 모든 차트는 `ChartCard.table`로 표 대체를 제공한다. 차트 루트 `role="img"` + `ariaLabel` 필수.
-- Recharts를 import하는 곳은 `packages/react/src/<차트>/`뿐이다. 네이티브는 같은 contract로 `react-native-svg`(Phase 3).
+- 웹 차트는 자체 SVG다(D-162). 좌표 계산은 contracts `charts/geom`, 축 · 툴팁 · 호버 부품은 `packages/react/src/_internal/chart/`. 네이티브는 같은 contract로 `react-native-svg`(Phase 3).
 - 숫자: `formatAmount`(천 단위, U+2212) · 큰 금액 축 `formatCompactWon`(만·억) · 비율 `formatPercent`(소수 1자리, 차이는 %p).

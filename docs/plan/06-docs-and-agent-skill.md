@@ -110,6 +110,23 @@
 - 배포 주소의 `/` · `/components/` · `/blocks/` · `/themes/` · `/docs/guide/overview/` · `/demo/` · `/llms.txt`가 200
 사람 확인: 배포할 공개 저장소와 주소, 홈 문구와 화면, 공개 범위(색인은 `SITE_INDEXABLE=1` 전까지 금지)
 
+### PD-11 모션 가이드 페이지(카탈로그)
+상태: ☑ 완료 2026-12-02 — 항목 73개(지시 68 + 기존 컴포넌트에서 찾은 5). `pnpm lint` · `typecheck` · `test` · `build` 통과, `DOCS_CHECK_ONLY=foundations/motion,guide/motion pnpm --filter @terracelab/docs check` 통과(한국어 · 영어 × 라이트 · 다크, axe 0 · 외부 요청 0 · 콘솔 오류 0 · 내부 링크 290개). 개발 서버에서 프레임마다 계산값을 재서 73개 재생을 확인했고, `prefers-reduced-motion`에서는 반복 9개가 멈추고 64개가 이동 · 크기 변화 없이 페이드로 바뀐다. 폭 390 · 768 · 1024 · 1280 · 1440 · 1920에서 2 · 3 · 4 · 5 · 6 · 6열, 가로 넘침 0. 동봉 문서 가이드 16편, `llms.txt` 4,603B. 남은 것: 항목 고르기와 토큰화 후보 값(사람)
+의존: PD-03 · PD-04(문서 사이트)
+목표: 앱 · 웹 서비스에서 쓰는 트랜지션을 이름과 움직이는 예시로 한 페이지에 펼쳐, 사람이 Trellis에 넣을 항목과 토큰 후보 값을 고르게 한다(D-161, 2026-12-02 Patrick 요청). 토큰은 바꾸지 않는다.
+산출물: `/docs/foundations/motion/` · `/en/docs/foundations/motion/`(`apps/docs/src/content/docs/**/foundations/motion.mdx`), 데이터 `apps/docs/src/motion/motion-catalog.ts`, 값 `apps/docs/src/motion/motion.provisional.ts`, 화면 `apps/docs/src/components/motion/`, 동봉 가이드 `docs/guides/motion.md` · `docs/guides/en/motion.md`.
+작업:
+1. 기존 움직임 토큰과 컴포넌트가 쓰는 값을 조사한다
+2. 값 파일: 있는 토큰은 manifest에서 읽고, 없는 것만 임시 상수로 둔다
+3. 카탈로그 데이터(지시 68개 + 기존 컴포넌트에서 찾은 5개)와 항목별 미니어처 데모
+4. 페이지: 원칙 5 · 범주 필터 · 이름 검색 · 카드 그리드 · 상세 · 토큰화 후보 표
+5. 동봉 가이드 한 편(원칙 · 지금 있는 토큰 · 카탈로그 링크). 임시 값은 싣지 않는다
+완료 조건:
+- `pnpm lint && pnpm typecheck && pnpm build` 통과
+- `pnpm --filter @terracelab/docs check`가 모션 페이지(한국어 · 영어 × 라이트 · 다크)에서 통과
+- 개발 서버에서 전 항목 데모 재생, `prefers-reduced-motion`에서 반복 정지와 이동 · 크기 변화의 페이드 대체를 확인
+사람 확인: Trellis에 넣을 항목 고르기, 토큰화 후보 값, 원칙 3(퇴장이 더 짧다)을 컴포넌트에 반영할지
+
 ### PD-08 문서 품질 주기 작업 (선택)
 상태: ☐ 1.0 뒤 — PD-05 · P4-08(둘 다 1.0 뒤)에 기댄다(D-102 제안)
 의존: PD-05, P4-08

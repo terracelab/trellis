@@ -1,25 +1,49 @@
 import {
+  bandScale,
   ComboChartContract,
   foldSeries,
+  linearScale,
+  linePath,
   MAX_CHART_SERIES,
+  nearestIndex,
+  niceTicks,
+  pointScale,
+  stackSeries,
+  type ChartPoint,
   type ComboChartProps,
+  type SeriesDef,
 } from '@terracelab/trellis-contracts';
-import { useId } from 'react';
-import {
-  Bar,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import type { ReactNode } from 'react';
+import { GridLines, XTicks, YTicks } from '../_internal/chart/Axes.js';
+import { barPath, MAX_BAR, type BarEnd } from '../_internal/chart/bar.js';
+import { ChartTip, type TipRow } from '../_internal/chart/ChartTip.js';
 import { SURFACE, chartColor, slotAt } from '../_internal/chart/colors.js';
-import { axisWidth, formatAmount, formatCompactWon, num } from '../_internal/chart/format.js';
-import { axisProps, tooltipProps } from '../_internal/chart/Tooltip.js';
-import { cx, def, isDev } from '../_internal/cx.js';
+import {
+  axisWidth,
+  formatAmount,
+  formatCompactWon,
+  num,
+  tickSteps,
+} from '../_internal/chart/format.js';
+import { plotBox, type PlotBox } from '../_internal/chart/frame.js';
+import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { useChartWidth } from '../_internal/chart/useChartWidth.js';
+import { cx, isDev } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
+
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const X_AXIS = 30;
+const TICK_GAP = 8;
+/** 나란한 막대 사이(옛 barGap) */
+const BAR_GAP = 2;
+/** 아래 차트 막대 두께 상한 */
+const MAX_LOWER_BAR = 24;
+/** x 라벨 사이 최소 간격(옛 minTickGap 16) */
+const X_GAP = 16;
+/** 위 · 아래 차트 경계의 양쪽 여백. 위 차트 0 눈금 글자와 아래 차트 맨 위 눈금 글자가 겹치지 않는다 */
+const LOWER_GAP = 8;
+
+type Row = Record<string, unknown>;
 
 export function ComboChart<T extends object>({
   data,
@@ -37,8 +61,8 @@ export function ComboChart<T extends object>({
   testID,
   className,
 }: ComboChartProps<T> & { className?: string }) {
-  const syncId = useId();
   const t = useMessages();
+  const [rootRef, width] = useChartWidth();
   if (isDev && !stacked && barsProp.length > 2)
     console.warn(
       '[trellis] ComboChart 나란한 막대는 1~2개가 읽기 쉽습니다. 구성이면 stacked, 아니면 표로 보여 주세요.',
@@ -50,51 +74,289 @@ export function ComboChart<T extends object>({
   // 색 슬롯(5)보다 많으면 앞 다섯을 남기고 나머지를 "기타"(compare) 하나로 접는다. 색을 새로 만들지 않는다
   const folded = foldSeries(data, barsProp, { label: t('chart.other') });
   const bars = folded.series;
-  const rows = folded.data as unknown as object[];
-  const labels = (keys: string[], fmt: (v: number) => string) =>
-    rows
-      .flatMap((r) => keys.map((k) => (r as Record<string, unknown>)[k]))
-      .filter((v): v is number => typeof v === 'number')
-      .map(fmt);
-  // 쌓은 막대는 줄마다 합계가 축 최댓값이 된다. 합계 글자도 함께 잰다
-  const stackTotals = stacked
-    ? rows.map((r) =>
-        yFormat(
-          bars.reduce((sum, s) => {
-            const v = (r as Record<string, unknown>)[s.key];
-            return sum + (typeof v === 'number' ? v : 0);
-          }, 0),
-        ),
+  const rows = folded.data as unknown as Row[];
+  const n = rows.length;
+  const barColor = (i: number) => chartColor(slotAt(i, bars[i]!.color));
+  const lineColor = (s: SeriesDef, i: number) =>
+    chartColor(s.dashed ? (s.color ?? 'compare') : slotAt(bars.length + i, s.color));
+  const lowerColor = (s: SeriesDef, i: number) =>
+    chartColor(s.dashed ? (s.color ?? 'compare') : slotAt(bars.length + lines.length + i, s.color));
+
+  // 위 차트 값 범위: 막대는 0에서 자라므로 0을 넣는다. 쌓으면 행마다 쌓은 끝
+  const stack = stacked
+    ? stackSeries(
+        rows,
+        bars.map((s) => s.key),
       )
-    : [];
+    : null;
+  const upperValues: number[] = [0];
+  if (stack) upperValues.push(...stack.extent);
+  else
+    for (const r of rows)
+      for (const s of bars) if (isNum(r[s.key])) upperValues.push(r[s.key] as number);
+  for (const r of rows)
+    for (const s of lines) if (isNum(r[s.key])) upperValues.push(r[s.key] as number);
+  const upperNice = niceTicks(Math.min(...upperValues), Math.max(...upperValues), {
+    count: 4,
+    ...tickSteps(yFormat),
+  });
+
+  // 아래 차트: 눈금 2개 근처, 0을 넣는다. 음수 · 양수가 섞여도(이익률 −38 ~ +31) 눈금이 0을 지난다(PR-47)
+  const lowerFmt = lower?.yFormat ?? num;
+  const lowerValues: number[] = [0];
+  if (lower)
+    for (const r of rows)
+      for (const s of lower.series) if (isNum(r[s.key])) lowerValues.push(r[s.key] as number);
+  const lowerNice = niceTicks(Math.min(...lowerValues), Math.max(...lowerValues), {
+    count: 2,
+    ...tickSteps(lowerFmt),
+  });
+
+  // 축 폭: 두 차트가 같은 폭을 써야 x가 맞는다. 쌓은 막대는 합계 글자도 잰다
+  const labels = (keys: readonly string[], fmt: (v: number) => string) =>
+    rows
+      .flatMap((r) => keys.map((k) => r[k]))
+      .filter(isNum)
+      .map(fmt);
   const yW = axisWidth([
     ...labels(
       [...bars, ...lines].map((s) => s.key),
       yFormat,
     ),
-    ...stackTotals,
+    ...(stack ? stack.totals.map(yFormat) : []),
+    ...upperNice.ticks.map(yFormat),
   ]);
-  const lowerFmt = lower?.yFormat ?? num;
   const lowerW = lower
-    ? axisWidth(
-        labels(
+    ? axisWidth([
+        ...labels(
           lower.series.map((s) => s.key),
           lowerFmt,
         ),
-      )
+        ...lowerNice.ticks.map(lowerFmt),
+      ])
     : 0;
-  const width = Math.max(yW, lowerW);
-  // 막대가 한쪽에만 있어도 두 차트의 x는 같은 칸(band) 눈금을 쓴다. 선만 있는 차트는 Recharts가 점 눈금을 써서
-  // 첫 점이 왼쪽 끝에 붙고, 위 막대의 가운데와 어긋난다
-  const band = bars.length > 0 || (lower?.series.some((s) => s.type === 'bar') ?? false);
-  const xScale = band ? ({ scale: 'band' } as const) : {};
+  const axisW = Math.max(yW, lowerW);
+  const lowerH = lower ? (lower.height ?? 84) : 0;
+
+  const upperBox = plotBox(width, height, {
+    top: 12,
+    right: 12,
+    bottom: lower ? LOWER_GAP : X_AXIS,
+    left: axisW,
+  });
+  const lowerBox: PlotBox | null = lower
+    ? plotBox(width, lowerH, { top: LOWER_GAP, right: 12, bottom: X_AXIS, left: axisW })
+    : null;
+  // 막대가 한쪽에만 있어도 두 차트의 x는 같은 칸(band) 눈금을 쓴다. 선만 있으면 점 눈금(양 끝에 붙는다)
+  const banded = bars.length > 0 || (lower?.series.some((s) => s.type === 'bar') ?? false);
+  const xs = banded
+    ? bandScale(n, [upperBox.left, upperBox.right], { paddingInner: 0.28, paddingOuter: 0.14 })
+    : pointScale(n, [upperBox.left, upperBox.right]);
+  const yUp = linearScale(upperNice.domain, [upperBox.bottom, upperBox.top]);
+  const yLow = lowerBox ? linearScale(lowerNice.domain, [lowerBox.bottom, lowerBox.top]) : null;
+
+  const { hover, layer } = useChartHover(rootRef, (px) => {
+    if (px < upperBox.left || px > upperBox.right) return -1;
+    return nearestIndex(px, xs);
+  });
+
+  // 막대
+  const barMarks: ReactNode[] = [];
+  const zeroUp = yUp.map(0);
+  if (stack) {
+    const w = Math.min(xs.bandwidth, MAX_BAR);
+    rows.forEach((_, ri) => {
+      // 맨 위(양수) · 맨 아래(음수) 조각만 끝을 둥글린다
+      let top = -1;
+      let bottom = -1;
+      bars.forEach((_s, si) => {
+        const seg = stack.segments[si]![ri];
+        if (!seg || seg[1] === seg[0]) return;
+        if (seg[0] >= 0 && (top < 0 || seg[1] >= stack.segments[top]![ri]![1])) top = si;
+        if (seg[1] <= 0 && (bottom < 0 || seg[0] <= stack.segments[bottom]![ri]![0])) bottom = si;
+      });
+      bars.forEach((s, si) => {
+        const seg = stack.segments[si]![ri];
+        if (!seg) return;
+        const y0 = yUp.map(seg[1]);
+        const y1 = yUp.map(seg[0]);
+        const end: BarEnd = si === top ? 'top' : si === bottom ? 'bottom' : 'none';
+        const d = barPath(xs.center(ri) - w / 2, y0, w, y1 - y0, end);
+        if (d)
+          barMarks.push(
+            <path
+              key={`${s.key}-${ri}`}
+              className="tl-chart__bar tl-combo-chart__bar"
+              data-series={s.key}
+              data-negative={seg[1] <= 0 || undefined}
+              d={d}
+              fill={barColor(si)}
+              stroke={SURFACE}
+              strokeWidth={2}
+            />,
+          );
+      });
+    });
+  } else if (bars.length > 0) {
+    const k = bars.length;
+    const each = Math.max(0, Math.min(MAX_BAR, (xs.bandwidth - (k - 1) * BAR_GAP) / k));
+    const group = k * each + (k - 1) * BAR_GAP;
+    rows.forEach((r, ri) => {
+      bars.forEach((s, si) => {
+        const v = r[s.key];
+        if (!isNum(v)) return;
+        const left = xs.center(ri) - group / 2 + si * (each + BAR_GAP);
+        const yv = yUp.map(v);
+        const d = barPath(
+          left,
+          Math.min(yv, zeroUp),
+          each,
+          Math.abs(yv - zeroUp),
+          v < 0 ? 'bottom' : 'top',
+        );
+        if (d)
+          barMarks.push(
+            <path
+              key={`${s.key}-${ri}`}
+              className="tl-chart__bar tl-combo-chart__bar"
+              data-series={s.key}
+              data-negative={v < 0 || undefined}
+              d={d}
+              fill={barColor(si)}
+            />,
+          );
+      });
+    });
+  }
+
+  const linePoints = (key: string, y: (v: number) => number): ChartPoint[] =>
+    rows.flatMap((r, i) => (isNum(r[key]) ? [{ x: xs.center(i), y: y(r[key] as number) }] : []));
+
+  const lowerMarks: ReactNode[] = [];
+  if (lower && lowerBox && yLow) {
+    const zeroLow = yLow.map(Math.min(Math.max(0, lowerNice.domain[0]), lowerNice.domain[1]));
+    const lowerBars = lower.series.filter((s) => s.type === 'bar');
+    const k = lowerBars.length;
+    const each = k
+      ? Math.max(0, Math.min(MAX_LOWER_BAR, (xs.bandwidth - (k - 1) * BAR_GAP) / k))
+      : 0;
+    const group = k * each + (k - 1) * BAR_GAP;
+    lower.series.forEach((s, si) => {
+      const color = lowerColor(s, si);
+      if (s.type === 'bar') {
+        const bi = lowerBars.indexOf(s);
+        rows.forEach((r, ri) => {
+          const v = r[s.key];
+          if (!isNum(v)) return;
+          const left = xs.center(ri) - group / 2 + bi * (each + BAR_GAP);
+          const yv = yLow.map(v);
+          const d = barPath(
+            left,
+            Math.min(yv, zeroLow),
+            each,
+            Math.abs(yv - zeroLow),
+            v < 0 ? 'bottom' : 'top',
+          );
+          if (d)
+            lowerMarks.push(
+              <path
+                key={`${s.key}-${ri}`}
+                className="tl-chart__bar tl-combo-chart__bar"
+                data-series={s.key}
+                data-negative={v < 0 || undefined}
+                d={d}
+                fill={color}
+              />,
+            );
+        });
+      } else {
+        lowerMarks.push(
+          <path
+            key={s.key}
+            className="tl-chart__line tl-combo-chart__line"
+            data-series={s.key}
+            d={linePath(linePoints(s.key, yLow.map), 'smooth')}
+            fill="none"
+            stroke={color}
+            strokeWidth={2}
+            strokeDasharray={s.dashed ? '4 4' : undefined}
+            strokeLinejoin="round"
+          />,
+        );
+      }
+    });
+  }
+
+  const xText = (i: number) => {
+    const v = rows[i]?.[x];
+    return xFormat ? xFormat(v as never) : String(v ?? '');
+  };
+  const xLabels = rows.map((_, i) => ({ x: xs.center(i), text: xText(i) }));
   // 아래 차트 툴팁 값: 축 서식(yFormat)은 눈금용이라 단위 · 반올림이 들어 있다. 툴팁은 값 + 단위 한 번이고
   // 소수는 한 자리까지 둔다(마진율 13.3%)
   const lowerTip = (v: number) => formatAmount(v, Number.isInteger(v) ? {} : { digits: 1 });
-  const barRadius: [number, number, number, number] = [4, 4, 0, 0];
+
+  const tipRows = (i: number): TipRow[] => {
+    const r = rows[i] ?? {};
+    const out: TipRow[] = [];
+    bars.forEach((s, si) => {
+      if (isNum(r[s.key]))
+        out.push({
+          name: s.label,
+          value: `${num(r[s.key] as number)}${unit ?? ''}`,
+          color: barColor(si),
+        });
+    });
+    lines.forEach((s, si) => {
+      if (isNum(r[s.key]))
+        out.push({
+          name: s.label,
+          value: `${num(r[s.key] as number)}${unit ?? ''}`,
+          color: lineColor(s, si),
+        });
+    });
+    // 쌓은 막대는 막대 합계 줄(선 값은 더하지 않는다)
+    if (stack && bars.length > 1 && stack.filled[i])
+      out.push({ name: t('chart.total'), value: `${num(stack.totals[i]!)}${unit ?? ''}` });
+    lower?.series.forEach((s, si) => {
+      if (isNum(r[s.key]))
+        out.push({
+          name: s.label,
+          value: `${lowerTip(r[s.key] as number)}${lower.unit ?? ''}`,
+          color: lowerColor(s, si),
+        });
+    });
+    return out;
+  };
+
+  const activeDots = (
+    series: readonly SeriesDef[],
+    y: (v: number) => number,
+    color: (s: SeriesDef, i: number) => string,
+    r: number,
+  ) =>
+    hover
+      ? series.map((s, i) => {
+          if (s.type === 'bar') return null;
+          const v = rows[hover.index]?.[s.key];
+          return isNum(v) ? (
+            <circle
+              key={`active-${s.key}`}
+              className="tl-combo-chart__active-dot"
+              cx={xs.center(hover.index)}
+              cy={y(v)}
+              r={r}
+              fill={color(s, i)}
+              stroke={SURFACE}
+              strokeWidth={2}
+            />
+          ) : null;
+        })
+      : null;
 
   return (
     <div
+      ref={rootRef}
       className={cx('tl-chart', 'tl-combo-chart', className)}
       role="img"
       aria-label={ariaLabel}
@@ -102,156 +364,66 @@ export function ComboChart<T extends object>({
       data-testid={testID}
       data-stacked={stacked || undefined}
     >
-      <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 480, height }}>
-        <ComposedChart
-          data={rows}
-          syncId={syncId}
-          accessibilityLayer={false}
-          margin={{ top: 12, right: 12, bottom: 0, left: 0 }}
-          barCategoryGap="28%"
-          barGap={2}
-        >
-          <CartesianGrid vertical={false} stroke="var(--tl-color-chart-grid)" />
-          <XAxis
-            dataKey={x}
-            {...axisProps}
-            {...def({ tickFormatter: xFormat })}
-            interval="preserveStartEnd"
-            minTickGap={16}
-            {...xScale}
-            {...(lower ? { hide: true } : {})}
+      <svg
+        className="tl-chart__svg"
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        {...layer}
+      >
+        <GridLines box={upperBox} ys={upperNice.ticks.map(yUp.map)} />
+        <YTicks
+          x={upperBox.left - TICK_GAP}
+          ticks={upperNice.ticks.map((v) => ({ y: yUp.map(v), text: yFormat(v) }))}
+        />
+        {!lower && <XTicks y={upperBox.bottom + TICK_GAP} gap={X_GAP} labels={xLabels} />}
+        {hover && <HoverGuide box={upperBox} x={xs.center(hover.index)} />}
+        <g className="tl-combo-chart__bars">{barMarks}</g>
+        {lines.map((s, i) => (
+          <path
+            key={s.key}
+            className="tl-chart__line tl-combo-chart__line"
+            data-series={s.key}
+            d={linePath(linePoints(s.key, yUp.map), 'smooth')}
+            fill="none"
+            stroke={lineColor(s, i)}
+            strokeWidth={2}
+            strokeDasharray={s.dashed ? '4 4' : undefined}
+            strokeLinejoin="round"
           />
-          <YAxis {...axisProps} width={width} tickFormatter={yFormat} tickCount={4} />
-          <Tooltip
-            {...tooltipProps({
-              unit,
-              format: num,
-              ...(xFormat ? { labelFormat: xFormat } : {}),
-              // 쌓은 막대는 맨 아래 줄에 막대 합계(선 값은 더하지 않는다)
-              ...(stacked && bars.length > 1
-                ? {
-                    rows: (payload) => {
-                      const items = payload
-                        .filter((p) => typeof p.value === 'number')
-                        .map((p) => ({
-                          name: String(p.name ?? p.dataKey ?? ''),
-                          value: `${num(p.value as number)}${unit ?? ''}`,
-                          ...(p.color ? { color: p.color } : {}),
-                        }));
-                      const keys = new Set(bars.map((s) => s.key));
-                      const sum = payload
-                        .filter((p) => keys.has(String(p.dataKey)) && typeof p.value === 'number')
-                        .reduce((s, p) => s + (p.value as number), 0);
-                      return [
-                        ...items,
-                        { name: t('chart.total'), value: `${num(sum)}${unit ?? ''}` },
-                      ];
-                    },
-                  }
-                : {}),
-            })}
-          />
-          {bars.map((s, i) => (
-            <Bar
-              key={s.key}
-              dataKey={s.key}
-              name={s.label}
-              fill={chartColor(slotAt(i, s.color))}
-              {...(stacked ? { stackId: 'bars' } : {})}
-              radius={stacked && i < bars.length - 1 ? 0 : barRadius}
-              stroke={stacked ? SURFACE : undefined}
-              strokeWidth={stacked ? 2 : 0}
-              maxBarSize={32}
-              isAnimationActive={false}
-            />
-          ))}
-          {lines.map((s, i) => {
-            const color = chartColor(
-              s.dashed ? (s.color ?? 'compare') : slotAt(bars.length + i, s.color),
-            );
-            return (
-              <Line
-                key={s.key}
-                dataKey={s.key}
-                name={s.label}
-                type="monotone"
-                stroke={color}
-                strokeWidth={2}
-                strokeDasharray={s.dashed ? '4 4' : undefined}
-                dot={false}
-                activeDot={{ r: 4, fill: color, stroke: SURFACE, strokeWidth: 2 }}
-                isAnimationActive={false}
-                connectNulls
-              />
-            );
-          })}
-        </ComposedChart>
-      </ResponsiveContainer>
-      {lower && (
+        ))}
+        {activeDots(lines, yUp.map, lineColor, 4)}
+      </svg>
+      {lower && lowerBox && yLow && (
         <div className="tl-combo-chart__lower">
-          <ResponsiveContainer
-            width="100%"
-            height={lower.height ?? 84}
-            initialDimension={{ width: 480, height: lower.height ?? 84 }}
+          <svg
+            className="tl-chart__svg"
+            width={width}
+            height={lowerH}
+            viewBox={`0 0 ${width} ${lowerH}`}
+            {...layer}
           >
-            <ComposedChart
-              data={rows}
-              syncId={syncId}
-              accessibilityLayer={false}
-              margin={{ top: 4, right: 12, bottom: 0, left: 0 }}
-            >
-              <CartesianGrid vertical={false} stroke="var(--tl-color-chart-grid)" />
-              <XAxis
-                dataKey={x}
-                {...axisProps}
-                {...def({ tickFormatter: xFormat })}
-                interval="preserveStartEnd"
-                minTickGap={16}
-                {...xScale}
-              />
-              <YAxis {...axisProps} width={width} tickFormatter={lowerFmt} tickCount={2} />
-              <Tooltip
-                {...tooltipProps({
-                  unit: lower.unit,
-                  format: lowerTip,
-                  ...(xFormat ? { labelFormat: xFormat } : {}),
-                })}
-              />
-              {lower.series.map((s, i) => {
-                const color = chartColor(
-                  s.dashed
-                    ? (s.color ?? 'compare')
-                    : slotAt(bars.length + lines.length + i, s.color),
-                );
-                return s.type === 'bar' ? (
-                  <Bar
-                    key={s.key}
-                    dataKey={s.key}
-                    name={s.label}
-                    fill={color}
-                    radius={barRadius}
-                    maxBarSize={24}
-                    isAnimationActive={false}
-                  />
-                ) : (
-                  <Line
-                    key={s.key}
-                    dataKey={s.key}
-                    name={s.label}
-                    type="monotone"
-                    stroke={color}
-                    strokeWidth={2}
-                    strokeDasharray={s.dashed ? '4 4' : undefined}
-                    dot={false}
-                    activeDot={{ r: 3, fill: color, stroke: SURFACE, strokeWidth: 2 }}
-                    isAnimationActive={false}
-                    connectNulls
-                  />
-                );
-              })}
-            </ComposedChart>
-          </ResponsiveContainer>
+            <GridLines box={lowerBox} ys={lowerNice.ticks.map(yLow.map)} />
+            <YTicks
+              x={lowerBox.left - TICK_GAP}
+              ticks={lowerNice.ticks.map((v) => ({ y: yLow.map(v), text: lowerFmt(v) }))}
+            />
+            <XTicks y={lowerBox.bottom + TICK_GAP} gap={X_GAP} labels={xLabels} />
+            {hover && <HoverGuide box={lowerBox} x={xs.center(hover.index)} />}
+            {lowerMarks}
+            {activeDots(lower.series, yLow.map, lowerColor, 3)}
+          </svg>
         </div>
+      )}
+      {hover && (
+        <ChartTip
+          x={hover.x}
+          y={hover.y}
+          boxWidth={width}
+          boxHeight={height + lowerH}
+          title={xText(hover.index)}
+          rows={tipRows(hover.index)}
+        />
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 # Choosing a chart
 
-These are the 15 charts in `@terracelab/trellis-react/charts`. Pick the form from the question, then the component from the form.
+These are the 22 charts in `@terracelab/trellis-react/charts`. Pick the form from the question, then the component from the form.
 
 | The user's question | Form | Component |
 | --- | --- | --- |
@@ -10,10 +10,17 @@ These are the 15 charts in `@terracelab/trellis-react/charts`. Pick the form fro
 | Volume and flow together? | Bars + line (values in another unit go in the lower chart) | [ComboChart](../components/ComboChart.md) |
 | How does the mix change? | Stacked bars (3 or more series) | [ComboChart](../components/ComboChart.md) `stacked` |
 | How much per category? | Bars (horizontal · vertical, one color) | [BarList](../components/BarList.md) |
+| Do two values move together? | Points (size = a third value, group colors) | [ScatterChart](../components/ScatterChart.md) |
+| How are the values spread? | Bars per range (one color) + reference line (mean · target) | [Histogram](../components/Histogram.md) |
 | What share of the whole? | Single-row bar · donut (5 slices or fewer) | [SegmentedBar](../components/SegmentedBar.md) · [Donut](../components/Donut.md) |
+| What makes up a whole with many items? | Area cells (6 or more; with 5 or fewer use Donut · SegmentedBar) | [Treemap](../components/Treemap.md) |
 | How much per date? | One color in 5 shades | [CalendarHeatmap](../components/CalendarHeatmap.md) |
+| When and where does it gather? | Row × column cells, one color in 5 shades | [MatrixHeatmap](../components/MatrixHeatmap.md) |
+| How much per region? | 시도 (province) tiles, one color in 5 shades (no boundary data) | [RegionTileMap](../components/RegionTileMap.md) |
 | What adds and what subtracts? | Waterfall (increase red · decrease blue, the Korean convention) | [WaterfallChart](../components/WaterfallChart.md) |
+| How much flows from where to where? | Bands (thickness = value, money in red · money out blue) | [SankeyChart](../components/SankeyChart.md) |
 | How many remain at each stage? | Left-aligned horizontal bars (one color) + conversion rates | [FunnelChart](../components/FunnelChart.md) |
+| How many of a starting group remain? | Cohort × period cells, retention in 5 steps (a staircase) | [CohortChart](../components/CohortChart.md) |
 | Against a target or a limit? | One ring · list of target bars | [RadialMeter](../components/RadialMeter.md) · [BulletBar](../components/BulletBar.md) |
 | Comparison inside a table? | Bar in a cell · conditional color | [DataBar](../components/DataBar.md) · [HeatCell](../components/HeatCell.md) |
 | A card to hold the chart | Title · subtitle · legend · view as table | [ChartCard](../components/ChartCard.md) · [Legend](../components/Legend.md) |

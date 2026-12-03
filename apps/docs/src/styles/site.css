@@ -813,6 +813,160 @@
   font-size: var(--tl-type-caption-font-size);
 }
 
+/* 전체 목록의 묶음 제목은 묶음 페이지 링크다 */
+.tl-site-cards-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tl-site-cards-title a:hover {
+  color: var(--tl-color-fg-link);
+  text-decoration: underline;
+}
+
+/* ── 묶음 페이지(컴포넌트 › 입력 · 차트 …, ComponentGroup.astro) ──────────── */
+.tl-site-group-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--tl-space-24);
+  color: var(--tl-color-fg-secondary);
+  font-size: var(--tl-type-body-font-size);
+  line-height: 1.7;
+}
+
+.tl-site-group-intro a {
+  color: var(--tl-color-fg-link);
+}
+
+.tl-site-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--tl-space-64) * 4)), 1fr));
+  gap: var(--tl-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 카드 전체가 이름 링크 하나다(링크의 ::after가 카드를 덮는다). 미리보기는 inert라 누름을 받지 않는다 */
+.tl-site-group-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: var(--tl-border-width-1) solid var(--tl-color-border-divider);
+  border-radius: var(--tl-radius-lg);
+  background: var(--tl-color-bg-surface);
+  transition: border-color var(--tl-duration-normal) var(--tl-easing-standard);
+}
+
+.tl-site-group-card:hover {
+  border-color: var(--tl-color-border-strong);
+}
+
+.tl-site-group-card:has(a:focus-visible) {
+  outline: var(--tl-border-width-2) solid var(--tl-color-border-focus);
+  outline-offset: var(--tl-border-width-2);
+}
+
+.tl-site-group-body {
+  display: grid;
+  align-content: start;
+  gap: var(--tl-space-4);
+  padding: var(--tl-space-12) var(--tl-space-16) var(--tl-space-16);
+}
+
+.tl-site-group-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--tl-space-8);
+  margin: 0;
+  font-size: var(--tl-type-h3-font-size);
+  font-weight: var(--tl-font-weight-600);
+  line-height: var(--tl-type-h3-line-height);
+}
+
+.tl-site-group-name a {
+  color: var(--tl-color-fg-primary);
+  text-decoration: none;
+  outline: none;
+}
+
+.tl-site-group-name a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.tl-site-group-card:hover .tl-site-group-name a {
+  color: var(--tl-color-fg-link);
+}
+
+.tl-site-group-stage {
+  color: var(--tl-color-fg-tertiary);
+  font-size: var(--tl-type-caption-font-size);
+  font-weight: var(--tl-font-weight-400);
+}
+
+.tl-site-group-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--tl-color-fg-secondary);
+  font-size: var(--tl-type-label-font-size);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 미리보기 칸: 예시를 원래 크기로 그린 뒤(stage) 칸에 맞게 줄인다(ComponentPreview.tsx).
+   sizer는 줄인 크기를 차지해 가운데 놓이고, 크기를 재기 전에는 보이지 않는다 */
+.tl-site-preview {
+  display: grid;
+  place-items: center;
+  height: calc(var(--tl-space-48) * 5);
+  padding: var(--tl-space-16);
+  overflow: hidden;
+  border-bottom: var(--tl-border-width-1) solid var(--tl-color-border-divider);
+  background: var(--tl-color-bg-canvas);
+  color: var(--tl-color-fg-primary);
+  font-size: var(--tl-type-body-font-size);
+  line-height: var(--tl-type-body-line-height);
+}
+
+.tl-site-preview[data-clipped] {
+  align-items: start;
+}
+
+.tl-site-preview-sizer {
+  position: relative;
+  visibility: hidden;
+}
+
+.tl-site-preview-sizer[data-ready] {
+  visibility: visible;
+}
+
+.tl-site-preview-stage {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: calc(var(--tl-space-64) * 9);
+  transform-origin: 0 0;
+}
+
+/* 칸을 채우는 컴포넌트는 내용 폭이 없어 고정 폭 무대에 그린다(ComponentPreview.tsx collapsed) */
+.tl-site-preview-stage[data-fill] {
+  width: calc(var(--tl-space-48) * 10);
+}
+
+/* 앱 틀처럼 화면 하나를 그리는 예시는 전역 줄이 접히지 않는 폭에 그린다 */
+.tl-site-preview-stage[data-fill='wide'] {
+  width: calc(var(--tl-space-64) * 12);
+  max-width: none;
+}
+
 .tl-site-planned {
   display: flex;
   flex-wrap: wrap;

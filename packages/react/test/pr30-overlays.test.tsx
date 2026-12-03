@@ -229,9 +229,7 @@ describe('BarList extremes · onBarPress', () => {
   it('onBarPress가 없으면 img, 막대 단추가 없다', async () => {
     const { container } = render(<BarList data={DATA} ariaLabel="주별 출고" />);
     expect(screen.getByRole('img', { name: '주별 출고' })).toHaveClass('tl-bar-list');
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(4),
-    );
+    expect(container.querySelectorAll('.tl-bar-list__rect').length).toBe(4);
     expect(container.querySelector('.tl-bar-list__bar')).toBeNull();
   });
 

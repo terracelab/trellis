@@ -36,7 +36,7 @@ To copy screen blocks or to fix Trellis in place while you build a service, add 
 
 ## Requirements
 
-- React 19 and react-dom 19 (peer). Charts bring in Recharts 3 as a bundled dependency.
+- React 19 and react-dom 19 (peer). Charts draw their own SVG, so no chart library is installed.
 - Bundler: a tool that understands ESM, such as Vite, Next.js or Astro. The packages ship ESM only.
 - Install **the same version** of every `@terracelab/trellis-*` package. If you mix versions, tokens and components fall out of step.
 

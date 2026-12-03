@@ -34,3 +34,11 @@ function niceStep(raw: number): number {
   const nice = r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10;
   return nice * mag;
 }
+
+/**
+ * 축 눈금 간격 앞자리. `formatCompactWon`은 억 아래 한 자리 · 만 단위 정수까지만 보여
+ * 2.5 간격(0.25억 · 2.5만)이 반올림되어 고르지 않게 읽힌다. 그 서식이면 1 · 2 · 5만 쓴다
+ */
+export function tickSteps(format: (v: number) => string): { mantissas?: readonly number[] } {
+  return format === formatCompactWon ? { mantissas: [1, 2, 5] } : {};
+}

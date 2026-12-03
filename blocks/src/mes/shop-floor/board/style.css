@@ -252,3 +252,17 @@
     width: 100%;
   }
 }
+
+/* 작업지시 번호: 작업지시 화면으로 가는 링크(키보드로 닿는다) */
+.tl-block-board__wo-link {
+  border-radius: var(--tl-radius-xs);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--tl-space-4);
+  transition: text-decoration-color var(--tl-duration-fast) var(--tl-easing-standard);
+}
+
+.tl-block-board__wo-link:is(:hover, :focus-visible) {
+  text-decoration-color: currentcolor;
+}

@@ -2,7 +2,7 @@ import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
-// Recharts ResponsiveContainer는 ResizeObserver를 쓴다. jsdom에는 없다.
+// 차트 폭 측정(useChartWidth)은 ResizeObserver를 쓴다. jsdom에는 없다.
 class RO {
   observe() {}
   unobserve() {}
@@ -14,7 +14,7 @@ if (!('ResizeObserver' in globalThis)) {
 
 afterEach(() => cleanup());
 
-// jsdom은 레이아웃이 없어 getBoundingClientRect가 0이다. Recharts ResponsiveContainer가 마운트 때 재므로 고정 크기를 돌려준다.
+// jsdom은 레이아웃이 없어 getBoundingClientRect가 0이다. 마운트 때 크기를 재는 컴포넌트를 위해 고정 크기를 돌려준다.
 const rect = {
   x: 0,
   y: 0,

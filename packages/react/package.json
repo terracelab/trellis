@@ -1,6 +1,6 @@
 {
   "name": "@terracelab/trellis-react",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "웹 React 컴포넌트",
   "type": "module",
   "license": "Apache-2.0",
@@ -77,8 +77,7 @@
     "@terracelab/trellis-contracts": "workspace:*",
     "@terracelab/trellis-icons": "workspace:*",
     "@terracelab/trellis-tokens": "workspace:*",
-    "react-day-picker": "9.14.0",
-    "recharts": "3.10.1"
+    "react-day-picker": "9.14.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "7.0.1",

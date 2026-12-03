@@ -1,0 +1,47 @@
+---
+// 모션 카탈로그(PD-11). 빌드 때 두 가지를 한다.
+// 1) 지금 있는 모션 토큰의 값을 manifest.tokens에서 읽어 화면에 넘긴다(값을 다시 적지 않는다).
+// 2) 카탈로그 데이터를 검사한다: id · 데모 · 대응 컴포넌트 이름 · 등급 규칙. 어긋나면 빌드가 멈춘다.
+import manifest from '@terracelab/trellis-react/docs/manifest.json';
+import { MOTION_CATALOG, RARE_IDS } from '../../motion/motion-catalog';
+import { TOKEN_NAMES } from '../../motion/motion.provisional';
+import { DEMOS } from './demos';
+import Catalog from './MotionCatalog.tsx';
+
+interface Props {
+  lang?: 'ko' | 'en';
+}
+const { lang = 'ko' } = Astro.props;
+
+const cssVar = (name: string) => `--tl-${name.replaceAll('.', '-')}`;
+const problems: string[] = [];
+const tokens: Record<string, string> = {};
+for (const name of TOKEN_NAMES) {
+  const token = manifest.tokens.scale.find((t) => t.css === cssVar(name));
+  if (token) tokens[name] = token.value;
+  else problems.push(`토큰 ${name}이 manifest.tokens.scale에 없다`);
+}
+
+const components = new Set(manifest.components.map((c) => c.name));
+const seen = new Set<string>();
+for (const item of MOTION_CATALOG) {
+  if (!/^[a-z]+(-[a-z]+)*$/.test(item.id)) problems.push(`${item.id}: id는 kebab-case`);
+  if (seen.has(item.id)) problems.push(`${item.id}: id가 겹친다`);
+  seen.add(item.id);
+  if (!DEMOS[item.id]) problems.push(`${item.id}: 데모가 없다(demos.tsx)`);
+  if (item.relatedComponent && !components.has(item.relatedComponent))
+    problems.push(`${item.id}: 컴포넌트 ${item.relatedComponent}가 없다`);
+  // 등급: 정해 둔 넷은 드묾, 나머지는 Trellis에 대응하는 것이 있으면 핵심, 없으면 선택
+  const tier = RARE_IDS.includes(item.id)
+    ? 'rare'
+    : item.relatedComponent || item.origin === 'existing'
+      ? 'core'
+      : 'optional';
+  if (item.tier !== tier) problems.push(`${item.id}: 등급은 ${tier}여야 한다(지금 ${item.tier})`);
+}
+for (const id of Object.keys(DEMOS))
+  if (!seen.has(id)) problems.push(`${id}: 데모만 있고 카탈로그에 없다`);
+if (problems.length) throw new Error(`모션 카탈로그 검사 실패:\n- ${problems.join('\n- ')}`);
+---
+
+<Catalog client:load lang={lang} tokens={tokens} />

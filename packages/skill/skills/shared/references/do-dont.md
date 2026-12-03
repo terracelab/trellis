@@ -53,6 +53,10 @@
 | 대시보드 카드를 CSS grid로 직접 놓고 순서 저장을 손으로 | `DashboardGrid`(`widgets` · `span` 2~12, `editing`에서 키보드 · 단추로 옮기고 숨긴다, `onLayoutChange` 값을 JSON으로 저장해 `layout`으로). 조립 순서는 `guides/dashboards.md` |
 | "엑셀 다운로드"에 동작이 없거나 화면 표를 문자열로 이어 붙이기 | 블록은 `ExportButton`(`@terracelab/trellis-blocks/ui`, export 권한으로 막는다), 직접은 `toCsv`(contracts) + `downloadCsv`(react). 보이는 행만 넘긴다 |
 | 단계 전환(문의 → 견적 → 수주)을 막대 차트나 표로 | `FunnelChart`(한 색 왼쪽 정렬 막대 + `conversion` 전환율) |
+| 6개 넘는 구성을 도넛 조각으로 | `Treemap`(넓이 칸, 분류는 `groupColors`). 5개 이하만 Donut · SegmentedBar |
+| 요일 × 시간대 표에 배경색을 손으로 | `MatrixHeatmap`(한 색 5단계 · 범례 · 툴팁) |
+| 시도별 값을 지도 그림이나 경계 SVG로 | `RegionTileMap`(시도 타일, 시도 코드 2자리) |
+| 자금 흐름을 화살표 도형으로 | `SankeyChart`(띠 굵기 = 값, 순환은 개발 오류) |
 | 예측을 다른 색 선이나 별도 차트로 | TrendChart `forecast`(`from` 행부터 같은 색 점선, `lower` · `upper`로 범위 음영) |
 | 전기 · 전년 비교 기간을 날짜 입력 두 개로 | PeriodPicker `compare`(직전 기간 · 전년 동기 · 직접 고르기, `resolvePeriodCompare`) |
 | 목록 · 상세의 왼쪽 목록을 버튼 목록으로 직접 | `SelectableList`(행은 `aria-current` 단추, 묶음 · 안 읽음 수 · 근무 상태) |

@@ -22,7 +22,7 @@ description: 테라스랩 Trellis 디자인 시스템으로 화면 · 컴포넌�
 
 - 화면 유형: 알림 카드 홈 · 목록과 상세 · 폼과 등록 · 결재 · 대화형 · 오류 화면. 맞는 블록을 고르고 slots만 고친다(유형별 블록은 `references/blocks.md`의 "블록 패턴과 고르는 법").
 - 대시보드는 `guides/dashboards.md`의 순서로 조립한다: PageHeader → FilterBar · PeriodPicker(`compare`) → KpiCard 줄 → DashboardGrid의 ChartCard 위젯 → DataGrid + 내보내기. 불러오기 · 빈 상태 · 오류는 카드마다 보인다.
-- 숫자 · 추이 · 구성 · 비교는 `guides/charts.md`의 표로 차트를 고른다. 예측은 TrendChart `forecast`, 단계 전환은 FunnelChart, 구성 추이는 ComboChart `stacked`, 목표 대비는 BulletBar. 축은 하나, 표 대체 필수.
+- 숫자 · 추이 · 구성 · 비교는 `guides/charts.md`의 표로 차트를 고른다. 예측은 TrendChart `forecast`, 단계 전환은 FunnelChart, 구성 추이는 ComboChart `stacked`, 목표 대비는 BulletBar. 두 값 관계는 ScatterChart, 분포는 Histogram, 요일 × 시간 몰림은 MatrixHeatmap, 기수별 유지율은 CohortChart, 항목 6개 이상 구성은 Treemap, 흐름은 SankeyChart, 시도별 값은 RegionTileMap. 축은 하나, 표 대체 필수.
 - 에이전트에게 묻는 화면은 `guides/conversation.md`를 따른다. 답은 MessageThread `kind: 'answer'`(RichText · Citation · RunSteps), 데이터 변경은 ProposalCard 승인 뒤에만, 입력은 Composer. 업무 화면 옆에 붙일 때는 AppShell `aside`(폭 손잡이 · 사이드바 저절로 접힘), 에이전트가 화면을 조작하는 모습은 AgentReplay(클릭을 막지 않는 맨 위 층).
 - 부품은 `manifest.json`의 components에 있는 것만 쓴다. 없는 컴포넌트를 서비스에서 새로 만들지 않는다. `references/request.md` 절차로 Trellis 보강 요청을 남기고, 그동안은 가장 가까운 기존 컴포넌트 조합으로 둔다.
 

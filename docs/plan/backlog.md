@@ -132,7 +132,7 @@
 | 2026-11-22 | 테라스원 | 버그 | groupware/approval/document 결재선 key가 empId라 같은 사람이 두 칸이면 키 중복 경고가 난다 | 대표가 직접 올리면 승인 한 칸만 둔다(P-06 · P-11 · P-12) | PR-48 |
 | 2026-11-22 | 테라스원 | 컴포넌트 | AppShell 바(actions)의 단추가 옆 칸 id를 알 길이 없다. useAppShellAsideId는 본문 안에서만 된다(업무 도우미 여닫기) | AppShell id="app"을 주고 aria-controls="app-aside"를 직접 적었다 | PR-52 |
 | 2026-11-22 | 테라스원 | 블록 | platform/jobs/batch의 휴대폰 카드에 "사용" Switch 열이 보이지 않아 344 폭에서 작업을 켜고 끌 수 없다 | 넓은 화면에서 켜고 끈다 | PR-48 |
-| 2026-11-22 | 테라스원 | 버그 | ComboChart lower에 음수가 섞이면(이익률 −38 ~ +31) 차트 눈금 계산이 LN10 precision limit exceeded로 화면을 깬다(F-11 재무 리포트) | lower를 빼고 손익을 lines로 그린다 | PR-47 |
+| 2026-11-22 | 테라스원 | 버그 | ComboChart lower에 음수가 섞이면(이익률 −38 ~ +31) 차트 눈금 계산이 LN10 precision limit exceeded로 화면을 깬다(F-11 재무 리포트) | lower를 빼고 손익을 lines로 그린다 | 완료(PH-08) |
 | 2026-11-22 | 테라스원 | 블록 | erp/treasury/reconcile 맞춘 거래 일자 열이 xs(64)라 MM-DD가 잘린다 | 복사본에서 sm으로 넓힘 | PR-48 |
 | 2026-11-22 | 테라스원 | props | DataGrid summary를 쪽 나눔과 함께 쓰면 그 쪽 합계만 낸다(전체 합계 지정 불가, F-02 거래 내역) | 한 쪽일 때만 합계 줄, 위에 전체 합계 글자 | PR-53 |
 | 2026-11-22 | 테라스원 | props | LineItemsEditor 칸 아래에 정보 글자 자리가 없다(lineError는 오류 모양, F-07 "증빙에서 읽음") | 읽기 칸 열로 표시 | PR-52 |
@@ -144,3 +144,8 @@
 | 2026-11-22 | 테라스원 | 버그 | 블록 erp/accounting/review: ProposalCard가 제어되지 않는 카드인데 거래마다 key가 없어, 카드 단추로 승인한 뒤 다음 거래로 넘어가도 같은 카드가 "승인" 상태를 들고 있어 승인 · 반려 단추가 사라진다 | 복사본 ProposalCard에 `key={t.id}` | 완료(PR-46, 1286014) |
 | 2026-11-22 | 테라스원 | 블록 | 블록 erp/tax/withholding 소득별 표가 1280 ~ 1365 폭에서 카드 안 가로 스크롤이 생긴다(받은 그대로 656 / 654px, 지방소득세 열을 더하면 688 / 654px). 화면 넘침은 아니다. erp/tax/vat-return 칸 표도 1280에서 736 / 654로 같다 | 금액 열 폭을 한 단계씩 줄였다 | 완료(PR-46, 1286014 · vat-return 칸 표도) |
 | 2026-11-22 | 테라스원 | 블록 | erp/tax/withholding의 공유 부품 FilingBox에 완료 표시 뒤 보관함으로 가는 링크 자리가 없다 | 복사본 filing.tsx에 `archive` prop을 더했다 | 완료(PR-46, 1286014 · archive prop, 문서함 ?folder=) |
+| 2026-12-03 | Trellis | 컴포넌트 | 차트 데이터 점 키보드 탐색: 방향 키로 점 · 막대 · 칸을 옮겨 가며 값을 읽고 툴팁을 띄운다. 지금 숫자 확인은 표 대체(`ChartCard.table`)가 맡는다. 트랙 H(D-162) 범위 밖 | 표로 보기 | 요청 |
+| 2026-12-03 | Trellis | 컴포넌트 | 표 대체 자동 생성: 차트 props(data · series · 서식)에서 `ChartCard.table` 값을 만들어 주는 함수. 지금은 화면이 표를 직접 넘긴다. 트랙 H(D-162) 범위 밖 | 화면이 표를 직접 만든다 | 요청 |
+| 2026-12-03 | Trellis | 도구 | 스펙으로 PNG 미리보기: 차트 props(JSON)를 받아 그림 파일을 내는 명령(에이전트 확인 · 문서 · 보고서용). 계산 코어가 DOM을 모르게 되면(PH-01 · PH-02) 브라우저 없이 SVG를 만들 수 있다. 트랙 H(D-162) 범위 밖 | Storybook · 데모 캡처 | 요청 |
+| 2026-12-03 | Trellis | 네이티브 | 차트 네이티브 구현(P3): 같은 contract와 계산 코어(`packages/contracts/src/charts/geom/`, D-162)로 react-native-svg에 그린다. 툴팁은 탭으로 고정 표시. 차트 22종 | 웹만 | 요청(1.0 뒤, D-101) |
+| 2026-12-03 | Trellis | Figma | 새 차트 7종(PH-10~16)의 Figma 세트와 `docs/guides/figma.md`(한 · 영)의 "차트 15세트" 표기. 트랙 G 세트 규칙을 따른다. 트랙 H(D-162) 범위 밖 | 코드만 | 요청 |

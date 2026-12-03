@@ -151,14 +151,14 @@
 사람 확인: 스킬 문구 검토
 
 ### P1-19 차트 계열 정식화(D-39)
-상태: ◐ 진행 — 2026-11-10 확인: 차트 14종(ChartCard · TrendChart · ComboChart · BarList · WaterfallChart · Donut · SegmentedBar · CalendarHeatmap · Sparkline · Legend · RadialMeter · BulletBar · DataBar · HeatCell) 스토리 · VRT 있음. Button만 넣은 번들에 recharts 글자 0(TrendChart 번들은 188, D-105 측정). 남은 것: `_internal/chart/Glyph.tsx` → `<Icon>` 교체, parity 스크립트(P1-01), 팔레트 사람 확인
+상태: ◐ 진행 — 2026-11-10 확인: 차트 14종(ChartCard · TrendChart · ComboChart · BarList · WaterfallChart · Donut · SegmentedBar · CalendarHeatmap · Sparkline · Legend · RadialMeter · BulletBar · DataBar · HeatCell) 스토리 · VRT 있음. Button만 넣은 번들에 recharts 글자 0(TrendChart 번들은 188, D-105 측정). 남은 것: `_internal/chart/Glyph.tsx` → `<Icon>` 교체, parity 스크립트(P1-01), 팔레트 사람 확인. 2026-12-03: 차트는 15종(FunnelChart, PG-39)이고, 웹 구현을 자체 SVG로 바꾸고 Recharts를 빼는 일과 새 차트 7종은 트랙 H(`11-charts-own-svg.md`, D-162)가 한다. 이 작업의 DoD(스토리 · VRT · a11y)와 Glyph 교체는 여기 남는다
 의존: P1-04
 목표: 선행 반입된 차트 14종을 컴포넌트 DoD에 맞춘다 — 스토리(Default · States · Density + 고유) · a11y 애드온 0 · VRT 4조합 · contract 테스트 유틸 연결 · `Glyph` → `Icon` 교체.
 산출물: `packages/react/src/<Name>/<Name>.stories.tsx` 14, VRT 스냅샷, `docs/spec/components.md` §11 보강, 네이티브 contract `platforms.native` 유지(구현은 P3).
 완료 조건:
 - `node scripts/check-spec-parity.mjs --phase 1`에 차트 14종 포함 통과
 - `pnpm vrt` 차트 스토리 통과, Storybook a11y violation 0
-- `pnpm --filter @terracelab/trellis-react build`가 `./charts` 엔트리를 내보내고 `Button`만 import 시 번들에 `recharts` 문자열 없음
+- `pnpm --filter @terracelab/trellis-react build`가 `./charts` 엔트리를 내보내고 `Button`만 import 시 번들에 `recharts` 문자열 없음(PH-09 뒤에는 저장소에 `recharts`가 없어 늘 참이다)
 사람 확인: 차트 팔레트(`notes/chart-palette-2026-11.md`)와 다크 계열 색 ≠ 다크 모듈 색 승인
 
 ### P1-18 0.1.0 패키징 검증

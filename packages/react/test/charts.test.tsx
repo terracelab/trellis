@@ -16,7 +16,7 @@ import {
   type ChartCardProps,
   type TrendChartProps,
 } from '@terracelab/trellis-contracts';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import {
@@ -135,7 +135,7 @@ describe('ChartCard', () => {
   });
 });
 
-describe('Recharts 래퍼', () => {
+describe('차트 마크', () => {
   it('TrendChart: role=img + aria-label, 계열마다 path', async () => {
     const { container } = render(
       <TrendChart
@@ -151,15 +151,102 @@ describe('Recharts 래퍼', () => {
       />,
     );
     expect(screen.getByRole('img', { name: '1~3월 매출 추이' })).toBeInTheDocument();
-    await waitFor(() => expect(container.querySelectorAll('.recharts-area-curve').length).toBe(1));
-    expect(container.querySelectorAll('.recharts-line-curve').length).toBe(1);
-    expect(container.querySelector('.recharts-line-curve')?.getAttribute('stroke-dasharray')).toBe(
-      '4 4',
-    );
-    expect(container.querySelector('.recharts-area-curve')?.getAttribute('stroke')).toBe(
-      'var(--tl-color-chart-series-1)',
-    );
+    const area = container.querySelector('.tl-trend-chart__line[data-type="area"]');
+    const line = container.querySelector('.tl-trend-chart__line[data-type="line"]');
+    expect(container.querySelectorAll('.tl-trend-chart__area').length).toBe(1);
+    expect(line?.getAttribute('stroke-dasharray')).toBe('4 4');
+    expect(line?.getAttribute('stroke')).toBe('var(--tl-color-chart-compare)');
+    expect(area?.getAttribute('stroke')).toBe('var(--tl-color-chart-series-1)');
     expect(container.innerHTML).not.toMatch(/#[0-9a-f]{6}/i);
+    expect(container.querySelector('svg.tl-chart__svg')).not.toBeNull();
+  });
+
+  it('TrendChart: endLabel은 마지막 행 값(yFormat, fg 글자), 툴팁은 가장 가까운 행의 모든 계열', () => {
+    const { container } = render(
+      <TrendChart
+        data={MONTHS}
+        x="month"
+        series={[
+          { key: 'sales', label: '매출' },
+          { key: 'prev', label: '전년', dashed: true },
+        ]}
+        unit="만원"
+        yFormat={(v) => `${v}만`}
+        endLabel="sales"
+        ariaLabel="매출"
+      />,
+    );
+    expect(container.querySelector('.tl-chart__end-label')?.textContent).toBe('160만');
+    // 첫 점은 그림 왼쪽 끝(점 스케일)
+    fireEvent.pointerMove(container.querySelector('svg')!, {
+      clientX: 60,
+      clientY: 100,
+      pointerType: 'mouse',
+    });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe(
+      '1월매출120만원전년100만원',
+    );
+    expect(container.querySelectorAll('.tl-trend-chart__active-dot').length).toBe(2);
+    expect(container.querySelector('.tl-chart__cursor')).not.toBeNull();
+  });
+
+  it('TrendChart: band는 기준 구간 음영 + 라벨이고 y 범위를 넓힌다', () => {
+    const { container } = render(
+      <TrendChart
+        data={MONTHS}
+        x="month"
+        series={[{ key: 'sales', label: '매출' }]}
+        yFormat={(v) => String(v)}
+        band={{ from: 180, to: 200, label: '목표' }}
+        ariaLabel="매출"
+      />,
+    );
+    expect(container.querySelector('.tl-trend-chart__band')?.textContent).toBe('목표');
+    const ticks = [...container.querySelectorAll('.tl-chart__axis--y .tl-chart__tick')].map((t) =>
+      Number(t.textContent),
+    );
+    expect(Math.max(...ticks)).toBeGreaterThanOrEqual(200);
+  });
+
+  it('TrendChart: curve step · linear, null은 건너뛰고 잇는다, yDomain 고정', () => {
+    const data = [
+      { m: '1', v: 10 },
+      { m: '2', v: null },
+      { m: '3', v: 30 },
+    ];
+    const { container, rerender } = render(
+      <TrendChart
+        data={data}
+        x="m"
+        series={[{ key: 'v', label: 'v' }]}
+        curve="step"
+        ariaLabel="v"
+      />,
+    );
+    const d = container.querySelector('.tl-trend-chart__line')?.getAttribute('d') ?? '';
+    expect(d.replace(/[^MHVLC]/g, '')).toBe('MHV');
+    rerender(
+      <TrendChart
+        data={data}
+        x="m"
+        series={[{ key: 'v', label: 'v' }]}
+        curve="linear"
+        yDomain={[0, 100]}
+        yFormat={(v) => String(v)}
+        ariaLabel="v"
+      />,
+    );
+    expect(
+      container
+        .querySelector('.tl-trend-chart__line')
+        ?.getAttribute('d')
+        ?.replace(/[^MHVLC]/g, ''),
+    ).toBe('ML');
+    const ticks = [...container.querySelectorAll('.tl-chart__axis--y .tl-chart__tick')].map(
+      (t) => t.textContent,
+    );
+    expect(ticks[0]).toBe('0');
+    expect(ticks[ticks.length - 1]).toBe('100');
   });
 
   it('ComboChart: 막대 + 점선 + 아래 차트', async () => {
@@ -173,10 +260,37 @@ describe('Recharts 래퍼', () => {
         ariaLabel="월별 매출과 마진율"
       />,
     );
-    expect(container.querySelectorAll('.recharts-wrapper').length).toBe(2);
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(3),
+    expect(container.querySelectorAll('svg.tl-chart__svg').length).toBe(2);
+    expect(container.querySelectorAll('.tl-combo-chart__bar').length).toBe(3);
+    expect(container.querySelector('.tl-combo-chart__line')?.getAttribute('stroke-dasharray')).toBe(
+      '4 4',
     );
+    expect(container.querySelector('svg.tl-chart__svg')).not.toBeNull();
+  });
+
+  it('ComboChart: lower 음수 · 양수 섞임(이익률 −38 ~ +31)도 오류 없이 그리고 눈금이 0을 지난다(PR-47)', () => {
+    const data = ['1월', '2월', '3월', '4월', '5월'].map((month, i) => ({
+      month,
+      sales: [120, 90, 60, 140, 110][i]!,
+      margin: [-38, -12, 0, 9, 31][i]!,
+    }));
+    const { container } = render(
+      <ComboChart
+        data={data}
+        x="month"
+        bars={[{ key: 'sales', label: '매출' }]}
+        lower={{ series: [{ key: 'margin', label: '이익률' }], unit: '%', yFormat: (v) => `${v}%` }}
+        ariaLabel="월별 매출과 이익률"
+      />,
+    );
+    const ticks = [
+      ...container.querySelectorAll('.tl-combo-chart__lower .tl-chart__axis--y .tl-chart__tick'),
+    ].map((t) => t.textContent);
+    expect(ticks).toContain('0%');
+    expect(ticks[0]!.startsWith('-')).toBe(true);
+    expect(
+      container.querySelector('.tl-combo-chart__lower .tl-combo-chart__line')?.getAttribute('d'),
+    ).toMatch(/^M/);
   });
 
   it('ComboChart: 아래 차트가 선뿐이어도 점은 위 막대의 가운데에 선다', async () => {
@@ -189,19 +303,23 @@ describe('Recharts 래퍼', () => {
         ariaLabel="월별 매출과 마진율"
       />,
     );
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(3),
-    );
-    const centres = [...container.querySelectorAll('.recharts-bar-rectangle path')].map(
-      (p) => Number(p.getAttribute('x')) + Number(p.getAttribute('width')) / 2,
-    );
+    const bars = [...container.querySelectorAll('.tl-combo-chart__bar')];
+    expect(bars.length).toBe(3);
+    // 막대 경로의 x 최솟값 · 최댓값 가운데
+    // 위가 둥근 막대: M 왼쪽,바닥 … 호 끝 오른쪽,y V 바닥 Z
+    const centres = bars.map((p) => {
+      const d = p.getAttribute('d') ?? '';
+      const left = Number(/^M([\d.]+),/.exec(d)?.[1]);
+      const right = Number(/ ([\d.]+),[\d.]+V[\d.]+Z$/.exec(d)?.[1]);
+      return (left + right) / 2;
+    });
     // 단조 곡선 경로: M x0,y0 다음 C 마다 마지막 쌍이 다음 점이다
     const d =
-      container.querySelector('.tl-combo-chart__lower .recharts-line-curve')?.getAttribute('d') ??
+      container.querySelector('.tl-combo-chart__lower .tl-combo-chart__line')?.getAttribute('d') ??
       '';
     const points = [
       Number(/^M([\d.]+),/.exec(d)?.[1]),
-      ...[...d.matchAll(/C[^C]*?,([\d.]+),[\d.]+(?=C|$)/g)].map((m) => Number(m[1])),
+      ...[...d.matchAll(/C[^C]* ([\d.]+),[\d.]+(?=C|$)/g)].map((m) => Number(m[1])),
     ];
     expect(points).toHaveLength(3);
     points.forEach((x, i) => expect(Math.abs(x - centres[i]!)).toBeLessThan(1));
@@ -221,14 +339,13 @@ describe('Recharts 래퍼', () => {
         ariaLabel="월별 매출과 마진율"
       />,
     );
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(3),
-    );
-    fireEvent.mouseMove(container.querySelectorAll('.recharts-wrapper')[1]!, {
+    expect(container.querySelectorAll('.tl-combo-chart__bar').length).toBe(3);
+    fireEvent.pointerMove(container.querySelectorAll('svg')[1]!, {
       clientX: 254,
-      clientY: 30,
+      clientY: 260,
+      pointerType: 'mouse',
     });
-    await waitFor(() => expect(container.querySelector('.tl-chart-tooltip')).not.toBeNull());
+    expect(container.querySelector('.tl-chart-tooltip')).not.toBeNull();
     const tip = [...container.querySelectorAll('.tl-chart-tooltip')].map((t) => t.textContent);
     expect(tip.join(' ')).toContain('마진율13.4%');
     expect(tip.join(' ')).not.toContain('%%');
@@ -247,9 +364,51 @@ describe('Recharts 래퍼', () => {
       />,
     );
     expect(container.querySelector('.tl-bar-list')?.getAttribute('data-layout')).toBe('horizontal');
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(2),
+    expect(container.querySelectorAll('.tl-bar-list__rect').length).toBe(2);
+    expect(
+      [...container.querySelectorAll('.tl-bar-list__value')].map((t) => t.textContent),
+    ).toEqual(['30', '20']);
+    // 가로 막대는 왼쪽에서 자라고 끝(오른쪽)만 둥글다
+    const bar = container.querySelector('.tl-bar-list__rect')!;
+    expect(bar).toHaveAttribute('data-horizontal', 'true');
+    expect(container.querySelector('svg.tl-chart__svg')).not.toBeNull();
+  });
+
+  it('BarList: 세로 막대 높이는 값에 비례하고 0에서 자란다, 툴팁은 이름 · 값 · 단위', () => {
+    const { container } = render(
+      <BarList
+        data={[
+          { label: '월', value: 50 },
+          { label: '화', value: 100 },
+        ]}
+        unit="건"
+        ariaLabel="요일별"
+      />,
     );
+    // 세로 막대 경로: M 왼쪽,바닥 … 호 끝점 x,위 H …
+    const heights = [...container.querySelectorAll('.tl-bar-list__rect')].map((p) => {
+      const d = p.getAttribute('d') ?? '';
+      const bottom = Number(/^M[\d.]+,([\d.]+)/.exec(d)?.[1]);
+      const top = Number(/0 0 1 [\d.]+,([\d.]+)H/.exec(d)?.[1]);
+      return bottom - top;
+    });
+    expect(heights[1]! / heights[0]!).toBeCloseTo(2, 1);
+    fireEvent.pointerMove(container.querySelector('svg')!, {
+      clientX: 400,
+      clientY: 100,
+      pointerType: 'mouse',
+    });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe('화값(건)100건');
+    expect(container.querySelector('.tl-chart__cursor-band')).not.toBeNull();
+  });
+
+  it('BarList: max를 주면 축 끝이 고정되고 넘는 값은 끝에 붙는다', () => {
+    const { container } = render(
+      <BarList data={[{ label: 'A', value: 150 }]} max={100} ariaLabel="고정" />,
+    );
+    const ticks = [...container.querySelectorAll('.tl-chart__tick')].map((t) => t.textContent);
+    expect(ticks).toContain('100');
+    expect(ticks).not.toContain('150');
   });
 
   it('Donut: 범례에 비율, 0 조각은 그리지 않음', async () => {
@@ -266,8 +425,163 @@ describe('Recharts 래퍼', () => {
       />,
     );
     expect(screen.getByText('75.0%')).toBeInTheDocument();
-    await waitFor(() => expect(container.querySelectorAll('.recharts-pie-sector').length).toBe(2));
+    expect(container.querySelectorAll('.tl-donut__slice').length).toBe(2);
+    expect(container.querySelector('svg.tl-chart__svg')).not.toBeNull();
     expect(screen.getAllByRole('listitem').length).toBe(3);
+  });
+
+  it('Donut: 조각을 가리키면 툴팁(이름 · 값 · 단위), 고리 바깥 · 구멍에서는 닫힌다', () => {
+    const { container } = render(
+      <Donut
+        data={[
+          { label: 'A', value: 75 },
+          { label: 'B', value: 25 },
+        ]}
+        unit="건"
+        height={200}
+        ariaLabel="구성"
+      />,
+    );
+    const svg = container.querySelector('svg')!;
+    // 12시에서 시계 방향: 3시 방향(오른쪽)은 A(0 ~ 270°), 9시 방향(왼쪽)은 B 끝 쪽
+    fireEvent.pointerMove(svg, { clientX: 180, clientY: 100, pointerType: 'mouse' });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe('A75건');
+    fireEvent.pointerMove(svg, { clientX: 60, clientY: 30, pointerType: 'mouse' });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe('B25건');
+    fireEvent.pointerMove(svg, { clientX: 100, clientY: 100, pointerType: 'mouse' });
+    expect(container.querySelector('.tl-chart-tooltip')).toBeNull();
+  });
+
+  it('Donut: 조각 1개는 닫힌 고리, 모든 값 0이면 조각 없음', () => {
+    const { container, rerender } = render(
+      <Donut data={[{ label: 'A', value: 10 }]} ariaLabel="구성" />,
+    );
+    expect(container.querySelectorAll('.tl-donut__slice').length).toBe(1);
+    expect(container.querySelector('.tl-donut__slice')?.getAttribute('d')).toMatch(/Z.*M.*Z$/);
+    rerender(<Donut data={[{ label: 'A', value: 0 }]} ariaLabel="구성" />);
+    expect(container.querySelectorAll('.tl-donut__slice').length).toBe(0);
+  });
+});
+
+describe('WaterfallChart', () => {
+  const BUDGET = [
+    { label: '예산', value: 420, kind: 'start' as const },
+    { label: '인건비', value: -186, kind: 'delta' as const, caption: '44%' },
+    { label: '추가', value: 25, kind: 'delta' as const },
+    { label: '잔액', value: 259, kind: 'total' as const },
+  ];
+
+  it('buildWaterfall 결과를 고정한다(이식 전과 같은 행)', () => {
+    expect(buildWaterfall(BUDGET)).toEqual([
+      {
+        label: '예산',
+        value: 420,
+        kind: 'start',
+        base: 0,
+        size: 420,
+        cumulative: 420,
+        direction: 'flat',
+      },
+      {
+        label: '인건비',
+        value: -186,
+        kind: 'delta',
+        caption: '44%',
+        base: 234,
+        size: 186,
+        cumulative: 234,
+        direction: 'down',
+      },
+      {
+        label: '추가',
+        value: 25,
+        kind: 'delta',
+        base: 234,
+        size: 25,
+        cumulative: 259,
+        direction: 'up',
+      },
+      {
+        label: '잔액',
+        value: 259,
+        kind: 'total',
+        base: 0,
+        size: 259,
+        cumulative: 259,
+        direction: 'flat',
+      },
+    ]);
+    expect(buildWaterfall([{ label: '0', value: 0, kind: 'delta' }])[0]).toMatchObject({
+      base: 0,
+      size: 0,
+      direction: 'flat',
+    });
+  });
+
+  it('증가 빨강(income) · 감소 파랑(expense), 연결선 · 기준선 · 캡션', () => {
+    const { container } = render(
+      <WaterfallChart steps={BUDGET} reference={{ value: 300, label: '최소' }} ariaLabel="예산" />,
+    );
+    const fills = [...container.querySelectorAll('.tl-waterfall-chart__bar')].map((b) =>
+      b.getAttribute('fill'),
+    );
+    expect(fills).toEqual([
+      'var(--tl-color-chart-series-1)',
+      'var(--tl-color-finance-expense)',
+      'var(--tl-color-finance-income)',
+      'var(--tl-color-chart-series-1)',
+    ]);
+    expect(container.querySelectorAll('.tl-waterfall-chart__connector').length).toBe(3);
+    expect(container.querySelector('.tl-waterfall-chart__reference')?.textContent).toBe('최소');
+    expect(container.querySelector('.tl-chart__tick-caption')?.textContent).toBe('44%');
+    expect(container.querySelector('svg.tl-chart__svg')).not.toBeNull();
+  });
+
+  it('음수 누계: 0선을 지나는 막대는 [아래, 위] 구간 그대로 0선 위아래에 걸친다', () => {
+    const steps = [
+      { label: '시작', value: 50, kind: 'start' as const },
+      { label: '손실', value: -80, kind: 'delta' as const },
+      { label: '합계', value: -30, kind: 'total' as const },
+    ];
+    const rows = buildWaterfall(steps);
+    expect(rows[1]).toMatchObject({ base: -30, size: 80, cumulative: -30 });
+    const { container } = render(<WaterfallChart steps={steps} ariaLabel="손실" />);
+    const ticks = [...container.querySelectorAll('.tl-chart__axis--y .tl-chart__tick')];
+    const zeroY = Number(ticks.find((t) => t.textContent === '0')?.getAttribute('y'));
+    const ys = (d: string) =>
+      [...d.matchAll(/[MHVLA][^MHVLAZ]*/g)].flatMap((m) => {
+        const nums = m[0].slice(1).split(/[ ,]/).filter(Boolean).map(Number);
+        if (m[0][0] === 'V') return nums;
+        if (m[0][0] === 'H') return [];
+        return [nums[nums.length - 1]!];
+      });
+    const [, loss, total] = [...container.querySelectorAll('.tl-waterfall-chart__bar')].map((b) =>
+      ys(b.getAttribute('d') ?? ''),
+    );
+    // 손실 막대는 0선 위아래에 걸친다
+    expect(Math.min(...loss!)).toBeLessThan(zeroY);
+    expect(Math.max(...loss!)).toBeGreaterThan(zeroY);
+    // 음수 합계는 0선에서 아래로
+    expect(Math.min(...total!)).toBeCloseTo(zeroY, 0);
+    expect(container.querySelectorAll('.tl-waterfall-chart__bar')[2]).toHaveAttribute(
+      'data-negative',
+      'true',
+    );
+  });
+
+  it('툴팁: 단계 · 증감(부호) · 누계', () => {
+    const { container } = render(<WaterfallChart steps={BUDGET} unit="만원" ariaLabel="예산" />);
+    const bars = container.querySelectorAll('.tl-waterfall-chart__bar');
+    expect(bars.length).toBe(4);
+    // 둘째 칸 가운데(폭 480, 축 폭을 뺀 그림의 3/8 근처)
+    fireEvent.pointerMove(container.querySelector('svg')!, {
+      clientX: 200,
+      clientY: 100,
+      pointerType: 'mouse',
+    });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe(
+      '인건비증감−186만원누계234만원',
+    );
   });
 });
 

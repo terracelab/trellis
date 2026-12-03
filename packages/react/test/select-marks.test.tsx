@@ -118,7 +118,9 @@ describe('Select leading · note', () => {
     );
     // 체크는 고르지 않은 줄에도 자리를 잡는다(note가 같은 끝에 선다)
     expect(listbox.querySelectorAll('.tl-select__check')).toHaveLength(PROJECTS.length);
-    // 화살표로 옮기고 Enter로 고른다(열 때 고른 줄 ERP에 놓인다)
+    // 화살표로 옮기고 Enter로 고른다(열 때 고른 줄 ERP에 놓인다). 첫 포커스가 놓인 뒤에 누른다
+    const erp = within(listbox).getByRole('option', { name: /ERP 고도화/ });
+    await waitFor(() => expect(document.activeElement).toBe(erp));
     await act(async () => {
       fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
     });
@@ -193,6 +195,9 @@ describe('MultiSelect leading · note', () => {
     expect(crm.querySelector('.tl-multi-select__box')).not.toBeNull();
     expect(markIn(crm)).toHaveAttribute('data-tone', 'series-2');
     expect(crm.querySelector('.tl-select__note')).toHaveTextContent('사용 중');
+    // 팝업이 첫 줄에 포커스를 놓기 전에 누르면 화살표가 첫 포커스에 먹힌다
+    const erp = within(listbox).getByRole('option', { name: /ERP 고도화/ });
+    await waitFor(() => expect(document.activeElement).toBe(erp));
     await act(async () => {
       fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
     });

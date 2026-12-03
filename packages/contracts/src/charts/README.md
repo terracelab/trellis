@@ -1,6 +1,6 @@
 # 차트 계열 공통 규칙
 
-15종(ChartCard · TrendChart · ComboChart · BarList · WaterfallChart · Donut · SegmentedBar · CalendarHeatmap · Sparkline · Legend · RadialMeter · BulletBar · DataBar · HeatCell · FunnelChart)의 spec.md가 공통으로 따르는 규칙이다. 각 spec은 여기 없는 것만 적는다. 선택 규칙(어떤 질문에 어떤 형식)은 `docs/spec/components.md` §11.
+22종(ChartCard · TrendChart · ComboChart · BarList · WaterfallChart · Donut · SegmentedBar · CalendarHeatmap · Sparkline · Legend · RadialMeter · BulletBar · DataBar · HeatCell · FunnelChart · ScatterChart · Histogram · MatrixHeatmap · CohortChart · Treemap · SankeyChart · RegionTileMap)의 spec.md가 공통으로 따르는 규칙이다. 각 spec은 여기 없는 것만 적는다. 선택 규칙(어떤 질문에 어떤 형식)은 `docs/spec/components.md` §11.
 
 ## 색 — 토큰 슬롯만
 
@@ -32,11 +32,11 @@
 ## 밀도 · 반응형
 
 - 높이는 호출자가 `height`로 고정한다(밀도 토큰 영향 없음). 글자는 `type.caption`, 패딩은 `density.card-padding`.
-- 폭은 부모를 100% 채운다(ResponsiveContainer). 390에서는 축 라벨 수를 줄이고 범례를 아래로 내린다.
+- 폭은 부모를 100% 채운다. 루트의 폭을 ResizeObserver로 재서 그 폭으로 다시 그린다. 390에서는 축 라벨 수를 줄이고 범례를 아래로 내린다.
 
 ## 플랫폼
 
-- 웹: Recharts 3 래퍼(`packages/react/src/<Name>/`). Recharts를 직접 import하는 곳은 이 폴더들뿐이다.
+- 웹: 자체 SVG(`packages/react/src/<Name>/`, D-162). 좌표 계산은 `@terracelab/trellis-contracts`의 `charts/geom`(스케일 · 눈금 · 경로 · 쌓기 · 호 · 가까운 점)이고, 축 · 툴팁 · 호버 부품은 `packages/react/src/_internal/chart/`다. 차트 라이브러리 의존은 없다.
 - 네이티브: 같은 props, `react-native-svg`로 그린다(Phase 3). 툴팁은 탭으로 고정 표시.
 
 ## 금지

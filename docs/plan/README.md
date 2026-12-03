@@ -21,6 +21,7 @@
 | `07-domain-coverage.md` | 트랙 E: 업종 확장(세무·회계 · 유통·물류 · 이커머스 · 제조) — 어휘·서식·입력·표·보드·패턴 + GE 체크리스트 | 업종 어휘·컴포넌트·패턴 작업 |
 | `09-pre-release.md` | 공개 배포 전 묶음 작업(PR-01~53): 안전망 · ERP 컴포넌트 · 서비스 요청 · 식자재 ERP 이식 · 1.0.0 공개 정리 · 테라스원 보강 요청 초안 | 그 묶음의 기록을 볼 때 |
 | `10-figma-showcase-coverage.md` | 트랙 G(확정 2026-11-10): Figma 라이브러리 연결 · 쇼케이스 리뉴얼 · 범용 보완(PG-00~44) + GG 체크리스트. 순서는 그 문서 3절 | Figma 파일 셋 · 쇼케이스 · 메신저 · 에이전트 대화 작업 |
+| `11-charts-own-svg.md` | 트랙 H(등록 2026-12-03, D-162): 차트 계산 코어 · 자체 SVG 이식 5종 · Recharts 제거 · 새 차트 7종(PH-01~17) + GH 체크리스트. 순서는 그 문서 3절 | 차트 · 차트 번들 · 네이티브 차트 준비 작업 |
 | `../spec/tokens.md` | 토큰 파일 배치·이름·빌드 산출물·검증 규칙 | tokens 패키지 작업 |
 | `../spec/components.md` | 컴포넌트 폴더 규격, spec.md 템플릿, contract, 린트, 스토리·VRT, 모듈 레지스트리 | 컴포넌트 작업 |
 | `../spec/pipeline.md` | 빌드·CI 게이트·릴리즈·전파·Figma 동기화·에이전트 루프 | CI·릴리즈·자동화 작업 |
@@ -79,12 +80,13 @@ Phase 4 제품 적용·에이전트    01/16 → 02/27   ─▶ G3 = 1.0(디자�
 | 2 | P2-23 backlog 1.0 범위 정리 | P2-19 | 에이전트 → 사람 확인 | backlog "요청" 0, 이 표 갱신 |
 | 3 | PF-05 남은 것(`manifest.blocks` · components.md §12) | 없음 | 에이전트 | 에이전트가 동봉 문서에서 블록을 고른다 |
 | 3 | 컴포넌트 DoD 빈칸: P1-11 · P1-14 · P2-01 States 스토리, P1-01 parity 스크립트, P1-19 Glyph 교체, P1-03 남은 규칙, P2-11 패턴 spec, PE-05 테스트 셋 | 없음 | 에이전트 | `check-spec-parity.mjs --phase 2` 통과 |
-| 3 | P3-14 번들 예산 | 없음(D-102 제안) | 에이전트 → 사람(예산) | DataGrid 97.5KB 판단 |
+| 3 | P3-14 번들 예산 | 없음(D-102 제안). 차트 엔트리 예산은 PH-09 재측정 뒤 | 에이전트 → 사람(예산) | DataGrid 97.5KB 판단 |
 | 4 | P2-12 G2 화면 7종(블록) | PF-05 · P2-19 | 에이전트 | 새 블록 4 + 있는 블록 3, 데모 검사 통과 |
 | 4 | P2-23이 1.0으로 고른 backlog 작업 | P2-23 | 에이전트 | 작업 ID는 P2-23이 붙인다 |
 | 5 | P2-13 G2 증거 | P2-12 · 순번 3의 States 스토리 | 에이전트 | `notes/g2-evidence.md` · 접촉 시트 27장 |
 | 6 | P2-14 G2 승인 | P2-13 | 사람 | 태그 `g2-approved`, 승인 대기 값 결정 |
 | 병렬 | 트랙 G(PG-01~44): Figma 연결 · 쇼케이스 · 범용 보완. 순서는 `10-figma-showcase-coverage.md` 3절 | PG-00 ☑ | 에이전트 → 사람(라이브러리 게시 2회 · 시각 확인) | 연결된 파일 셋, contract 전부의 세트, 쇼케이스, 메신저 · 에이전트 대화 |
+| 병렬 | 트랙 H(PH-01~17): 차트 계산 코어 → 이식 5종 → Recharts 제거 → 새 차트 7종 → 마감. 순서는 `11-charts-own-svg.md` 3절(2026-12-03 추가) | 없음(PH-01부터) | 에이전트 → 사람(VRT 비교 시트 · 번들 예산 숫자 · 새 토큰 값) | 저장소에 `recharts` 0, 차트 22종, TrendChart 번들 재측정(P3-14) |
 | 7 | P2-22 G2 뒤 Figma 다시 맞추기(Foundations만 고치고 다시 게시, D-110) | P2-14 · P2-21 · PG-02 | 에이전트 → 사람(다시 게시) | figma-diff 0 |
 | 7 | P3-13 VRT 안정화 | Phase 2 | 에이전트 | `pnpm vrt:flake` 10회 통과 |
 | 8 | P3-15 다크 검수 | P2-12 · P3-13 | 에이전트 → 사람 | 다크 제안서 |
@@ -154,5 +156,5 @@ Trellis 레포다. CLAUDE.md와 docs/plan/README.md를 읽고, README의 "실행
 ## 진행 현황 보는 법
 
 ```bash
-for f in docs/plan/0*.md; do echo "## $f"; grep -A1 "^### P" "$f" | grep -v "^--$" | paste - -; done
+for f in docs/plan/[01][0-9]-*.md; do echo "## $f"; grep -A1 "^### P" "$f" | grep -v "^--$" | paste - -; done
 ```

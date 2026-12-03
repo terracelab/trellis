@@ -1,0 +1,37 @@
+/* Treemap(PH-14). 칸은 계열 색 면, 칸 사이는 바탕색 간격(좌표에서 border.width.2만큼 줄인다). 처음 그릴 때 한 번 나타난다 */
+.tl-treemap__cell {
+  /* 칸 글자 색. 계열 색 위 4.5:1을 맞추는 차트 글자 토큰이 아직 없다(PH-14 제안, 사람 확인).
+     밝은 글자가 맞는 슬롯은 fg.inverse(라이트 흰색 · 다크 진한 회색), 진한 글자가 맞는 슬롯은 두 테마 모두 진한 status.warning.on을 빌린다 */
+  --tl-treemap-ink: var(--tl-color-fg-inverse);
+
+  animation: tl-chart-fade calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
+}
+
+.tl-treemap__cell:is(
+  [data-color='series-2'],
+  [data-color='series-4'],
+  [data-color='series-5'],
+  [data-color='compare'],
+  [data-color='warning']
+) {
+  --tl-treemap-ink: var(--tl-color-status-warning-on);
+}
+
+.tl-treemap__text {
+  fill: var(--tl-treemap-ink);
+  font-size: var(--tl-type-caption-font-size);
+  font-variant-numeric: var(--tl-font-numeric);
+  pointer-events: none;
+}
+
+.tl-treemap__name {
+  font-weight: var(--tl-font-weight-600);
+}
+
+/* 가리킨 칸: 안쪽 테두리 */
+.tl-treemap__active {
+  fill: none;
+  stroke: var(--tl-color-fg-primary);
+  stroke-width: var(--tl-border-width-2);
+  pointer-events: none;
+}

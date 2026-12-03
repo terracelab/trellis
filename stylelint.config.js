@@ -103,7 +103,7 @@ export default {
           'font-family': ['/^var\\(--tl-/'],
           font: ['inherit'],
         },
-        'selector-class-pattern': '^(tl-[a-z0-9-]+(__[a-z0-9-]+)?|recharts-[a-z0-9-]+)$',
+        'selector-class-pattern': '^tl-[a-z0-9-]+(__[a-z0-9-]+)?$',
         // hover가 색을 바꾸면 transition(PR-26, components.md §8 상태 전환)
         'trellis/hover-transition': true,
       },

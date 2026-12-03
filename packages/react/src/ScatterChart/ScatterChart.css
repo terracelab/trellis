@@ -1,0 +1,14 @@
+/* ScatterChart(PH-10). 점은 바탕색 테두리로 겹친 점을 구별하고, 처음 그릴 때 한 번 나타난다 */
+.tl-scatter-chart__point {
+  stroke: var(--tl-color-bg-surface);
+  stroke-width: var(--tl-border-width-1);
+  animation: tl-chart-fade calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
+}
+
+/* 가리킨 점: 바깥 고리 */
+.tl-scatter-chart__active {
+  fill: none;
+  stroke: var(--tl-color-fg-primary);
+  stroke-width: var(--tl-border-width-2);
+  pointer-events: none;
+}

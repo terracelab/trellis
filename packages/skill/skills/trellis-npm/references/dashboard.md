@@ -37,9 +37,16 @@ import { Dashboard } from './dashboard/Dashboard';
 | 구성이 달마다 어떻게 바뀌나 | `ComboChart` `stacked` | 3계열 이상 |
 | 항목별 순위 · 비교 | `BarList` | 한 색. 가로는 `layout="horizontal"` |
 | 전체에서 차지하는 몫 | `Donut` · `SegmentedBar` | 5조각 이하 |
+| 항목이 많은 구성(비용 계정 · 품목군) | `Treemap` | 6개 이상. 분류 색은 `groupColors` 상수 맵 |
+| 두 값의 관계(매출 × 객단가) | `ScatterChart` | 점 크기는 `size`, 묶음 색은 `group.colors` |
+| 값의 분포(주문 금액대 · 근무 시간) | `Histogram` | 구간은 저절로, 기준선(평균 · 목표)은 `reference` |
 | 목표 · 한도 대비 | `BulletBar` · `RadialMeter` | 여러 항목은 `Card` 안에 BulletBar를 세로로 쌓는다(사이 `--tl-space-12`). 하나는 RadialMeter |
 | 단계마다 남는 수(문의 → 계약) | `FunnelChart` | `conversion`으로 전환율 |
 | 날짜마다의 양 | `CalendarHeatmap` | 한 색 5단계 |
+| 요일 × 시간대 몰림 | `MatrixHeatmap` | 한 색 5단계, 기준 고정은 `max` |
+| 기수별 유지율(재주문 · 재직) | `CohortChart` | 비율 구간 고정, 가중 평균 줄은 `average` |
+| 시도별 값 | `RegionTileMap` | 시도 코드 2자리로 넘긴다 |
+| 자금 · 재고 흐름 | `SankeyChart` | 들어온 돈 `income` · 나간 돈 `expense` 노드 색 |
 | 더하고 빼서 나온 값 | `WaterfallChart` | 증가 빨강 · 감소 파랑 |
 | 행동할 목록 | `DataGrid` | 합계는 `summary`, 정렬은 `sortable` |
 | 표 칸 안의 비교 | `DataBar` · `HeatCell` · `Sparkline` | 열의 `render`에 둔다 |

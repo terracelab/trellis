@@ -595,7 +595,7 @@ export function chartsSection(): string {
   return section(
     'charts',
     '차트 · 데이터 시각화',
-    `@terracelab/trellis-react/charts ${FACTS.charts}종(Recharts 3 래퍼 + 순수 SVG 게이지). 색은 chart.series 1~5 + compare만, 축은 하나, 모든 차트에 표 대체(표로 보기)`,
+    `@terracelab/trellis-react/charts ${FACTS.charts}종(자체 SVG · div). 색은 chart.series 1~5 + compare만, 축은 하나, 모든 차트에 표 대체(표로 보기)`,
     `<div data-mount="charts-dashboard"></div>
 <div class="tl-preview-home-row tl-preview-charts-row">
   ${card('tl-preview-phone-panel', `${cardHead('모바일 매출 현황', '390 · 같은 컴포넌트')}<div data-mount="charts-phone"></div>`)}

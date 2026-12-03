@@ -60,6 +60,19 @@
   --sl-sidebar-width: calc(var(--tl-layout-sidebar-width) + var(--tl-space-24));
 }
 
+/* 사이드바 안쪽 묶음(컴포넌트 › 입력 · 차트 …): Starlight는 바깥 묶음과 같은 큰 제목으로 그린다.
+   링크와 같은 크기로 낮춰 바깥 묶음(시작하기 · 컴포넌트)과 층이 구분되게 한다 */
+#starlight__sidebar ul ul [class~='large'] {
+  font-size: inherit;
+  font-weight: var(--tl-font-weight-600);
+}
+
+@media (min-width: 800px) {
+  #starlight__sidebar ul ul [class~='large'] {
+    font-size: var(--sl-text-sm);
+  }
+}
+
 /* 브랜드 페이지(splash, 사이드바 없음)는 조금 넓게 */
 :root:not([data-has-sidebar])[data-theme] {
   --sl-content-width: calc(var(--tl-space-64) * 19);

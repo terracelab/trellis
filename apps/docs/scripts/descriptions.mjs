@@ -37,6 +37,10 @@ export const GUIDE_DESCRIPTIONS = {
     ko: '화면에 들어가는 말의 규칙입니다. 버튼 이름 · 상태 어휘 · 숫자 표기를 고정해 모듈마다 같은 말을 씁니다.',
     en: 'Rules for the words on screen. Button names, status vocabulary and number formats are fixed so every module says the same thing.',
   },
+  motion: {
+    ko: 'Trellis의 모션 원칙 다섯 가지와 시간 · 가속 토큰을 쓰는 곳입니다. 움직임 줄이기에서 토큰이 하는 일도 다룹니다.',
+    en: 'The five Trellis motion principles and where the duration and easing tokens are used. Also covers what the tokens do under reduced motion.',
+  },
   charts: {
     ko: 'Trellis 차트 {charts}종에서 맞는 것을 고르는 표입니다. 사용자의 질문에서 형식을 정하고 형식에서 컴포넌트를 고릅니다.',
     en: "A table for choosing among the {charts} Trellis charts. Start from the user's question, pick the form, then pick the component.",

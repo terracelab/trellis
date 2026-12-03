@@ -1,0 +1,82 @@
+---
+// 묶음 페이지 본문 — 묶음 소개 한 문단, 같이 볼 가이드 한 줄, 컴포넌트마다 미리보기 카드.
+// 미리보기는 컴포넌트의 첫 예시(묶음의 preview가 있으면 그 예시)를 줄인 것이고 보기 전용이다.
+// 카드는 이름 링크 하나로 컴포넌트 페이지에 간다(링크가 카드 전체를 덮는다).
+// lang="en"이면 /en/ 주소와 spec.en.md의 요약(src/generated/components.en.json)을 쓴다
+import manifest from '@terracelab/trellis-react/docs/manifest.json';
+import { COMPONENT_GROUPS, kebab } from '../component-groups.mjs';
+import en from '../generated/components.en.json';
+import { withBase } from '../lib/site';
+import ComponentPreview from './ComponentPreview.tsx';
+
+interface Props {
+  id: string;
+  lang?: 'ko' | 'en';
+}
+const { id, lang = 'ko' } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const summaries: Record<string, string> = en.summaries;
+const group = COMPONENT_GROUPS.find((g) => g.id === id);
+if (!group) throw new Error(`묶음 '${id}'가 src/component-groups.mjs에 없다`);
+const byName = new Map(manifest.components.map((c) => [c.name, c]));
+const items = group.names.map((name) => {
+  const c = byName.get(name)!;
+  return {
+    name,
+    href: withBase(`${prefix}/docs/components/${kebab(name)}/`),
+    summary: isEn ? (summaries[name] ?? c.summary) : c.summary,
+    example: group.preview?.[name] ?? c.examples[0]!.name,
+    stage: group.wide?.includes(name)
+      ? ('wide' as const)
+      : group.fill?.includes(name)
+        ? ('fill' as const)
+        : ('content' as const),
+    preview: c.status !== 'stable',
+  };
+});
+const guide = group.guide && {
+  href: withBase(`${prefix}/docs/guide/${group.guide.slug}/`),
+  text: isEn ? group.guide.en : group.guide.ko,
+};
+---
+
+<div class="tl-site-group not-content">
+  <p class="tl-site-group-intro">
+    {isEn ? group.intro.en : group.intro.ko}
+    {
+      guide && (
+        <>
+          {' '}
+          {guide.text[0]}
+          <a href={guide.href}>{guide.text[1]}</a>
+          {guide.text[2]}
+        </>
+      )
+    }
+  </p>
+  <ul class="tl-site-group-grid">
+    {
+      items.map((c) => (
+        <li class="tl-site-group-card">
+          <ComponentPreview
+            client:visible
+            component={c.name}
+            example={c.example}
+            stage={c.stage}
+            locale={lang}
+          />
+          <div class="tl-site-group-body">
+            <h2 class="tl-site-group-name">
+              <a href={c.href}>{c.name}</a>
+              {c.preview && (
+                <span class="tl-site-group-stage">{isEn ? 'Preview' : '미리보기 단계'}</span>
+              )}
+            </h2>
+            <p class="tl-site-group-desc">{c.summary}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

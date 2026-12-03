@@ -67,7 +67,7 @@ export default defineConfig([
     // 라이브 예시는 예시와 같은 소스 모듈의 TrellisProvider를 써야 문구 사전이 하나로 이어진다
     files: [
       'apps/storybook/generated/**',
-      'apps/docs/src/components/LiveExample.tsx',
+      'apps/docs/src/lib/examples.ts',
       'apps/site/src/lib/examples.ts',
     ],
     rules: { 'trellis/dependency-direction': 'off' },

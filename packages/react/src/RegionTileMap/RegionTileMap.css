@@ -1,0 +1,76 @@
+/* RegionTileMap(PH-16): 시도 타일 격자(칸 space.64 × space.48, 사이 border.width.2). 칸은 chart.heat 1~5, 값 없음은 chart.track */
+.tl-region-tile-map {
+  display: grid;
+  justify-items: center;
+  gap: var(--tl-space-12);
+}
+
+.tl-region-tile-map__grid {
+  display: grid;
+  gap: var(--tl-border-width-2);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+.tl-region-tile-map__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: var(--tl-space-4);
+  border-radius: var(--tl-radius-xs);
+  background: var(--tl-color-chart-track);
+  color: var(--tl-color-fg-primary);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: tl-chart-fade calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
+}
+
+.tl-region-tile-map__name {
+  font-weight: var(--tl-font-weight-600);
+}
+
+.tl-region-tile-map__tile[data-active] {
+  outline: var(--tl-border-width-2) solid var(--tl-color-fg-primary);
+  outline-offset: calc(var(--tl-border-width-1) * -1);
+}
+
+.tl-region-tile-map__tile[data-level='1'],
+.tl-region-tile-map__swatch[data-level='1'] {
+  background: var(--tl-color-chart-heat-1);
+}
+.tl-region-tile-map__tile[data-level='2'],
+.tl-region-tile-map__swatch[data-level='2'] {
+  background: var(--tl-color-chart-heat-2);
+}
+.tl-region-tile-map__tile[data-level='3'],
+.tl-region-tile-map__swatch[data-level='3'] {
+  background: var(--tl-color-chart-heat-3);
+}
+.tl-region-tile-map__tile[data-level='4'],
+.tl-region-tile-map__swatch[data-level='4'] {
+  background: var(--tl-color-chart-heat-4);
+  color: var(--tl-color-chart-heat-ink);
+}
+.tl-region-tile-map__tile[data-level='5'],
+.tl-region-tile-map__swatch[data-level='5'] {
+  background: var(--tl-color-chart-heat-5);
+  color: var(--tl-color-chart-heat-ink);
+}
+
+.tl-region-tile-map__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-space-4);
+  color: var(--tl-color-chart-axis);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+}
+
+.tl-region-tile-map__swatch {
+  width: var(--tl-space-12);
+  height: var(--tl-space-12);
+  border-radius: var(--tl-radius-xs);
+}

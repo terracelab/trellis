@@ -69,5 +69,4 @@ a11y 패널(axe)이 스토리마다 켜져 있다. Matrix · States는 같은 �
 ## 의존성 메모
 
 - Storybook 10.6.3(`@storybook/react-vite` · `@storybook/addon-a11y`), Vite 8 · React 19와 함께 쓴다. 원격 측정 · 새 버전 알림은 끈다.
-- `react-is` 19.3.1을 devDependencies에 둔다. 이 앱이 워크스페이스에 들어오면 pnpm이 recharts의 peer `react-is`를 테스트 도구가 쓰는 17.0.2로 바꿔 잡는다. React 19 요소를 못 알아보는 버전이라 19.3.1로 고정해 둔다.
 - `pnpm-workspace.yaml`의 `allowBuilds: esbuild: false`: Storybook이 쓰는 esbuild는 설치 스크립트 없이 동작한다(플랫폼 바이너리는 optionalDependencies로 들어온다).

@@ -10,6 +10,13 @@
   font-weight: var(--tl-font-weight-600);
 }
 
+/* showValues: 막대 끝 값 글자 */
+.tl-bar-list__value {
+  fill: var(--tl-color-fg-secondary);
+  font-size: var(--tl-type-caption-font-size);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
 /* onBarPress: 막대가 단추. 포커스 링은 막대 바깥 사각형(tl-bar-list__ring)으로 그린다 */
 .tl-bar-list__bar {
   cursor: pointer;

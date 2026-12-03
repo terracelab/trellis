@@ -30,7 +30,7 @@
 
 ## 어떤 차트를 쓰나
 
-질문에서 형식을 고르는 표는 [차트 고르기](charts.md)에 있습니다. 대시보드에서 자주 묻는 네 가지는 아래와 같습니다.
+질문에서 형식을 고르는 표는 [차트 고르기](charts.md)에 있습니다. 대시보드에서 자주 묻는 일곱 가지는 아래와 같습니다.
 
 | 질문 | 컴포넌트 | 메모 |
 | --- | --- | --- |
@@ -38,6 +38,9 @@
 | 단계마다 얼마나 남나 | [FunnelChart](../components/FunnelChart.md) | 한 색 왼쪽 정렬 막대와 단계 전환율(`conversion`) |
 | 구성이 어떻게 바뀌나 | [ComboChart](../components/ComboChart.md) `stacked` | 3계열 이상. 6계열부터 다섯 뒤는 "기타"로 접힌다 |
 | 목표 대비 어디까지 왔나 | [BulletBar](../components/BulletBar.md) · [RadialMeter](../components/RadialMeter.md) | 여러 항목은 BulletBar 목록, 하나는 RadialMeter |
+| 언제 주문이 몰리나 | [MatrixHeatmap](../components/MatrixHeatmap.md) | 요일 × 시간대 칸, 한 색 5단계. 기간을 바꿔도 색 기준을 두려면 `max` |
+| 지역마다 얼마나 | [RegionTileMap](../components/RegionTileMap.md) | 시도 타일 16칸, 표 대체는 시도 코드 순서 |
+| 비용이 어디에 쓰였나 | [Treemap](../components/Treemap.md) | 계정 6개 이상일 때. 분류는 `groupColors` 상수 맵 |
 
 단위가 다른 보조 지표(마진율)는 ComboChart `lower`에 둡니다. 축을 둘로 나누지 않습니다. 모든 ChartCard에 `table`을 넘겨 표로 보기를 켭니다.
 

@@ -64,7 +64,7 @@ try {
       return {
         width: root.dataset.width,
         theme: root.dataset.theme,
-        charts: document.querySelectorAll('[data-mount="home-sales"] .recharts-wrapper').length,
+        charts: document.querySelectorAll('[data-mount="home-sales"] .tl-combo-chart svg').length,
         anchors: ['process', 'modules', 'industries', 'home', 'devices', 'trellis'].filter(
           (id) => !document.getElementById(id),
         ),

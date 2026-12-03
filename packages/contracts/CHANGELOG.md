@@ -1,5 +1,26 @@
 # @terracelab/trellis-contracts
 
+## 1.2.0
+
+### Minor Changes
+
+- CohortChart를 더했다(PH-13, D-162). 시작 시기가 같은 묶음(기수)이 기간이 지나며 얼마나 남는지 보는 유지율 칸 표다(첫 주문 월별 재주문율, 입사 기수별 재직률). 칸은 `chart.heat` 5단계이고 비율 구간이 고정이다(80 · 60 · 40 · 20 · 0 초과). 아직 오지 않은 기간은 비어 계단 모양이 된다. 크기 열(색 없는 숫자), 가중 평균 줄(선택), 툴팁(기수 · 기간 · 유지율 · 남은 수)이 있다. contracts에 `cohortStep` · `cohortAverage` · `cohortPeriods` · `cohortRemaining`을 더했다.
+- 차트 계산 코어 첫 묶음(PH-01, D-162). DOM 없이 웹과 네이티브가 같이 쓰는 함수다: `linearScale` · `bandScale` · `pointScale`(값 → 좌표), `valueExtent` · `valueDomain`(값 범위, 막대는 0 포함), `niceTicks`(1 · 2 · 2.5 · 5 × 10ⁿ 간격 눈금, 음수 · 0 · 같은 값 · 빈 데이터에서도 깨지지 않는다), `thinLabels`(겹치는 축 라벨 솎기). 차트 컴포넌트는 아직 이 함수를 쓰지 않는다.
+- 차트 계산 코어 둘째 묶음(PH-02, D-162). `linePath` · `areaPath` · `bandPath`(linear · step · smooth 경로, smooth는 단조 3차라 점 사이에서 이웃 값 범위를 넘지 않는다, null에서 선을 끊는다), `stackSeries`(양수는 위로 · 음수는 아래로 쌓고 행 합계를 돌려준다), `donutSlices` · `arcPath` · `arcPoint`(도넛 조각, 안 · 바깥 같은 폭 간격, 조각 1개는 닫힌 고리), `nearestIndex` · `nearestPoint`(포인터에서 가까운 행 · 점). 차트 컴포넌트는 아직 이 함수를 쓰지 않는다.
+- Histogram을 더했다(PH-11, D-162). 한 값이 어디에 몰려 있는지 보는 구간 막대(한 색)다(근무시간 · 주문 금액 분포). 값 배열 또는 행 배열 + 값 필드, 구간 수 또는 폭, 기준선(주 52시간), x축 이름을 받는다. 툴팁은 구간 · 개수 · 비율이다. contracts에 `binValues`(왼쪽 닫힘, 마지막 구간만 양쪽 닫힘, 경계는 보기 좋은 간격) · `binLabel`("40 ~ 44시간")을 더했다.
+- MatrixHeatmap을 더했다(PH-12, D-162). 언제 · 어디에 몰리는지 보는 행 × 열 칸 차트다(요일 × 시간대 주문). 칸은 `chart.heat` 5단계(CalendarHeatmap · HeatCell과 같은 규칙), 빈 칸 · 0은 `chart.track`, 4~5단계 위 글자는 `chart.heatInk`다. 칸 안 값 글자(칸에 들어갈 때만), 5단계 범례, 색 기준 최댓값 고정(`max`)을 받는다. 390 폭에서는 칸을 줄이고 열 라벨을 솎는다. contracts에 `heatStep` · `matrixMax`를 더했다. 차트 내부 호버 레이어는 SVG 밖 요소(칸 격자)에도 붙는다.
+- RegionTileMap을 더했다(PH-16, D-162). 시도마다 같은 크기 칸 하나를 한 색 5단계(`chart.heat`)로 칠하는 타일 격자다(경계 데이터 없음). 칸에 짧은 이름과 값, 값 없음은 `chart.track`, 5단계 범례, 툴팁(시도 이름 · 값)이 있다. contracts에 시도 타일 표 `SIDO_TILES`(코드 · 짧은 이름 · 이름 · 행 · 열) · `SIDO_GRID` · `SIDO_BASE_DATE`를 더했다. 행정구역 기준일은 2026-07-01(전남광주통합특별시 출범, 시도 16곳)이다.
+- SankeyChart를 더했다(PH-15, D-162). 어디서 어디로 얼마나 흐르는지(자금 · 재고 흐름) 띠 굵기로 보는 차트다. 노드는 단계 열(가장 긴 경로)로 나누고 높이는 유입 · 유출 중 큰 값, 같은 열 안 순서는 입력 순서다. 띠는 출발 노드 색의 옅은 면이고, 가리키면 그 노드 · 띠만 진하게 남는다. 값 0 흐름은 띠가 없고 순환은 개발 오류다. contracts에 `sankeyLayout` · `sankeyCycle` · `sankeyBandPath`와 메시지 `chart.inflow` · `chart.outflow` · `chart.flow`를 더했다.
+- ScatterChart를 더했다(PH-10, D-162). 두 값이 같이 움직이는지 보는 점 차트다(매장별 매출 × 객단가). x · y 측정값, 점 크기(넓이가 값에 비례), 묶음 색(묶음 값 → 색 슬롯 상수 맵), x · y 기준선(숫자 또는 평균)을 받는다. 축은 데이터 범위에 맞추고 0을 꼭 넣지 않는다. 툴팁은 가장 가까운 점이고 같은 자리 점이 여럿이면 이름을 함께 적는다. contracts에 `sizeScale`(넓이 비례 반지름) · `valueMean`을 더했다.
+- TrendChart를 자체 SVG로 그린다(PH-07, D-162). props는 그대로다. 곡선은 계산 코어의 smooth(단조 3차) · linear · step이고, forecast(예측 점선 · 신뢰 구간 · 시작선) · band · endLabel · showDots · yDomain을 같은 규칙으로 그린다. `niceTicks`에 `mantissas` 옵션을 더했다. `formatCompactWon` 축(TrendChart · WaterfallChart 기본)은 2.5 간격을 빼서 눈금 글자가 반올림으로 고르지 않게 읽히지 않는다.
+- Treemap을 더했다(PH-14, D-162). 항목이 많은 전체의 구성(비용 계정 · 품목군 매출)을 칸 넓이로 보는 차트다. 묶음 → 항목 두 단계로 놓고 칸 가로세로비가 1에 가깝다. 입력 순서를 지키고 0 · 음수 항목은 칸이 없다(표 대체에만). 묶음 색은 `groupColors` 슬롯 상수 맵이고, 칸이 크면 이름과 값을 칸 안에 쓴다. contracts에 `squarify` · `treemapLayout`을 더했다.
+
+### Patch Changes
+
+- 함께 올라간 패키지
+  - @terracelab/trellis-icons@1.2.0
+  - @terracelab/trellis-tokens@1.2.0
+
 ## 1.1.1
 
 ### Patch Changes

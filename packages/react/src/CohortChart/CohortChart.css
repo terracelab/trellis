@@ -1,0 +1,97 @@
+/* CohortChart(PH-13): 기수 · 크기 두 열 + 기간마다 같은 폭 칸. 칸은 chart.heat 1~5(비율 구간 고정),
+   아직 오지 않은 기간은 비워 계단 모양이 된다 */
+.tl-cohort-chart__grid {
+  display: grid;
+  grid-template-columns: max-content max-content repeat(var(--tl-cohort-periods), minmax(0, 1fr));
+  gap: var(--tl-border-width-2);
+  font-variant-numeric: var(--tl-font-numeric);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+}
+
+.tl-cohort-chart__head,
+.tl-cohort-chart__period {
+  padding-bottom: var(--tl-space-2);
+  color: var(--tl-color-chart-axis);
+  white-space: nowrap;
+}
+
+.tl-cohort-chart__head {
+  padding-right: var(--tl-space-8);
+}
+
+.tl-cohort-chart__head[data-num] {
+  text-align: right;
+}
+
+/* 기간 머리는 칸 가운데. 솎아서 칸보다 넓으면 양옆 빈 머리 칸으로 넘친다 */
+.tl-cohort-chart__period {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+}
+
+.tl-cohort-chart__label,
+.tl-cohort-chart__size {
+  display: flex;
+  align-items: center;
+  padding-right: var(--tl-space-8);
+  color: var(--tl-color-fg-primary);
+  white-space: nowrap;
+}
+
+.tl-cohort-chart__size {
+  justify-content: flex-end;
+}
+
+.tl-cohort-chart__label[data-average],
+.tl-cohort-chart__size[data-average] {
+  font-weight: var(--tl-font-weight-600);
+}
+
+.tl-cohort-chart__cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: var(--tl-space-24);
+  border-radius: var(--tl-radius-xs);
+  background: var(--tl-color-chart-track);
+  color: var(--tl-color-fg-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tl-cohort-chart__cell[data-future] {
+  background: transparent;
+}
+
+/* 가중 평균 줄은 위에 한 칸 띄운다 */
+.tl-cohort-chart__label[data-average],
+.tl-cohort-chart__size[data-average],
+.tl-cohort-chart__cell[data-average] {
+  margin-top: var(--tl-space-4);
+}
+
+.tl-cohort-chart__cell[data-active] {
+  outline: var(--tl-border-width-2) solid var(--tl-color-fg-primary);
+  outline-offset: calc(var(--tl-border-width-1) * -1);
+}
+
+.tl-cohort-chart__cell[data-level='1'] {
+  background: var(--tl-color-chart-heat-1);
+}
+.tl-cohort-chart__cell[data-level='2'] {
+  background: var(--tl-color-chart-heat-2);
+}
+.tl-cohort-chart__cell[data-level='3'] {
+  background: var(--tl-color-chart-heat-3);
+}
+.tl-cohort-chart__cell[data-level='4'] {
+  background: var(--tl-color-chart-heat-4);
+  color: var(--tl-color-chart-heat-ink);
+}
+.tl-cohort-chart__cell[data-level='5'] {
+  background: var(--tl-color-chart-heat-5);
+  color: var(--tl-color-chart-heat-ink);
+}

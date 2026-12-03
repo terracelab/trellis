@@ -13,6 +13,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { COMPONENT_GROUPS, groupSlug } from '../src/component-groups.mjs';
 
 const DIST = process.env.DOCS_DIST
   ? join(resolve(process.env.DOCS_DIST), '/')
@@ -27,13 +28,15 @@ const MANIFEST = JSON.parse(
 const COMPONENT_PAGES = MANIFEST.components.map(
   (c) => `/docs/components/${c.name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}/`,
 );
-// 사이트의 모든 페이지(브랜드 · 가이드 전부 · 컴포넌트 전부 · 기초 · 변경 이력)
+// 사이트의 모든 페이지(브랜드 · 가이드 전부 · 컴포넌트 전부 · 묶음 페이지 · 기초 · 변경 이력)
 const PAGES_KO = [
   '/',
   ...MANIFEST.guides.map((g) => `/docs/guide/${g.slug}/`),
   '/docs/components/',
+  ...COMPONENT_GROUPS.map((g) => `/${groupSlug(g.id)}/`),
   ...COMPONENT_PAGES,
   '/docs/foundations/tokens/',
+  '/docs/foundations/motion/',
   '/docs/foundations/modules/',
   '/docs/changelog/',
 ];

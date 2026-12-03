@@ -1,0 +1,96 @@
+/* MatrixHeatmap(PH-12): 행 라벨 열 + 열마다 같은 폭 칸. 칸은 chart.heat 1~5, 빈 칸 · 0은 chart.track */
+.tl-matrix-heatmap {
+  display: grid;
+  gap: var(--tl-space-8);
+}
+
+.tl-matrix-heatmap__grid {
+  display: grid;
+  grid-template-columns: max-content repeat(var(--tl-matrix-cols), minmax(0, 1fr));
+  gap: var(--tl-border-width-2);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+.tl-matrix-heatmap__corner {
+  display: block;
+}
+
+.tl-matrix-heatmap__col,
+.tl-matrix-heatmap__row {
+  color: var(--tl-color-chart-axis);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+  white-space: nowrap;
+}
+
+/* 열 라벨은 칸 가운데. 솎아서 칸보다 넓으면 양옆 빈 라벨 칸으로 넘친다 */
+.tl-matrix-heatmap__col {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+  padding-bottom: var(--tl-space-2);
+}
+
+.tl-matrix-heatmap__row {
+  display: flex;
+  align-items: center;
+  padding-right: var(--tl-space-6);
+}
+
+.tl-matrix-heatmap__cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: var(--tl-space-24);
+  border-radius: var(--tl-radius-xs);
+  background: var(--tl-color-chart-track);
+  color: var(--tl-color-fg-primary);
+  font-size: var(--tl-type-caption-font-size);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tl-matrix-heatmap__cell[data-active] {
+  outline: var(--tl-border-width-2) solid var(--tl-color-fg-primary);
+  outline-offset: calc(var(--tl-border-width-1) * -1);
+}
+
+.tl-matrix-heatmap__cell[data-level='1'],
+.tl-matrix-heatmap__swatch[data-level='1'] {
+  background: var(--tl-color-chart-heat-1);
+}
+.tl-matrix-heatmap__cell[data-level='2'],
+.tl-matrix-heatmap__swatch[data-level='2'] {
+  background: var(--tl-color-chart-heat-2);
+}
+.tl-matrix-heatmap__cell[data-level='3'],
+.tl-matrix-heatmap__swatch[data-level='3'] {
+  background: var(--tl-color-chart-heat-3);
+}
+.tl-matrix-heatmap__cell[data-level='4'],
+.tl-matrix-heatmap__swatch[data-level='4'] {
+  background: var(--tl-color-chart-heat-4);
+  color: var(--tl-color-chart-heat-ink);
+}
+.tl-matrix-heatmap__cell[data-level='5'],
+.tl-matrix-heatmap__swatch[data-level='5'] {
+  background: var(--tl-color-chart-heat-5);
+  color: var(--tl-color-chart-heat-ink);
+}
+
+.tl-matrix-heatmap__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--tl-space-4);
+  color: var(--tl-color-chart-axis);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+}
+
+.tl-matrix-heatmap__swatch {
+  width: var(--tl-space-12);
+  height: var(--tl-space-12);
+  border-radius: var(--tl-radius-xs);
+}

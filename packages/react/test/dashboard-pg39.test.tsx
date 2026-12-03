@@ -377,9 +377,22 @@ describe('ComboChart 쌓기', () => {
         ariaLabel="채널별"
       />,
     );
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(9),
+    expect(container.querySelectorAll('.tl-combo-chart__bar').length).toBe(9);
+    // 맨 위 조각만 끝이 둥글다(호 A가 있는 조각은 행마다 하나)
+    const rounded = [...container.querySelectorAll('.tl-combo-chart__bar')].filter((b) =>
+      /A/.test(b.getAttribute('d') ?? ''),
     );
+    expect(rounded.map((b) => b.getAttribute('data-series'))).toEqual(['c', 'c', 'c']);
+    // 툴팁 마지막 줄은 막대 합계
+    fireEvent.pointerMove(container.querySelector('svg')!, {
+      clientX: 300,
+      clientY: 100,
+      pointerType: 'mouse',
+    });
+    const rows = [...container.querySelectorAll('.tl-chart-tooltip__row')].map(
+      (r) => r.textContent,
+    );
+    expect(rows[rows.length - 1]).toBe('합계38');
     expect(container.querySelector('.tl-combo-chart')).toHaveAttribute('data-stacked', 'true');
     expect(warn).not.toHaveBeenCalled();
   });
@@ -397,10 +410,8 @@ describe('ComboChart 쌓기', () => {
         ariaLabel="분류별"
       />,
     );
-    await waitFor(() =>
-      expect(container.querySelectorAll('.recharts-bar-rectangle').length).toBe(18),
-    );
-    const fills = [...container.querySelectorAll('.recharts-bar-rectangle path')].map((p) =>
+    expect(container.querySelectorAll('.tl-combo-chart__bar').length).toBe(18);
+    const fills = [...container.querySelectorAll('.tl-combo-chart__bar')].map((p) =>
       p.getAttribute('fill'),
     );
     expect(new Set(fills)).toEqual(
@@ -451,14 +462,32 @@ describe('TrendChart 예측', () => {
       />,
     );
     expect(container.querySelector('.tl-trend-chart')).toHaveAttribute('data-forecast', 'true');
-    await waitFor(() => expect(container.querySelectorAll('.recharts-line-curve').length).toBe(2));
-    const [actual, forecast] = [...container.querySelectorAll('.recharts-line-curve')];
+    expect(container.querySelectorAll('.tl-trend-chart__line').length).toBe(2);
+    const [actual, forecast] = [...container.querySelectorAll('.tl-trend-chart__line')];
     expect(actual!.getAttribute('stroke-dasharray')).toBeNull();
     expect(forecast!.getAttribute('stroke-dasharray')).toBe('4 4');
     expect(forecast!.getAttribute('stroke')).toBe('var(--tl-color-chart-series-1)');
-    expect(container.querySelectorAll('.recharts-area-area').length).toBe(1);
-    expect(container.querySelector('.recharts-reference-line')).not.toBeNull();
+    // 신뢰 구간: 같은 색 옅은 면(0.14)
+    const interval = container.querySelectorAll('.tl-trend-chart__interval');
+    expect(interval.length).toBe(1);
+    expect(interval[0]).toHaveAttribute('fill-opacity', '0.14');
+    expect(container.querySelector('.tl-trend-chart__forecast-start')?.textContent).toBe('예측');
     expect(container.innerHTML).not.toMatch(/#[0-9a-f]{6}/i);
+    // 만나는 점(5)은 실적만, 그 뒤는 예측 범위 한 줄 + 예측 값
+    const svg = container.querySelector('svg')!;
+    const xs = [...container.querySelectorAll('.tl-chart__axis--x g')].map((g) =>
+      Number(/translate\(([\d.]+)/.exec(g.getAttribute('transform') ?? '')?.[1]),
+    );
+    expect(xs.length).toBeGreaterThan(1);
+    const step = (xs[xs.length - 1]! - xs[0]!) / 7;
+    fireEvent.pointerMove(svg, { clientX: xs[0]! + step * 5, clientY: 100, pointerType: 'mouse' });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe(
+      '6주예측 범위115~135판매량125',
+    );
+    fireEvent.pointerMove(svg, { clientX: xs[0]! + step * 7, clientY: 100, pointerType: 'mouse' });
+    expect(container.querySelector('.tl-chart-tooltip')?.textContent).toBe(
+      '8주예측 범위125~145예측135',
+    );
   });
 
   it('forecast가 없으면 지금과 같다', async () => {
@@ -474,7 +503,7 @@ describe('TrendChart 예측', () => {
       />,
     );
     expect(container.querySelector('.tl-trend-chart')).not.toHaveAttribute('data-forecast');
-    await waitFor(() => expect(container.querySelectorAll('.recharts-line-curve').length).toBe(1));
-    expect(container.querySelector('.recharts-reference-line')).toBeNull();
+    expect(container.querySelectorAll('.tl-trend-chart__line').length).toBe(1);
+    expect(container.querySelector('.tl-trend-chart__forecast-start')).toBeNull();
   });
 });

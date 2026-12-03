@@ -112,6 +112,7 @@
 상태: ☐ 대기
 의존: 없음(배포 없이 잴 수 있어 P3-12를 뺐다, D-102 제안)
 측정(2026-11-10, vite 8 lib · react 외부화 · gzip -9, KB = 1024바이트, D-105): Button만 58.8KB · DataGrid만 97.5KB · TrendChart만 132.2KB. DataGrid는 P1-15 예산 45KB를 넘고, Button 번들에도 Base UI floating 모듈이 들어 있다. 이 작업이 원인을 보고 엔트리 분리 · 지연 로딩 또는 예산 변경을 제안한다
+측정(2026-12-03, PH-09가 Recharts를 뺀 뒤 같은 방법으로 다시 쟀다, D-162): Button만 66.4KB · DataGrid만 106.7KB · TrendChart만 26.7KB(gzip -9). 재는 명령: `pnpm --filter @terracelab/trellis-react build && node scripts/measure-bundle.mjs`(진입 파일 하나 · vite 8 lib · react · react-dom · react/jsx-runtime 외부화, 이름을 주면 그것만 잰다). 위 TrendChart 132.2KB는 Recharts 3.10.1과 딸린 Redux Toolkit · react-redux · immer가 든 값이고 지금 번들에는 redux 글자가 0이다. Button · DataGrid는 11월보다 7.6 · 9.2KB 늘었다. 두 번들에 차트 · DataGrid(Button 쪽) 글자는 0이고 Base UI floating 모듈이 여전히 들어 있다. 제안(사람 승인): pipeline.md §6에 `react/charts` 차트 하나(TrendChart) 32KB를 더한다. 지금 값에 기능 추가 여유 5KB 남짓을 둔 숫자다
 목표: size-limit을 pipeline.md §6 예산으로 켜고 CI 게이트 9로 추가한다.
 완료 조건:
 - `pnpm size` 통과, 결과를 `docs/reports/size-2027-01.md`에 기록

@@ -1,4 +1,4 @@
-/* 차트 공통(Recharts 래퍼). 값은 전부 --tl-* 변수. 계열 색은 SVG 속성에 var()로 들어간다 */
+/* 차트 공통(자체 SVG, D-162). 값은 전부 --tl-* 변수. 계열 색은 SVG 속성에 var()로 들어간다 */
 .tl-chart {
   position: relative;
   width: 100%;
@@ -7,26 +7,80 @@
   font-variant-numeric: var(--tl-font-numeric);
 }
 
-.tl-chart .recharts-wrapper,
-.tl-chart .recharts-surface {
-  outline: none;
-}
-
-.tl-chart .recharts-cartesian-axis-tick-value,
-.tl-chart .recharts-text,
-.tl-chart .recharts-label {
-  font-size: var(--tl-type-caption-font-size);
-  font-variant-numeric: var(--tl-font-numeric);
-}
-
-.tl-chart .recharts-label {
-  fill: var(--tl-color-chart-axis);
-}
-
 .tl-chart__end-label {
   fill: var(--tl-color-fg-primary);
   font-size: var(--tl-type-caption-font-size);
   font-weight: var(--tl-font-weight-600);
+}
+
+/* 자체 SVG 차트 공통(D-162): 그림은 루트 폭을 채우고 높이는 height로 고정한다 */
+/* 폭은 CSS 100%: SVG 폭 속성(잰 폭)이 부모 칸의 최소 폭이 되어 칸이 줄지 못하는 순환을 막는다 */
+.tl-chart__svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.tl-donut__svg {
+  width: var(--tl-donut-size);
+}
+
+.tl-chart__grid line {
+  stroke: var(--tl-color-chart-grid);
+  stroke-width: var(--tl-border-width-1);
+  shape-rendering: crispedges;
+}
+
+.tl-chart__tick,
+.tl-chart__label {
+  fill: var(--tl-color-chart-axis);
+  font-size: var(--tl-type-caption-font-size);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+/* 축 이름(두 축이 모두 측정값인 산점도 · 히스토그램): y는 위 왼쪽, x는 아래 오른쪽 */
+.tl-chart__axis-title {
+  fill: var(--tl-color-fg-secondary);
+  font-size: var(--tl-type-caption-font-size);
+}
+
+.tl-chart__tick-caption {
+  fill: var(--tl-color-fg-tertiary);
+  font-size: var(--tl-type-caption-font-size);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+/* 가리킨 행의 안내선(선 · 영역)과 열 면(막대) */
+.tl-chart__cursor {
+  stroke: var(--tl-color-border-strong);
+  stroke-width: var(--tl-border-width-1);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.tl-chart__cursor-band {
+  fill: var(--tl-color-bg-sunken);
+  pointer-events: none;
+}
+
+/* 기준선 · 예측 시작선 */
+.tl-chart__rule {
+  stroke: var(--tl-color-chart-axis);
+  stroke-width: var(--tl-border-width-1);
+  stroke-dasharray: 3 3;
+}
+
+/* WaterfallChart 단계 사이 연결선(spec: `border.strong` 점선) */
+.tl-waterfall-chart__connector {
+  stroke: var(--tl-color-border-strong);
+  stroke-width: var(--tl-border-width-1);
+  stroke-dasharray: 3 3;
+}
+
+.tl-chart__tip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* 툴팁 */
@@ -84,20 +138,25 @@
   flex: none;
 }
 
-/* 첫 그리기(PR-26): 선 · 면은 왼쪽에서 오른쪽으로 드러나고 막대는 바닥(가로 막대는 왼쪽)에서 자란다.
-   데이터가 바뀌어 다시 그릴 때는 같은 요소가 남아 움직이지 않는다. 숫자를 세어 올리지는 않는다 */
-.tl-chart .recharts-line,
-.tl-chart .recharts-area {
+/* 첫 그리기(PR-26, D-162): 선 · 면은 왼쪽에서 오른쪽으로 드러나고 막대는 0선에서 자란다
+   (음수 막대는 0선에서 아래로, 가로 막대는 왼쪽에서). 데이터가 바뀌어 다시 그릴 때는 같은 요소가 남아
+   움직이지 않는다. 숫자를 세어 올리지는 않는다 */
+.tl-chart__line,
+.tl-chart__area {
   animation: tl-chart-reveal calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
 }
 
-.tl-chart .recharts-bar-rectangle {
+.tl-chart__bar {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: tl-chart-grow-y calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
 }
 
-.tl-bar-list .recharts-bar-rectangle {
+.tl-chart__bar[data-negative] {
+  transform-origin: 50% 0;
+}
+
+.tl-chart__bar[data-horizontal] {
   transform-origin: 0 50%;
   animation-name: tl-chart-grow-x;
 }
@@ -122,6 +181,16 @@
   }
 }
 
+@keyframes tl-chart-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes tl-chart-grow-x {
   from {
     transform: scaleX(0);
@@ -132,7 +201,7 @@
   }
 }
 
-/* 차트 라이브러리가 요소에 직접 거는 전환까지 끈다(시간 토큰이 닿지 않는다) */
+/* 움직임 줄이기: 차트 안 요소의 전환을 모두 끈다(시간 토큰을 쓰지 않는 전환까지) */
 @media (prefers-reduced-motion: reduce) {
   .tl-chart * {
     transition: none !important;

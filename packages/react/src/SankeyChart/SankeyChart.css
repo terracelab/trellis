@@ -1,0 +1,44 @@
+/* SankeyChart(PH-15). 띠는 출발 노드 색의 옅은 면(TrendChart 신뢰 구간과 같은 0.14), 노드는 계열 색 막대 */
+.tl-sankey-chart__plot {
+  animation: tl-chart-fade calc(var(--tl-duration-slower) * 2) var(--tl-easing-enter) both;
+}
+
+/* 불투명도 토큰이 없다(ChartCard와 같다). 단위 없는 비율 */
+.tl-sankey-chart__band {
+  fill-opacity: 0.14;
+  transition:
+    fill-opacity var(--tl-duration-fast) var(--tl-easing-standard),
+    opacity var(--tl-duration-fast) var(--tl-easing-standard);
+}
+
+.tl-sankey-chart__bar {
+  transition: opacity var(--tl-duration-fast) var(--tl-easing-standard);
+}
+
+.tl-sankey-chart__label {
+  fill: var(--tl-color-fg-primary);
+  font-size: var(--tl-type-caption-font-size);
+  font-variant-numeric: var(--tl-font-numeric);
+  pointer-events: none;
+}
+
+.tl-sankey-chart__name {
+  font-weight: var(--tl-font-weight-600);
+}
+
+.tl-sankey-chart__value {
+  fill: var(--tl-color-fg-secondary);
+}
+
+/* 가리키면 그 노드 · 띠만 진하게, 나머지는 흐리게. 라벨은 그대로 둔다 */
+.tl-sankey-chart[data-focus] .tl-sankey-chart__band[data-active] {
+  fill-opacity: 0.32;
+}
+
+.tl-sankey-chart[data-focus] .tl-sankey-chart__band:not([data-active]) {
+  opacity: 0.4;
+}
+
+.tl-sankey-chart[data-focus] .tl-sankey-chart__node:not([data-active]) .tl-sankey-chart__bar {
+  opacity: 0.32;
+}

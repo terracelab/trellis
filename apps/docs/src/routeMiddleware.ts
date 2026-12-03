@@ -49,7 +49,8 @@ const TEXT = {
 /** 한국어 문서 페이지 → 같은 내용의 마크다운(동봉 문서, /api/latest/…). 에이전트가 HTML 대신 읽는다 */
 function markdownOf(slug: string, title: string) {
   const [, section, name] = /^docs\/([^/]+)(?:\/(.+))?$/.exec(slug) ?? [];
-  if (section === 'components' && name) return `components/${title}.md`;
+  // 묶음 페이지(components/groups/<id>)는 컴포넌트 하나가 아니라 짝 파일이 없다(D-164)
+  if (section === 'components' && name && !name.includes('/')) return `components/${title}.md`;
   if (section === 'guide' && name) return `guides/${name}.md`;
   if (section === 'foundations' && name === 'tokens') return 'tokens.md';
   if (section === 'changelog') return 'CHANGELOG.md';

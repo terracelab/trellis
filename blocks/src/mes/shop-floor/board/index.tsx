@@ -41,8 +41,12 @@ import {
 } from '../../../_data/mes-delivery.js';
 import { coldRuleLabel, PROFILE } from '../../../_data/profile.js';
 import { TODAY } from '../../../_data/trade.js';
+import { useScreens } from '../../../_platform/index.js';
 import { Figure, Lines, Page } from '../../../_ui/index.js';
 import './style.css';
+
+/** 작업지시 번호를 누르면 여는 화면 */
+const WORK_ORDERS_SCREEN = 'mes/shop-floor/work-orders';
 
 /** 공장 전체 가동률 = 두 라인 가동 시간 합 / 계획 시간 합 */
 const AVAILABILITY =
@@ -82,6 +86,7 @@ const lineState = (l: Line): MachineState =>
   l.state ?? RANK.find((s) => EQUIPMENT.some((e) => e.lineId === l.id && e.state === s)) ?? 'idle';
 
 export default function FloorBoard() {
+  const screens = useScreens();
   return (
     <div className="tl-block-board" data-theme="dark" data-density="comfortable">
       <Page
@@ -198,7 +203,16 @@ export default function FloorBoard() {
                 <div className="tl-block-board__line">
                   <div className="tl-block-board__wo">
                     <div className="tl-block-board__wo-head">
-                      <span className="tl-block-code">{wo.id}</span>
+                      {screens.has(WORK_ORDERS_SCREEN) ? (
+                        <a
+                          className="tl-block-code tl-block-board__wo-link tl-focusable"
+                          href={screens.href(WORK_ORDERS_SCREEN)}
+                        >
+                          {wo.id}
+                        </a>
+                      ) : (
+                        <span className="tl-block-code">{wo.id}</span>
+                      )}
                       <Badge tone={PROGRESS_STATES[wo.state].tone}>
                         {PROGRESS_STATES[wo.state].label}
                       </Badge>

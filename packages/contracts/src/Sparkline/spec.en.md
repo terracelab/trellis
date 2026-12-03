@@ -21,7 +21,7 @@ With or without area.
 ## States
 default. The other states do not apply (no tooltip).
 ## Behavior
-With fewer than 2 values, it draws a flat line. It draws its own SVG (no Recharts).
+With fewer than 2 values, it draws a flat line. It draws its own SVG.
 ## Accessibility
 Put the start and end values in `ariaLabel`.
 ## Density

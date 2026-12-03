@@ -44,7 +44,9 @@ export const FORBIDDEN = [...ADJECTIVES, ...privateForbidden()];
 
 export const DEFAULT_OUT = P('packages/react/dist/docs');
 // llms는 색인이라 작게 둔다. 컴포넌트가 110종을 넘으면서 4KB에서 6KB로 올렸다(D-119)
-export const LIMITS = { manifest: 300 * 1024, llms: 6 * 1024, llmsFull: 1536 * 1024 }; // D-134: 1 MB → 1.5 MB(2026-11-11, 컴포넌트 120개 전후에서 넘었다)
+// D-134: llms-full 1 MB → 1.5 MB(2026-11-11, 컴포넌트 120개 전후에서 넘었다)
+// D-163: manifest 300 KB → 340 KB(2026-12-03, 차트 22종 · 컴포넌트 128개에서 넘었다)
+export const LIMITS = { manifest: 340 * 1024, llms: 6 * 1024, llmsFull: 1536 * 1024 };
 /** 소비 앱용 문서에서 뺄 spec 절(DS 내부용) */
 const INTERNAL_SECTIONS = new Set(['스토리', '참고']);
 export const SITE = 'https://trellis.terracelab.co.kr';
@@ -356,6 +358,7 @@ function loadGuides() {
     'theme',
     'principles',
     'content',
+    'motion',
     'charts',
     'forms',
     'patterns',

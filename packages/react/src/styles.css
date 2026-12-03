@@ -24,6 +24,7 @@
 @import './Checklist/Checklist.css';
 @import './Citation/Citation.css';
 @import './CodeSearch/CodeSearch.css';
+@import './CohortChart/CohortChart.css';
 @import './CommandPalette/CommandPalette.css';
 @import './Composer/Composer.css';
 @import './ContextMenu/ContextMenu.css';
@@ -62,6 +63,7 @@
 @import './Link/Link.css';
 @import './MaskedInput/MaskedInput.css';
 @import './MaskedValue/MaskedValue.css';
+@import './MatrixHeatmap/MatrixHeatmap.css';
 @import './Menu/Menu.css';
 @import './MessageThread/MessageThread.css';
 @import './ModuleIcon/ModuleIcon.css';
@@ -86,9 +88,12 @@
 @import './RadialMeter/RadialMeter.css';
 @import './RadioGroup/RadioGroup.css';
 @import './ReasonDialog/ReasonDialog.css';
+@import './RegionTileMap/RegionTileMap.css';
 @import './RichText/RichText.css';
 @import './RunSteps/RunSteps.css';
+@import './SankeyChart/SankeyChart.css';
 @import './ScanField/ScanField.css';
+@import './ScatterChart/ScatterChart.css';
 @import './SectionHeader/SectionHeader.css';
 @import './SegmentedBar/SegmentedBar.css';
 @import './SegmentedControl/SegmentedControl.css';
@@ -113,6 +118,7 @@
 @import './Toast/Toast.css';
 @import './Toolbar/Toolbar.css';
 @import './Tooltip/Tooltip.css';
+@import './Treemap/Treemap.css';
 @import './TrellisProvider/TrellisProvider.css';
 @import './WorkHoursMeter/WorkHoursMeter.css';
 @import './WorkTimeline/WorkTimeline.css';

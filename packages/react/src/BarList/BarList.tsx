@@ -1,55 +1,28 @@
-import { BarListContract, type BarListProps, type Slice } from '@terracelab/trellis-contracts';
-import type { KeyboardEvent } from 'react';
 import {
-  Bar,
-  BarChart,
-  type BarShapeProps,
-  CartesianGrid,
-  Cell,
-  LabelList,
-  Rectangle,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+  bandScale,
+  BarListContract,
+  linearScale,
+  nearestIndex,
+  niceTicks,
+  type BarListProps,
+  type Slice,
+} from '@terracelab/trellis-contracts';
+import type { KeyboardEvent } from 'react';
+import { GridColumns, GridLines, XTicks, YTicks } from '../_internal/chart/Axes.js';
+import { barPath, MAX_BAR } from '../_internal/chart/bar.js';
+import { ChartTip } from '../_internal/chart/ChartTip.js';
 import { chartColor } from '../_internal/chart/colors.js';
 import { axisWidth, num } from '../_internal/chart/format.js';
-import { axisProps, tooltipProps } from '../_internal/chart/Tooltip.js';
+import { plotBox } from '../_internal/chart/frame.js';
+import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx, isDev } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
 
-/** extremes: 최고 · 최저 막대에만 값 글자. 최고는 진하게, 최저는 보조 글자색 */
-function ExtremeLabel(props: {
-  x?: number | string;
-  y?: number | string;
-  width?: number | string;
-  height?: number | string;
-  value?: unknown;
-  horizontal: boolean;
-  high: number;
-  low: number;
-  format: (v: number) => string;
-}) {
-  const { value, horizontal, high, low, format } = props;
-  if (typeof value !== 'number' || (value !== high && value !== low)) return null;
-  const x = Number(props.x ?? 0);
-  const y = Number(props.y ?? 0);
-  const w = Number(props.width ?? 0);
-  const h = Number(props.height ?? 0);
-  return (
-    <text
-      className="tl-bar-list__extreme"
-      data-extreme={value === high ? 'high' : 'low'}
-      x={horizontal ? x + w + 6 : x + w / 2}
-      y={horizontal ? y + h / 2 : y - 6}
-      textAnchor={horizontal ? 'start' : 'middle'}
-      dominantBaseline={horizontal ? 'central' : 'auto'}
-    >
-      {format(value)}
-    </text>
-  );
-}
+/** 세로 막대의 x축(범주 이름) 높이 */
+const X_AXIS = 30;
+/** 축 글자와 그림 사이 */
+const TICK_GAP = 8;
 
 export function BarList({
   data,
@@ -71,16 +44,46 @@ export function BarList({
   if (isDev && layout === 'vertical' && data.length > 6)
     console.warn('[trellis] BarList 항목이 6개를 넘으면 layout="horizontal"이 읽기 쉽습니다.');
   const horizontal = layout === 'horizontal';
-  const domain: [number, number | 'auto'] = [0, max ?? 'auto'];
-  const rows = data.map((d) => ({ ...d }));
+  const [rootRef, width] = useChartWidth();
   const fill = chartColor(color);
-  const labelW = axisWidth(data.map((d) => d.label));
-  const valueW = axisWidth(data.map((d) => format(d.value)));
-  const values = data.map((d) => d.value);
+  const values = data.map((d) => d.value).filter((v) => Number.isFinite(v));
   const high = Math.max(...values);
   const low = Math.min(...values);
   // extremes가 showValues보다 앞선다(값 글자 자리는 같다)
   const labelled = extremes || showValues;
+
+  // 값 축: 0에서 시작한다. max를 주면 그 끝에 고정하고 그 안의 눈금만 고른다
+  const lo = Math.min(0, ...values);
+  const nice =
+    max !== undefined
+      ? niceTicks(lo, max, { count: horizontal ? 5 : 4, extend: false })
+      : niceTicks(lo, Math.max(0, ...values), { count: horizontal ? 5 : 4 });
+  const domain: [number, number] = max !== undefined ? [lo, max] : nice.domain;
+  const valueW = axisWidth(data.map((d) => format(d.value)));
+  const yW = axisWidth([...nice.ticks.map(format), ...data.map((d) => format(d.value))]);
+  const labelW = axisWidth(data.map((d) => d.label));
+
+  const box = plotBox(
+    width,
+    height,
+    horizontal
+      ? { top: 8, right: labelled ? valueW : 8, bottom: 0, left: labelW }
+      : { top: labelled ? 20 : 8, right: 8, bottom: X_AXIS, left: yW },
+  );
+  const band = horizontal
+    ? bandScale(data.length, [box.top, box.bottom], { paddingInner: 0.3, paddingOuter: 0.15 })
+    : bandScale(data.length, [box.left, box.right], { paddingInner: 0.28, paddingOuter: 0.14 });
+  const scale = horizontal
+    ? linearScale(domain, [box.left, box.right], { clamp: max !== undefined })
+    : linearScale(domain, [box.bottom, box.top], { clamp: max !== undefined });
+  const thick = Math.min(band.bandwidth, MAX_BAR);
+  const zero = scale.map(0);
+
+  const { hover, layer } = useChartHover(rootRef, (x, y) => {
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) return -1;
+    return nearestIndex(horizontal ? y : x, band);
+  });
+  const hovered = hover ? data[hover.index] : undefined;
 
   // 막대를 누르면: 막대마다 role="button"인 <g>(Tab으로 닿고 Enter · Space로 누른다). 루트는 img → group
   const press = (item: Slice) => onBarPress?.(item);
@@ -89,43 +92,96 @@ export function BarList({
     e.preventDefault();
     press(item);
   };
-  const shape = onBarPress
-    ? (p: BarShapeProps) => {
-        const item = data[p.index];
-        if (!item) return null;
-        return (
-          <g
-            role="button"
-            tabIndex={0}
-            className="tl-bar-list__bar"
-            aria-label={`${item.label} ${format(item.value)}${unit ?? ''}`}
-            onClick={() => press(item)}
-            onKeyDown={onKey(item)}
+
+  const bars = data.map((d, i) => {
+    const c = band.center(i);
+    const end = scale.map(d.value);
+    const neg = d.value < 0;
+    const rect = horizontal
+      ? { x: Math.min(zero, end), y: c - thick / 2, w: Math.abs(end - zero), h: thick }
+      : { x: c - thick / 2, y: Math.min(zero, end), w: thick, h: Math.abs(end - zero) };
+    const barFill = d.color ? chartColor(d.color) : fill;
+    const path = (
+      <path
+        className="tl-chart__bar tl-bar-list__rect"
+        d={barPath(
+          rect.x,
+          rect.y,
+          rect.w,
+          rect.h,
+          horizontal ? (neg ? 'left' : 'right') : neg ? 'bottom' : 'top',
+        )}
+        fill={barFill}
+        data-horizontal={horizontal || undefined}
+        data-negative={neg || undefined}
+      />
+    );
+    // 값 글자 자리: 막대 끝 바깥
+    const tip = horizontal
+      ? { x: neg ? rect.x : rect.x + rect.w, y: c }
+      : { x: c, y: neg ? rect.y + rect.h : rect.y };
+    let label = null;
+    if (extremes) {
+      if (d.value === high || d.value === low)
+        label = (
+          <text
+            className="tl-bar-list__extreme"
+            data-extreme={d.value === high ? 'high' : 'low'}
+            x={horizontal ? tip.x + (neg ? -6 : 6) : tip.x}
+            y={horizontal ? tip.y : tip.y + (neg ? 6 : -6)}
+            textAnchor={horizontal ? (neg ? 'end' : 'start') : 'middle'}
+            dominantBaseline={horizontal ? 'central' : neg ? 'hanging' : 'auto'}
           >
-            <Rectangle
-              x={p.x}
-              y={p.y}
-              width={p.width}
-              height={p.height}
-              radius={p.radius}
-              fill={p.fill}
-            />
-            {/* 포커스 링: 막대 바깥 2 띄워 2 두께(focus.css의 outline과 같은 자리). 막대 색과 겹치지 않는다 */}
-            <rect
-              className="tl-bar-list__ring"
-              x={p.x - 3}
-              y={p.y - 3}
-              width={Math.max(0, p.width + 6)}
-              height={Math.max(0, p.height + 6)}
-              rx={4}
-            />
-          </g>
+            {format(d.value)}
+          </text>
         );
-      }
-    : undefined;
+    } else if (showValues) {
+      label = (
+        <text
+          className="tl-bar-list__value"
+          x={horizontal ? tip.x + (neg ? -5 : 5) : tip.x}
+          y={horizontal ? tip.y : tip.y + (neg ? 5 : -5)}
+          textAnchor={horizontal ? (neg ? 'end' : 'start') : 'middle'}
+          dominantBaseline={horizontal ? 'central' : neg ? 'hanging' : 'auto'}
+        >
+          {format(d.value)}
+        </text>
+      );
+    }
+    const mark = onBarPress ? (
+      <g
+        role="button"
+        tabIndex={0}
+        className="tl-bar-list__bar"
+        aria-label={`${d.label} ${format(d.value)}${unit ?? ''}`}
+        onClick={() => press(d)}
+        onKeyDown={onKey(d)}
+      >
+        {path}
+        {/* 포커스 링: 막대 바깥 2 띄워 2 두께(focus.css의 outline과 같은 자리). 막대 색과 겹치지 않는다 */}
+        <rect
+          className="tl-bar-list__ring"
+          x={rect.x - 3}
+          y={rect.y - 3}
+          width={Math.max(0, rect.w + 6)}
+          height={Math.max(0, rect.h + 6)}
+          rx={4}
+        />
+      </g>
+    ) : (
+      path
+    );
+    return (
+      <g key={`${d.label}-${i}`}>
+        {mark}
+        {label}
+      </g>
+    );
+  });
 
   return (
     <div
+      ref={rootRef}
       className={cx('tl-chart', 'tl-bar-list', className)}
       role={onBarPress ? 'group' : 'img'}
       aria-label={ariaLabel}
@@ -133,84 +189,62 @@ export function BarList({
       data-testid={testID}
       data-layout={layout}
     >
-      <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 480, height }}>
-        <BarChart
-          data={rows}
-          layout={horizontal ? 'vertical' : 'horizontal'}
-          accessibilityLayer={false}
-          margin={{
-            top: labelled && !horizontal ? 20 : 8,
-            right: labelled && horizontal ? valueW : 8,
-            bottom: 0,
-            left: 0,
-          }}
-          barCategoryGap={horizontal ? '30%' : '28%'}
-        >
-          <CartesianGrid
-            vertical={horizontal}
-            horizontal={!horizontal}
-            stroke="var(--tl-color-chart-grid)"
+      <svg
+        className="tl-chart__svg"
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        {...layer}
+      >
+        {horizontal ? (
+          <GridColumns box={box} xs={nice.ticks.map(scale.map)} />
+        ) : (
+          <GridLines box={box} ys={nice.ticks.map(scale.map)} />
+        )}
+        {hover && (
+          <HoverGuide
+            box={box}
+            x={band.center(hover.index)}
+            band={band.step}
+            horizontal={horizontal}
           />
-          {horizontal ? (
-            <>
-              <XAxis type="number" hide domain={domain} />
-              <YAxis type="category" dataKey="label" {...axisProps} width={labelW} interval={0} />
-            </>
-          ) : (
-            <>
-              <XAxis type="category" dataKey="label" {...axisProps} interval={0} />
-              <YAxis
-                type="number"
-                {...axisProps}
-                width={valueW}
-                tickFormatter={format}
-                tickCount={4}
-                domain={domain}
-              />
-            </>
-          )}
-          <Tooltip
-            {...tooltipProps({ unit, format })}
-            cursor={{ fill: 'var(--tl-color-bg-sunken)' }}
+        )}
+        {horizontal ? (
+          <YTicks
+            x={box.left - TICK_GAP}
+            ticks={data.map((d, i) => ({ y: band.center(i), text: d.label }))}
           />
-          <Bar
-            dataKey="value"
-            name={unit ? t('common.valueWithUnit', { unit }) : t('common.value')}
-            fill={fill}
-            radius={horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
-            maxBarSize={32}
-            isAnimationActive={false}
-            {...(shape ? { shape } : {})}
-          >
-            {rows.map((d, i) => (
-              <Cell key={i} fill={d.color ? chartColor(d.color) : fill} />
-            ))}
-            {extremes ? (
-              <LabelList
-                dataKey="value"
-                content={(p) => (
-                  <ExtremeLabel
-                    {...(p as object)}
-                    horizontal={horizontal}
-                    high={high}
-                    low={low}
-                    format={format}
-                  />
-                )}
-              />
-            ) : (
-              showValues && (
-                <LabelList
-                  dataKey="value"
-                  position={horizontal ? 'right' : 'top'}
-                  formatter={(v: unknown) => (typeof v === 'number' ? format(v) : '')}
-                  fill="var(--tl-color-fg-secondary)"
-                />
-              )
-            )}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
+        ) : (
+          <>
+            <YTicks
+              x={box.left - TICK_GAP}
+              ticks={nice.ticks.map((v) => ({ y: scale.map(v), text: format(v) }))}
+            />
+            <XTicks
+              y={box.bottom + TICK_GAP}
+              all
+              labels={data.map((d, i) => ({ x: band.center(i), text: d.label }))}
+            />
+          </>
+        )}
+        <g className="tl-bar-list__bars">{bars}</g>
+      </svg>
+      {hover && hovered && (
+        <ChartTip
+          x={hover.x}
+          y={hover.y}
+          boxWidth={width}
+          boxHeight={height}
+          title={hovered.label}
+          rows={[
+            {
+              name: unit ? t('common.valueWithUnit', { unit }) : t('common.value'),
+              value: `${format(hovered.value)}${unit ?? ''}`,
+              color: hovered.color ? chartColor(hovered.color) : fill,
+            },
+          ]}
+        />
+      )}
     </div>
   );
 }

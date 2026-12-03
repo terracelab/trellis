@@ -1,5 +1,11 @@
 # @terracelab/trellis-skill
 
+## 1.2.0
+
+### Minor Changes
+
+- 차트 선택 표와 개수 표기를 22종 기준으로 맞췄다(PH-17, D-162). 차트 고르기 가이드 한 · 영과 components.md §11에 새 질문 7줄(두 값 관계 ScatterChart · 분포 Histogram · 몰림 MatrixHeatmap · 지역 RegionTileMap · 많은 항목 구성 Treemap · 흐름 SankeyChart · 유지율 CohortChart)을 더했다. 소개 가이드와 react README의 컴포넌트 수는 128종(기본 106 · 차트 22)이다. 대시보드 가이드와 스킬(trellis SKILL.md 차트 줄 · trellis-npm 대시보드 표 · do-dont)에 새 차트 줄을 넣었다.
+
 ## 1.1.1
 
 No changes in this release.

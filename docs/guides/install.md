@@ -36,7 +36,7 @@ npx @terracelab/trellis-skill add dashboard  # 대시보드 시작 화면을 src
 
 ## 요구 사항
 
-- React 19, react-dom 19(peer). 차트는 Recharts 3을 내장 의존성으로 가져옵니다.
+- React 19, react-dom 19(peer). 차트는 자체 SVG로 그려서 차트 라이브러리를 따로 설치하지 않습니다.
 - 번들러: Vite · Next.js · Astro 등 ESM을 이해하는 도구. 패키지는 ESM만 냅니다.
 - 모든 `@terracelab/trellis-*`는 **같은 버전**을 설치합니다. 섞으면 토큰과 컴포넌트가 어긋납니다.
 
