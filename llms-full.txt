@@ -1,4 +1,4 @@
-# Trellis 1.1.1 — 테라스랩 디자인 시스템
+# Trellis 1.2.0 — 테라스랩 디자인 시스템
 
 > 테라스랩의 디자인 시스템. 테라스랩의 업무 제품과 테라스원 맞춤 구축이 함께 쓴다. 토큰(--tl-*) · React 컴포넌트 · 차트 · 모듈 타일. 이 문서는 설치된 패키지 버전과 같다. 최신판: https://trellis.terracelab.co.kr/llms.txt
 
@@ -39,7 +39,7 @@
 - [자주 묻는 질문](https://trellis.terracelab.co.kr/faq/): 무엇이고 어떻게 쓰는지 짧은 답
 - 컴포넌트 문서는 components/<이름>.md(예: [Button](components/Button.md))
 - 기본: ActionBar · AddressInput · AgentReplay · AmountBreakdown · AmountInput · ApprovalLine · ApprovalLineEditor · AppShell · Attachment · Avatar · AvatarGroup · Badge · Banner · Button · Card · ChangeDiff · Checkbox · CheckboxGroup · Checklist · Citation · CodeSearch · CommandPalette · Composer · ContextMenu · DashboardGrid · DataGrid · DateField · DeadlineStrip · Delta · DescriptionList · Dialog · Divider · Drawer · DueBadge · EmptyState · ErrorSummary · Field · FileUpload · FileViewer · FilterBar · FolderTree · FormSection · HrRecord · Icon · IconButton · Input · IssueList · KanbanBoard · KpiCard · LeaveBalance · LineItemsEditor · Link · MaskedInput · MaskedValue · Menu · MessageThread · ModuleIcon · MonthCalendar · MultiSelect · NotificationCard · NotificationItem · NotificationList · OrgChart · PageHeader · Pagination · Paper · Payslip · PeriodPicker · PermissionMatrix · PersonLabel · Popover · ProfileHeader · Progress · ProposalCard · QuantityInput · RadioGroup · ReasonDialog · RichText · RunSteps · ScanField · SectionHeader · SegmentedControl · Select · SelectableCard · SelectableList · SideNav · Skeleton · Spinner · StatusDot · Stepper · SuggestionChips · Switch · Tabs · Tag · TagInput · TeamSchedule · Textarea · TimeClock · TimeField · Timeline · Toast · Toolbar · Tooltip · TrellisProvider · WorkHoursMeter · WorkTimeline
-- 차트: BarList · BulletBar · CalendarHeatmap · ChartCard · ComboChart · DataBar · Donut · FunnelChart · HeatCell · Legend · RadialMeter · SegmentedBar · Sparkline · TrendChart · WaterfallChart
+- 차트: BarList · BulletBar · CalendarHeatmap · ChartCard · CohortChart · ComboChart · DataBar · Donut · FunnelChart · HeatCell · Histogram · Legend · MatrixHeatmap · RadialMeter · RegionTileMap · SankeyChart · ScatterChart · SegmentedBar · Sparkline · Treemap · TrendChart · WaterfallChart
 
 
 ---
@@ -59,7 +59,7 @@ Trellis는 덩굴을 받치는 격자 틀입니다. 제품은 각자 자라고 �
 | `@terracelab/trellis-tokens` | CSS 변수 `--tl-*` · TS 객체 · React Native 테마 · Tailwind v4 테마 · Pretendard Variable 폰트 | 사용 가능 |
 | `@terracelab/trellis-icons` | UI 아이콘, 모듈 타일 일러스트 45종(모듈 44 전부 + 미배정 1: 지출결의, 스프라이트 · SVG · manifest) | 사용 가능 |
 | `@terracelab/trellis-contracts` | 컴포넌트 props 타입 · 상태 어휘 · 숫자 서식(`formatAmount` 등) | 사용 가능 |
-| `@terracelab/trellis-react` | 웹 React 컴포넌트 121종: 기본 106종과 차트 15종(`/charts`). 컴포넌트마다 문서와 예시가 있고 전체 목록은 동봉 문서의 `manifest.json`에 있습니다 | 사용 가능 |
+| `@terracelab/trellis-react` | 웹 React 컴포넌트 128종: 기본 106종, 차트 22종(`/charts`). 컴포넌트마다 문서와 예시가 있고 전체 목록은 동봉 문서의 `manifest.json`에 있습니다 | 사용 가능 |
 | `@terracelab/trellis-blocks` | 화면 블록(복사형 소스, `pnpm ds:add`)과 플랫폼 기본 기능 타입 · 화면 배치 도우미. 데모 앱이 이것으로 조립된다 | 사용 가능(git 하위 모듈) |
 | `@terracelab/trellis-skill` | 서비스 저장소용 에이전트 스킬과 점검 도구(install · doctor · docs · add). `npx @terracelab/trellis-skill`로 부릅니다 | 사용 가능 |
 | `@terracelab/trellis-native` | Expo 컴포넌트(같은 props) | 1.0 뒤 |
@@ -121,7 +121,7 @@ npx @terracelab/trellis-skill add dashboard  # 대시보드 시작 화면을 src
 
 ## 요구 사항
 
-- React 19, react-dom 19(peer). 차트는 Recharts 3을 내장 의존성으로 가져옵니다.
+- React 19, react-dom 19(peer). 차트는 자체 SVG로 그려서 차트 라이브러리를 따로 설치하지 않습니다.
 - 번들러: Vite · Next.js · Astro 등 ESM을 이해하는 도구. 패키지는 ESM만 냅니다.
 - 모든 `@terracelab/trellis-*`는 **같은 버전**을 설치합니다. 섞으면 토큰과 컴포넌트가 어긋납니다.
 
@@ -676,7 +676,7 @@ Trellis 컴포넌트의 전환은 토큰으로 정한 시간과 가속만 씁니
 
 # 차트 고르기
 
-`@terracelab/trellis-react/charts`의 15종입니다. 질문에서 형식을, 형식에서 컴포넌트를 고릅니다.
+`@terracelab/trellis-react/charts`의 22종입니다. 질문에서 형식을, 형식에서 컴포넌트를 고릅니다.
 
 | 사용자의 질문 | 형식 | 컴포넌트 |
 | --- | --- | --- |
@@ -686,10 +686,17 @@ Trellis 컴포넌트의 전환은 토큰으로 정한 시간과 가속만 씁니
 | 양과 흐름을 같이? | 막대 + 선(다른 단위는 아래 차트) | [ComboChart](../components/ComboChart.md) |
 | 구성이 어떻게 바뀌나? | 쌓은 막대(3계열 이상) | [ComboChart](../components/ComboChart.md) `stacked` |
 | 범주별로 얼마나? | 막대(가로 · 세로, 한 색) | [BarList](../components/BarList.md) |
+| 두 값이 같이 움직이나? | 점(크기 = 세 번째 값, 묶음 색) | [ScatterChart](../components/ScatterChart.md) |
+| 값이 어떻게 퍼져 있나? | 구간 막대(한 색) + 기준선(평균 · 목표) | [Histogram](../components/Histogram.md) |
 | 전체에서 각각? | 한 줄 막대 · 도넛(5조각 이하) | [SegmentedBar](../components/SegmentedBar.md) · [Donut](../components/Donut.md) |
+| 항목이 많은 전체의 구성은? | 넓이 칸(6개 이상, 5개 이하는 Donut · SegmentedBar) | [Treemap](../components/Treemap.md) |
 | 날짜마다 얼마나? | 한 색 진하기 5단계 | [CalendarHeatmap](../components/CalendarHeatmap.md) |
+| 언제 · 어디에 몰리나? | 행 × 열 칸, 한 색 5단계 | [MatrixHeatmap](../components/MatrixHeatmap.md) |
+| 지역마다 얼마나? | 시도 타일, 한 색 5단계(경계 데이터 없음) | [RegionTileMap](../components/RegionTileMap.md) |
 | 더하고 빼서? | 워터폴(증가 빨강 · 감소 파랑) | [WaterfallChart](../components/WaterfallChart.md) |
+| 어디서 어디로 얼마나 흐르나? | 띠(굵기 = 값, 들어온 돈 빨강 · 나간 돈 파랑) | [SankeyChart](../components/SankeyChart.md) |
 | 단계마다 얼마나 남나? | 왼쪽 정렬 가로 막대(한 색) + 전환율 | [FunnelChart](../components/FunnelChart.md) |
+| 시작 묶음이 얼마나 남나? | 기수 × 기간 칸, 유지율 5단계(계단 모양) | [CohortChart](../components/CohortChart.md) |
 | 목표 · 한도 대비? | 링 하나 · 목표 막대 목록 | [RadialMeter](../components/RadialMeter.md) · [BulletBar](../components/BulletBar.md) |
 | 표 안에서 비교? | 칸 안 막대 · 조건부 색 | [DataBar](../components/DataBar.md) · [HeatCell](../components/HeatCell.md) |
 | 차트를 담을 카드 | 제목 · 부제 · 범례 · 표로 보기 | [ChartCard](../components/ChartCard.md) · [Legend](../components/Legend.md) |
@@ -885,7 +892,7 @@ import { moduleTileSprite, moduleTileByModule } from '@terracelab/trellis-icons/
 
 ## 어떤 차트를 쓰나
 
-질문에서 형식을 고르는 표는 [차트 고르기](charts.md)에 있습니다. 대시보드에서 자주 묻는 네 가지는 아래와 같습니다.
+질문에서 형식을 고르는 표는 [차트 고르기](charts.md)에 있습니다. 대시보드에서 자주 묻는 일곱 가지는 아래와 같습니다.
 
 | 질문 | 컴포넌트 | 메모 |
 | --- | --- | --- |
@@ -893,6 +900,9 @@ import { moduleTileSprite, moduleTileByModule } from '@terracelab/trellis-icons/
 | 단계마다 얼마나 남나 | [FunnelChart](../components/FunnelChart.md) | 한 색 왼쪽 정렬 막대와 단계 전환율(`conversion`) |
 | 구성이 어떻게 바뀌나 | [ComboChart](../components/ComboChart.md) `stacked` | 3계열 이상. 6계열부터 다섯 뒤는 "기타"로 접힌다 |
 | 목표 대비 어디까지 왔나 | [BulletBar](../components/BulletBar.md) · [RadialMeter](../components/RadialMeter.md) | 여러 항목은 BulletBar 목록, 하나는 RadialMeter |
+| 언제 주문이 몰리나 | [MatrixHeatmap](../components/MatrixHeatmap.md) | 요일 × 시간대 칸, 한 색 5단계. 기간을 바꿔도 색 기준을 두려면 `max` |
+| 지역마다 얼마나 | [RegionTileMap](../components/RegionTileMap.md) | 시도 타일 16칸, 표 대체는 시도 코드 순서 |
+| 비용이 어디에 쓰였나 | [Treemap](../components/Treemap.md) | 계정 6개 이상일 때. 분류는 `groupColors` 상수 맵 |
 
 단위가 다른 보조 지표(마진율)는 ComboChart `lower`에 둡니다. 축을 둘로 나누지 않습니다. 모든 ChartCard에 `table`을 넘겨 표로 보기를 켭니다.
 
@@ -5619,6 +5629,147 @@ function FreeText() {
         placeholder="거래처 이름"
       />
     </Field>
+  );
+}
+```
+
+
+---
+
+# CohortChart
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-cohort-chart` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { CohortChart } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+시작 시기가 같은 묶음(기수)이 시간이 지나며 얼마나 남는지 볼 때 쓴다(첫 주문 월별 재주문율, 입사 기수별 재직률). 기수가 행, 지난 기간이 열이고 칸은 유지율을 한 색 진하기로 칠한다. 한 값의 시간 변화는 TrendChart, 요일 × 시간대처럼 순서 없는 두 범주는 MatrixHeatmap, 단계별 전환은 FunnelChart를 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · grid(기수 열 · 크기 열 + 기간 칸, 칸 사이 `border.width.2`) · head(열 머리 `chart.axis` + `type.caption`: "첫 주문 월" · "거래처(곳)" · "1개월" …, 좁으면 기간 머리를 k칸마다 하나) · label(기수 라벨 `fg.primary`) · size(시작 크기, 색 없는 숫자, 오른쪽 정렬 tabular) · cell(높이 `space.24`, `radius.xs`, `chart.heat` 1~5, 글자 1~3단계 `fg.primary` · 4~5단계 `chart.heatInk`) · future(아직 오지 않은 기간, 빈 칸이라 계단 모양) · average(선택, 맨 아래 "가중 평균" 줄, 굵게, 위로 `space.4` 띄움) · tooltip(기수 · 기간 · 유지율 · 남은 수).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `cohorts` | `Cohort[]` |  | 필수 | 기수(라벨 · 크기 · 기간별 유지율 %). 아직 오지 않은 기간은 null |
+| `periodUnit` | `string` |  | 필수 | 기간 단위 이름(개월 · 분기) |
+| `firstPeriod` | `number` | `1` |  | 첫 열의 기간 번호 |
+| `cohortLabel` | `string` |  |  | 기수 열 머리. 기본 "기수" |
+| `sizeLabel` | `string` |  |  | 크기 열 머리. 기본 "시작" |
+| `sizeUnit` | `string` |  |  | 크기 단위(명 · 곳) |
+| `average` | `boolean` | `false` |  | 아래 가중 평균 줄(가중치 = 크기) |
+| `format` | `(value: number) => string` |  |  | 비율 서식. 기본 formatPercent |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+가중 평균 줄 유무(`average`) × 첫 기간 번호(`firstPeriod`, 시작 시점 100%를 넣으면 0).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(가리킨 칸 테두리 2 `fg.primary` + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+칸 색 단계는 비율 구간으로 고정이다(`cohortStep`): 80% 이상 5 · 60 이상 4 · 40 이상 3 · 20 이상 2 · 0 초과 1 · 0은 `chart.track`. 기수 · 기간이 달라도 같은 비율은 같은 색이다. 가중 평균은 기간마다 그 기간 값이 있는 기수만 크기로 가중한다(크기 0 기수는 빠진다). 칸 글자는 비율(`formatPercent`, 소수 1자리)이고 가장 긴 글자가 칸에 들어갈 때만 보인다. 툴팁은 "2026-07 · 3개월" 제목에 유지율과 남은 수(크기 × 비율, 반올림, `sizeUnit`)다. 가중 평균 줄의 툴팁에는 남은 수가 없다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("5월부터 10월까지 첫 주문한 새 거래처의 재주문율. 1개월 뒤 약 69%, 6개월 뒤 41%")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 기수 · 크기 · 기간들이고 아직 오지 않은 기간은 "–"다. 4~5단계 위 글자는 `chart.heatInk`로 4.5:1을 지킨다.
+
+## 밀도
+
+칸 높이는 `space.24`로 밀도와 상관없다. 390 폭에서는 칸을 줄인다(가로 스크롤하지 않는다). 칸이 좁아지면 칸 글자를 감추고 기간 머리를 솎는다. 값은 툴팁과 표로 본다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 칸을 그린다(Phase 3). 툴팁은 칸을 눌러 고정 표시한다.
+
+## 금지 사항
+
+기수마다 다른 색(한 측정값이다, 리뷰) · 데이터마다 단계 구간 바꾸기(비율 구간은 고정이다) · 덜 끝난 기간을 값으로 넣기(null로 비우고 부제에 "집계 중", 리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 재주문율
+
+첫 주문 월별 새 거래처가 몇 달 뒤에도 주문하나. 가중 평균 줄, 표로 보기
+
+```tsx
+import { cohortAverage, formatPercent } from '@terracelab/trellis-contracts';
+import { ChartCard, CohortChart } from '@terracelab/trellis-react/charts';
+
+const CLIENTS = [
+  { label: '2026-05', size: 42, values: [66.6, 55.7, 49.2, 45.8, 43.1, 40.8] },
+  { label: '2026-06', size: 38, values: [70.3, 59.0, 52.8, 48.7, 46.2] },
+  { label: '2026-07', size: 51, values: [68.7, 59.5, 52.8, 48.8] },
+  { label: '2026-08', size: 47, values: [72.2, 58.4, 51.5] },
+  { label: '2026-09', size: 56, values: [63.9, 53.2] },
+  { label: '2026-10', size: 44, values: [70.7] },
+];
+
+const MONTHS = ['1개월', '2개월', '3개월', '4개월', '5개월', '6개월'];
+
+function Reorder() {
+  const avg = cohortAverage(CLIENTS);
+  const pct = (v: number | null | undefined) => (typeof v === 'number' ? formatPercent(v) : '–');
+  return (
+    <ChartCard
+      title="새 거래처 재주문율"
+      subtitle="% · 첫 주문 월 기준 · 11월은 집계 중이라 뺐다"
+      table={{
+        columns: ['첫 주문 월', '거래처(곳)', ...MONTHS],
+        rows: [
+          ...CLIENTS.map((c) => [c.label, c.size, ...MONTHS.map((_, i) => pct(c.values[i]))]),
+          ['가중 평균', 278, ...avg.map(pct)],
+        ],
+      }}
+    >
+      <CohortChart
+        cohorts={CLIENTS}
+        periodUnit="개월"
+        cohortLabel="첫 주문 월"
+        sizeLabel="거래처"
+        sizeUnit="곳"
+        average
+        ariaLabel="5월부터 10월까지 첫 주문한 새 거래처의 재주문율. 1개월 뒤 약 69%, 6개월 뒤 41%"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 입사 기수
+
+분기 단위 재직률, 평균 줄 없이
+
+```tsx
+import { CohortChart } from '@terracelab/trellis-react/charts';
+
+function Hires() {
+  return (
+    <CohortChart
+      cohorts={[
+        { label: '25년 1분기', size: 12, values: [100, 91.7, 83.3, 83.3, 75.0, 75.0] },
+        { label: '25년 2분기', size: 9, values: [100, 88.9, 88.9, 77.8, 77.8] },
+        { label: '25년 3분기', size: 15, values: [93.3, 86.7, 80.0, 80.0] },
+        { label: '25년 4분기', size: 7, values: [100, 85.7, 85.7] },
+        { label: '26년 1분기', size: 11, values: [90.9, 81.8] },
+        { label: '26년 2분기', size: 8, values: [100] },
+      ]}
+      periodUnit="분기"
+      cohortLabel="입사"
+      sizeLabel="입사"
+      sizeUnit="명"
+      ariaLabel="25년 1분기부터 26년 2분기까지 입사 기수별 재직률. 1년 뒤 80% 안팎"
+    />
   );
 }
 ```
@@ -10987,6 +11138,173 @@ function Aging() {
 
 ---
 
+# Histogram
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-histogram` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { Histogram } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+한 값이 어디에 몰려 있는지 볼 때 쓴다(직원 근무시간, 주문 금액 분포). 값을 구간으로 나눠 구간마다 몇 개인지 막대로 보인다. 범주 비교는 BarList, 두 값의 관계는 ScatterChart, 시간에 따른 변화는 TrendChart를 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · grid(`chart.grid` 가로선만) · y-axis(개수 눈금, 정수만) · x-axis(구간 경계 눈금, 아래 오른쪽에 축 이름 "근무시간(시간)") · bar(한 색 `series-1` 또는 `color`, 이웃 막대 사이 2 바탕색 간격, 위 끝만 둥글다) · reference(선택, `chart.axis` 세로 점선 + 라벨 "주 52시간") · tooltip(구간 라벨 · 개수 · 비율).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `data` | `number[] \| T[]` |  | 필수 | 값 배열 또는 행 배열 |
+| `field` | `keyof T` |  |  | data가 행 배열일 때 값 필드 |
+| `bins` | `number` | `8` |  | 원하는 구간 수(대략, 경계는 보기 좋은 간격) |
+| `binWidth` | `number` |  |  | 구간 폭. bins보다 앞선다 |
+| `unit` | `string` |  |  | 값 단위. 구간 라벨 끝과 x축 이름에 붙는다 |
+| `label` | `string` |  |  | x축 이름 |
+| `countUnit` | `string` |  |  | 센 것의 단위(명 · 건). y축 이름 · 툴팁 |
+| `color` | `ChartColor` | `"series-1"` |  | 한 색(구간마다 바꾸지 않는다) |
+| `reference` | `{ value: number; label?: string }` |  |  | 기준선(주 52시간) |
+| `format` | `(value: number) => string` |  |  | 경계 서식. 기본은 formatAmount |
+| `height` | `number` | `240` |  | 차트 높이(SVG 사용자 단위). 카드가 높이를 고정해 로딩 때 레이아웃이 뛰지 않게 한다 |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+구간 수(`bins`) 또는 구간 폭(`binWidth`) × 기준선 유무 × x축 이름 유무(`label`).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(가리킨 구간 바탕 `bg.sunken` + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+구간은 왼쪽 닫힘 [시작, 끝)이고 마지막 구간만 양쪽 닫힘이다. 경계는 보기 좋은 눈금 간격(1 · 2 · 2.5 · 5 × 10ⁿ, 서식이 `formatCompactWon`이면 2.5를 뺀다)이고, `binWidth`를 주면 그 폭의 배수다. 값이 모두 정수이고 폭도 정수면 구간 라벨은 "40 ~ 44시간"(끝 − 1)이고, 마지막 구간은 끝을 그대로 적는다. 값이 모두 같으면 구간 하나를 가운데 막대 하나로 그린다. 빈 배열이면 막대가 없다(빈 상태는 ChartCard `empty`). 숫자가 아닌 값은 세지 않는다. 기준선이 구간 범위 밖이면 그리지 않는다. 툴팁은 구간 라벨 · 개수(`countUnit`) · 비율(소수 1자리)이다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("지난주 직원 48명의 근무시간 분포. 45 ~ 49시간이 가장 많고 52시간을 넘은 사람은 5명")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 구간 · 개수 · 비율이다. 막대 색은 한 색이라 범례가 없다(제목이 이름).
+
+## 밀도
+
+높이는 호출자가 정한다(기본 240). 폭 390에서는 x 경계 글자를 솎는다(첫 · 끝은 남긴다).
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 `react-native-svg` 막대를 그린다(Phase 3). 툴팁은 막대를 눌러 고정 표시한다.
+
+## 금지 사항
+
+구간마다 다른 색(한 측정값이다, 리뷰) · 막대 사이 간격 없애기 · 값 글자 모두 달기(리뷰) · 구간을 화면 코드에서 직접 나누기(`binValues`를 쓴다, 리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 근무시간 분포
+
+5시간 구간, 주 52시간 기준선. 표로 보기에 구간 · 인원 · 비율
+
+```tsx
+import { binLabel, binValues } from '@terracelab/trellis-contracts';
+import { ChartCard, Histogram } from '@terracelab/trellis-react/charts';
+
+const HOURS = [
+  35, 36, 37, 37, 38, 41, 41, 41, 42, 42, 42, 42, 43, 43, 43, 44, 44, 44, 44, 45, 45, 45, 45, 46,
+  46, 47, 47, 47, 47, 48, 48, 48, 48, 48, 48, 49, 49, 49, 49, 49, 51, 52, 52, 53, 53, 55, 56, 58,
+];
+
+function WorkHours() {
+  const result = binValues(HOURS, { width: 5 });
+  return (
+    <ChartCard
+      title="주간 근무시간 분포"
+      subtitle="명 · 지난주 · 직원 48명"
+      table={{
+        columns: ['구간', '인원(명)', '비율(%)'],
+        rows: result.bins.map((b) => [
+          binLabel(b, { unit: '시간', integer: result.integer }),
+          b.count,
+          Math.round(b.share * 10) / 10,
+        ]),
+      }}
+    >
+      <Histogram
+        data={HOURS}
+        binWidth={5}
+        unit="시간"
+        label="근무시간"
+        countUnit="명"
+        reference={{ value: 52, label: '주 52시간' }}
+        ariaLabel="지난주 직원 48명의 근무시간 분포. 45 ~ 49시간이 가장 많고 52시간을 넘은 사람은 5명"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 주문 금액
+
+행 배열과 값 필드, 만 단위 경계
+
+```tsx
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { Histogram } from '@terracelab/trellis-react/charts';
+
+const ORDERS = [
+  { no: 'SO-1101', amount: 70_000 },
+  { no: 'SO-1102', amount: 127_000 },
+  { no: 'SO-1103', amount: 144_000 },
+  { no: 'SO-1104', amount: 173_000 },
+  { no: 'SO-1105', amount: 180_000 },
+  { no: 'SO-1106', amount: 191_000 },
+  { no: 'SO-1107', amount: 211_000 },
+  { no: 'SO-1108', amount: 222_000 },
+  { no: 'SO-1109', amount: 235_000 },
+  { no: 'SO-1110', amount: 251_000 },
+  { no: 'SO-1111', amount: 269_000 },
+  { no: 'SO-1112', amount: 280_000 },
+  { no: 'SO-1113', amount: 281_000 },
+  { no: 'SO-1114', amount: 288_000 },
+  { no: 'SO-1115', amount: 301_000 },
+  { no: 'SO-1116', amount: 326_000 },
+  { no: 'SO-1117', amount: 341_000 },
+  { no: 'SO-1118', amount: 348_000 },
+  { no: 'SO-1119', amount: 376_000 },
+  { no: 'SO-1120', amount: 416_000 },
+  { no: 'SO-1121', amount: 449_000 },
+  { no: 'SO-1122', amount: 460_000 },
+  { no: 'SO-1123', amount: 517_000 },
+  { no: 'SO-1124', amount: 580_000 },
+  { no: 'SO-1125', amount: 612_000 },
+  { no: 'SO-1126', amount: 671_000 },
+  { no: 'SO-1127', amount: 742_000 },
+  { no: 'SO-1128', amount: 836_000 },
+  { no: 'SO-1129', amount: 1_237_000 },
+  { no: 'SO-1130', amount: 1_375_000 },
+];
+
+function OrderAmounts() {
+  return (
+    <Histogram
+      data={ORDERS}
+      field="amount"
+      bins={7}
+      unit="원"
+      label="주문 금액"
+      countUnit="건"
+      format={formatCompactWon}
+      ariaLabel="11월 주문 30건의 금액 분포. 20만 ~ 40만 원이 가장 많다"
+    />
+  );
+}
+```
+
+
+---
+
 # HrRecord
 
 > `@terracelab/trellis-react` · CSS `.tl-hr-record` · 안정 · 웹 · 네이티브(같은 props)
@@ -13868,6 +14186,143 @@ function States() {
         onReveal={() => Promise.reject(new Error('forbidden'))}
       />
     </div>
+  );
+}
+```
+
+
+---
+
+# MatrixHeatmap
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-matrix-heatmap` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { MatrixHeatmap } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+언제 · 어디에 몰리는지 볼 때 쓴다(요일 × 시간대 주문, 지점 × 월 결품). 행 × 열 칸을 한 색 진하기 5단계로 칠한다. 날짜 하나하나의 달력은 CalendarHeatmap, 표 안 한 칸은 HeatCell, 시작 시기별 유지율은 CohortChart를 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · grid(첫 열 = 행 라벨, 칸 사이 `border.width.2`) · column label(`chart.axis` + `type.caption`, 좁으면 k칸마다 하나) · row label(`chart.axis` + `type.caption`) · cell(높이 `space.24`, `radius.xs`, `chart.heat` 1~5, 빈 칸 · 0은 `chart.track`, 값 글자 1~3단계 `fg.primary` · 4~5단계 `chart.heatInk`) · legend(아래 오른쪽 "적음 ▢▢▢▢▢ 많음", 칸 `space.12`) · tooltip(행 · 열 · 값).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `rows` | `string[]` |  | 필수 | 행 라벨(요일 · 지점) |
+| `columns` | `string[]` |  | 필수 | 열 라벨(시간대 · 월) |
+| `values` | `(number \| null)[][]` |  | 필수 | 값[행][열]. 없는 칸은 null |
+| `unit` | `string` |  |  | 단위(원·건·%). 부제·툴팁·표 머리글에 쓰고 값 글자에는 붙이지 않는다 |
+| `format` | `(value: number) => string` |  |  | 값 서식. 기본은 formatAmount(천 단위) |
+| `max` | `number` |  |  | 단계 기준 최댓값. 없으면 값의 최댓값 |
+| `showValues` | `boolean` | `false` |  | 칸 안 값 글자. 칸이 좁으면 감춘다 |
+| `legend` | `boolean` | `true` |  | 5단계 범례(적음 ~ 많음) |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+값 글자 유무(`showValues`) × 범례 유무(`legend`).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(가리킨 칸 테두리 2 `fg.primary` + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+단계는 CalendarHeatmap `heatLevel` · HeatCell `heatCellLevel`과 같은 규칙이다(`heatStep`): 최댓값을 다섯으로 나눈 선형 구간을 올림하고, 0보다 큰 값은 적어도 1단계, 최댓값은 5단계다. 0 · 음수 · null은 0단계(`chart.track`)다. 모든 값이 같으면(0보다 크면) 모두 5단계다. 값 글자는 `showValues`이고 가장 긴 값 글자가 칸에 들어갈 때만 보인다. 툴팁 제목은 "화 · 12시", 줄은 값(단위)이고 null 칸은 "없음"이다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("지난 4주 요일 · 시간대별 평균 주문. 평일 12시와 18시에 가장 많고 일요일이 가장 적다")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체는 같은 모양(행 = 행 라벨, 열 = 열 라벨)이고 빈 칸은 "–"다. 4~5단계 위 글자는 `chart.heatInk`로 4.5:1을 지킨다.
+
+## 밀도
+
+칸 높이는 `space.24`로 밀도와 상관없다. 390 폭에서는 칸을 줄인다(가로 스크롤하지 않는다). 칸이 좁아지면 값 글자를 감추고 열 라벨을 k칸마다 하나만 적는다. 오른쪽 끝에서 넘칠 라벨은 감춘다. 값은 툴팁과 표로 본다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 칸을 그린다(Phase 3). 툴팁은 칸을 눌러 고정 표시한다.
+
+## 금지 사항
+
+여러 색 팔레트(한 측정값이다, 리뷰) · 행 · 열 순서를 값 크기로 다시 정렬하기(요일 · 시간 순서를 지킨다, 리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 요일 × 시간대 주문
+
+칸 안 값 글자, 아래 5단계 범례. 표로 보기에 같은 숫자가 있다
+
+```tsx
+import { ChartCard, MatrixHeatmap } from '@terracelab/trellis-react/charts';
+
+const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+
+const HOURS = Array.from({ length: 14 }, (_, i) => `${i + 8}시`);
+
+const ORDERS: (number | null)[][] = [
+  [3, 8, 14, 24, 32, 15, 10, 13, 12, 17, 32, 21, 14, 6],
+  [3, 7, 15, 26, 31, 20, 13, 9, 15, 20, 24, 17, 14, 6],
+  [3, 10, 16, 27, 29, 21, 12, 13, 16, 16, 22, 19, 15, 6],
+  [3, 7, 14, 21, 29, 19, 13, 13, 14, 23, 31, 26, 13, 5],
+  [4, 10, 17, 23, 34, 16, 14, 12, 12, 16, 31, 26, 10, 7],
+  [2, 4, 8, 15, 21, 9, 8, 5, 9, 11, 19, 16, 7, 4],
+  [null, 2, 5, 6, 9, 6, 5, 3, 4, 8, 9, 9, 5, null],
+];
+
+function OrderHours() {
+  return (
+    <ChartCard
+      title="요일 · 시간대별 주문"
+      subtitle="건 · 지난 4주 평균 · 빈 칸은 영업하지 않은 시간"
+      table={{
+        columns: ['요일', ...HOURS.map((h) => `${h}(건)`)],
+        rows: DAYS.map((d, i) => [d, ...ORDERS[i]!.map((v) => v ?? '–')]),
+      }}
+    >
+      <MatrixHeatmap
+        rows={DAYS}
+        columns={HOURS}
+        values={ORDERS}
+        unit="건"
+        showValues
+        ariaLabel="지난 4주 요일 · 시간대별 평균 주문. 평일 12시와 18시에 가장 많고 일요일이 가장 적다"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 지점 × 월
+
+색 기준 최댓값 고정(max), 값 글자 없이
+
+```tsx
+import { MatrixHeatmap } from '@terracelab/trellis-react/charts';
+
+function Branches() {
+  return (
+    <MatrixHeatmap
+      rows={['강남점', '판교점', '수원점', '서면점', '둔산점', '상무점']}
+      columns={['6월', '7월', '8월', '9월', '10월', '11월']}
+      values={[
+        [4, 6, 12, 9, 3, 2],
+        [2, 3, 8, 6, 2, 1],
+        [5, 7, 14, 11, 6, 4],
+        [1, 2, 6, 5, 1, 0],
+        [3, 4, 9, 8, 4, 2],
+        [0, 1, 4, 3, 1, 1],
+      ]}
+      unit="건"
+      max={15}
+      ariaLabel="6월부터 11월까지 지점별 결품 건수. 8월에 모든 지점이 가장 많다"
+    />
   );
 }
 ```
@@ -19214,6 +19669,165 @@ function States() {
 
 ---
 
+# RegionTileMap
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-region-tile-map` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { RegionTileMap } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+지역마다 얼마나인지 볼 때 쓴다(시도별 매출, 시도별 가맹점 수). 시도마다 같은 크기 칸 하나를 한 색 5단계로 칠한다. 경계 지도 데이터가 없어 넓은 도가 커 보이는 왜곡이 없다. 순위 비교는 BarList, 시간 × 범주는 MatrixHeatmap을 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · grid(4열 × 6행, 칸 `space.64` × `space.48`, 사이 `border.width.2`, 가운데 정렬) · tile(`radius.xs`, 짧은 이름 `type.caption` 600 + 아래 줄 값, `chart.heat` 1~5, 값 없음은 `chart.track`, 글자 1~3단계 `fg.primary` · 4~5단계 `chart.heatInk`) · legend(아래 "적음 ▢▢▢▢▢ 많음", 칸 `space.12`) · tooltip(시도 이름 · 값).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `data` | `{ code; value }[]` |  | 필수 | 시도별 값(코드 2자리 · 값 또는 null). 빠진 시도는 빈 칸 |
+| `unit` | `string` |  |  | 단위(원·건·%). 부제·툴팁·표 머리글에 쓰고 값 글자에는 붙이지 않는다 |
+| `format` | `(value: number) => string` |  |  | 값 서식. 기본은 formatAmount(천 단위) |
+| `max` | `number` |  |  | 단계 기준 최댓값. 없으면 값의 최댓값 |
+| `showValues` | `boolean` | `true` |  | 칸 안 값 글자. 가장 긴 값이 칸에 들어갈 때만 보인다 |
+| `legend` | `boolean` | `true` |  | 5단계 범례(적음 ~ 많음) |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+값 글자 유무(`showValues`) × 범례 유무(`legend`).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(칸 테두리 2 `fg.primary` + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+단계는 `heatStep`(최댓값을 다섯으로 나눈 선형 구간, 올림)이고 `max`가 없으면 값의 최댓값이 기준이다. 0 · 음수 · 없는 값은 `chart.track`이다. 값 글자는 가장 긴 값이 칸 글자 자리(64 − 4 × 2)에 들어갈 때만 쓰고, 아니면 이름만 쓴다(값은 툴팁 · 표). 툴팁은 제목 = 시도 이름(서울특별시), 줄 = 값(값이 없으면 "없음")이다.
+
+## 시도 표
+
+`SIDO_TILES`(contracts `charts/sido.ts`)에 시도마다 코드 · 짧은 이름 · 이름 · 행 · 열을 둔다. 행정구역 기준일은 **2026-07-01**이다(전남광주통합특별시 출범으로 광주광역시 29 · 전라남도 46이 없어지고 시도 16곳이 됐다). 확인일은 2026-12-03이다. 코드는 행정표준코드(법정동코드) 앞 두 자리다. 강원특별자치도 51(2023-06-11), 전북특별자치도 52(2024-01-18), 전남광주통합특별시 12(2026-07-01)다. 시도가 통합되거나 이름이 바뀌면 표와 기준일을 함께 고치고 changeset을 넣는다.
+
+## 배치
+
+4열 × 6행이다. 이웃 관계를 지키게 직접 정했다.
+- 1행: 서울(2열) · 강원(3열). 서울은 경기 위, 강원은 서울 · 경기의 동쪽이다.
+- 2행: 인천 · 경기 · 충북 · 경북. 인천은 경기 서쪽, 충북은 경기 · 강원 아래, 경북은 강원 동남쪽이다.
+- 3행: 충남 · 세종 · 대전 · 대구. 충남 · 세종 · 대전이 경기 · 충북 아래에 서에서 동으로 놓이고, 대구는 경북 아래다.
+- 4행: 전북(2열) · 경남(3열) · 울산(4열). 전북은 세종 · 대전 아래, 경남은 대전 · 대구 아래, 울산은 대구 아래다.
+- 5행: 전남광주(2열) · 부산(4열). 전남광주는 전북 아래, 부산은 울산 아래이고 경남과 대각선으로 닿는다.
+- 6행: 제주(1열). 전남광주 남서쪽 바다에 떨어져 있다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("10월 시도별 매출. 경기와 서울이 가장 많다")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 시도 · 값이고 시도 순서는 코드 순서(`SIDO_TILES` 순서)다. 단계 색만으로 값을 전하지 않는다(값 글자 · 툴팁 · 표).
+
+## 밀도
+
+격자 크기는 고정이다(폭 262 · 높이 298). 폭 390에서도 넘치지 않는다. 밀도와 상관없다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props와 같은 시도 표로 칸을 그린다(Phase 3). 툴팁은 칸을 눌러 고정 표시한다.
+
+## 금지 사항
+
+시군구 단위(칸이 너무 많다, 표로, 리뷰) · 여러 색 범주 칠하기(한 색 단계만, 리뷰) · 경계 지도처럼 칸 크기를 넓이에 맞추기(리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 시도별 매출
+
+한 색 5단계, 칸에 짧은 이름과 금액. 표로 보기는 시도 코드 순서
+
+```tsx
+import { formatCompactWon, SIDO_TILES } from '@terracelab/trellis-contracts';
+import { ChartCard, RegionTileMap } from '@terracelab/trellis-react/charts';
+
+const SALES = [
+  { code: '11', value: 4_820_000_000 },
+  { code: '12', value: 1_160_000_000 },
+  { code: '26', value: 1_380_000_000 },
+  { code: '27', value: 910_000_000 },
+  { code: '28', value: 1_240_000_000 },
+  { code: '30', value: 640_000_000 },
+  { code: '31', value: 420_000_000 },
+  { code: '36', value: 180_000_000 },
+  { code: '41', value: 5_310_000_000 },
+  { code: '43', value: 520_000_000 },
+  { code: '44', value: 760_000_000 },
+  { code: '47', value: 690_000_000 },
+  { code: '48', value: 1_020_000_000 },
+  { code: '50', value: 260_000_000 },
+  { code: '51', value: 470_000_000 },
+  { code: '52', value: 580_000_000 },
+];
+
+const valueOf = (code: string) => SALES.find((s) => s.code === code)?.value ?? '–';
+
+function SalesByRegion() {
+  return (
+    <ChartCard
+      title="시도별 매출"
+      subtitle="10월 · 단위 원"
+      height={340}
+      table={{
+        columns: ['시도', '매출(원)'],
+        rows: SIDO_TILES.map((t) => [t.name, valueOf(t.code)]),
+      }}
+    >
+      <RegionTileMap
+        data={SALES}
+        unit="원"
+        format={formatCompactWon}
+        ariaLabel="10월 시도별 매출. 경기 53억 원과 서울 48억 원이 가장 많고 세종이 1억 8,000만 원으로 가장 적다"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 값 없는 시도
+
+가맹점이 없는 시도는 빈 칸(chart.track), 값 글자 없이 이름만
+
+```tsx
+import { RegionTileMap } from '@terracelab/trellis-react/charts';
+
+function Stores() {
+  return (
+    <RegionTileMap
+      data={[
+        { code: '11', value: 42 },
+        { code: '41', value: 57 },
+        { code: '28', value: 18 },
+        { code: '26', value: 21 },
+        { code: '27', value: 12 },
+        { code: '30', value: 9 },
+        { code: '43', value: 6 },
+        { code: '44', value: 8 },
+        { code: '48', value: 11 },
+        { code: '12', value: 14 },
+        { code: '50', value: null },
+      ]}
+      unit="곳"
+      showValues={false}
+      ariaLabel="시도별 가맹점 수. 경기 57곳 · 서울 42곳 순이고 가맹점이 없는 시도가 6곳이다"
+    />
+  );
+}
+```
+
+
+---
+
 # RichText
 
 > `@terracelab/trellis-react` · CSS `.tl-rich-text` · 안정 · 웹 · 네이티브(같은 props)
@@ -19636,6 +20250,178 @@ function Details() {
 
 ---
 
+# SankeyChart
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-sankey-chart` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { SankeyChart } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+어디서 어디로 얼마나 흐르는지 볼 때 쓴다(자금 흐름, 재고 흐름). 띠 굵기가 흐름 값에 비례한다. 단계가 없는 구성은 Treemap · Donut, 단계마다 줄어드는 한 흐름은 FunnelChart, 시작 → 증감 → 끝은 WaterfallChart를 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · band(출발 노드 색의 옅은 면, 불투명도 0.14, 위 · 아래 두 곡선으로 닫은 면) · node(계열 색 막대, 폭 12, 같은 열 사이 16) · label(노드 옆 한 줄: 이름 `fg.primary` 600 + 값 `fg.secondary`, `type.caption`) · tooltip.
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `nodes` | `{ id; label; color? }[]` |  | 필수 | 노드. 같은 열 안에서는 이 순서대로 위에서부터 놓는다 |
+| `flows` | `{ source; target; value }[]` |  | 필수 | 흐름(출발 id · 도착 id · 값). 0 이하는 띠가 없다. 순환은 개발 오류 |
+| `color` | `ChartColor` | `"series-1"` |  | 노드 색이 없을 때 |
+| `unit` | `string` |  |  | 단위(원·건·%). 부제·툴팁·표 머리글에 쓰고 값 글자에는 붙이지 않는다 |
+| `format` | `(value: number) => string` |  |  | 값 서식. 기본은 formatAmount(천 단위) |
+| `height` | `number` | `240` |  | 차트 높이(SVG 사용자 단위). 카드가 높이를 고정해 로딩 때 레이아웃이 뛰지 않게 한다 |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+노드 색 유무(`nodes[].color`) × 열 수(2 ~ 4 권장).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(노드를 가리키면 그 노드와 닿은 띠 · 맞은편 노드만 진하게, 띠를 가리키면 그 띠와 두 끝 노드만 진하게, 나머지는 흐리게 + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+배치는 `sankeyLayout`이다. 열은 앞에서부터 단계 순서다. 들어오는 흐름이 없는 노드가 첫 열이고, 그 뒤는 가장 긴 경로로 정한다. 노드 높이는 들어오는 값과 나가는 값 중 큰 값에 비례하고 가장 붐비는 열이 높이를 채운다. 같은 열 안 순서는 `nodes` 순서다. 첫 열은 위아래 가운데에 놓고, 뒤 열 노드는 들어오는 띠 가운데 쪽으로 붙이되 순서와 간격 16을 지킨다. 띠는 출발 노드에서는 도착 노드가 위인 것부터, 도착 노드에서는 출발 노드가 위인 것부터 쌓는다. 값이 0 이하인 흐름은 띠가 없고(표 대체에는 남는다) 그런 흐름만 있는 노드는 그리지 않는다. nodes에 없는 id를 가리키는 흐름은 그리지 않는다(개발 모드 경고). 순환(a → b → a)은 개발 오류다. 개발 모드 콘솔 오류를 내고 아무것도 그리지 않는다.
+
+## 라벨
+
+첫 열 라벨은 노드 왼쪽, 끝 열 라벨은 노드 오른쪽이고 차트가 그 폭만큼 좌우를 비운다. 가운데 열 라벨은 노드 오른쪽 띠 위에 쓰고 다음 열까지 들어갈 때만 쓴다. 툴팁은 노드면 제목 = 이름, 줄 = 유입 · 유출이고, 띠면 제목 = "출발 → 도착", 줄 = 흐름 · 비율(출발 노드 유출 대비)이다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("10월 운영 계좌 자금 흐름. 6억 400만 원이 들어와 매입 대금으로 가장 많이 나갔다")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 출발 · 도착 · 값이고 값 0 흐름도 넣는다. 노드 색이 여럿이면 ChartCard `legend`에 색의 뜻(입금 · 출금 · 계좌)을 적는다.
+
+## 밀도
+
+높이는 호출자가 정한다(기본 240). 폭 390에서는 열 사이가 좁아져 가운데 열 라벨이 빠지고 툴팁 · 표로 본다. 열이 3개를 넘는 흐름도 가로 스크롤 없이 폭 안에 그린다(`role="img"` 안에 초점이 가는 스크롤 영역을 두지 않는다). 열 사이가 노드 폭의 네 배보다 좁아지면 차트 대신 표 대체를 먼저 보여 주는 것을 권한다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 `react-native-svg` 경로를 그린다(Phase 3). 툴팁은 노드 · 띠를 눌러 고정 표시한다.
+
+## 금지 사항
+
+순환이 있는 흐름(개발 오류) · 수입 파랑 · 지출 빨강(리뷰) · 노드마다 다른 계열 색 남발(색은 뜻이 있을 때만, 리뷰) · 열 5개 이상(표로, 리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 자금 흐름
+
+입금 3곳이 운영 계좌를 거쳐 지출 4곳과 이월로 나간다. 표로 보기에 출발 · 도착 · 금액
+
+```tsx
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { ChartCard, SankeyChart } from '@terracelab/trellis-react/charts';
+
+const CASH_NODES = [
+  { id: 'sales', label: '매출 입금', color: 'income' },
+  { id: 'card', label: '카드 정산', color: 'income' },
+  { id: 'etc-in', label: '기타 입금', color: 'income' },
+  { id: 'account', label: '운영 계좌', color: 'compare' },
+  { id: 'purchase', label: '매입 대금', color: 'expense' },
+  { id: 'payroll', label: '인건비', color: 'expense' },
+  { id: 'rent', label: '임차료', color: 'expense' },
+  { id: 'tax', label: '세금 · 공과금', color: 'expense' },
+  { id: 'carry', label: '잔액 이월', color: 'compare' },
+] as const;
+
+const CASH_FLOWS = [
+  { source: 'sales', target: 'account', value: 412_000_000 },
+  { source: 'card', target: 'account', value: 168_000_000 },
+  { source: 'etc-in', target: 'account', value: 24_000_000 },
+  { source: 'account', target: 'purchase', value: 318_000_000 },
+  { source: 'account', target: 'payroll', value: 126_000_000 },
+  { source: 'account', target: 'rent', value: 42_000_000 },
+  { source: 'account', target: 'tax', value: 38_000_000 },
+  { source: 'account', target: 'carry', value: 80_000_000 },
+];
+
+const nameOf = (id: string) => CASH_NODES.find((n) => n.id === id)?.label ?? id;
+
+function CashFlow() {
+  return (
+    <ChartCard
+      title="10월 자금 흐름"
+      subtitle="운영 계좌 기준 · 단위 원"
+      height={280}
+      legend={[
+        { label: '입금', color: 'income' },
+        { label: '출금', color: 'expense' },
+        { label: '계좌 · 이월', color: 'compare' },
+      ]}
+      table={{
+        columns: ['출발', '도착', '금액(원)'],
+        rows: CASH_FLOWS.map((f) => [nameOf(f.source), nameOf(f.target), f.value]),
+      }}
+    >
+      <SankeyChart
+        nodes={CASH_NODES}
+        flows={CASH_FLOWS}
+        format={formatCompactWon}
+        unit="원"
+        height={280}
+        ariaLabel="10월 운영 계좌 자금 흐름. 6억 400만 원이 들어와 매입 대금으로 3억 1,800만 원이 가장 많이 나갔다"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 한 색
+
+재고 흐름(kg), 매입 → 물류 센터 → 출고. 값 0 흐름은 띠가 없다
+
+```tsx
+import { SankeyChart } from '@terracelab/trellis-react/charts';
+
+const STOCK_NODES = [
+  { id: 'hq', label: '본사 매입' },
+  { id: 'farm', label: '산지 직송' },
+  { id: 'center', label: '중앙 센터' },
+  { id: 'south', label: '남부 센터' },
+  { id: 'store', label: '매장 출고' },
+  { id: 'meal', label: '급식 납품' },
+  { id: 'loss', label: '폐기' },
+];
+
+const STOCK_FLOWS = [
+  { source: 'hq', target: 'center', value: 42_000 },
+  { source: 'hq', target: 'south', value: 18_000 },
+  { source: 'farm', target: 'center', value: 9_500 },
+  { source: 'farm', target: 'south', value: 6_200 },
+  { source: 'center', target: 'store', value: 38_400 },
+  { source: 'center', target: 'meal', value: 11_200 },
+  { source: 'center', target: 'loss', value: 1_900 },
+  { source: 'south', target: 'store', value: 16_800 },
+  { source: 'south', target: 'meal', value: 7_000 },
+  { source: 'south', target: 'loss', value: 0 },
+];
+
+function StockFlow() {
+  return (
+    <SankeyChart
+      nodes={STOCK_NODES}
+      flows={STOCK_FLOWS}
+      unit="kg"
+      height={240}
+      ariaLabel="10월 재고 흐름. 7만 5,700kg이 들어와 매장 출고로 5만 5,200kg이 나갔다"
+    />
+  );
+}
+```
+
+
+---
+
 # ScanField
 
 > `@terracelab/trellis-react` · CSS `.tl-scan-field` · 안정 · 웹 · 네이티브(같은 props)
@@ -19712,6 +20498,164 @@ function Receiving() {
         recent={['8801234567890', '8801234567883', 'HK261101-12']}
       />
     </div>
+  );
+}
+```
+
+
+---
+
+# ScatterChart
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-scatter-chart` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { ScatterChart } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+두 값이 같이 움직이는지 볼 때 쓴다(매장별 매출 × 객단가, 거래처별 주문 건수 × 반품률). 점 하나가 항목 하나다. 시간에 따른 변화는 TrendChart, 한 값의 범주 비교는 BarList, 한 값의 분포는 Histogram을 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · grid(`chart.grid` 가로선만) · y-axis(눈금 `chart.axis` + `type.caption`, 위 왼쪽에 축 이름 "객단가(원)") · x-axis(눈금, 아래 오른쪽에 축 이름 "매출(원)") · reference(선택, x · y마다 하나, `chart.axis` 점선 + 라벨 "평균 17,000") · point(원, 색 = 묶음 슬롯 또는 `color`, 테두리 1 `bg.surface`) · active(가리킨 점 바깥 고리 2 `fg.primary`) · tooltip.
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `data` | `T[]` |  | 필수 | 행 배열(점 하나 = 행 하나) |
+| `name` | `keyof T` |  | 필수 | 이름 필드(툴팁 제목 · 표 첫 열) |
+| `x` | `{ key; label; unit?; format?; reference?; referenceLabel? }` |  | 필수 | x축 측정값. reference는 숫자 또는 mean(평균) 기준선 |
+| `y` | `{ key; label; unit?; format?; reference?; referenceLabel? }` |  | 필수 | y축 측정값. reference는 숫자 또는 mean(평균) 기준선 |
+| `size` | `{ key; label; unit?; format? }` |  |  | 점 크기 측정값. 점 넓이가 값에 비례한다 |
+| `group` | `{ key; label; colors: Record<string, ChartColor> }` |  |  | 묶음 색. 묶음 값 → 색 슬롯 상수 맵(5개 + compare) |
+| `color` | `ChartColor` | `"series-1"` |  | 묶음이 없을 때 점 색 |
+| `height` | `number` | `240` |  | 차트 높이(SVG 사용자 단위). 카드가 높이를 고정해 로딩 때 레이아웃이 뛰지 않게 한다 |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+크기 유무(`size`) × 묶음 유무(`group`) × 기준선 유무(x · y `reference`).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(가장 가까운 점에 고리 + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+축은 데이터 범위에 맞춘 눈금이고 0을 꼭 넣지 않는다(기준선 값은 범위에 들인다). 눈금 수는 x 5 · y 4 근처다. 점 반지름은 크기 필드가 없으면 4, 있으면 넓이가 값에 비례하는 3 ~ 16이다(`sizeScale`, 0 · 음수 · 빈 값은 3). 큰 점을 먼저 그려 작은 점이 위에 남는다. 겹친 점은 바탕색 테두리로 구별한다. 툴팁은 포인터에서 24 안의 가장 가까운 점이고(`nearestPoint`), 같은 x · y 값의 점이 여럿이면 제목에 이름을 함께 적는다(넷부터 "강남점, 판교점 외 2개"). 툴팁 줄은 묶음 · x · y · 크기 순이다. x · y가 숫자가 아닌 행은 그리지 않는다. 묶음이 5개를 넘으면 호출자가 "기타"(`compare`)로 접는다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("10월 매장 12곳의 매출과 객단가. 매출이 큰 매장일수록 객단가도 높다")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 이름 · (묶음) · x · y · (크기)다. 묶음이 2개 이상이면 ChartCard `legend`를 둔다.
+
+## 밀도
+
+높이는 호출자가 정한다(기본 240). 폭 390에서는 x 눈금 글자를 솎는다(첫 · 끝은 남긴다). 점 크기는 밀도와 상관없다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 `react-native-svg` 원을 그린다(Phase 3). 툴팁은 점을 눌러 고정 표시한다.
+
+## 금지 사항
+
+이중 축(리뷰) · 점마다 값 글자(리뷰) · 색으로 크기를 나타내기(크기는 `size`, 리뷰) · 선으로 점 잇기(순서가 없는 점이다, 리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 매장 매출 × 객단가
+
+권역 묶음 색 · 객단가 평균선. 표로 보기에 같은 숫자가 있다
+
+```tsx
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { ChartCard, ScatterChart } from '@terracelab/trellis-react/charts';
+
+const STORES = [
+  { store: '강남점', region: '수도권', sales: 482_000_000, ticket: 18_400 },
+  { store: '판교점', region: '수도권', sales: 396_000_000, ticket: 21_200 },
+  { store: '수원점', region: '수도권', sales: 312_000_000, ticket: 17_900 },
+  { store: '일산점', region: '수도권', sales: 274_000_000, ticket: 16_800 },
+  { store: '서면점', region: '영남', sales: 345_000_000, ticket: 15_600 },
+  { store: '동성로점', region: '영남', sales: 291_000_000, ticket: 14_900 },
+  { store: '해운대점', region: '영남', sales: 238_000_000, ticket: 19_800 },
+  { store: '둔산점', region: '충청', sales: 226_000_000, ticket: 16_100 },
+  { store: '천안점', region: '충청', sales: 194_000_000, ticket: 15_700 },
+  { store: '청주점', region: '충청', sales: 168_000_000, ticket: 14_400 },
+  { store: '상무점', region: '호남', sales: 186_000_000, ticket: 15_200 },
+  { store: '전주점', region: '호남', sales: 142_000_000, ticket: 13_800 },
+];
+
+const REGION_COLORS = {
+  수도권: 'series-1',
+  영남: 'series-2',
+  충청: 'series-3',
+  호남: 'series-4',
+} as const;
+
+function StoreSales() {
+  return (
+    <ChartCard
+      title="매장 매출과 객단가"
+      subtitle="10월 · 매장 12곳 · 점선은 객단가 평균"
+      legend={Object.entries(REGION_COLORS).map(([label, color]) => ({ label, color }))}
+      table={{
+        columns: ['매장', '권역', '매출(원)', '객단가(원)'],
+        rows: STORES.map((s) => [s.store, s.region, s.sales, s.ticket]),
+      }}
+    >
+      <ScatterChart
+        data={STORES}
+        name="store"
+        x={{ key: 'sales', label: '매출', unit: '원', format: formatCompactWon }}
+        y={{ key: 'ticket', label: '객단가', unit: '원', reference: 'mean' }}
+        group={{ key: 'region', label: '권역', colors: REGION_COLORS }}
+        ariaLabel="10월 매장 12곳의 매출과 객단가. 매출이 큰 수도권 매장의 객단가가 높다"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 점 크기
+
+거래처 주문 건수 × 반품률, 점 넓이 = 매출. 주문 건수 평균선
+
+```tsx
+import { formatAmount } from '@terracelab/trellis-contracts';
+import { ScatterChart } from '@terracelab/trellis-react/charts';
+
+const CLIENTS = [
+  { client: '한빛푸드', orders: 214, returns: 1.2, amount: 86_400_000 },
+  { client: '다온식자재', orders: 168, returns: 2.8, amount: 52_100_000 },
+  { client: '새벽상회', orders: 142, returns: 0.9, amount: 61_800_000 },
+  { client: '푸른유통', orders: 121, returns: 4.6, amount: 23_900_000 },
+  { client: '정원마트', orders: 96, returns: 1.8, amount: 31_200_000 },
+  { client: '바른급식', orders: 88, returns: 3.4, amount: 44_600_000 },
+  { client: '소담식당', orders: 54, returns: 5.2, amount: 8_700_000 },
+  { client: '하늘베이커리', orders: 47, returns: 2.1, amount: 12_300_000 },
+];
+
+function Sized() {
+  return (
+    <ScatterChart
+      data={CLIENTS}
+      name="client"
+      x={{ key: 'orders', label: '주문', unit: '건', reference: 'mean' }}
+      y={{
+        key: 'returns',
+        label: '반품률',
+        unit: '%',
+        format: (v) => formatAmount(v, { digits: 1 }),
+      }}
+      size={{ key: 'amount', label: '매출', unit: '원', format: formatAmount }}
+      height={260}
+      ariaLabel="10월 거래처 8곳의 주문 건수와 반품률. 주문이 적은 거래처의 반품률이 높다"
+    />
   );
 }
 ```
@@ -21206,7 +22150,7 @@ default. 나머지 해당 없음(툴팁 없음).
 
 ## 동작
 
-값이 2개 미만이면 평평한 선. 자체 SVG(Recharts 없음).
+값이 2개 미만이면 평평한 선. 자체 SVG.
 
 ## 접근성
 
@@ -23532,6 +24476,161 @@ function IconToolbar() {
         </Tooltip>
       </div>
     </TooltipProvider>
+  );
+}
+```
+
+
+---
+
+# Treemap
+
+> `@terracelab/trellis-react/charts` · CSS `.tl-treemap` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { Treemap } from '@terracelab/trellis-react/charts';
+```
+
+## 용도
+
+항목이 많은 전체의 구성을 볼 때 쓴다(비용 계정, 품목군 매출). 칸 넓이가 값에 비례한다. 항목이 6개 이상일 때 쓰고, 5개 이하는 Donut · SegmentedBar, 순위 비교는 BarList를 쓴다.
+
+## 해부(Anatomy)
+
+root(`role="img"`) · cell(계열 색 면, 끝 radius 4, 이웃 칸 사이 바탕색 간격 `border.width.2`) · cell text(선택, 칸 왼쪽 위 이름 `type.caption` 600 + 아래 줄 값) · active(가리킨 칸 안쪽 테두리 2 `fg.primary`) · tooltip.
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `data` | `{ label; value; group? }[]` |  | 필수 | 칸 목록. 큰 값부터 넘긴다. 0 · 음수는 칸이 없고 표 대체에만 남는다 |
+| `groupColors` | `Record<string, ChartColor>` |  |  | 묶음 이름 → 색 슬롯 상수 맵(5개 + compare). 맵에 없는 묶음은 compare |
+| `color` | `ChartColor` | `"series-1"` |  | 묶음이 없을 때 칸 색 |
+| `unit` | `string` |  |  | 단위(원·건·%). 부제·툴팁·표 머리글에 쓰고 값 글자에는 붙이지 않는다 |
+| `format` | `(value: number) => string` |  |  | 값 서식. 기본은 formatAmount(천 단위) |
+| `height` | `number` | `240` |  | 차트 높이(SVG 사용자 단위). 카드가 높이를 고정해 로딩 때 레이아웃이 뛰지 않게 한다 |
+| `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+
+## Variants
+
+묶음 유무(`group` + `groupColors`) × 칸 글자 유무(칸 크기로 정해진다).
+
+## States
+
+지원 상태: `default` · `hover`
+
+default · hover(칸 안쪽 테두리 + 툴팁). focus · active · disabled · loading · error는 해당 없음(ChartCard가 맡는다).
+
+## 동작
+
+배치는 두 단계다(`treemapLayout`). 묶음 합으로 묶음 칸을 놓고, 그 안에 항목 칸을 놓는다. 묶음은 처음 나온 순서, 항목은 입력 순서대로 왼쪽 위부터 채우고 칸 가로세로비가 1에 가깝게 줄을 나눈다(`squarify`). 정렬은 하지 않는다. 0 · 음수 · 숫자가 아닌 값은 칸이 없고 합에서 빠진다(표 대체에는 남는다). 칸 글자는 이름과 값이 모두 들어가는 칸에만 쓴다(가로 글자 폭 + 여백 8 × 2, 세로 두 줄 32 + 여백 6 × 2). 작은 칸은 툴팁 · 표로 본다. 툴팁은 묶음이 있으면 제목 = 칸 이름, 줄 = 묶음 · 값, 비율(전체 합 대비)이고 묶음이 없으면 줄 = 칸 이름 · 값, 비율이다. 묶음이 5개를 넘으면 호출자가 "기타"(`compare`)로 접는다.
+
+## 글자 색
+
+계열 색 위 글자는 4.5:1이어야 한다. 지금 토큰으로는 슬롯마다 맞는 글자 토큰이 다르다. `series-1` · `series-3` · `income` · `expense` · `success` · `danger`는 `fg.inverse`(라이트 흰색 · 다크 진한 회색), `series-2` · `series-4` · `series-5` · `compare` · `warning`은 두 테마 모두 진한 `status.warning.on`을 빌린다. 라이트 `series-3` 위 흰 글자는 4.35:1로 모자란다. 차트 글자 토큰(`color.chart.ink.*`)을 제안해 두었다(트랙 H PH-14, 사람 확인). 토큰이 생기면 CSS 한 곳만 바꾼다.
+
+## 접근성
+
+[차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("10월 비용 7억 780만 원의 계정별 구성. 재료비가 63%로 가장 크다")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 이름 · (묶음) · 값이고 칸이 없는 0 · 음수 항목도 넣는다. 묶음이 2개 이상이면 ChartCard `legend`를 둔다.
+
+## 밀도
+
+높이는 호출자가 정한다(기본 240). 폭은 부모를 채우고, 폭 390에서는 칸이 작아져 글자가 있는 칸이 줄어든다. 칸 크기는 밀도와 상관없다.
+
+## 플랫폼 차이
+
+네이티브는 같은 props로 `react-native-svg` 사각형을 그린다(Phase 3). 툴팁은 칸을 눌러 고정 표시한다.
+
+## 금지 사항
+
+5개 이하 구성(Donut · SegmentedBar, 리뷰) · 시간 변화(TrendChart, 리뷰) · 순위대로 다시 칠하기(리뷰) · 칸마다 다른 색(색은 묶음, 리뷰) · 계층 3단 이상(리뷰) · 표 대체 없음(리뷰).
+
+## 예시
+
+### 비용 계정 구성
+
+분류 묶음 색, 칸이 크면 이름과 금액. 0원 계정은 표로 보기에만 있다
+
+```tsx
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { ChartCard, Treemap } from '@terracelab/trellis-react/charts';
+
+const COST_COLORS = {
+  재료비: 'series-1',
+  인건비: 'series-2',
+  경비: 'series-4',
+  기타: 'compare',
+} as const;
+
+const COSTS = [
+  { label: '농산물', value: 182_400_000, group: '재료비' },
+  { label: '축산물', value: 146_800_000, group: '재료비' },
+  { label: '수산물', value: 64_200_000, group: '재료비' },
+  { label: '가공식품', value: 52_700_000, group: '재료비' },
+  { label: '급여', value: 128_500_000, group: '인건비' },
+  { label: '4대 보험', value: 18_900_000, group: '인건비' },
+  { label: '복리후생비', value: 9_600_000, group: '인건비' },
+  { label: '물류비', value: 42_300_000, group: '경비' },
+  { label: '임차료', value: 36_000_000, group: '경비' },
+  { label: '수도광열비', value: 11_800_000, group: '경비' },
+  { label: '소모품비', value: 6_400_000, group: '경비' },
+  { label: '감가상각비', value: 8_200_000, group: '기타' },
+  { label: '대손상각비', value: 0, group: '기타' },
+];
+
+function CostAccounts() {
+  return (
+    <ChartCard
+      title="10월 비용 구성"
+      subtitle="계정 13개 · 단위 원"
+      height={260}
+      legend={Object.entries(COST_COLORS).map(([label, color]) => ({ label, color }))}
+      table={{
+        columns: ['계정', '분류', '금액(원)'],
+        rows: COSTS.map((c) => [c.label, c.group, c.value]),
+      }}
+    >
+      <Treemap
+        data={COSTS}
+        groupColors={COST_COLORS}
+        unit="원"
+        format={formatCompactWon}
+        height={260}
+        ariaLabel="10월 비용 7억 780만 원의 계정별 구성. 재료비가 63%로 가장 크고 그중 농산물이 가장 크다"
+      />
+    </ChartCard>
+  );
+}
+```
+
+### 한 색
+
+묶음 없이 품목군 매출 8개
+
+```tsx
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { Treemap } from '@terracelab/trellis-react/charts';
+
+const CATEGORIES = [
+  { label: '채소', value: 96_400_000 },
+  { label: '정육', value: 84_100_000 },
+  { label: '수산', value: 51_300_000 },
+  { label: '과일', value: 38_600_000 },
+  { label: '유제품', value: 22_900_000 },
+  { label: '양념 · 소스', value: 17_400_000 },
+  { label: '냉동식품', value: 12_800_000 },
+  { label: '음료', value: 6_100_000 },
+];
+
+function Categories() {
+  return (
+    <Treemap
+      data={CATEGORIES}
+      unit="원"
+      format={formatCompactWon}
+      height={200}
+      ariaLabel="10월 품목군 8개의 매출 구성. 채소와 정육이 절반을 넘는다"
+    />
   );
 }
 ```

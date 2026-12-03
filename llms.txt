@@ -1,4 +1,4 @@
-# Trellis 1.1.1 — 테라스랩 디자인 시스템
+# Trellis 1.2.0 — 테라스랩 디자인 시스템
 
 > 테라스랩의 디자인 시스템. 테라스랩의 업무 제품과 테라스원 맞춤 구축이 함께 쓴다. 토큰(--tl-*) · React 컴포넌트 · 차트 · 모듈 타일. 이 문서는 설치된 패키지 버전과 같다. 최신판: https://trellis.terracelab.co.kr/llms.txt
 
@@ -39,4 +39,4 @@
 - [자주 묻는 질문](https://trellis.terracelab.co.kr/faq/): 무엇이고 어떻게 쓰는지 짧은 답
 - 컴포넌트 문서는 components/<이름>.md(예: [Button](https://trellis.terracelab.co.kr/api/latest/components/Button.md))
 - 기본: ActionBar · AddressInput · AgentReplay · AmountBreakdown · AmountInput · ApprovalLine · ApprovalLineEditor · AppShell · Attachment · Avatar · AvatarGroup · Badge · Banner · Button · Card · ChangeDiff · Checkbox · CheckboxGroup · Checklist · Citation · CodeSearch · CommandPalette · Composer · ContextMenu · DashboardGrid · DataGrid · DateField · DeadlineStrip · Delta · DescriptionList · Dialog · Divider · Drawer · DueBadge · EmptyState · ErrorSummary · Field · FileUpload · FileViewer · FilterBar · FolderTree · FormSection · HrRecord · Icon · IconButton · Input · IssueList · KanbanBoard · KpiCard · LeaveBalance · LineItemsEditor · Link · MaskedInput · MaskedValue · Menu · MessageThread · ModuleIcon · MonthCalendar · MultiSelect · NotificationCard · NotificationItem · NotificationList · OrgChart · PageHeader · Pagination · Paper · Payslip · PeriodPicker · PermissionMatrix · PersonLabel · Popover · ProfileHeader · Progress · ProposalCard · QuantityInput · RadioGroup · ReasonDialog · RichText · RunSteps · ScanField · SectionHeader · SegmentedControl · Select · SelectableCard · SelectableList · SideNav · Skeleton · Spinner · StatusDot · Stepper · SuggestionChips · Switch · Tabs · Tag · TagInput · TeamSchedule · Textarea · TimeClock · TimeField · Timeline · Toast · Toolbar · Tooltip · TrellisProvider · WorkHoursMeter · WorkTimeline
-- 차트: BarList · BulletBar · CalendarHeatmap · ChartCard · ComboChart · DataBar · Donut · FunnelChart · HeatCell · Legend · RadialMeter · SegmentedBar · Sparkline · TrendChart · WaterfallChart
+- 차트: BarList · BulletBar · CalendarHeatmap · ChartCard · CohortChart · ComboChart · DataBar · Donut · FunnelChart · HeatCell · Histogram · Legend · MatrixHeatmap · RadialMeter · RegionTileMap · SankeyChart · ScatterChart · SegmentedBar · Sparkline · Treemap · TrendChart · WaterfallChart

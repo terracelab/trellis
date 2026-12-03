@@ -1,5 +1,33 @@
 # 변경 이력
 
+## 1.2.0
+
+### Minor Changes
+
+- CohortChart를 더했다(PH-13, D-162). 시작 시기가 같은 묶음(기수)이 기간이 지나며 얼마나 남는지 보는 유지율 칸 표다(첫 주문 월별 재주문율, 입사 기수별 재직률). 칸은 `chart.heat` 5단계이고 비율 구간이 고정이다(80 · 60 · 40 · 20 · 0 초과). 아직 오지 않은 기간은 비어 계단 모양이 된다. 크기 열(색 없는 숫자), 가중 평균 줄(선택), 툴팁(기수 · 기간 · 유지율 · 남은 수)이 있다. contracts에 `cohortStep` · `cohortAverage` · `cohortPeriods` · `cohortRemaining`을 더했다.
+- 차트 선택 표와 개수 표기를 22종 기준으로 맞췄다(PH-17, D-162). 차트 고르기 가이드 한 · 영과 components.md §11에 새 질문 7줄(두 값 관계 ScatterChart · 분포 Histogram · 몰림 MatrixHeatmap · 지역 RegionTileMap · 많은 항목 구성 Treemap · 흐름 SankeyChart · 유지율 CohortChart)을 더했다. 소개 가이드와 react README의 컴포넌트 수는 128종(기본 106 · 차트 22)이다. 대시보드 가이드와 스킬(trellis SKILL.md 차트 줄 · trellis-npm 대시보드 표 · do-dont)에 새 차트 줄을 넣었다.
+- Histogram을 더했다(PH-11, D-162). 한 값이 어디에 몰려 있는지 보는 구간 막대(한 색)다(근무시간 · 주문 금액 분포). 값 배열 또는 행 배열 + 값 필드, 구간 수 또는 폭, 기준선(주 52시간), x축 이름을 받는다. 툴팁은 구간 · 개수 · 비율이다. contracts에 `binValues`(왼쪽 닫힘, 마지막 구간만 양쪽 닫힘, 경계는 보기 좋은 간격) · `binLabel`("40 ~ 44시간")을 더했다.
+- MatrixHeatmap을 더했다(PH-12, D-162). 언제 · 어디에 몰리는지 보는 행 × 열 칸 차트다(요일 × 시간대 주문). 칸은 `chart.heat` 5단계(CalendarHeatmap · HeatCell과 같은 규칙), 빈 칸 · 0은 `chart.track`, 4~5단계 위 글자는 `chart.heatInk`다. 칸 안 값 글자(칸에 들어갈 때만), 5단계 범례, 색 기준 최댓값 고정(`max`)을 받는다. 390 폭에서는 칸을 줄이고 열 라벨을 솎는다. contracts에 `heatStep` · `matrixMax`를 더했다. 차트 내부 호버 레이어는 SVG 밖 요소(칸 격자)에도 붙는다.
+- RegionTileMap을 더했다(PH-16, D-162). 시도마다 같은 크기 칸 하나를 한 색 5단계(`chart.heat`)로 칠하는 타일 격자다(경계 데이터 없음). 칸에 짧은 이름과 값, 값 없음은 `chart.track`, 5단계 범례, 툴팁(시도 이름 · 값)이 있다. contracts에 시도 타일 표 `SIDO_TILES`(코드 · 짧은 이름 · 이름 · 행 · 열) · `SIDO_GRID` · `SIDO_BASE_DATE`를 더했다. 행정구역 기준일은 2026-07-01(전남광주통합특별시 출범, 시도 16곳)이다.
+- SankeyChart를 더했다(PH-15, D-162). 어디서 어디로 얼마나 흐르는지(자금 · 재고 흐름) 띠 굵기로 보는 차트다. 노드는 단계 열(가장 긴 경로)로 나누고 높이는 유입 · 유출 중 큰 값, 같은 열 안 순서는 입력 순서다. 띠는 출발 노드 색의 옅은 면이고, 가리키면 그 노드 · 띠만 진하게 남는다. 값 0 흐름은 띠가 없고 순환은 개발 오류다. contracts에 `sankeyLayout` · `sankeyCycle` · `sankeyBandPath`와 메시지 `chart.inflow` · `chart.outflow` · `chart.flow`를 더했다.
+- ScatterChart를 더했다(PH-10, D-162). 두 값이 같이 움직이는지 보는 점 차트다(매장별 매출 × 객단가). x · y 측정값, 점 크기(넓이가 값에 비례), 묶음 색(묶음 값 → 색 슬롯 상수 맵), x · y 기준선(숫자 또는 평균)을 받는다. 축은 데이터 범위에 맞추고 0을 꼭 넣지 않는다. 툴팁은 가장 가까운 점이고 같은 자리 점이 여럿이면 이름을 함께 적는다. contracts에 `sizeScale`(넓이 비례 반지름) · `valueMean`을 더했다.
+- `recharts` 의존성을 뺐다(PH-09, D-162). 차트는 모두 자체 SVG · div로 그리고 차트 props는 그대로다. 설치할 때 Recharts · Redux Toolkit · react-redux · immer가 더는 따라오지 않는다. TrendChart 하나만 import한 번들은 gzip 132.2KB에서 26.7KB가 됐다. `.recharts-*` CSS 셀렉터를 지웠으니 서비스 CSS가 그 클래스를 덮어 쓰고 있었다면 `.tl-chart__*` 클래스로 옮긴다.
+- Treemap을 더했다(PH-14, D-162). 항목이 많은 전체의 구성(비용 계정 · 품목군 매출)을 칸 넓이로 보는 차트다. 묶음 → 항목 두 단계로 놓고 칸 가로세로비가 1에 가깝다. 입력 순서를 지키고 0 · 음수 항목은 칸이 없다(표 대체에만). 묶음 색은 `groupColors` 슬롯 상수 맵이고, 칸이 크면 이름과 값을 칸 안에 쓴다. contracts에 `squarify` · `treemapLayout`을 더했다.
+
+### Patch Changes
+
+- BarList를 자체 SVG로 그린다(PH-05, D-162). props는 그대로다. 값 축 눈금은 1 · 2 · 2.5 · 5 × 10ⁿ 간격이다. `onBarPress` 막대 단추(Tab · Enter · Space, 포커스 링)와 `extremes` · `showValues` 값 글자는 같다.
+- ComboChart를 자체 SVG로 그린다(PH-08, D-162). props는 그대로다. `lower`에 음수 · 양수가 섞여도(이익률 −38 ~ +31) 눈금 계산이 깨지지 않는다(PR-47). 위 · 아래 차트는 같은 칸 눈금 · 같은 축 폭을 쓰고 툴팁 하나에 위 · 아래 값을 함께 보인다. 쌓은 막대는 맨 위(음수는 맨 아래) 조각만 끝이 둥글다. 차트 SVG는 CSS 폭 100%라 좁은 칸에서 부모 폭을 밀어내지 않는다. 위 · 아래 차트 경계 양쪽에 여백 8을 두어 위 차트의 0 눈금 글자와 아래 차트 맨 위 눈금 글자가 겹치지 않는다.
+- Donut을 자체 SVG로 그린다(PH-04, D-162). props는 그대로다. 조각 사이 간격이 spec대로 2로 일정해지고(전에는 각도 간격 + 테두리로 바깥쪽이 더 넓었다) 조각 모서리 둥글림이 빠졌다. 툴팁(이름 · 값 · 단위)은 조각을 가리키거나 누를 때 같은 내용이다.
+- 자체 SVG 차트 공용 부품(PH-03, D-162): 폭 측정(첫 폭 480), 가로 격자 · 축 글자(겹치는 x 라벨 솎기), 툴팁(포인터 옆, 상자를 넘으면 뒤집기), 호버 레이어(마우스는 따라가고 터치는 고정). `charts.css`에 `tl-chart__*` 클래스를 더했다. 차트 화면은 아직 바뀌지 않는다.
+- TrendChart를 자체 SVG로 그린다(PH-07, D-162). props는 그대로다. 곡선은 계산 코어의 smooth(단조 3차) · linear · step이고, forecast(예측 점선 · 신뢰 구간 · 시작선) · band · endLabel · showDots · yDomain을 같은 규칙으로 그린다. `niceTicks`에 `mantissas` 옵션을 더했다. `formatCompactWon` 축(TrendChart · WaterfallChart 기본)은 2.5 간격을 빼서 눈금 글자가 반올림으로 고르지 않게 읽히지 않는다.
+- WaterfallChart를 자체 SVG로 그린다(PH-06, D-162). props와 `buildWaterfall` 결과는 그대로다. 막대는 투명 받침 없이 [아래, 위] 구간 하나라 음수 누계를 지나는 단계도 바르게 그린다. spec에 있던 단계 사이 연결 점선(`border.strong`)을 그리고, 단계 이름 · 캡션 글자는 `type.caption`이다.
+- 동봉 가이드 "모션 원칙과 토큰"(`guides/motion.md`): 모션 원칙 다섯 가지, 시간 · 가속 토큰을 쓰는 곳, 움직임 줄이기에서 토큰이 하는 일. 컴포넌트와 토큰은 그대로다. 사이트에는 트랜지션 카탈로그 `/docs/foundations/motion/`이 생겼다(PD-11, D-161).
+- 함께 올라간 패키지
+  - @terracelab/trellis-contracts@1.2.0
+  - @terracelab/trellis-icons@1.2.0
+  - @terracelab/trellis-tokens@1.2.0
+
 ## 1.1.1
 
 ### Patch Changes
