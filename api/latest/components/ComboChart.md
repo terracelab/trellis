@@ -44,6 +44,8 @@ default · hover(툴팁은 위·아래 차트를 함께). 나머지 해당 없�
 
 위·아래 차트는 x를 공유하고 hover가 동기화된다. 나란히 막대가 3개 이상이면 개발 모드 경고(stacked는 경고 없음). stacked면 첫 계열이 바닥이고 맨 위 조각만 끝이 둥글다. 조각 사이는 `bg.surface` 2px 간격이고 툴팁 마지막 줄에 합계가 붙는다.
 
+아래 차트는 높이가 낮아 범위를 눈금에 맞춰 넓히지 않는다(PR-55). 범위는 0과 값의 최소 · 최대이고 그 안의 눈금만 2~3개 그린다. 이익률 −60 ~ +31이면 눈금은 −50 · 0이고 막대가 높이를 다 쓴다. 값이 모두 같으면 0 ~ 1처럼 편다.
+
 두 차트는 x에 같은 칸 눈금을 쓴다. 아래 차트가 선뿐이어도 점은 위 막대의 가운데에 선다. `yFormat`(위 · 아래)은 축 눈금에만 쓰고, 툴팁 값은 숫자(소수는 한 자리까지) 뒤에 `unit`을 한 번 붙인다. 눈금 서식에 단위를 넣어도 툴팁에 단위가 두 번 찍히지 않는다.
 
 계열이 6개 이상이면 `foldSeries`(contracts)로 앞 5개를 남기고 나머지를 행마다 더해 "기타" 한 계열(`compare` 회색)로 접는다. 색 슬롯을 새로 만들지 않는다. 어떤 계열을 앞에 둘지(큰 순서)는 호출자가 정하고 색은 항목에 고정한다. 범례에도 "기타"를 두고 표 대체에는 접힌 계열까지 모두 보인다. 회색 "기타"는 다섯째(amber) 옆에 놓여 색각 시뮬레이션 ΔE 15.4 이상을 지킨다(넷째 teal 옆이면 3.0으로 구별되지 않는다).
@@ -54,7 +56,7 @@ default · hover(툴팁은 위·아래 차트를 함께). 나머지 해당 없�
 
 ## 밀도
 
-390에서는 lower를 숨기고 표로 대체.
+lower는 폭과 상관없이 그린다(344에서도 넘치지 않는다). 좁다고 숨기지 않는다. 숫자를 하나씩 읽어야 하면 ChartCard의 표 대체를 함께 둔다.
 
 ## 플랫폼 차이
 
@@ -152,6 +154,48 @@ function Lower() {
         yFormat: (v) => formatPercent(v),
       }}
       ariaLabel="월별 매출과 아래 마진율. 10월 매출 15.9억, 마진율 14.4%"
+    />
+  );
+}
+```
+
+### 아래 차트 음수
+
+적자 달이 섞인 이익률. 아래 차트는 0과 값의 범위만큼만 그려 막대가 눌리지 않는다
+
+```tsx
+import { formatCompactWon, formatPercent } from '@terracelab/trellis-contracts';
+import { ComboChart } from '@terracelab/trellis-react/charts';
+
+const FIRST_HALF = [
+  ['06월', 42, -60],
+  ['07월', 88, -22],
+  ['08월', 131, 4],
+  ['09월', 176, 12],
+  ['10월', 240, 31],
+  ['11월', 214, 18],
+] as const;
+
+function LowerNegative() {
+  const data = FIRST_HALF.map(([month, sales, rate]) => ({
+    month,
+    sales: sales * 1_000_000,
+    rate,
+  }));
+  return (
+    <ComboChart
+      data={data}
+      x="month"
+      bars={[{ key: 'sales', label: '매출' }]}
+      unit="원"
+      height={200}
+      yFormat={formatCompactWon}
+      lower={{
+        series: [{ key: 'rate', label: '영업이익률', type: 'bar', color: 'series-3' }],
+        unit: '%',
+        yFormat: (v) => formatPercent(v),
+      }}
+      ariaLabel="6월부터 11월까지 월 매출과 아래 영업이익률. 6월 −60%에서 10월 31%까지 올랐다"
     />
   );
 }

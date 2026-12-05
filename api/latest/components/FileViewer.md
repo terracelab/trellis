@@ -8,11 +8,11 @@ import { FileViewer } from '@terracelab/trellis-react';
 
 ## 용도
 
-파일 하나를 내려받지 않고 화면 안에서 볼 때 쓴다. 그림(PNG · JPG · SVG)은 확대 · 축소 · 맞춤 · 회전, PDF는 브라우저 내장 PDF 보기로 쪽을 넘기고, 다른 형식은 파일 카드와 다운로드 단추를 보인다. 파일 목록 · 첨부 칩은 Attachment, 파일을 고르는 칸은 FileUpload, 인쇄할 서식은 Paper · PaperPreview다.
+파일 하나를 다운로드하지 않고 화면 안에서 볼 때 쓴다. 그림(PNG · JPG · SVG)은 확대 · 축소 · 맞춤 · 회전, PDF는 브라우저 내장 PDF 보기로 쪽을 넘기고, CSV · 텍스트는 줄 번호가 있는 표로 보이고 강조한 줄에서 연다(PR-57). 다른 형식은 파일 카드와 다운로드 단추를 보인다. 파일 목록 · 첨부 칩은 Attachment, 파일을 고르는 칸은 FileUpload, 인쇄할 서식은 Paper · PaperPreview다.
 
 ## 해부(Anatomy)
 
-root(`tl-file-viewer`, `role="group"`, 테두리 `border.divider` · `radius.lg` · 바탕 `bg.surface`) · bar(도구 줄, 아래 선 `border.divider`, 안쪽 여백 `space.4` `space.8`) · name(파일 아이콘 16 `fg.tertiary` + 이름 `type.label` 600 `fg.primary` 말줄임 + 형식 · 크기 `type.caption` `fg.secondary` tabular) · tools(`role="toolbar"`, IconButton ghost sm, 묶음 사이 세로 선 `border.divider`) · value(배율 125% · 쪽 3 / 12, `type.caption` tabular `fg.secondary`) · stage(보기 영역, 바탕 `bg.sunken`, 넘치면 안에서 스크롤, 포커스 링 `border.focus` 안쪽) · image(그림, 그림자 `shadow.sm`) · pdf(`object`, 영역 전체) · card(EmptyState: 형식 아이콘 · 안내 · 다운로드 단추) · status(숨은 알림 줄, 배율 · 쪽 · 회전이 바뀌면 읽는다) · pin(R-02, 그림 위 위치 코멘트: 원 `size.icon-24` · 바탕 `brand.default` · 글자 `brand.on-brand` caption 600 tabular · 테두리 2 `bg.surface` · `shadow.sm`. 해결됨 = 바탕 `fg.tertiary` 글자 `fg.inverse`, 고른 핀 = 바깥 고리 2 `border.focus`, 고르는 중인 자리 = 점선 고리 `brand.default` + `brand.subtle`).
+root(`tl-file-viewer`, `role="group"`, 테두리 `border.divider` · `radius.lg` · 바탕 `bg.surface`) · bar(도구 줄, 아래 선 `border.divider`, 안쪽 여백 `space.4` `space.8`) · name(파일 아이콘 16 `fg.tertiary` + 이름 `type.label` 600 `fg.primary` 말줄임 + 형식 · 크기 `type.caption` `fg.secondary` tabular) · tools(`role="toolbar"`, IconButton ghost sm, 묶음 사이 세로 선 `border.divider`) · value(배율 125% · 쪽 3 / 12, `type.caption` tabular `fg.secondary`) · stage(보기 영역, 바탕 `bg.sunken`, 넘치면 안에서 스크롤, 포커스 링 `border.focus` 안쪽) · image(그림, 그림자 `shadow.sm`) · pdf(`object`, 영역 전체) · table(CSV · 텍스트, 바탕 `bg.surface`, 칸 여백 `space.4` `space.8`, 줄 사이 선 `border.divider`. 머리줄은 `bg.sunken` · `type.label` 600이고 위에 붙는다. 줄 번호 열은 `type.caption` `fg.tertiary` 오른쪽 맞춤이고 왼쪽에 붙는다. 텍스트는 `font.family.mono` · `type.label`이고 줄 사이 선이 없다) · highlight(강조한 줄: 바탕 `bg.row-selected` + 줄 번호 `fg.primary` 600. 왼쪽 띠는 없다, D-57) · note(일부만 그릴 때의 안내 한 줄, `type.caption` `fg.secondary`) · card(EmptyState: 형식 아이콘 · 안내 · 다운로드 단추) · status(숨은 알림 줄, 배율 · 쪽 · 회전이 바뀌면 읽는다) · pin(R-02, 그림 위 위치 코멘트: 원 `size.icon-24` · 바탕 `brand.default` · 글자 `brand.on-brand` caption 600 tabular · 테두리 2 `bg.surface` · `shadow.sm`. 해결됨 = 바탕 `fg.tertiary` 글자 `fg.inverse`, 고른 핀 = 바깥 고리 2 `border.focus`, 고르는 중인 자리 = 점선 고리 `brand.default` + `brand.subtle`).
 
 ## Props
 
@@ -20,9 +20,10 @@ root(`tl-file-viewer`, `role="group"`, 테두리 `border.divider` · `radius.lg`
 | --- | --- | --- | --- | --- |
 | `name` | `string` |  | 필수 | 파일 이름(확장자 포함) |
 | `src` | `string` |  |  | 파일 주소(없으면 파일 카드) |
+| `text` | `string` |  |  | CSV · 텍스트 내용(있으면 src를 읽지 않는다) |
 | `size` | `number` |  |  | 바이트 |
 | `mimeType` | `string` |  |  | MIME(없으면 확장자로) |
-| `kind` | `'image' \| 'pdf' \| 'other'` |  |  | 보는 방법(없으면 MIME · 확장자로) |
+| `kind` | `'image' \| 'pdf' \| 'csv' \| 'text' \| 'other'` |  |  | 보는 방법(없으면 MIME · 확장자로) |
 | `alt` | `string` |  |  | 그림 대체 글자(없으면 파일 이름) |
 | `pageCount` | `number` |  |  | PDF 전체 쪽 수 |
 | `page` | `number` |  |  | 지금 쪽(제어, 1부터) |
@@ -34,6 +35,8 @@ root(`tl-file-viewer`, `role="group"`, 테두리 `border.divider` · `radius.lg`
 | `onRetry` | `() => void` |  |  | 오류 블록의 다시 시도 |
 | `onDownload` | `() => void` |  |  | 다운로드(없으면 src를 받는다) |
 | `downloadable` | `boolean` | `true` |  | 다운로드 단추 |
+| `highlightLines` | `number[]` |  |  | CSV · 텍스트에서 강조할 줄 번호(1부터). 처음 강조한 줄에서 연다 |
+| `csvHeader` | `boolean` | `true` |  | CSV 첫 줄을 머리줄로 |
 | `pins` | `FileViewerPin[]` |  |  | 그림 위 위치 코멘트 핀(x · y는 원본 그림 0~1, label · title · resolved) |
 | `activePin` | `string \| null` |  |  | 강조할 핀 id |
 | `onPinPress` | `(id: string) => void` |  |  | 핀을 누를 때 |
@@ -41,29 +44,39 @@ root(`tl-file-viewer`, `role="group"`, 테두리 `border.divider` · `radius.lg`
 
 ## Variants
 
-kind 3 × height 4.
+kind 5 × height 4.
 
 | kind | 보기 영역 | 도구 줄 |
 |---|---|---|
 | image | 그림. 처음에는 영역에 맞춤(작은 그림은 100%) | 축소 · 배율 · 확대 · 화면에 맞춤 · 회전 · 다운로드 |
 | pdf | 브라우저 내장 PDF 보기(`object`). 쪽 · 배율은 주소 조각(`#page=3&zoom=125`)으로 넘긴다 | 이전 쪽 · 쪽 · 다음 쪽 · 축소 · 배율 · 확대 · 화면에 맞춤 · 새 창에서 열기 · 다운로드 |
+| csv | 줄 번호 + 머리줄 + 칸으로 된 표. 숫자뿐인 열은 오른쪽 맞춤 | 이전 강조 줄 · 순서 · 다음 강조 줄(`highlightLines`가 있을 때) · 다운로드 |
+| text | 줄 번호 + 고정폭 글자. 긴 줄은 접힌다 | csv와 같다 |
 | other | 파일 카드(형식 아이콘 · "미리 볼 수 없는 형식입니다" · 다운로드) | 다운로드 |
 
 height sm 240 · md 400 · lg 560(`space.64` 배수) · fill(부모 남은 높이, Dialog · 목록 옆 칸). 좁은 칸(컨테이너 폭 400 미만)에서는 이름이 한 줄을 차지하고 도구가 그 아래 줄로 내려간다.
 
-kind가 없으면 `fileViewerKind(name, mimeType)`가 정한다. MIME `image/*` · `application/pdf`가 먼저이고, 없으면 확장자다.
+kind가 없으면 `fileViewerKind(name, mimeType)`가 정한다. MIME `image/*` · `application/pdf` · `text/csv`가 먼저이고, 없으면 확장자다. csv · tsv는 csv, txt · log · md · json · xml · yaml · yml · ini · sql은 text다. 확장자를 모르는 `text/*` · `application/json`도 text다. CSV는 MIME이 `text/plain`이나 표 계산 앱 것으로 오는 일이 많아 확장자를 `text/*`보다 먼저 본다.
 
 ## States
 
 지원 상태: `default` · `focus` · `loading` · `error`
 
-default · focus(보기 영역에 포커스 링 `border.focus` 2px 안쪽, 도구 단추는 IconButton 포커스 링) · loading(`loading` 또는 그림을 받는 동안 보기 영역에 Skeleton rect. Skeleton이 `duration.normal` 뒤에 나타나 빠른 응답에 깜빡이지 않는다. root `aria-busy`) · error(`error` 또는 그림이 깨지면 보기 영역에 EmptyState kind="error": 이유 · 다시 시도. 도구 줄의 다운로드는 남는다). hover · active · disabled는 도구 단추(IconButton)의 상태이고 root에는 해당 없음.
+default · focus(보기 영역에 포커스 링 `border.focus` 2px 안쪽, 도구 단추는 IconButton 포커스 링) · loading(`loading` 또는 그림 · CSV · 텍스트를 받는 동안 보기 영역에 Skeleton rect. Skeleton이 `duration.normal` 뒤에 나타나 빠른 응답에 깜빡이지 않는다. root `aria-busy`) · error(`error` 또는 그림이 깨지거나 CSV · 텍스트를 받지 못하면 보기 영역에 EmptyState kind="error": 이유 · 다시 시도. 도구 줄의 다운로드는 남는다). hover · active · disabled는 도구 단추(IconButton)의 상태이고 root에는 해당 없음.
 
 ## 동작
 
 그림: 처음에는 영역에 맞춤이다(영역보다 작은 그림은 100%). 확대 · 축소는 25 · 50 · 75 · 100 · 125 · 150 · 200 · 300 · 400% 단계를 오간다(`nextZoom`). 맞춤 배율에서 확대하면 그보다 큰 첫 단계로 간다. 회전은 오른쪽으로 90도씩이고 맞춤은 회전한 모양에 맞춘다. 영역보다 크면 끌어서 옮기고, 두 번 누르면 맞춤 ↔ 100%다. 파일이 바뀌면 맞춤 · 회전 0으로 돌아간다.
 
 PDF: 브라우저 내장 PDF 보기를 `object`로 넣고 쪽 · 배율을 주소 조각으로 넘긴다(PDF 라이브러리를 넣지 않는다, 외부 요청 없음). 쪽을 넘기면 보기를 그 쪽에서 다시 연다. `pageCount`가 있으면 "3 / 12"와 마지막 쪽에서 꺼지는 다음 쪽 단추, 없으면 "3쪽"이다. 사용자가 내장 보기 안에서 스크롤한 쪽은 도구 줄이 알지 못한다. 내장 PDF 보기가 없는 브라우저(`navigator.pdfViewerEnabled === false`, 머리 없는 브라우저 포함)는 보기 대신 안내 카드("이 브라우저는 PDF를 바로 보여 주지 않습니다")와 다운로드를 보이고, 새 창에서 열기는 남는다. `object`가 문서를 그리지 못해도 같은 카드가 선다.
+
+CSV · 텍스트(PR-57): 내용은 `text`로 넘기거나 `src`에서 받아 읽는다. `text`가 있으면 `src`를 받지 않는다. 원본을 열 때 권한 확인과 감사 기록을 거쳐야 하는 화면은 직접 받은 내용을 `text`로 넘기고 다운로드는 `onDownload`로 받는다. `src`에서 받은 바이트는 UTF-8(BOM 포함)로 먼저 읽고, UTF-8이 아니면 EUC-KR로 읽는다(은행 · 카드사 거래내역). UTF-16은 BOM으로 알아본다. 받지 못하면 오류 블록이 서고 다시 시도가 다시 받는다.
+
+CSV는 `parseCsv`(contracts)로 읽는다. 큰따옴표로 감싼 칸의 구분자 · 줄바꿈 · `""`를 읽고, 구분자는 첫 줄에서 쉼표 · 탭 · 쌍반점 · 세로선 가운데 가장 많은 것으로 정한다. 첫 줄은 머리줄이고 `csvHeader={false}`면 모든 줄이 본문이다. 본문 칸이 모두 숫자(천 단위 쉼표 · 부호 · 소수 · %)인 열은 오른쪽에 맞춘다. 칸 글자는 고치지 않고 그대로 보인다(서식 · 단위를 붙이지 않는다). 긴 칸은 말줄임이고 전체 글자는 `title`이다. 텍스트는 줄마다 한 줄이고 긴 줄은 접힌다.
+
+줄 번호는 파일의 줄 순서이고 1부터다. CSV 머리줄이 1이다. 따옴표 안에서 줄이 바뀐 행은 시작 줄 번호를 쓰고 여러 줄을 차지한다. `highlightLines`는 그 줄이 든 행을 강조한다. 파일에 없는 줄 번호는 무시한다. 처음 강조한 줄이 보기 영역 가운데에 오게 열고, 영역 안에서만 스크롤한다(페이지는 움직이지 않는다). 강조한 줄이 있으면 도구 줄에 이전 · 다음 강조 줄 단추와 "1 / 2"가 서고, 끝에서 다음은 처음으로 돈다. `highlightLines`나 파일이 바뀌면 처음 강조한 줄로 돌아간다.
+
+한 번에 2,000줄까지 그린다(`FILE_VIEWER_MAX_LINES`). 넘으면 강조한 줄 둘레 2,000줄(강조가 없으면 처음 2,000줄)만 그리고 도구 줄 아래에 "전체 12,480줄 중 501~2,500줄을 보입니다"를 적는다. 10MB(`FILE_VIEWER_MAX_TEXT_BYTES`)가 넘는 파일은 받지 않고 파일 카드를 보인다. 내용이 없는 파일도 파일 카드다. 표 계산 파일(xlsx)은 읽지 않는다(other).
 
 다운로드: `onDownload`가 있으면 그것, 없으면 `src`를 파일 이름으로 받는다(`a[download]`). `downloadable={false}`면 단추가 없다.
 
@@ -81,11 +94,12 @@ PDF: 브라우저 내장 PDF 보기를 `object`로 넣고 쪽 · 배율을 주�
 | R | 그림 영역에서 오른쪽으로 회전 |
 | 방향 키 · Enter · Esc | 위치 코멘트를 켰을 때 고르는 자리 옮기기(Shift = 10%) · 고르기 · 그만두기 |
 | 방향 키 | 확대한 그림 옮기기(영역 스크롤) |
+| 방향 키 · PageUp · PageDown · Home · End | 표 · 글 영역 스크롤(영역에 포커스가 있을 때) |
 | PageUp · PageDown | 도구 줄에서 이전 · 다음 쪽(PDF) |
 
 ## 접근성
 
-root는 `role="group"`이고 이름은 "{파일 이름} 미리 보기"다. 도구 줄은 `role="toolbar"`(이름 "보기 도구", `aria-controls` = 보기 영역)이고 탭 정지는 하나다(roving tabindex). 단추 이름은 IconButton `label`이 툴팁과 같다. 화면에 맞춤은 `aria-pressed`. 그림 영역은 `role="group"` · 이름 "그림 보기 영역"이고 키 안내를 `aria-describedby`로 읽는다. 넘치면 스크롤 영역이라 탭으로 닿는다. 그림 `alt`는 `alt` 또는 파일 이름. PDF `object`는 `title` · `aria-label`이 파일 이름이다. 배율 · 쪽 · 회전이 바뀌면 숨은 `role="status"`가 읽는다("배율 125%" · "12쪽 중 3쪽"). 불러오는 중은 root `aria-busy`, 오류는 EmptyState `role="alert"`. 글자 대비는 `fg.primary` · `fg.secondary`로 4.5:1 이상, 포커스 링은 늘 보인다. 움직임은 없다(배율 변화는 즉시).
+root는 `role="group"`이고 이름은 "{파일 이름} 미리 보기"다. 도구 줄은 `role="toolbar"`(이름 "보기 도구", `aria-controls` = 보기 영역)이고 탭 정지는 하나다(roving tabindex). 단추 이름은 IconButton `label`이 툴팁과 같다. 화면에 맞춤은 `aria-pressed`. 그림 영역은 `role="group"` · 이름 "그림 보기 영역"이고 키 안내를 `aria-describedby`로 읽는다. 넘치면 스크롤 영역이라 탭으로 닿는다. 그림 `alt`는 `alt` 또는 파일 이름. PDF `object`는 `title` · `aria-label`이 파일 이름이다. CSV · 텍스트는 `table`이고 이름(`caption`)은 파일 이름이다. 머리줄 칸은 열 머리, 줄 번호 칸은 행 머리다. 강조한 줄은 색만으로 알리지 않는다. 줄 번호 뒤에 숨은 글자 "강조한 줄"이 붙고 줄 번호가 굵다. 표 · 글 영역은 `role="group"` · 이름 "표 보기 영역" · "글 보기 영역"이고 탭으로 닿는다. 배율 · 쪽 · 회전 · 강조한 줄이 바뀌면 숨은 `role="status"`가 읽는다("배율 125%" · "12쪽 중 3쪽" · "강조한 줄 2개 중 2번째, 12번째 줄"). 불러오는 중은 root `aria-busy`, 오류는 EmptyState `role="alert"`. 글자 대비는 `fg.primary` · `fg.secondary`로 4.5:1 이상, 포커스 링은 늘 보인다. 움직임은 없다(배율 변화는 즉시).
 
 ## 밀도
 
@@ -93,11 +107,11 @@ root는 `role="group"`이고 이름은 "{파일 이름} 미리 보기"다. 도�
 
 ## 플랫폼 차이
 
-웹은 그림 `img`와 브라우저 내장 PDF 보기(`object`). 네이티브는 그림이 Image + 핀치 확대이고, PDF는 OS 미리 보기(공유 시트 · 빠른 보기)로 연다. props는 같다.
+웹은 그림 `img`와 브라우저 내장 PDF 보기(`object`), CSV · 텍스트는 `table`. 네이티브는 그림이 Image + 핀치 확대이고, PDF는 OS 미리 보기(공유 시트 · 빠른 보기)로 연다. 네이티브의 CSV · 텍스트는 같은 줄 모델(`parseCsv` · `splitTextLines`)을 FlatList로 그린다. props는 같다.
 
 ## 금지 사항
 
-PDF를 그리려고 PDF 라이브러리 · 외부 보기 서비스(외부 요청)를 넣기 → 리뷰. 보기 영역 바탕을 상태색으로 칠하기 · 오류에 붉은 바탕(D-56) → 리뷰. 미리 보기를 위해 파일을 서버 밖 주소로 보내기 → 리뷰. 도구 단추에 글자 없는 아이콘만 두고 `label`을 빼기 → IconButton이 막는다.
+PDF를 그리려고 PDF 라이브러리 · 외부 보기 서비스(외부 요청)를 넣기 → 리뷰. 보기 영역 바탕을 상태색으로 칠하기 · 오류에 붉은 바탕(D-56) → 리뷰. 미리 보기를 위해 파일을 서버 밖 주소로 보내기 → 리뷰. 도구 단추에 글자 없는 아이콘만 두고 `label`을 빼기 → IconButton이 막는다. 강조한 줄에 왼쪽 색 띠 · 상태색 바탕(D-57) → 리뷰. CSV 칸의 값을 고쳐 보이기(서식 · 단위 · 반올림) → 리뷰, 원본 그대로 보인다. CSV를 고치거나 정렬 · 필터하는 표로 쓰기 → DataTable.
 
 ## 예시
 
@@ -183,6 +197,81 @@ function Pdf() {
       src={src}
       loading={!src}
       pageCount={3}
+    />
+  );
+}
+```
+
+### CSV
+
+표로 보이고 근거 줄을 강조해 그 줄에서 연다. 강조한 줄이 여럿이면 도구 줄에서 오간다. 숫자뿐인 열은 오른쪽에 맞춘다
+
+```tsx
+import { FileViewer } from '@terracelab/trellis-react';
+
+const BANK_ROWS = [
+  ['2026-11-02 09:12', '한빛상사 10월분', '', '12,480,000', '58,912,400', '세금계산서 2610-031'],
+  ['2026-11-02 14:40', '사무실 임차료', '2,200,000', '', '56,712,400', '자동이체'],
+  ['2026-11-03 10:05', '대성푸드 원재료', '4,315,000', '', '52,397,400', '거래명세서 1103'],
+  ['2026-11-03 16:22', '택배비 정산', '184,300', '', '52,213,100', ''],
+  ['2026-11-04 09:01', '카드 매출 입금', '', '3,126,500', '55,339,600', '11월 1주차'],
+  ['2026-11-04 11:47', '통신 요금', '132,000', '', '55,207,600', '자동이체'],
+  ['2026-11-05 13:30', '누리식품 선급금', '6,000,000', '', '49,207,600', '발주 PO-2611-014'],
+  ['2026-11-05 17:58', '이자 입금', '', '8,420', '49,216,020', ''],
+  ['2026-11-06 09:20', '급여 이체 10명', '31,480,000', '', '17,736,020', '11월 급여'],
+  ['2026-11-06 10:15', '4대 보험료', '5,214,700', '', '12,521,320', '자동이체'],
+  ['2026-11-06 15:02', '한빛상사 11월 선수금', '', '20,000,000', '32,521,320', ''],
+  ['2026-11-09 09:44', '전기 요금', '418,200', '', '32,103,120', '자동이체'],
+  ['2026-11-09 13:10', '카드 매출 입금', '', '2,874,000', '34,977,120', '11월 2주차'],
+  ['2026-11-10 10:31', '부가세 예정 고지', '3,650,000', '', '31,327,120', '홈택스'],
+] as const;
+
+const quote = (cell: string) => (cell.includes(',') ? `"${cell}"` : cell);
+
+const BANK_CSV = [
+  '거래일시,적요,출금(원),입금(원),잔액(원),메모',
+  ...BANK_ROWS.map((row) => row.map(quote).join(',')),
+].join('\r\n');
+
+function Csv() {
+  return (
+    <FileViewer
+      name="은행거래내역_2026-11.csv"
+      size={1_843}
+      text={BANK_CSV}
+      highlightLines={[8, 12]}
+      height="sm"
+      onDownload={() => {}}
+    />
+  );
+}
+```
+
+### 텍스트
+
+줄 번호와 함께 보이고 긴 줄은 접힌다. 강조한 줄은 바탕과 굵은 줄 번호로 알린다
+
+```tsx
+import { FileViewer } from '@terracelab/trellis-react';
+
+const SEND_LOG = [
+  '2026-11-06 09:10:02 전송 시작 세금계산서 12건',
+  '2026-11-06 09:10:03 TI-2611-0109 전송 완료 승인번호 20261106-41000012-8f2c01aa',
+  '2026-11-06 09:10:03 TI-2611-0110 전송 완료 승인번호 20261106-41000012-8f2c01ab',
+  '2026-11-06 09:10:04 TI-2611-0116 전송 실패 공급받는자 사업자 상태가 폐업입니다. 거래처 정보를 확인한 뒤 다시 발행하세요',
+  '2026-11-06 09:10:05 TI-2611-0117 전송 완료 승인번호 20261106-41000012-8f2c01ad',
+  '2026-11-06 09:10:07 전송 끝 완료 11건 실패 1건',
+].join('\n');
+
+function Text() {
+  return (
+    <FileViewer
+      name="국세청 전송 기록 2026-11-06.log"
+      size={612}
+      text={SEND_LOG}
+      highlightLines={[4]}
+      height="sm"
+      onDownload={() => {}}
     />
   );
 }

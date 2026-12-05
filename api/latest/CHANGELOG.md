@@ -1,5 +1,22 @@
 # 변경 이력
 
+## 1.3.0
+
+### Minor Changes
+
+- Attachment에 파일 열기 `onOpen`과 `onDownload`를 더했다(PR-56). `onOpen`이 있으면 파일 이름이 단추가 되고 누르면 그 파일과 순서를 넘긴다. 권한 확인 · 감사 기록 뒤에 원본을 여는 화면이 주소(`href`)를 목록에 주지 않고 FileViewer를 열 수 있다. `onDownload`가 있으면 주소가 없어도 다운로드 버튼이 보이고, 누르면 받기를 시작하는 대신 그 파일과 순서를 넘긴다. 메시지 `common.open`을 더했다.
+- Composer가 그림 · 파일 붙여넣기(클립보드)와 끌어다 놓기를 받고, 붙인 그림을 보내기 전에 썸네일로 보인다(PR-58). `accept`는 고른 파일 · 붙여넣은 파일 · 놓은 파일을 모두 거르고 받지 않은 이유를 보인다. 처음 붙여 둘 파일 `defaultFiles`와 contracts의 `acceptsFile`을 더했다. 그림 파일은 칩이 아니라 썸네일 목록(이름 "첨부 그림")에 놓인다.
+- FileViewer가 CSV · 텍스트를 줄 번호가 있는 표로 보인다(`kind` csv · text). `highlightLines`로 근거 줄을 강조하면 그 줄에서 열고 도구 줄에서 강조한 줄 사이를 오간다. 내용은 `text`로 넘기거나 `src`에서 받아 읽는다(UTF-8 · EUC-KR). contracts에 `parseCsv` · `detectCsvDelimiter` · `splitTextLines`를 더했다.
+
+### Patch Changes
+
+- ComboChart 아래 차트(`lower`)가 범위를 눈금에 맞춰 넓히지 않는다(PR-55, D-165). 범위는 0과 값의 최소 · 최대이고 그 안의 눈금만 2~3개 그린다. 이익률 −60 ~ +31이 −100 ~ 100 축에 눌리던 것이 눈금 −50 · 0으로 높이를 다 쓴다. 문서의 밀도 절 "390에서는 lower를 숨기고 표로 대체"는 구현과 달라 "폭과 상관없이 그린다"로 고쳤다. 예시 LowerNegative를 더했다.
+- 개발 경고(`[trellis] …`)가 번들러를 쓰는 브라우저 앱(Vite · webpack)에서 켜진다(PR-54). 1.2.0까지는 `typeof process`로 먼저 막아서, 번들러가 `process.env.NODE_ENV`를 값으로 바꿔 줘도 브라우저에서는 늘 꺼져 있었다. 이제 그 식을 그대로 읽고, 번들러 없이 읽는 페이지에서는 오류를 잡아 끈다. 배포 빌드(`NODE_ENV=production`)에서는 지금처럼 꺼진다. 업데이트한 뒤 개발 서버 콘솔에 전에 보이지 않던 경고(차트 합계 불일치, ActionBar 단추 순서 등)가 나올 수 있다. 블록 `crm/quotes/editor`는 주 동작 단추가 맨 오른쪽에 오도록 순서를 고쳤다.
+- 함께 올라간 패키지
+  - @terracelab/trellis-contracts@1.3.0
+  - @terracelab/trellis-icons@1.3.0
+  - @terracelab/trellis-tokens@1.3.0
+
 ## 1.2.0
 
 ### Minor Changes

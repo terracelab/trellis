@@ -1,1 +1,0 @@
-import{Sr as e,Ur as t}from"./Button-Ci9T8Lkj.js";var n=t();function r({id:t,message:r}){return(0,n.jsxs)(`span`,{className:`tl-field__note`,id:t,"data-kind":`error`,role:`alert`,children:[(0,n.jsx)(e,{name:`circle-alert`,className:`tl-field__note-icon`}),r]})}export{r as t};

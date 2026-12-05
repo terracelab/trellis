@@ -1,1 +1,0 @@
-import{In as e,Pn as t,jn as n}from"./Button-Ci9T8Lkj.js";function r(r){return r==null?t:r.type.startsWith(`key`)?n:r.type.startsWith(`mouse`)||r.type.startsWith(`pointer`)?e:t}export{r as t};
