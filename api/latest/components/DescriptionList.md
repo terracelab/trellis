@@ -34,7 +34,7 @@ default · hover · focus(복사 버튼).
 
 ## 동작
 
-span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀐다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다.
+span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀐다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다. 값 안 Link(variant 없음)는 본문 색에 옅은 밑줄(`border.strong`)이 늘 있고 가리키면 밑줄이 진해진다(PR-61, D-168). 값 칸은 링크와 보통 값이 섞여 색이 없으면 누를 수 있는지 모르기 때문이다.
 
 ## 접근성
 
@@ -98,6 +98,27 @@ function Vertical() {
         ]}
       />
     </div>
+  );
+}
+```
+
+### 값 안 링크
+
+본문 색에 옅은 밑줄이 늘 있어 보통 값과 구분된다. 가리키면 밑줄이 진해진다
+
+```tsx
+import { Link, DescriptionList } from '@terracelab/trellis-react';
+
+function WithLinks() {
+  return (
+    <DescriptionList
+      items={[
+        { label: '거래처', value: <Link href="#partners/P-0101">(주)한빛식자재</Link> },
+        { label: '담당자', value: '오수입 과장' },
+        { label: '계약서', value: <Link href="#contracts/C-2611-004">C-2611-004 공급 계약</Link> },
+        { label: '계약 기간', value: '2026-01-01 ~ 2026-12-31' },
+      ]}
+    />
   );
 }
 ```

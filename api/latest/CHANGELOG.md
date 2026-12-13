@@ -1,5 +1,56 @@
 # 변경 이력
 
+## 1.4.0
+
+### Minor Changes
+
+- `AppShell` 검색 칸에서 명령 팔레트 열기(PR-64).
+
+  - `onSearchOpen`: 위 바 가운데에 검색 칸 모양 단추("검색 · 이동 ⌘K")를 두고, 누르거나 ⌘K · Ctrl+K를 누르면 부른다. 1024 미만에서는 오른쪽 아이콘 단추. 팔레트(CommandPalette)의 열림은 앱이 들고 있고, 닫히면 포커스가 단추로 돌아온다.
+  - `searchPlaceholder`: 단추 글자. 기본 "검색 · 이동".
+  - 한글 입력 상태에서도 ⌘K · Ctrl+K를 자판 위치로 알아본다.
+- `FileViewer` 영상 · 워터마크(PR-65).
+
+  - `kind="video"`: 브라우저 재생 도구로 튼다(재생 · 멈춤 · 탐색). `fileViewerKind`가 `video/*` MIME과 mp4 · m4v · webm · mov · ogv를 영상으로 본다. `poster`는 재생 전 그림이다.
+  - `refreshSrc`: 영상 주소가 만료돼 받지 못하면 새 주소를 받아 다시 열고, 보던 시각과 재생 여부를 되살린다. 새 주소도 실패하면 오류 블록이다.
+  - `downloadable={false}`면 영상 재생 도구의 다운로드와 오른쪽 클릭 메뉴도 끈다.
+  - `watermark`: 그림 · 영상 위에 글자(보는 사람 · 시각)를 비스듬히 반복한다. 누르기 · 확대를 막지 않고 보조 기술에는 읽히지 않는다. 영상은 워터마크가 빠지는 전체 화면 · 화면 속 화면을 끈다. 색은 `color.fg.watermark` · `color.fg.watermarkShadow`(D-169).
+- 서버 페이지 목록 훅(PR-67, D-170).
+
+  - contracts `listField`(text · oneOf · manyOf · dateRange) · `readListQuery` · `writeListQuery` · `listQueryKey` · `countListFilters`: 조건 ↔ 주소 질의 변환. 기본값과 같은 값은 쓰지 않고 모르는 값은 그 칸만 기본값으로 연다.
+  - react `useListState`: 조건 초안 · 적용한 조건 · 쪽 · 정렬 · 쪽 크기를 들고 주소와 맞춘다(라우터 `params` · `onParamsChange`, 없으면 history). 조회 단추로 적용이 기본이고 `apply: 'instant'` · 칸마다 `instant`.
+  - react `useListQuery`: 위 상태 + `fetch(query, { signal })`. 이전 결과 유지 · 늦은 응답 버리기 · 넘친 쪽 바로잡기 · 오류 블록. FilterBar · DataGrid · Pagination에 펼칠 값을 준다.
+  - `DataGrid` `refreshing`: 이전 행을 둔 채 머리 아래 얇은 진행 막대(상태는 loading과 같다).
+- `MaskedValue` 거부 이유 · 사유 최소 글자 · 표 칸 잠금(PR-62).
+
+  - `revealErrorText(error)`: `onReveal`이 거부한 값으로 대화 상자 오류 문구를 만든다(서버 이유 · 요청 번호). 없거나 빈 글자면 지금처럼 "원문을 불러오지 못했습니다".
+  - `reasonMinLength`: 사유 최소 글자 수. ReasonDialog `minLength`로 넘긴다. 기본 1.
+  - `variant="compact"`: 표 칸 · 목록 행용. 잠김은 자물쇠 아이콘 하나(이유는 Tooltip과 접근성 이름), 남은 시간은 "58초"로 짧게 쓴다.
+- `ProfileHeader` 사람이 아닌 대상(PR-66).
+
+  - `kind="entity"`: 가족 앨범 · 거래처 같은 대상의 머리. 표지는 대표 그림(`src`) → 아이콘(`icon`) → 이름 첫 글자(`entityMonogram`) 순이고 색은 아바타처럼 이름으로 고른다.
+  - `description`: 둘째 줄. 없으면 사람은 지금처럼 소속 · 직책 · 직위 · 직급이다.
+  - `badges`: 이름 옆 상태 배지(`label` · `tone`). 재직 상태 뒤에 선다.
+- `ReasonDialog` 추가 입력 자리(PR-63).
+
+  - `children`: 사유 칸 위에 칸 한두 개(늘릴 일수 · 문의 번호 · 금액)를 넣어 사유와 함께 받는다. 대화 상자를 두 번 열지 않아도 된다.
+  - `fieldsValid`: 추가 입력이 맞는지. false면 사유가 충분해도 확인 단추와 Ctrl+Enter가 꺼진다. 기본 true.
+  - 추가 입력에 손대면 Esc로 닫지 않는다(취소 단추로만). 추가 입력의 펼침 목록에서 누른 Esc는 그 목록만 닫는다.
+- 서비스 관리자 보강 요청의 작은 props · 버그 넷(PR-61).
+
+  - `DueBadge` `unit="hour"`: 시각까지 보고 "3시간 남음 · 2시간 경과"(한 시간 안은 분)로 센다. 주의 색 기준은 `warnHours`(기본 4). contracts에 `dueMinutes`, react에 `dueHourState`.
+  - `Stepper` `orientation="auto"`: 화면 폭이 breakpoint.md보다 좁으면 세로, 넓으면 가로.
+  - `DataGrid` `autoMinWidth`(xs ~ xl): auto 열을 그 폭으로 세어 표 최소 폭을 정한다. 칸이 좁으면 표가 가로로 스크롤한다. 없으면 지금처럼 160.
+  - `DescriptionList` 값 안 `Link`는 본문 색 그대로 옅은 밑줄이 늘 있다(D-168). 밑줄 없이 보통 글자처럼 보이던 것을 고쳤다.
+
+### Patch Changes
+
+- 모듈 타일 일러스트 45개를 48 격자 세트로 바꿨다(PR-59). 타일 SVG는 `viewBox="0 0 48 48"`이고 배경 판은 1 들어간 46×46(반경 13), 오른쪽 아래에 원 배지가 있다. `moduleTileManifest`의 `size`는 48, `radius`는 13이고 `inset`(1)이 더해졌다. 타일마다 `gradient`는 배경 그라데이션 2색이다(전에는 3색). 스프라이트 `<symbol>`에 `fill="none"`이 붙는다. `ModuleIcon`의 props와 크기는 그대로다.
+- 함께 올라간 패키지
+  - @terracelab/trellis-contracts@1.4.0
+  - @terracelab/trellis-tokens@1.4.0
+  - @terracelab/trellis-icons@1.4.0
+
 ## 1.3.0
 
 ### Minor Changes

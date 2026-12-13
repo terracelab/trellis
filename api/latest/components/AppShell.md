@@ -25,6 +25,8 @@ skip link · bar(높이 `layout.global-bar-height` 48. 바 안 컨트롤 `densit
 | `sidebar` | `ReactNode` |  |  | 사이드바 |
 | `scope` | `ReactNode` |  |  | 범위 스위처(법인 · 지사), brand 오른쪽 |
 | `search` | `ReactNode` |  |  | 통합검색 |
+| `onSearchOpen` | `() => void` |  |  | 검색 · 이동 열기(검색 단추 · ⌘K · Ctrl+K) |
+| `searchPlaceholder` | `string` |  |  | 검색 단추 글자(기본 검색 · 이동) |
 | `actions` | `ReactNode` |  |  | 오른쪽 아이콘 동작 |
 | `user` | `ReactNode` |  |  | 사용자(이름 · 역할 · 메뉴), 맨 오른쪽 |
 | `userName` | `string` |  |  | 사용자 이름(휴대폰 폭 아바타 단추의 이름, user가 없으면 기본 표시) |
@@ -93,10 +95,11 @@ default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 사이드바 접기(R-41): `onSidebarCollapsedChange` 또는 `defaultSidebarCollapsed`를 주면 사이드바 맨 아래에 접기 단추가 생긴다. 틀은 접힘을 사이드바 안 SideNav에 넘긴다(SideNav에 `collapsed`를 따로 주면 그것이 이긴다). 그래서 앱이 틀과 SideNav에 같은 값을 따로 넘기지 않아도 된다. 1024 미만 덮개 사이드바는 늘 펼친 모양이고 접기 단추가 없다. 접힌 사이드바 맨 위에는 `brandCollapsed`(짧은 로고 · 이름)를 보이고, 없으면 brand가 잘린다.
 
 사이드바 저절로 접힘(R-41): 옆 칸이 본문 옆 열(xl 이상)로 열려 본문이 `layout.desktop.minWidth`(1024)보다 좁아지면(틀 폭 < 사이드바 240 + 옆 칸 폭 + 1024) 사이드바를 접는다. 옆 칸 폭 400이면 틀 폭 1664 미만이다. 옆 칸을 닫거나 틀이 넓어지면 돌아온다. 저절로 접힌 동안 접기 단추로 다시 펴면 옆 칸을 닫을 때까지 펼친 채 둔다. `autoCollapseSidebar={false}`로 끈다. 저절로 접힘은 `onSidebarCollapsedChange`를 부르지 않는다(앱이 기억한 값은 그대로).
+검색 · 이동(PR-64): `onSearchOpen`을 주면 바 가운데(search 자리)에 검색 칸 모양 단추가 생긴다. 단추는 Input과 같은 높이 · 테두리(`border.strong`, hover `border.hover`)에 search 아이콘, 글자(`searchPlaceholder`, 기본 "검색 · 이동", `fg.tertiary`), 오른쪽 단축키 표시(맥 ⌘K, 그 밖 Ctrl K)로 된다. 누르거나 ⌘K · Ctrl+K를 누르면 `onSearchOpen()`을 부르고, 앱이 CommandPalette를 연다(열림은 앱이 들고 있다). 단축키는 포커스가 어디에 있든 동작하고 브라우저 기본 동작을 막는다. 한글 입력 상태여도 자판 위치(KeyK)로 알아본다. Shift · Alt가 함께이거나 글자 조합 중이면 부르지 않는다. search 칸이 숨는 1024 미만에서는 actions 맨 앞 search 아이콘 단추가 같은 일을 한다. search를 함께 주면 가운데 칸은 search이고 단축키 · 좁은 폭 아이콘은 그대로다. 팔레트를 닫으면 포커스가 연 단추로 돌아온다.
 
 ## 접근성
 
-`<header>` · `<nav>`(사이드바 안) · `<main id>`, 첫 Tab은 "본문으로 건너뛰기". busy 진행 줄은 값 없는 `role="progressbar"`(이름 "불러오는 중"), 본문은 `aria-busy`. 탭바는 `<nav aria-label="주요 메뉴">`, 지금 탭 `aria-current="page"`, 전체는 `aria-expanded`. 휴대폰 폭의 아바타 단추는 접근성 이름이 사용자 이름(userName)이고 `aria-haspopup="dialog"` · `aria-expanded`를 가진다. 아바타는 꾸밈이라 이름을 두 번 읽지 않는다. 옆 칸은 `<aside>`(complementary) 랜드마크이고 이름은 제목(`aria-labelledby`, 없으면 "옆 칸")이다. 열면(처음 그릴 때 말고) 포커스가 제목(h2)으로 가고, 닫으면 연 단추로 돌아온다. 포커스가 본문에 있던 채로 닫히면 그대로 둔다. 닫기 단추 이름은 "업무 도우미 닫기". 좁은 화면의 시트는 다른 시트와 같이 제목이 이름인 모달 대화상자다. 옆 칸 폭 손잡이는 `role="separator"` `aria-orientation="vertical"`, 이름 "{제목} 폭", `aria-valuenow`(지금 폭) · `aria-valuemin` 320 · `aria-valuemax`(지금 화면에서 넓힐 수 있는 끝, 720 이하), `aria-controls`(옆 칸)이고 Tab으로 닿는다. 사이드바 접기 단추는 펼쳤을 때 보이는 글 "메뉴 접기"가 이름이고, 접혔을 때는 아이콘만이라 이름 "메뉴 펴기"(`aria-label` · `title`)다.
+`<header>` · `<nav>`(사이드바 안) · `<main id>`, 첫 Tab은 "본문으로 건너뛰기". busy 진행 줄은 값 없는 `role="progressbar"`(이름 "불러오는 중"), 본문은 `aria-busy`. 탭바는 `<nav aria-label="주요 메뉴">`, 지금 탭 `aria-current="page"`, 전체는 `aria-expanded`. 검색 단추는 보이는 글자가 이름이고 `aria-haspopup="dialog"` · `aria-keyshortcuts`(Meta+K 또는 Control+K)를 가진다. 단축키 표시는 `aria-hidden`. 좁은 폭 아이콘 단추의 이름도 같은 글자다. 휴대폰 폭의 아바타 단추는 접근성 이름이 사용자 이름(userName)이고 `aria-haspopup="dialog"` · `aria-expanded`를 가진다. 아바타는 꾸밈이라 이름을 두 번 읽지 않는다. 옆 칸은 `<aside>`(complementary) 랜드마크이고 이름은 제목(`aria-labelledby`, 없으면 "옆 칸")이다. 열면(처음 그릴 때 말고) 포커스가 제목(h2)으로 가고, 닫으면 연 단추로 돌아온다. 포커스가 본문에 있던 채로 닫히면 그대로 둔다. 닫기 단추 이름은 "업무 도우미 닫기". 좁은 화면의 시트는 다른 시트와 같이 제목이 이름인 모달 대화상자다. 옆 칸 폭 손잡이는 `role="separator"` `aria-orientation="vertical"`, 이름 "{제목} 폭", `aria-valuenow`(지금 폭) · `aria-valuemin` 320 · `aria-valuemax`(지금 화면에서 넓힐 수 있는 끝, 720 이하), `aria-controls`(옆 칸)이고 Tab으로 닿는다. 사이드바 접기 단추는 펼쳤을 때 보이는 글 "메뉴 접기"가 이름이고, 접혔을 때는 아이콘만이라 이름 "메뉴 펴기"(`aria-label` · `title`)다.
 
 ## 밀도
 
@@ -398,6 +401,52 @@ function Aside() {
             업무 도우미
           </Button>
         </div>
+      </AppShell>
+    </div>
+  );
+}
+```
+
+### 검색 · 이동
+
+onSearchOpen을 주면 위 바 가운데에 검색 단추가 생긴다. 누르거나 ⌘K · Ctrl+K로 팔레트가 열리고, 닫으면 포커스가 단추로 돌아온다. 1024 미만에서는 오른쪽 아이콘 단추
+
+```tsx
+import { useState } from 'react';
+import { CommandPalette, IconButton, AppShell } from '@terracelab/trellis-react';
+
+const paletteGroups = [
+  {
+    id: 'screens',
+    label: '화면',
+    items: [
+      { id: 'members', label: '회원 목록', icon: 'users' as const },
+      { id: 'claims', label: '환불 문의', icon: 'receipt' as const, meta: '3건' },
+      { id: 'reports', label: '신고 처리', icon: 'flag' as const },
+    ],
+  },
+];
+
+function SearchPalette() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      style={{
+        height: 'calc(var(--tl-space-64) * 3)',
+        border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        borderRadius: 'var(--tl-radius-lg)',
+        overflow: 'hidden',
+      }}
+    >
+      <AppShell
+        fill="contained"
+        brand="서비스 관리자"
+        onSearchOpen={() => setOpen(true)}
+        actions={<IconButton icon="bell" label="알림" count={2} />}
+        userName="한지원"
+      >
+        <div style={{ padding: 'var(--tl-density-gutter)' }}>본문</div>
+        <CommandPalette open={open} onOpenChange={setOpen} groups={paletteGroups} filter />
       </AppShell>
     </div>
   );

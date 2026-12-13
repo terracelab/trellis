@@ -31,9 +31,11 @@ wrapper(`bg.surface`, `border.divider`, `radius.lg`, 가로 스크롤) · head(�
 | `defaultSort` | `DataGridSort \| null` |  |  | 처음 정렬 |
 | `onSortChange` | `(sort) => void` |  |  | 정렬이 바뀔 때(없으면 표가 직접 정렬) |
 | `loading` | `boolean` | `false` |  | 스켈레톤 행 |
+| `refreshing` | `boolean` | `false` |  | 이전 행을 둔 채 새 결과를 받는 중(머리 아래 진행 막대) |
 | `empty` | `ReactNode` |  |  | 빈 상태 |
 | `summary` | `boolean` | `false` |  | 합계 행 |
 | `height` | `'auto' \| 'fill'` | `"auto"` |  | 높이 |
+| `autoMinWidth` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` |  |  | auto 열의 최소 폭(열 폭 단계). 없으면 160 |
 | `rowTone` | `(row) => StatusTone \| undefined` |  |  | 행 상태 값(data-tone). 띠 · 바탕을 그리지 않는다. 상태는 상태 열이 보인다 |
 | `mobile` | `'cards' \| 'scroll'` | `"cards"` |  | 좁은 화면 모양 |
 | `onCellChange` | `(row, key, value) => void` |  |  | 칸 편집을 저장할 때 |
@@ -60,13 +62,13 @@ wrapper(`bg.surface`, `border.divider`, `radius.lg`, 가로 스크롤) · head(�
 
 ## Variants
 
-selectable · summary · height auto · fill(남은 높이까지만 자라고 줄이 적으면 내용에서 끝난다) · 열 폭 xs ~ xl · mobile cards(기본) · scroll · 칸 편집(column.editable + onCellChange) · 열 필터(column.filter text · values) · 열 설정(columnSettings, storageKey) · 묶음(groupBy) · 트리(childrenKey) · 가상 스크롤(virtualize). dividers rows · all · auto · rowActions · column.link · column.emphasis · column.headerUnit · DataGridLines(두 줄 칸). PR-30: error(오류 블록) · filtered(검색 결과 없음 모양) · groups + column.group(열 묶음 머리) · isDirty · dirtyHint(저장 전 칸) · scrollToKey · flashKey(행 찾아가기) · column.priority low(폭 1024~1279에서 숨김). R-08: column.copyable · copyText(칸 복사. 숫자 서식은 구분 기호 없이 숫자만, 글자 열은 보이는 글자. 빈 칸 · 편집 칸 · 좁은 화면 카드에는 단추가 없다. 신고서 값을 국세청 사이트에 옮겨 적는 표에 쓴다).
+selectable · summary · height auto · fill(남은 높이까지만 자라고 줄이 적으면 내용에서 끝난다) · 열 폭 xs ~ xl · mobile cards(기본) · scroll · 칸 편집(column.editable + onCellChange) · 열 필터(column.filter text · values) · 열 설정(columnSettings, storageKey) · 묶음(groupBy) · 트리(childrenKey) · 가상 스크롤(virtualize). dividers rows · all · auto · rowActions · column.link · column.emphasis · column.headerUnit · DataGridLines(두 줄 칸). PR-67: refreshing(이전 행을 둔 채 받는 중). PR-30: error(오류 블록) · filtered(검색 결과 없음 모양) · groups + column.group(열 묶음 머리) · isDirty · dirtyHint(저장 전 칸) · scrollToKey · flashKey(행 찾아가기) · column.priority low(폭 1024~1279에서 숨김). R-08: column.copyable · copyText(칸 복사. 숫자 서식은 구분 기호 없이 숫자만, 글자 열은 보이는 글자. 빈 칸 · 편집 칸 · 좁은 화면 카드에는 단추가 없다. 신고서 값을 국세청 사이트에 옮겨 적는 표에 쓴다).
 
 ## States
 
 지원 상태: `default` · `hover` · `focus` · `loading`
 
-default · hover · focus(행, 편집 칸이 있는 표는 칸) · loading(스켈레톤 6행). 오류는 상태가 아니라 `error` prop이 행 대신 오류 블록을 세운다.
+default · hover · focus(행, 편집 칸이 있는 표는 칸) · loading(스켈레톤 6행. 이전 행을 둔 채 받는 중이면 `refreshing`: 머리 아래 진행 막대). 오류는 상태가 아니라 `error` prop이 행 대신 오류 블록을 세운다.
 
 ## 동작
 
@@ -84,6 +86,8 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 
 **가상 스크롤.** `virtualize` auto(기본)는 height fill이고 화면 줄(묶음 머리 포함)이 200개를 넘을 때 켜진다. 보이는 줄 + 위아래 12줄만 그리고, 줄 높이는 그린 뒤 잰다(wrap 열도 된다). 머리 · 합계는 그대로 고정이고, 표에 `aria-rowcount`, 줄마다 `aria-rowindex`를 단다. 좁은 화면 카드는 페이지가 스크롤되므로 가상 스크롤을 쓰지 않는다. 행 행동 칸(rowActions) 안을 누르면 onRowPress가 일어나지 않는다. 포털로 그린 Menu 팝업 안 클릭도 행 열기로 올라가지 않는다. 좁은 화면 카드에서는 행동이 카드 오른쪽 chevron 앞에 온다. 머리 단위는 머리 글자에 이미 괄호가 있으면("금액(원)") 붙이지 않고, headerUnit=false로 끈다. 저절로 붙는 열이 5개 이상이면(급여표처럼 좁은 금액 열이 이어질 때) 머리가 잘리므로 붙이지 않는다. 그때는 표 제목 · 부제 · 건수 줄에 "단위 원"을 한 번 쓴다.
 **오류 · 빈 상태(PR-30).** 행 대신 서는 블록은 모두 EmptyState sm이고 카드 모양(좁은 화면)에서도 같다. 순서는 loading(스켈레톤) → `error` → 열 필터 결과 없음 → 빈 목록이다. `error`가 있으면 행 · 합계 대신 kind="error" 블록이 선다. 제목은 `error.message`(없으면 "목록을 불러오지 못했습니다"), 설명은 "잠시 뒤 다시 시도하세요", `requestId`가 있으면 "요청 ID …" 한 줄, `onRetry`가 있으면 "다시 시도" 단추다. 이미 보이는 행을 새로 고치다 실패한 경우는 `error`를 주지 않고 행을 둔 채 Toast로 알린다. 열 필터로 맞는 행이 없으면 kind="noResult"에 "조건에 맞는 항목이 없습니다"와 "필터 모두 지우기" 단추. 빈 목록은 `empty`를 쓴다. 글자면 첫 문장이 제목, 나머지가 설명이다("이번 달 전표가 없습니다. 전표 입력에서 추가하세요"). 노드면 그대로 그린다(EmptyState를 직접 넘길 때). 바깥 조건(FilterBar 검색어 · 기본값이 아닌 필터)이 걸려 있으면 `filtered`를 켠다. 빈 목록이 검색 아이콘의 noResult 모양이 되고, `empty`가 없으면 제목이 "조건에 맞는 항목이 없습니다"다.
+
+**새 결과를 받는 중(PR-67).** `refreshing`을 켜면 행 · 합계를 그대로 두고 머리 아래(카드 모양은 맨 위)에 얇은 진행 막대(`brand.accent`, 높이 `space.2`)가 오간다. 다음 쪽 · 새 정렬 · 새 조건을 받는 동안 행이 스켈레톤으로 바뀌어 화면이 깜빡이지 않게 한다. 상태 어휘는 loading과 같아 표에 `aria-busy`가 붙고 모양만 다르다. 보일 행이 없는 처음은 `loading`이고, 둘 다 켜면 `loading`이 먼저다. 막대는 가로로 스크롤해도 보이는 면 폭에 붙어 있다. 움직임 줄이기에서는 멈춘 옅은 줄이다. 서버 페이지 목록은 useListQuery가 둘을 나눠 넘긴다(가이드 "서버 페이지 목록").
 
 **키보드 칸 이동(PR-30).** 편집 칸(`column.editable` + `onCellChange`)이 있는 표는 `role="grid"`가 되고 표 안 Tab 정류장이 하나(지금 칸)다. 처음 들어오면 첫 행의 첫 편집 칸이다. 단추 · 입력이 있는 칸은 그 단추가, 없는 칸은 칸 자신이 포커스를 받는다. 칸 안 단추가 여럿이면(행 행동 칸) 좌우 방향키가 단추를 하나씩 지난다. 머리 칸(정렬 · 필터 · 열 설정)은 Tab으로 간다. 편집 칸이 없는 표는 지금처럼 table이고 행이 Tab · Enter로 열린다. 한 글자 단축키(j · k)는 두지 않는다. 가상 스크롤 표도 같다(그리지 않은 줄로 가면 그 줄을 화면에 들인 뒤 포커스한다).
 
@@ -116,7 +120,7 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 
 ## 밀도
 
-행 `density.row-height`(32 · 40 · 48), 칸 좌우 `space.12`, 글자 `density.body-font-size`. 카드는 밀도와 관계없이 안쪽 `space.12` `space.16`.
+행 `density.row-height`(32 · 40 · 48), 칸 좌우 `space.12`, 글자 `density.body-font-size`. 표 최소 폭은 열 폭의 합이고 auto 열은 160으로 센다. `autoMinWidth`(PR-61)를 주면 auto 열을 그 단계 폭(xs 64 ~ xl 256)으로 세어, 카드 안 좁은 표에서 이름 열이 뭉개지는 대신 가로로 스크롤한다. 카드는 밀도와 관계없이 안쪽 `space.12` `space.16`.
 
 ## 플랫폼 차이
 
@@ -230,6 +234,77 @@ function EmptyAndLoading() {
         loading
       />
     </div>
+  );
+}
+```
+
+### 새 결과를 받는 중
+
+다음 쪽 · 새 정렬을 받는 동안 이전 행을 그대로 두고 머리 아래에 얇은 진행 막대만 돈다(refreshing). 서버 페이지 목록은 useListQuery가 넘겨 준다
+
+```tsx
+import { INVOICE_STATES, type InvoiceState } from '@terracelab/trellis-contracts';
+import { Badge, DataGrid } from '@terracelab/trellis-react';
+
+const INVOICES = [
+  {
+    no: 'TI-2611-0118',
+    date: '2026-11-07',
+    buyer: '(주)한빛무역',
+    supply: 12_400_000,
+    tax: 1_240_000,
+    state: 'ready' as InvoiceState,
+  },
+  {
+    no: 'TI-2611-0117',
+    date: '2026-11-06',
+    buyer: '대양상사',
+    supply: 8_750_000,
+    tax: 875_000,
+    state: 'sent' as InvoiceState,
+  },
+  {
+    no: 'TI-2611-0116',
+    date: '2026-11-06',
+    buyer: '누리식품',
+    supply: 3_120_000,
+    tax: 312_000,
+    state: 'failed' as InvoiceState,
+  },
+  {
+    no: 'TI-2611-0115',
+    date: '2026-11-05',
+    buyer: '한결물산',
+    supply: 21_900_000,
+    tax: 2_190_000,
+    state: 'sent' as InvoiceState,
+  },
+];
+
+function Refreshing() {
+  return (
+    <DataGrid
+      caption="매출 세금계산서"
+      rows={INVOICES}
+      rowKey="no"
+      refreshing
+      sort={{ key: 'date', direction: 'desc' }}
+      onSortChange={() => {}}
+      columns={[
+        { key: 'no', header: '문서 번호', width: 'md' },
+        { key: 'date', header: '작성일', width: 'sm', format: 'date', sortable: true },
+        { key: 'buyer', header: '공급받는 자', sortable: true },
+        { key: 'supply', header: '공급가액', width: 'md', format: 'amount', sortable: true },
+        {
+          key: 'state',
+          header: '상태',
+          width: 'md',
+          render: (r) => (
+            <Badge tone={INVOICE_STATES[r.state].tone}>{INVOICE_STATES[r.state].label}</Badge>
+          ),
+        },
+      ]}
+    />
   );
 }
 ```
@@ -873,6 +948,90 @@ function CopyValues() {
         { key: 'tax', header: '세액', width: 'lg', format: 'amount', total: 'sum', copyable: true },
       ]}
     />
+  );
+}
+```
+
+### 카드 안 좁은 표(autoMinWidth)
+
+이름 · 담당자 열이 lg(192) 아래로 줄지 않고, 칸이 좁으면 표가 가로로 스크롤한다
+
+```tsx
+import { DataGrid } from '@terracelab/trellis-react';
+
+const PARTNERS = [
+  {
+    id: 'P-0101',
+    name: '(주)한빛무역',
+    region: '서울',
+    grade: 'A',
+    owner: '김도윤',
+    phone: '02-555-0101',
+    balance: 12_400_000,
+  },
+  {
+    id: 'P-0102',
+    name: '대양상사',
+    region: '부산',
+    grade: 'B',
+    owner: '이서연',
+    phone: '051-555-0102',
+    balance: 3_870_000,
+  },
+  {
+    id: 'P-0103',
+    name: '누리식품',
+    region: '서울',
+    grade: 'A',
+    owner: '박지호',
+    phone: '02-555-0103',
+    balance: 8_120_000,
+  },
+  {
+    id: 'P-0104',
+    name: '한결물산',
+    region: '대구',
+    grade: 'C',
+    owner: '김도윤',
+    phone: '053-555-0104',
+    balance: 0,
+  },
+  {
+    id: 'P-0105',
+    name: '바른유통',
+    region: '부산',
+    grade: 'B',
+    owner: '최민준',
+    phone: '051-555-0105',
+    balance: 1_540_000,
+  },
+  {
+    id: 'P-0106',
+    name: '새벽농산',
+    region: '광주',
+    grade: 'A',
+    owner: '이서연',
+    phone: '062-555-0106',
+    balance: 21_900_000,
+  },
+];
+
+function AutoMinWidth() {
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 8)' }}>
+      <DataGrid
+        caption="거래처 잔액"
+        rows={PARTNERS}
+        rowKey="id"
+        autoMinWidth="lg"
+        columns={[
+          { key: 'name', header: '거래처', link: true },
+          { key: 'owner', header: '담당자' },
+          { key: 'region', header: '지역', width: 'xs' },
+          { key: 'balance', header: '잔액', width: 'lg', format: 'amount' },
+        ]}
+      />
+    </div>
   );
 }
 ```

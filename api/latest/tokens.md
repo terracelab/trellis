@@ -42,6 +42,8 @@
 | `--tl-color-fg-inverse` | `#FFFFFF` ← `color.base.white` | `#111827` ← `color.neutral.900` | 1.00 | 1.04 | 진한 배경 위 글자 |
 | `--tl-color-fg-link` | `#CC3A00` ← `color.brand.600` | `#FF8867` ← `color.brand.400` | 5.03 | 7.27 | 링크 |
 | `--tl-color-fg-strong` | `#111827` ← `color.neutral.900` | `#F2F2F2` ← `color.graphite.50` | 17.74 | 15.20 | 제목 · 강조 값. fg.primary보다 한 단계 진하다(D-97) |
+| `--tl-color-fg-watermark` | `#FFFFFF8F` ← `color.alpha.white.56` | `#FFFFFF8F` ← `color.alpha.white.56` | 1.00 | 6.13 | 사진 · 영상 위 워터마크 글자. 사진은 테마와 상관없어 라이트 · 다크 같은 값(대비 예외, D-169) |
+| `--tl-color-fg-watermark-shadow` | `#00000066` ← `color.alpha.black.40` | `#00000066` ← `color.alpha.black.40` | 2.85 | 1.11 | 워터마크 글자 그림자. 밝은 사진 위에서 글자 테두리를 세운다(D-169) |
 | `--tl-color-border-default` | `#E5E7EB` ← `color.neutral.200` | `#3A3A3D` ← `color.graphite.600` | 1.24 | 1.50 | 입력·카드 테두리 |
 | `--tl-color-border-strong` | `#D1D5DB` ← `color.neutral.300` | `#4A4A4E` ← `color.graphite.500` | 1.47 | 1.93 | 강조 테두리, 다크에서 그림자 대체 |
 | `--tl-color-border-focus` | `#CC3A00` ← `color.brand.600` | `#FF8867` ← `color.brand.400` | 5.03 | 7.27 | 포커스 링 2px |
@@ -162,6 +164,7 @@
 | `--tl-color-alpha-black-48` | `#0000007A` | 검정 48% — 라이트 오버레이(D-14) |
 | `--tl-color-alpha-black-60` | `#00000099` | 검정 60% — 다크 오버레이(식자재 ERP backdrop, D-97) |
 | `--tl-color-alpha-black-64` | `#000000A3` | 검정 64% — 다크 오버레이(D-14) |
+| `--tl-color-alpha-white-56` | `#FFFFFF8F` | 흰색 56% — 사진 · 영상 위 워터마크 글자(D-169) |
 | `--tl-color-alpha-blue-16` | `#5F91FF29` | 파랑 400 16% — 다크 정보 · 모듈 erp 바탕(D-97, PR-28 전 alpha.brand.16 값) |
 | `--tl-color-alpha-neutral-16` | `#9CA3AF29` | 회색 400 16% — 다크 subtle 바탕(선택 · 배지 · 모듈 카드, D-62) |
 | `--tl-color-alpha-red-16` | `#F6727029` | 빨강 400 16% — 다크 subtle 바탕(선택 · 배지 · 모듈 카드, D-62) |
