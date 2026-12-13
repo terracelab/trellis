@@ -2,7 +2,7 @@
 export { Avatar, avatarInitials } from '../Avatar/Avatar.js';
 export { ModuleIcon, moduleInfo } from '../ModuleIcon/ModuleIcon.js';
 export { StatusDot } from '../StatusDot/StatusDot.js';
-export { DueBadge, dueState, type DueState } from '../DueBadge/DueBadge.js';
+export { DueBadge, dueHourState, dueState, type DueState } from '../DueBadge/DueBadge.js';
 export { KpiCard, kpiDeltaText, kpiValue } from '../KpiCard/KpiCard.js';
 export { NotificationCard } from '../NotificationCard/NotificationCard.js';
 export { EmptyState } from '../EmptyState/EmptyState.js';

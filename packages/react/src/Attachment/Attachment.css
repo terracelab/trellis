@@ -41,6 +41,31 @@
   text-decoration: underline;
 }
 
+/* 이름 단추(onOpen, PR-56): 링크와 같은 모양. 누르는 자리는 행 · 칩 높이를 다 쓴다 */
+button.tl-attachment__name {
+  flex: 0 1 auto;
+  margin: 0;
+  padding: calc((var(--tl-density-row-height) - var(--tl-density-body-line-height)) / 2) 0;
+  border: 0;
+  border-radius: var(--tl-radius-xs);
+  background: none;
+  font: inherit;
+  font-size: var(--tl-density-body-font-size);
+  font-weight: var(--tl-font-weight-500);
+  line-height: var(--tl-density-body-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+
+button.tl-attachment__name:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+/* 행 높이를 다 쓰는 단추라 링이 행 밖으로 나가지 않게 안쪽에 그린다 */
+button.tl-attachment__name.tl-focusable:focus-visible {
+  outline-offset: calc(var(--tl-border-width-2) * -1);
+}
+
 .tl-attachment__size {
   flex: none;
   color: var(--tl-color-fg-tertiary);
@@ -92,6 +117,13 @@
 
 .tl-attachment[data-layout='chips'] .tl-attachment__name {
   font-size: var(--tl-type-label-font-size);
+}
+
+.tl-attachment[data-layout='chips'] button.tl-attachment__name {
+  padding-block: calc(
+    (var(--tl-density-control-height-md) - var(--tl-density-body-line-height)) / 2 -
+      var(--tl-border-width-1)
+  );
 }
 
 .tl-attachment[data-layout='chips'] .tl-attachment__actions {

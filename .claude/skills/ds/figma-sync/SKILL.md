@@ -12,7 +12,7 @@ description: Trellis Figma 파일(Trellis · Foundations · Trellis · Component
 | 파일 | key | 하는 일 |
 | --- | --- | --- |
 | Trellis · Foundations | `k1mrv5tz9JpPUIt72dXHSj` | 변수 483 · 글자 스타일 12 · 그림자 스타일 3 게시 |
-| Trellis · Components | `wm3bZ3mscnjwjmim1I8LeL` | 세트 167 · 낱개 컴포넌트 234(아이콘 173 · 타일 36 포함) 게시 |
+| Trellis · Components | `wm3bZ3mscnjwjmim1I8LeL` | 세트 167 · 낱개 컴포넌트 243(아이콘 173 · 타일 45 포함) 게시 |
 | Trellis · Screens | `QNmIYwV6G64VXwampA4b9e` | 화면. PG-03에서 두 라이브러리에 연결 |
 
 검토 파일 `U2gMo9WmIwC1EBa86tNDbu`(Trellis · Mobile 390 검토)는 사람이 고쳐 보는 파일이다. 동기화 대상이 아니고 7절 절차로만 화면을 넣는다. 2026-11-07 파일 `uNZmEBsbRnkivkF79zdd2L`은 As-is 캡처 파일이다. 이 스킬로 고치지 않는다. 라이브러리 게시는 사람이 한다. 에이전트는 작업 끝 메시지에 "게시 필요"를 적는다.
@@ -326,7 +326,7 @@ PG-03(2026-11-10)부터 Screens는 두 라이브러리를 쓰기만 한다. 변�
 node -e 'const k=require("./docs/figma/keys.json").Components; const m={sets:k.sets,components:k.components,counts:k.counts}; console.log("figma.root.setSharedPluginData(\"trellis\",\"components\","+JSON.stringify(JSON.stringify(m))+");\nreturn JSON.parse(figma.root.getSharedPluginData(\"trellis\",\"components\")).counts;")' > /tmp/trellis-components-setter.js
 ```
 
-2. 키트 v2: `screen-kit.js`(이 폴더)를 문서 plugin data `kit`에 한 번 저장한다. 코드가 2만 자가 넘어 호출마다 보내면 낭비라서 `AsyncFunction`으로 실행한다. 시작할 때 변수 483 · 스타일 15 · 아이콘(key 목록의 `icon/*`, 2026-11-12 3차 동기화 뒤 173) · 타일 36 · 화면 세트 23을 병렬로 가져온다(약 1초). `ICONS` · `TILES`는 이름 → 라이브러리 컴포넌트 id이고 키트가 채운다. 라이브러리에서 가져오지 못한 세트는 `컴포넌트 사본` 페이지의 같은 이름 세트를 쓰고, 변형 이름이 없으면 축 값이 가장 많이 맞는 변형을 고른다. 둘 다 `KIT_WARN`에 적으므로 batch가 돌려받아 확인한다.
+2. 키트 v2: `screen-kit.js`(이 폴더)를 문서 plugin data `kit`에 한 번 저장한다. 코드가 2만 자가 넘어 호출마다 보내면 낭비라서 `AsyncFunction`으로 실행한다. 시작할 때 변수 483 · 스타일 15 · 아이콘(key 목록의 `icon/*`, 2026-11-12 3차 동기화 뒤 173) · 타일(key 목록의 `tile/*`, 2026-12-13 5차 동기화 뒤 45) · 화면 세트 23을 병렬로 가져온다(약 1초). `ICONS` · `TILES`는 이름 → 라이브러리 컴포넌트 id이고 키트가 채운다. 라이브러리에서 가져오지 못한 세트는 `컴포넌트 사본` 페이지의 같은 이름 세트를 쓰고, 변형 이름이 없으면 축 값이 가장 많이 맞는 변형을 고른다. 둘 다 `KIT_WARN`에 적으므로 batch가 돌려받아 확인한다.
 
 ```js
 // 저장(한 번). kitFn 본문 = screen-kit.js 내용 그대로

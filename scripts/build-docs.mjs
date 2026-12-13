@@ -361,6 +361,7 @@ function loadGuides() {
     'motion',
     'charts',
     'forms',
+    'lists',
     'patterns',
     'dashboards',
     'conversation',

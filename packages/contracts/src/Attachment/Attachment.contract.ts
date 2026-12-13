@@ -9,7 +9,7 @@ export interface AttachmentFile {
   size: number;
   /** 없으면 확장자로 정한다 */
   type?: AttachmentFileType;
-  /** 받을 주소. 없으면 다운로드 버튼을 숨긴다 */
+  /** 받을 주소. 없으면 다운로드 버튼을 숨긴다(onDownload가 있으면 주소 없이도 보인다) */
   href?: string;
   /**
    * 그림 파일의 작은 미리 보기 주소(PG-36). 있으면 MessageThread가 칩 대신 그림으로 보이고
@@ -22,6 +22,16 @@ export interface AttachmentProps extends ContractBase {
   files: readonly AttachmentFile[];
   /** 있으면 파일마다 삭제 버튼 */
   onRemove?: (name: string) => void;
+  /**
+   * 있으면 파일 이름이 단추가 되고, 누르면 그 파일과 순서를 넘긴다(PR-56).
+   * 화면이 권한을 확인하고 감사 기록을 남긴 뒤 미리 보기(FileViewer)를 연다. href 링크보다 먼저다
+   */
+  onOpen?: (file: AttachmentFile, index: number) => void;
+  /**
+   * 있으면 다운로드 버튼이 주소(href) 없이도 보이고, 누르면 받기를 시작하는 대신 그 파일과 순서를 넘긴다(PR-56).
+   * 화면이 권한 확인 · 감사 기록 뒤에 받기를 시작한다
+   */
+  onDownload?: (file: AttachmentFile, index: number) => void;
   /** list = 본문 아래 목록, chips = 입력창 · 대화 안의 칩 */
   layout?: 'list' | 'chips';
   downloadable?: boolean;
@@ -70,6 +80,14 @@ export const AttachmentContract = defineContract<AttachmentProps>({
       description: '파일(이름 · 바이트 · 종류 · 주소)',
     },
     onRemove: { type: '(name: string) => void', description: '삭제(있으면 버튼 표시)' },
+    onOpen: {
+      type: '(file: AttachmentFile, index: number) => void',
+      description: '있으면 파일 이름이 단추. 누르면 그 파일을 넘긴다(권한 확인 뒤 미리 보기)',
+    },
+    onDownload: {
+      type: '(file: AttachmentFile, index: number) => void',
+      description: '있으면 주소 없이도 다운로드 버튼. 받기를 시작하는 대신 그 파일을 넘긴다',
+    },
     layout: {
       type: "'list' | 'chips'",
       default: 'list',
@@ -79,7 +97,7 @@ export const AttachmentContract = defineContract<AttachmentProps>({
     downloadable: {
       type: 'boolean',
       default: true,
-      description: '주소가 있으면 다운로드 버튼',
+      description: '주소나 onDownload가 있으면 다운로드 버튼',
     },
   },
   states: ['default'],

@@ -35,6 +35,9 @@
   "--tl-color-alpha-black-64": {
     "value": "#000000A3"
   },
+  "--tl-color-alpha-white-56": {
+    "value": "#FFFFFF8F"
+  },
   "--tl-color-alpha-blue-16": {
     "value": "#5F91FF29"
   },
@@ -806,6 +809,14 @@
   "--tl-color-fg-strong": {
     "light": "#111827",
     "dark": "#F2F2F2"
+  },
+  "--tl-color-fg-watermark": {
+    "light": "#FFFFFF8F",
+    "dark": "#FFFFFF8F"
+  },
+  "--tl-color-fg-watermark-shadow": {
+    "light": "#00000066",
+    "dark": "#00000066"
   },
   "--tl-color-border-default": {
     "light": "#E5E7EB",

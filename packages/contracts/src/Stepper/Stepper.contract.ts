@@ -14,7 +14,8 @@ export interface StepperStep {
 
 export interface StepperProps extends ContractBase {
   steps: readonly StepperStep[];
-  orientation?: 'horizontal' | 'vertical';
+  /** auto = 화면 폭이 breakpoint.md보다 좁으면 세로, 넓으면 가로(PR-61) */
+  orientation?: 'horizontal' | 'vertical' | 'auto';
   size?: 'sm' | 'md';
   /** 목록 이름(aria-label) */
   label?: string;
@@ -27,10 +28,10 @@ export const StepperContract = defineContract<StepperProps>({
     testID: { type: 'string', description: '테스트 식별자' },
     steps: { type: 'StepperStep[]', required: true, description: '단계(이름 · 설명 · 상태)' },
     orientation: {
-      type: "'horizontal' | 'vertical'",
+      type: "'horizontal' | 'vertical' | 'auto'",
       default: 'horizontal',
-      values: ['horizontal', 'vertical'],
-      description: '방향',
+      values: ['horizontal', 'vertical', 'auto'],
+      description: '방향(auto는 좁은 화면에서 세로)',
     },
     size: { type: "'sm' | 'md'", default: 'md', values: ['sm', 'md'], description: '크기' },
     label: { type: 'string', default: '진행 단계', description: '목록 이름(aria-label)' },

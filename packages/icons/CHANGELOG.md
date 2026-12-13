@@ -1,5 +1,19 @@
 # @terracelab/trellis-icons
 
+## 1.4.0
+
+### Minor Changes
+
+- 모듈 타일 일러스트 45개를 48 격자 세트로 바꿨다(PR-59). 타일 SVG는 `viewBox="0 0 48 48"`이고 배경 판은 1 들어간 46×46(반경 13), 오른쪽 아래에 원 배지가 있다. `moduleTileManifest`의 `size`는 48, `radius`는 13이고 `inset`(1)이 더해졌다. 타일마다 `gradient`는 배경 그라데이션 2색이다(전에는 3색). 스프라이트 `<symbol>`에 `fill="none"`이 붙는다. `ModuleIcon`의 props와 크기는 그대로다.
+
+### Patch Changes
+
+- 그룹웨어 모듈 지출결의(`expense-approval`, 아이콘 `coins`, badge `approval`)를 전자결재 바로 뒤에 더했다(D-167). 모듈은 45개다. 미배정이던 지출결의 타일(`expense`)이 이 모듈에 묶여 `ModuleIcon module="expense-approval"`이 타일로 그려지고, 미배정 타일은 없다. 타일 id `expense`는 그대로다.
+
+## 1.3.0
+
+No changes in this release.
+
 ## 1.2.0
 
 No changes in this release.

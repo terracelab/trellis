@@ -11,3 +11,10 @@
   font-size: var(--tl-type-caption-font-size);
   line-height: var(--tl-type-caption-line-height);
 }
+
+/* 사유 칸 위 추가 입력(PR-63). 칸 사이는 body와 같은 간격 */
+.tl-reason-dialog__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tl-space-8);
+}

@@ -29,6 +29,13 @@ export interface ReasonDialogProps extends ContractBase {
   loading?: boolean;
   /** 사유 칸 아래 오류 문구(서버가 거절한 이유) */
   error?: string;
+  /**
+   * 사유 칸 위 추가 입력(웹: ReactNode). 기간 일수 · 문의 번호 · 금액처럼 사유와 함께 받는 한두 칸.
+   * 값은 앱이 들고 있고 onConfirm에서 함께 보낸다
+   */
+  children?: unknown;
+  /** 추가 입력이 맞는지. false면 사유가 충분해도 확인이 꺼진다. 기본 true */
+  fieldsValid?: boolean;
 }
 
 export const ReasonDialogContract = defineContract<ReasonDialogProps>({
@@ -60,6 +67,12 @@ export const ReasonDialogContract = defineContract<ReasonDialogProps>({
     },
     loading: { type: 'boolean', default: false, description: '진행 중' },
     error: { type: 'string', description: '오류 문구' },
+    children: { type: 'ReactNode', description: '사유 칸 위 추가 입력(한두 칸)' },
+    fieldsValid: {
+      type: 'boolean',
+      default: true,
+      description: '추가 입력이 맞는지(false면 확인 꺼짐)',
+    },
   },
   states: ['default', 'disabled', 'loading', 'error'],
   a11y: {

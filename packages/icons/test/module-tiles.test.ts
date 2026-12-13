@@ -5,8 +5,11 @@ import modules from '@terracelab/trellis-tokens/modules';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   ID_PREFIX,
+  INSET,
   RADIUS,
+  SIZE,
   SRC,
+  VIEWBOX,
   build,
   listTiles,
   normalize,
@@ -53,7 +56,7 @@ describe('module-tiles 소스', () => {
     for (const x of all) expect(x.startsWith(ID_PREFIX)).toBe(true);
   });
 
-  it('원본 접두(crm-tile 같은)를 가진 입력도 같은 결과로 정규화한다(멱등)', () => {
+  it('원본 접두(accounting-bg 같은)를 가진 입력도 같은 결과로 정규화한다(멱등)', () => {
     const svg = read(ids[0]!);
     const { label } = resolveTile(ids[0]!, manifest);
     const raw = svg
@@ -75,20 +78,22 @@ describe('module-tiles 빌드', () => {
     expect(existsSync(join(out, 'module-tiles.d.ts'))).toBe(true);
   });
 
-  it('manifest 는 타일마다 그라데이션 3색을 갖고, 타일 없는 모듈 수가 맞는다', () => {
+  it('manifest 는 타일마다 배경 그라데이션 2색을 갖고, 타일 없는 모듈 수가 맞는다', () => {
     for (const t of result.tiles) {
-      expect(t.gradient, t.id).toHaveLength(3);
+      expect(t.gradient, t.id).toHaveLength(2);
       for (const c of t.gradient!) expect(c).toMatch(/^#[0-9A-F]{6}$/);
     }
     const bound = result.tiles.filter((t) => t.module).length;
     expect(result.modulesWithoutTile.length).toBe(modules.modules.length - bound);
     expect(result.radius).toBe(RADIUS);
+    expect(result.inset).toBe(INSET);
+    expect(result.size).toBe(SIZE);
   });
 
   it('sprite 는 타일마다 <symbol id="tl-tile-<id>"> 하나씩이고 title 이 없다', () => {
     const sprite = readFileSync(join(out, 'module-tiles', 'sprite.svg'), 'utf8');
     for (const id of ids)
-      expect(sprite).toContain(`<symbol id="${ID_PREFIX}${id}" viewBox="0 0 1024 1024">`);
+      expect(sprite).toContain(`<symbol id="${ID_PREFIX}${id}" viewBox="${VIEWBOX}" fill="none">`);
     expect(sprite.match(/<symbol /g)).toHaveLength(ids.length);
     expect(sprite).not.toContain('<title');
     expect(sprite).toContain('aria-hidden="true"');

@@ -350,3 +350,96 @@ CheckboxGroup(R-27)은 PR-08에서 만들었다(서비스 API 그대로 + select
 목표: 가린 금액 칸(칸 가림 + 가린 동안 합계 줄 막기), 쪽 나눔과 함께 쓰는 전체 합계, 트리 첫 칸의 DataGridLines와 펼침 단추 한 줄.
 완료 조건: 컴포넌트 작업 공통 DoD.
 
+
+## 테라스원 보강 요청 5줄(2026-12-04)
+
+`node scripts/collect-requests.mjs /Users/kyong/dev/Projects/terracelab/one`가 낸 12줄을 backlog에 붙였다(2026-12-06). 2026-11-23의 7줄은 "요청"으로 두었고, Patrick이 넘긴 2026-12-04의 5줄을 아래 작업으로 옮겼다. 버그를 먼저 고치고 나머지는 작은 것부터 한다.
+
+### PR-54 개발 경고 신호
+상태: ☑ 완료 2026-12-06 — `_internal/cx.ts`가 `process.env.NODE_ENV`를 그대로 읽고 오류는 잡아 끈다. 데모 개발 서버(Vite 8) 83화면 × 2폭: 고치기 전 경고 0건(재현), 고친 뒤 `crm/quotes/editor`의 ActionBar 순서 경고 1종이 나와 블록을 고쳐 0건. 데모 배포 빌드에서는 `isDev`가 `false`로 접힌다. `import.meta.env`는 쓰지 않았다(Vite 전용이고 CJS · 다른 번들러에서 문법 오류나 경고가 난다. Vite는 개발 서버 · 빌드 모두 `process.env.NODE_ENV`를 바꿔 준다). 시험 5개, react 920개 통과
+의존: 없음
+목표: `isDev` · `warnDev`가 번들러를 쓰는 브라우저 앱(Vite · webpack)에서 켜지게 한다. 지금은 `typeof process` 때문에 늘 꺼져 WaterfallChart · AmountBreakdown 합계 불일치 같은 경고가 화면에 나가도 보이지 않는다.
+작업: `_internal/cx.ts`가 `process.env.NODE_ENV`를 그대로 읽는다(번들러가 그 식을 값으로 바꾼다). 번들러가 없는 페이지는 오류를 잡아 끈다. 켜진 뒤 데모 전 화면을 개발 서버로 돌려 Trellis 블록의 경고를 0으로 맞춘다.
+완료 조건: 재현 시험(`dev-warnings-pr54.test.ts`), 데모 개발 서버에서 경고가 켜지고 배포 빌드에서는 꺼지는 것 확인, 데모 전 화면 경고 0, react 테스트 · check-blocks.
+
+### PR-55 ComboChart 아래 차트: 문서 맞춤 · 눈금
+상태: ☑ 완료 2026-12-06 — 문서를 구현에 맞췄다(D-165). 밀도 절은 "폭과 상관없이 그린다"(한 · 영). 아래 차트는 `niceTicks(…, { extend: false })`로 범위를 0과 값의 최소 · 최대에 두고 그 안의 눈금만 그린다. −60 ~ +31이 눈금 −50 · 0으로 높이를 다 쓴다. 예시 LowerNegative, 시험 2개(`charts.test.tsx` "PR-55"), 344 · 700 캡처에서 넘침 0. `lower`를 쓰는 블록 둘(home/dashboard/trade · erp/sales/analysis)은 데모 check 통과. 소개 사이트의 블록 그림은 다음 배포 때 다시 찍는다
+의존: 없음
+목표: 밀도 절 "390에서는 lower를 숨기고 표로 대체"와 구현(폭과 상관없이 그린다) 중 하나로 맞춘다. 아래 차트 눈금이 범위를 크게 넓혀(−60 ~ +31 → −100 ~ 100) 값이 눌리는 것을 고친다.
+완료 조건: spec(한 · 영) · 동봉 문서가 구현과 같다. 눈금 재현 시험(`charts.test.tsx`). WithLower 예시 캡처. 컴포넌트 작업 공통 DoD.
+
+### PR-56 Attachment 파일 열기
+상태: ☑ 완료 2026-12-06 — `onOpen(file, index)`이 있으면 파일 이름이 단추다(링크와 같은 모양, 누르는 자리는 행 · 칩 높이). `onDownload(file, index)`가 있으면 주소 없이도 다운로드 버튼이 보이고 받기를 시작하지 않고 넘긴다. 요청은 `onOpen`뿐이었지만 요청 글의 이유(열기 · 다운로드 모두 권한 확인 · 감사 기록 뒤)가 같아 `onDownload`를 함께 넣었다. 2026-12-06 Patrick 확인 뒤 그대로 둔다. 메시지 `common.open`, 예시 OpenInViewer(Dialog 안 FileViewer), 시험 2개, 캡처(라이트 · 다크 가리킴 · 390) 넘침 0
+의존: 없음
+목표: 파일 이름을 눌러 여는 자리(`onOpen`)와 주소 없이 다운로드를 앱에 넘기는 자리(`onDownload`)를 둔다. 권한 확인 · 감사 기록 뒤에 여는 화면이 파일 주소를 목록에 바로 주지 않아도 된다.
+완료 조건: 컴포넌트 작업 공통 DoD. 열기 · 다운로드 시험.
+
+### PR-57 FileViewer CSV · 텍스트 보기와 줄 강조
+상태: ☑ 완료 2026-12-06 — `kind`에 csv · text를 더했다. 줄 번호가 있는 표로 보이고 `highlightLines`(1부터, CSV 머리줄이 1)의 행을 강조해 처음 강조한 줄에서 연다. 도구 줄의 이전 · 다음 강조 줄 단추로 오간다. 내용은 `text`로 넘기거나 `src`에서 받아 읽는다(UTF-8 · UTF-16 · EUC-KR). `csvHeader`(기본 true). contracts에 `parseCsv` · `detectCsvDelimiter` · `splitTextLines` · `fileViewerLineWindow` · `isNumericCell`. 2,000줄 넘으면 강조한 줄 둘레만 그리고 10MB 넘으면 파일 카드다. 예시 Csv · Text, 시험 contracts 8개 · react 12개(`files.test.ts` · `files-pg44.test.tsx` "PR-57"), 캡처(라이트 · 다크 · 390) 넘침 0, manifest 309KB. 새 VRT 스냅샷 10장(Csv 6 · Text 4, `3b4fa92`)은 2026-12-06 Patrick이 확인 페이지를 보고 완료 · push를 지시해 승인으로 적는다
+의존: 없음
+목표: `kind` csv(표) · text(글)를 더하고 `highlightLines`로 근거 줄을 강조해 그 줄에서 연다.
+완료 조건: 컴포넌트 작업 공통 DoD. CSV 읽기(따옴표 · 구분자 · 줄 번호) 시험, 강조 줄 이동 시험, 새 스토리 VRT.
+
+### PR-58 Composer 그림 붙여넣기 · 끌어다 놓기 · 썸네일
+상태: ☑ 완료 2026-12-06 — `attachable`이면 입력 칸에 붙여넣은 그림 · 파일과 Composer 위에 놓은 파일을 붙인다. 표 계산 · 문서 앱에서 복사한 글자(글자 + 그 글자의 그림)는 글자로 넣는다. 붙인 그림은 `space.64` 썸네일 목록("첨부 그림"), 다른 파일은 칩이고 하나씩 뺀다. `accept`는 고른 · 붙여넣은 · 놓은 파일을 모두 거르고(`acceptsFile`, contracts로 옮겨 FileUpload와 같이 쓴다) 받지 않은 이유를 보인다. 요청에 없던 `defaultFiles`(처음 붙여 둘 파일)를 넣었다. 썸네일을 예시 · VRT에 그리려면 처음 상태가 필요했고, 쓰다 만 메시지를 되살릴 때도 쓴다. 예시 Images, 시험 11개(`composer-pr58.test.tsx`) + `acceptsFile` 1개, 실제 브라우저에서 붙여넣기 · 놓기 · 거르기 확인, 캡처(라이트 · 다크 · 390) 넘침 0. 새 VRT 스냅샷 6장(Images, `3b4fa92`)은 2026-12-06 Patrick이 확인 페이지를 보고 완료 · push를 지시해 승인으로 적는다. `defaultFiles`도 그대로 둔다
+의존: 없음
+목표: 클립보드 그림 붙여넣기와 파일 끌어다 놓기로 첨부하고, 보내기 전에 그림은 썸네일로 보인다.
+완료 조건: 컴포넌트 작업 공통 DoD. 붙여넣기 · 놓기 · `accept` 거르기 · 썸네일 삭제 시험.
+
+### PR-59 모듈 타일 48 격자 세트로 교체
+상태: ✅ 완료 2026-12-13 — 타일 45장(세트 44 + 지출결의)을 Patrick이 준 48 격자 그림으로 바꾸고 파이프라인 틀을 48로 옮겼다(D-166). 받은 그림에서 바꾼 것은 ₩ 글자 4곳(선 그림)뿐이다. build · typecheck · lint · test 통과(react 946 · contracts 242 · icons 53). VRT 614장 가운데 12장이 바뀌었다(ModuleIcon · NotificationCard · PermissionMatrix, 테마 2 × 밀도 2). 갱신 뒤 614장 통과. 사이트 블록 그림은 6개 블록 14장을 다시 찍었다. Patrick이 확인 페이지를 본 뒤 사이트 · Figma 반영을 지시해 승인으로 적는다. Figma는 5차 동기화(Components 타일 45 · key 유지, Foundations 사본 · 모듈 표 44행), 다시 게시는 사람. 사이트는 gh-pages bcb0b36(소스 965806f, SITE_INDEXABLE=1) 배포. 생성 프롬프트는 `packages/icons/src/module-tiles/prompt.md`. 커밋 1779bb8 · cd7b3bd · dba48b8 · 0c98b24 · 965806f
+의존: 없음
+목표: 모듈 앱 아이콘 전부를 새 세트로 바꾸고, 정규화 · 검사 · 스프라이트가 새 틀을 받는다.
+완료 조건: icons build · test 통과, 전 패키지 build · typecheck · lint · test 통과, 바뀐 VRT 스냅샷과 사이트 블록 그림을 사람이 확인하고 승인.
+
+## 서비스 관리자 보강 요청 15줄(2026-12-13)
+
+Patrick이 서비스 관리자 화면을 만들다 찾은 15줄을 backlog에 붙였고(`e337558`), 같은 날 "보강요청 구현 시작해줘"로 아래 작업으로 옮겼다. AppShell 좁은 폭 사용자 단추의 접근성 이름은 PR-47과 같은 요청이라 그 작업에 묶었고, useBreakpoint는 이미 내보내고 있어 작업이 없다. 버그와 작은 props부터 한다.
+
+### PR-60 지출결의를 그룹웨어 모듈로
+상태: ✅ 완료 2026-12-13 — modules.json 45개(그룹웨어 `expense-approval` 지출결의, 전자결재 뒤, 아이콘 coins, badge approval, 영어 Expense approvals). 타일 `expense`를 묶어 모듈 45 · 미배정 0(D-167). 시험 tokens 433 · icons 53 · ModuleIcon 25 · preview 4 통과. VRT 614장 그대로. 데모 프리셋에 넣지 않아 사이트 블록 그림도 그대로다. Figma Foundations 모듈 표 45행, `_tile/expense` 묶음 그룹웨어
+의존: PR-59
+목표: 미배정이던 지출결의 타일을 그룹웨어 모듈에 묶는다(D-167).
+완료 조건: tokens · icons · ModuleIcon 시험, 문서 모듈 수, VRT 바뀜 없음 또는 사람 승인, Figma 모듈 표.
+
+### PR-61 작은 props · 버그 넷
+상태: ☑ 완료 2026-12-13 — DueBadge `unit="hour"` · `warnHours`(contracts `dueMinutes`), Stepper `orientation="auto"`(md 미만 세로), DataGrid `autoMinWidth`, DescriptionList 값 칸 Link 밑줄(D-168). pnpm lint · build · typecheck 0, test(react 953 · contracts 245 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 382 · manifest 310KB), `pnpm vrt` 614 통과(기존 스냅샷 바뀜 0이라 승인할 것 없음). 새 예시 4개(Hours · AutoOrientation · WithLinks · AutoMinWidth)는 VRT 대상이 아니다(컴포넌트마다 대표 스토리 1개, pipeline.md §3). 대신 Storybook axe 5컴포넌트 19스토리 × 라이트 · 다크 위반 0, 800 · 390 캡처에서 가로 넘침 0.
+의존: 없음
+목표: DescriptionList 값 칸 안 Link가 링크로 보인다(버그). DueBadge `unit="hour"`로 시간 단위 기한(남은 시간 · 넘긴 시간)을 보인다. DataGrid에 표 최소 폭 prop을 둔다. Stepper `orientation="auto"`가 좁은 폭에서 세로로 바뀐다.
+완료 조건: 컴포넌트 작업 공통 DoD. 각 항목 시험, 새 예시와 그 VRT, 기존 스냅샷이 바뀌면 사람 승인.
+
+### PR-62 MaskedValue 거부 이유 · 사유 최소 글자 · 표 칸 잠금
+상태: ☑ 완료 2026-12-13 — `revealErrorText(error)`(서버 이유 · 요청 번호, 없거나 비면 기본 문구), `reasonMinLength`(ReasonDialog minLength), `variant="compact"`(자물쇠 하나 + Tooltip, 남은 시간 "58초"). 시험 9개(pr62). pnpm lint · build · typecheck 0, test(react 975 · contracts 245 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 386 · manifest 312KB). VRT: contract에 variant 값이 생겨 대표 스토리가 Resident → Matrix로 바뀌었다(Resident 4장 삭제, Matrix 4장 새로). compact 잠금은 Matrix에 안 나와 InTable을 EXTRA_VRT에 올렸다(4장 새로). 기존 스냅샷 중 바뀐 것은 없다. 새 8장 · 삭제 4장은 2026-12-13 Patrick 승인(커밋 `7978408`). Storybook axe 7스토리 위반 0, 열린 상태(거부 문구 · 잠금 툴팁) × 라이트 · 다크 axe 0.
+의존: 없음
+목표: `onReveal`이 거부할 때 서버 이유 문구를 보인다. `reasonMinLength`로 사유 최소 글자 수를 ReasonDialog와 맞춘다. 표 칸에서는 잠금을 아이콘 + 툴팁 한 줄로 줄인다.
+완료 조건: 컴포넌트 작업 공통 DoD. 거부 문구 · 최소 글자 · 좁은 잠금 시험.
+
+### PR-63 ReasonDialog 입력 자리
+상태: ☑ 완료 2026-12-13 — `children`(사유 칸 위 추가 입력) · `fieldsValid`(false면 확인 · Ctrl+Enter 꺼짐). 추가 입력에 손대면 Esc로 닫지 않고, 대화 상자 밖에 뜬 층(펼침 목록)의 Esc는 그 층만 닫는다. 시험 5개(pr63: 사유 · 추가 입력 유효성을 함께 보는 확인, Ctrl+Enter, Esc). pnpm lint · build · typecheck 0, test(react 975 · contracts 245 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 386 · manifest 312KB). VRT 대표 스토리(Reject, 닫힌 트리거)는 그대로. Storybook axe 4스토리 위반 0, WithFields 연 상태 × 라이트 · 다크 axe 0.
+의존: 없음
+목표: 사유 칸 위에 다른 입력(기간 일수 · 문의 번호 · 금액)을 넣는 자리를 두어 대화상자 한 번으로 끝낸다.
+완료 조건: 컴포넌트 작업 공통 DoD. 확인 단추가 사유와 추가 입력의 유효성을 함께 보는 시험.
+
+### PR-64 AppShell 검색 칸에서 명령 팔레트 열기
+상태: ☑ 완료 2026-12-13 — `onSearchOpen`(위 바 검색 칸 모양 단추 "검색 · 이동 ⌘K", 1024 미만은 오른쪽 아이콘 단추, ⌘K · Ctrl+K는 한글 입력 상태도 자판 위치로) · `searchPlaceholder`. 팔레트 열림은 앱이 들고 있다. 시험 8개(pr64: 클릭 · 단축키 · 막는 조합 · 기본 동작 막기 · Esc 뒤 포커스 복귀 · search와 함께 · 좁은 폭 단추 · 없을 때). pnpm lint · build · typecheck 0, test(react 975 · contracts 245 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 386 · manifest 312KB). VRT: SearchPalette를 EXTRA_VRT(휴대폰 폭 포함)에 올려 10장 새로(회사 색 대표 컴포넌트라 파랑 · 노랑 포함), 2026-12-13 Patrick 승인(커밋 `7978408`). Storybook axe 8스토리 위반 0, 팔레트 연 상태 1280 · 390 × 라이트 · 다크 axe 0 · 가로 넘침 0.
+의존: 없음
+목표: 위 바 검색 칸을 누르거나 ⌘K · Ctrl+K를 누르면 CommandPalette가 열린다.
+완료 조건: 컴포넌트 작업 공통 DoD. 클릭 · 단축키 · 포커스 복귀 시험.
+
+### PR-65 FileViewer 영상 · 워터마크
+상태: ☑ 완료 2026-12-13 — 토큰 `color.alpha.white.56` · `color.fg.watermark` · `color.fg.watermarkShadow`(D-169, 값은 Patrick 승인 "만들고 계속 진행해"). FileViewer `kind="video"`(브라우저 재생 도구, `fileViewerKind`가 video/* · mp4 · m4v · webm · mov · ogv) · `poster` · `refreshSrc`(받지 못하면 한 번 새 주소를 받아 다시 열고 보던 시각 · 재생을 되살린다, 새 주소도 실패하면 오류 블록) · `downloadable={false}`면 재생 도구 다운로드 · 오른쪽 클릭 메뉴도 끈다 · `watermark`(그림 · 영상 위 비스듬한 반복 글자, 보이는 그림 · 영상 화면으로 자르고 영상 재생 도구 줄은 비운다, 글자는 CSS 내용이라 페이지 찾기 · 복사 · 대비 검사에 걸리지 않는다, 영상은 전체 화면 · 화면 속 화면 · 다른 기기 보내기를 끄고 그것을 모르는 브라우저에서는 들어가면 바로 나온다). 시험 13개(pr65, 글꼴이 늦게 내려와 마디 폭만 바뀌어도 다시 재기 포함. VRT에서 한 번 흔들려 고쳤다) + 영상 종류 1개(contracts). 실제 브라우저(Chromium)에서 403 주소 → 새 주소, 재생 2.65초에서 실패 → 새 주소로 2.65초부터 이어 재생 확인. pnpm lint · build · typecheck 0, test(react 987 · contracts 246 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 388 · manifest 314KB). VRT: 기존 스냅샷 바뀜 0, Video · Watermark를 EXTRA_VRT에 올려 8장 새로(2026-12-13 Patrick 승인, 커밋 `74648bb`). Storybook axe(Video · Watermark · Image, 1280 · 390 × 라이트 · 다크, 확대 · 재생 중 포함) 위반 0.
+의존: 없음
+목표: `kind="video"`(포스터 · 재생 · 탐색, 내려받기 끄기, 만료되는 주소를 다시 받는 콜백)와 그림 위 반복 워터마크.
+완료 조건: 컴포넌트 작업 공통 DoD. 주소 만료 뒤 다시 받기 시험.
+
+### PR-66 ProfileHeader 사람이 아닌 대상
+상태: ☑ 완료 2026-12-13 — `kind="entity"`(사람 얼굴 대신 둥근 네모 표시: `src` 그림 → `icon` → 이름 첫 글자 `entityMonogram`, 그림이 깨지면 다음 것으로, 색은 이름으로 정하는 `avatarTone`, 표시는 꾸밈이라 aria-hidden) · `description`(부서 · 직책 줄 대신) · `badges`(상태 옆 추가 배지, `tone` 기본 neutral). `kind`를 주지 않으면 사람 머리 그대로. 예시 Entity(가족 앨범) · Vendor(거래처). 시험 7개(pr66). pnpm lint · typecheck 0, test(react 995 · contracts 246 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 390 · manifest 315KB). VRT: 기존 스냅샷 바뀜 0, Entity를 EXTRA_VRT에 올려 4장 새로(2026-12-13 Patrick 승인, 커밋 `235f7b2`). Storybook axe(Entity · Vendor · 사람, 1280 · 390 × 라이트 · 다크) 위반 0.
+의존: 없음
+목표: 가족 앨범 · 거래처 같은 대상의 머리(이름 · 상태 배지 · 만든 날 · 요금제)를 ProfileHeader로 그린다.
+완료 조건: 컴포넌트 작업 공통 DoD.
+
+### PR-67 서버 페이지 목록 묶음
+상태: ☑ 완료 2026-12-13 — 설계 메모 확인(D-170) 뒤 구현. contracts `listField`(text · oneOf · manyOf · dateRange) · `readListQuery` · `writeListQuery`(기본값은 주소에서 뺌, 다른 질의는 둠). react `useListState`(조건 초안 · 적용 · 주소 읽고 쓰기, `apply: 'submit'` 기본, 칸마다 `instant`, 검색어 즉시 적용은 300ms 뒤 replace, 조건 바꿈 · 정렬은 push, 쪽 크기 · 넘친 쪽 보정은 replace, 라우터는 `params` · `onParamsChange`로) · `useListQuery`(`fetch(query, { signal })`, 첫 결과 전 loading · 그 뒤 refreshing, 늦은 응답 버림, 같은 조건 다시 받기 실패는 행을 두고 `onError(error, { stale: true })`, 새 조건 실패는 오류 블록과 requestId). DataGrid `refreshing`(머리 아래 진행 막대, aria-busy, 움직임 줄이기면 멈춘 막대). 블록 `screens.go`에 `{ replace }`를 더하고 감사 로그 블록을 훅으로 바꿈(조건이 주소에 남고 뒤로 가기로 돌아감). 안내서 `lists`(한 · 영). 시험 list-query 14 · pr67 17. pnpm lint · typecheck 0, test(react 1012 · contracts 260) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 391 · 안내서 17 · manifest 315KB), check-blocks 81 통과, 데모 `check.mjs --only platform/audit`(1440 · 390 × 라이트 · 다크 axe 0) 통과. VRT: 기존 스냅샷 바뀜 0, DataGrid Refreshing을 EXTRA_VRT에 올려 8장 새로(2026-12-13 Patrick 승인, 커밋 `9d662a9`). Storybook axe(Refreshing 1280 라이트 · 다크, 390 다크 카드, 움직임 줄이기) 위반 0.
+의존: 없음
+목표: FilterBar · DataGrid · Pagination을 잇는 훅(조건 ↔ 주소 질의, 페이지 · 정렬 상태, 이전 결과 유지)을 둔다. 데이터 가져오기 라이브러리에 묶이지 않는 모양을 먼저 정한다.
+완료 조건: D-170의 네 가지(적용 시점 · 훅 두 층 · DataGrid refreshing · 기록 규칙)가 코드 · 시험 · 안내서에 있고, 블록 하나가 그 훅으로 주소 상태를 지킨다.

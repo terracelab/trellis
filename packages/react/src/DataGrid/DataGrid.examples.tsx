@@ -99,6 +99,34 @@ export function EmptyAndLoading() {
   );
 }
 
+/** 새 결과를 받는 중 — 다음 쪽 · 새 정렬을 받는 동안 이전 행을 그대로 두고 머리 아래에 얇은 진행 막대만 돈다(refreshing). 서버 페이지 목록은 useListQuery가 넘겨 준다 */
+export function Refreshing() {
+  return (
+    <DataGrid
+      caption="매출 세금계산서"
+      rows={INVOICES}
+      rowKey="no"
+      refreshing
+      sort={{ key: 'date', direction: 'desc' }}
+      onSortChange={() => {}}
+      columns={[
+        { key: 'no', header: '문서 번호', width: 'md' },
+        { key: 'date', header: '작성일', width: 'sm', format: 'date', sortable: true },
+        { key: 'buyer', header: '공급받는 자', sortable: true },
+        { key: 'supply', header: '공급가액', width: 'md', format: 'amount', sortable: true },
+        {
+          key: 'state',
+          header: '상태',
+          width: 'md',
+          render: (r) => (
+            <Badge tone={INVOICE_STATES[r.state].tone}>{INVOICE_STATES[r.state].label}</Badge>
+          ),
+        },
+      ]}
+    />
+  );
+}
+
 const ORDER_LINES = [
   { code: 'A-1001', name: '무염버터 450g', wh: 'main', qty: 24, price: 8_900, due: '2026-11-12' },
   { code: 'A-1002', name: '강력분 20kg', wh: 'center', qty: 6, price: 31_500, due: '2026-11-10' },
@@ -671,5 +699,25 @@ export function CopyValues() {
         { key: 'tax', header: '세액', width: 'lg', format: 'amount', total: 'sum', copyable: true },
       ]}
     />
+  );
+}
+
+/** 카드 안 좁은 표(autoMinWidth) — 이름 · 담당자 열이 lg(192) 아래로 줄지 않고, 칸이 좁으면 표가 가로로 스크롤한다 */
+export function AutoMinWidth() {
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 8)' }}>
+      <DataGrid
+        caption="거래처 잔액"
+        rows={PARTNERS}
+        rowKey="id"
+        autoMinWidth="lg"
+        columns={[
+          { key: 'name', header: '거래처', link: true },
+          { key: 'owner', header: '담당자' },
+          { key: 'region', header: '지역', width: 'xs' },
+          { key: 'balance', header: '잔액', width: 'lg', format: 'amount' },
+        ]}
+      />
+    </div>
   );
 }

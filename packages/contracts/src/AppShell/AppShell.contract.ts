@@ -23,6 +23,14 @@ export interface AppShellProps extends ContractBase {
   scope?: unknown;
   /** 글로벌 바 가운데(통합검색) */
   search?: unknown;
+  /**
+   * 검색 · 이동 열기(PR-64). 주면 글로벌 바 가운데에 검색 칸 모양 단추("검색 · 이동 ⌘K")가 생기고
+   * ⌘K · Ctrl+K로도 부른다. search 칸이 숨는 폭(1024 미만)에서는 오른쪽 아이콘 단추.
+   * 팔레트(CommandPalette)의 열림은 앱이 들고 있다. search를 함께 주면 가운데 칸은 search(단축키는 그대로)
+   */
+  onSearchOpen?: () => void;
+  /** 검색 단추 글자. 기본 "검색 · 이동" */
+  searchPlaceholder?: string;
   /** 글로벌 바 오른쪽(알림 · 보기 설정 같은 아이콘 동작) */
   actions?: unknown;
   /** 글로벌 바 맨 오른쪽: 사용자(이름 · 역할 · 메뉴). 사이드바 아래가 아니라 여기 둔다(PR-26) */
@@ -108,6 +116,11 @@ export const AppShellContract = defineContract<AppShellProps>({
     sidebar: { type: 'ReactNode', description: '사이드바' },
     scope: { type: 'ReactNode', description: '범위 스위처(법인 · 지사), brand 오른쪽' },
     search: { type: 'ReactNode', description: '통합검색' },
+    onSearchOpen: {
+      type: '() => void',
+      description: '검색 · 이동 열기(검색 단추 · ⌘K · Ctrl+K)',
+    },
+    searchPlaceholder: { type: 'string', description: '검색 단추 글자(기본 검색 · 이동)' },
     actions: { type: 'ReactNode', description: '오른쪽 아이콘 동작' },
     user: { type: 'ReactNode', description: '사용자(이름 · 역할 · 메뉴), 맨 오른쪽' },
     userName: {

@@ -5,6 +5,8 @@ props:
   scope: Scope switcher (company, branch), right of the brand
   sidebar: Sidebar
   search: Global search
+  onSearchOpen: Open search and go (search button, ⌘K, Ctrl+K)
+  searchPlaceholder: Search button text (`검색 · 이동` by default, search and go)
   actions: Icon actions on the right
   user: User (name, role, menu), far right
   userName: User's name. Names the avatar button at phone width, and is the default display when user is missing
@@ -37,6 +39,7 @@ examples:
   CollapsibleSidebar: Collapsible sidebar — Giving onSidebarCollapsedChange adds a collapse button at the bottom of the sidebar. When collapsed, the frame passes collapsed to SideNav and the top shows brandCollapsed (a short name).
   AsideWidth: Side panel width — Drag the handle on the side panel's left edge, or use ← → Home End, to change the width (320 to 720, main content at least 560). Double-click or Enter restores the default. When the main content gets narrower than 1024, the sidebar collapses on its own.
   Aside: Side panel — A panel docked right of the main content. It is not modal, so the main content stays usable. Below 1024 it opens as a bottom sheet. Blocks fill it from inside the main content with AppShellAside.
+  SearchPalette: Search and go — With onSearchOpen, a search button appears in the middle of the top bar. Clicking it or pressing ⌘K or Ctrl+K opens the palette, and closing it returns focus to the button. Below 1024 it is an icon button on the right.
 ---
 # AppShell
 ## Purpose
@@ -70,8 +73,10 @@ Side panel width (R-41): on wide screens (lg and up) drag the handle on the pane
 Collapsing the sidebar (R-41): giving `onSidebarCollapsedChange` or `defaultSidebarCollapsed` adds a collapse button at the bottom of the sidebar. The frame passes the collapsed state to the SideNav inside the sidebar (a `collapsed` given to SideNav directly wins), so the app does not have to pass the same value to both. The overlay sidebar below 1024 is always expanded and has no collapse button. The collapsed sidebar shows `brandCollapsed` (a short logo or name) at the top. Without it the brand is clipped.
 
 Automatic collapse (R-41): when the side panel opens as a column (xl and up) and squeezes the main content below `layout.desktop.minWidth` (1024), that is frame width < sidebar 240 + panel width + 1024, the sidebar collapses. With a 400 panel that is a frame narrower than 1664. It comes back when the panel closes or the frame gets wider. If the person expands it again with the collapse button, it stays expanded until the panel closes. Turn it off with `autoCollapseSidebar={false}`. The automatic collapse does not call `onSidebarCollapsedChange` (the value the app remembered stays).
+Search and go (PR-64): with `onSearchOpen`, a button shaped like a search field appears in the middle of the bar (the search slot). It has the Input height and border (`border.strong`, `border.hover` on hover), a search icon, the text (`searchPlaceholder`, `검색 · 이동` by default, `fg.tertiary`) and the shortcut on the right (⌘K on Mac, Ctrl K elsewhere). Clicking it or pressing ⌘K or Ctrl+K calls `onSearchOpen()`, and the app opens CommandPalette (the app holds the open state). The shortcut works wherever focus is and prevents the browser default. It also matches the key position (KeyK) while Korean input is on. With Shift or Alt, or while composing text, it does nothing. Below 1024, where the search slot hides, a search icon button at the start of actions does the same. With search also given, the middle slot shows search, and the shortcut and the narrow icon stay. Closing the palette returns focus to the button that opened it.
+
 ## Accessibility
-Uses `<header>`, `<nav>` (inside the sidebar) and `<main id>`. The first Tab press lands on `본문으로 건너뛰기` (Skip to content). The tab bar is `<nav aria-label="주요 메뉴">` (Main menu), the current tab has `aria-current="page"`, and More has `aria-expanded`. The avatar button at phone width is named by the user's name (userName) and has `aria-haspopup="dialog"` · `aria-expanded`. The avatar is decorative, so the name is not read twice. The busy line is an indeterminate `role="progressbar"` named `불러오는 중` (Loading), and main gets `aria-busy`. The side panel width handle is `role="separator"` with `aria-orientation="vertical"`, named `{title} 폭` ({title} width), with `aria-valuenow` (current width), `aria-valuemin` 320, `aria-valuemax` (the widest it can go on this screen, 720 at most) and `aria-controls` (the panel), and Tab reaches it. The sidebar collapse button is named by its visible text `메뉴 접기` (Collapse menu) when expanded. When collapsed it shows only the icon, so it is named `메뉴 펴기` (Expand menu) through `aria-label` and `title`.
+Uses `<header>`, `<nav>` (inside the sidebar) and `<main id>`. The first Tab press lands on `본문으로 건너뛰기` (Skip to content). The tab bar is `<nav aria-label="주요 메뉴">` (Main menu), the current tab has `aria-current="page"`, and More has `aria-expanded`. The avatar button at phone width is named by the user's name (userName) and has `aria-haspopup="dialog"` · `aria-expanded`. The avatar is decorative, so the name is not read twice. The busy line is an indeterminate `role="progressbar"` named `불러오는 중` (Loading), and main gets `aria-busy`. The side panel width handle is `role="separator"` with `aria-orientation="vertical"`, named `{title} 폭` ({title} width), with `aria-valuenow` (current width), `aria-valuemin` 320, `aria-valuemax` (the widest it can go on this screen, 720 at most) and `aria-controls` (the panel), and Tab reaches it. The sidebar collapse button is named by its visible text `메뉴 접기` (Collapse menu) when expanded. When collapsed it shows only the icon, so it is named `메뉴 펴기` (Expand menu) through `aria-label` and `title`. The search button is named by its visible text and has `aria-haspopup="dialog"` and `aria-keyshortcuts` (Meta+K or Control+K). The shortcut hint is `aria-hidden`. The narrow icon button has the same name.
 ## Density
 Bar height 48 (or the height of the controls in it when they are taller), main padding `density.gutter`.
 ## Platform differences
@@ -79,6 +84,6 @@ Native uses a tab bar plus a stack (components.md §9). It takes screens as prop
 ## Avoid
 Capping the main content width at 1440 (business screens are wide). A primary button in the bar. Putting the scope switcher or the user at the bottom of the sidebar (who you are and what scope you are viewing stay visible in the bar, PR-26). Passing the collapsed state to the frame and to SideNav separately so they drift apart. Fixing the side panel at an arbitrary px width (the handle range is 320 to 720).
 ## Stories
-Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside.
+Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside · SearchPalette.
 ## References
 D-40 (sidebar structure) · PR-26 (scope · user · busy) · PR-27 (full-height sidebar on the dark brand surface, brand at the top of the sidebar, the bar sits over the content column only) · R-T12 (avatar button for the user at phone width, useBreakpoint) · R-37 (scrollbars, color-scheme, bar height) · R-41 (side panel width, sidebar collapse, automatic collapse, brandCollapsed, D-130) · AgentReplay (replay layer).

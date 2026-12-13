@@ -19,7 +19,7 @@
   height: var(--tl-size-module-icon-48);
 }
 
-/* 일러스트 타일: SVG 문서가 1024 고정 크기라 칸에 맞춘다 */
+/* 일러스트 타일: SVG 문서가 48 고정 크기라 칸(32 · 40 · 48)에 맞춘다 */
 .tl-module-icon[data-kind='tile'] > svg {
   display: block;
   width: 100%;

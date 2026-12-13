@@ -161,6 +161,11 @@ export function formatDueDays(due: string | Date, today: string | Date = new Dat
   return days > 0 ? `D-${days}` : `${-days}일 경과`;
 }
 
+/** 기한까지 남은 분(지났으면 음수, PR-61). 시각까지 본다. 날짜만 있으면 그 날 자정 */
+export function dueMinutes(due: string | Date, now: string | Date = new Date()): number {
+  return Math.floor((toInstant(due).getTime() - toInstant(now).getTime()) / 60_000);
+}
+
 /** 기한까지 남은 날 수(지났으면 음수) */
 export function dueDays(due: string | Date, today: string | Date = new Date()): number {
   const a = parseDate(due);

@@ -27,7 +27,7 @@ export function App() {
       // 블록 화면 이동: 화면 id → 앱 주소(screens.ts), 라우터로 이동(새로 고침 없음)
       screens={screenIds}
       screenHref={screenHref}
-      navigate={(id, params) => void router.navigate(screenHref(id, params))}
+      navigate={(id, params, options) => void router.navigate(screenHref(id, params), options)}
     >
       <TooltipProvider>
         <ToastProvider>

@@ -8,12 +8,12 @@
 - Components가 세트 · 아이콘 · 모듈 타일의 주인이다. 변수와 스타일은 Foundations 라이브러리에 묶여 있고 파일 안에 지역 변수 · 스타일이 없다(PG-02). 게시는 사람이 한다(아래 "게시 절차").
 - Screens는 두 라이브러리를 쓰기만 한다(PG-03). PersonLabel · ProfileHeader 두 세트만 사본이다. 2026-11-13 현재 두 세트는 Components에서 게시되어 있고 사본을 라이브러리로 바꾸는 일이 남았다(아래 "4차 동기화"). 두 세트가 게시되지 않던 원인(같은 이름의 속성 두 개)은 2026-11-10 정리에서 고쳤다(아래 "Components 정리").
 
-라이브러리에서 가져올 key는 `docs/figma/keys.json`에 있다. Foundations의 변수 483 · 글자 스타일 12 · 효과 스타일 3, Components의 세트 167 · 낱개 컴포넌트 234(아이콘 173 · 타일 36 포함)이다. `node scripts/figma-audit.mjs --keys docs/figma/keys.json`이 변수 key가 `variables.json`을 다 덮는지 확인한다.
+라이브러리에서 가져올 key는 `docs/figma/keys.json`에 있다. Foundations의 변수 483 · 글자 스타일 12 · 효과 스타일 3, Components의 세트 167 · 낱개 컴포넌트 243(아이콘 173 · 타일 45 포함)이다. `node scripts/figma-audit.mjs --keys docs/figma/keys.json`이 변수 key가 `variables.json`을 다 덮는지 확인한다.
 
 | 파일 | 주소 | 내용 |
 | --- | --- | --- |
-| Trellis · Foundations | https://www.figma.com/design/k1mrv5tz9JpPUIt72dXHSj | 변수 6컬렉션 483 · 글자 스타일 12 · 그림자 3 · 문서 페이지 12 · 게시하지 않는 타일 사본 `_tile/<id>` 36 |
-| Trellis · Components | https://www.figma.com/design/wm3bZ3mscnjwjmim1I8LeL | 아이콘 173 · 모듈 타일 36 · 세트 167(변형 2,444) · 낱개 컴포넌트 25. 변수 · 스타일은 Foundations 라이브러리 |
+| Trellis · Foundations | https://www.figma.com/design/k1mrv5tz9JpPUIt72dXHSj | 변수 6컬렉션 483 · 글자 스타일 12 · 그림자 3 · 문서 페이지 12 · 게시하지 않는 타일 사본 `_tile/<id>` 45 |
+| Trellis · Components | https://www.figma.com/design/wm3bZ3mscnjwjmim1I8LeL | 아이콘 173 · 모듈 타일 45 · 세트 167(변형 2,444) · 낱개 컴포넌트 25. 변수 · 스타일은 Foundations 라이브러리 |
 | Trellis · Screens | https://www.figma.com/design/QNmIYwV6G64VXwampA4b9e | 화면 17개 × 모드 = 프레임 48. 변수 · 스타일은 Foundations, 인스턴스는 Components 라이브러리. 게시 대기 사본 2(PersonLabel · ProfileHeader) |
 
 세 파일 밖에 사람이 고쳐 보는 검토 파일이 하나 있다(아래 "검토 파일"). 동기화 대상이 아니고 라이브러리에 묶여 있지 않다.
@@ -50,12 +50,12 @@
 | Motion | duration 11 · 쓰임 |
 | Layout | 글로벌 바 · 사이드바 · 본문 폭 · breakpoint · z 순서 |
 | Paper | 종이 크기 4 · 여백 · 글자 14 |
-| Module icons | 게시하지 않는 타일 사본 `_tile/<id>` 36 · modules.json 모듈 35 표. 게시하는 타일은 Components의 `tile/<id>`다 |
+| Module icons | 게시하지 않는 타일 사본 `_tile/<id>` 45 · modules.json 모듈 45 표. 게시하는 타일은 Components의 `tile/<id>`다 |
 | 수정 메모 | G2 승인 대기 값 목록 |
 
 ## Trellis · Components 페이지
 
-- Cover(묶음별 색인) · Icons(`icon/<lucide 이름>` 173, 24 격자 · 선 1.5 · 선 색 color/fg/primary, `packages/icons`의 `ICON_NAMES`와 같은 수 · 같은 순서) · Module tiles(`tile/<id>` 36, 모듈 35개 전부와 지출결의) 뒤에 묶음 구분 페이지 12개와 컴포넌트 페이지 119개가 있다. 페이지는 모두 134개다.
+- Cover(묶음별 색인) · Icons(`icon/<lucide 이름>` 173, 24 격자 · 선 1.5 · 선 색 color/fg/primary, `packages/icons`의 `ICON_NAMES`와 같은 수 · 같은 순서) · Module tiles(`tile/<id>` 45, 모듈 45개 전부) 뒤에 묶음 구분 페이지 12개와 컴포넌트 페이지 119개가 있다. 페이지는 모두 134개다.
 - 컴포넌트마다 한 페이지에 `Docs · <Name>`(설명) · `Labels · <Name>`(행 · 열 라벨) · 컴포넌트 세트 `<Name>`이 있다. 세트 설명에 contract 경로 · spec 경로 · 문서 주소가 있다. 하위 부품은 `<Name> / <부품>` 세트나 낱개 컴포넌트로 같은 페이지에 둔다(D-112).
 - 변형 축은 contract에서 `values`가 있는 props와 `state`(contract의 states)다. 예외 두 개는 기본값이 없어 값이 없을 때 모양이 다른 Badge.approval · Avatar.status이고 `none` 값을 더했다(Badge 150 → 180, Avatar 32 → 40). 나머지 선택 값이 없는 경우는 해당 부분을 숨기는 BOOLEAN 속성으로 나타낸다.
 - 상태와 겹치지 않는 켜고 끄기(checked · indeterminate · unread · dot · count · description 등)는 BOOLEAN, 라벨은 TEXT, 아이콘은 `icon/<name>`을 바꿔 끼우는 INSTANCE_SWAP 속성이다.
@@ -63,7 +63,7 @@
 - 안쪽 단추 · 배지 · 아바타 · 확인란은 같은 파일 세트의 인스턴스다. Button · IconButton · Badge · Avatar · ModuleIcon · Checkbox를 다시 만들면 그것을 쓰는 세트도 다시 만든다(목록은 스킬 문서).
 - D-113은 PG-12(2026-11-10)에서 적용했다. 값 하나짜리 state 축을 Badge · Avatar · ModuleIcon · Card · Dialog · Drawer · Toast · Delta · ProfileHeader에서 뺐고, 화면에 안 보이는 축(headingLevel · initialFocus)을 Card · Popover · ProfileHeader · HrRecord에서 뺐다. 세트는 그 자리에서 고쳐 key가 그대로다. 항목 수가 바뀌는 Tabs · RadioGroup · SelectableCard · Payslip · OrgChart는 항목 부품과 숨긴 칸(`show <칸>` 속성)을 더했다. P0 · Layout 페이지 25개에 `Usage · <Name>` 프레임(해부 · 쓰는 곳 · 쓰지 않는 곳 · 키보드 · 화면 예)이 있다. 결과는 `docs/figma/audit/PG-12.json`이다.
 
-묶음별 세트와 변형 수다. 낱개는 변형이 없는 컴포넌트다. 합계는 컴포넌트 페이지 119 · 세트 167 · 변형 2,444 · 낱개 25(아이콘 173 · 타일 36 별도)다. 2026-11-13 4차 동기화 뒤 잰 수이고(`docs/figma/audit/sync-4.json`) Cover 색인 카드와 같다.
+묶음별 세트와 변형 수다. 낱개는 변형이 없는 컴포넌트다. 합계는 컴포넌트 페이지 119 · 세트 167 · 변형 2,444 · 낱개 25(아이콘 173 · 타일 45 별도)다. 2026-11-13 4차 동기화 뒤 잰 수이고(`docs/figma/audit/sync-4.json`) Cover 색인 카드와 같다. 타일 수만 2026-12-13 5차 동기화 뒤의 수다.
 
 | 묶음 | 페이지 | 세트 | 변형 | 낱개 |
 | --- | --- | --- | --- | --- |
@@ -259,6 +259,17 @@
 | NotificationItem | NotificationItem 18 |
 | NotificationList | NotificationList 2 · NotificationList / Empty 낱개 |
 | DeadlineStrip | DeadlineStrip 3 · DeadlineStrip / Point 12 · DeadlineStrip / Row 3 |
+
+## 5차 동기화(2026-12-13, 모듈 타일 48 격자)
+
+PR-59(D-166)에서 모듈 타일 그림을 48 격자 세트로 바꾼 것만 옮겼다. 세트 · 아이콘 · 변수 · 스타일은 건드리지 않았다.
+
+- Components `Module tiles` 페이지: `tile/<id>` 36개의 칠을 새 그림으로 바꿨다. 그 자리에서 칠만 바꿔 key가 그대로다. 빠져 있던 9개(agent · assets · business-support · contracts · expenses · general-affairs · outsourced-design · subscriptions · tasks)를 같은 칸 모양으로 더해 45개가 됐다. 칸은 id 알파벳 순서이고 유통·물류 · 이커머스 · 제조 타일은 뒤에 묶었다. `tile/expense`의 이름표는 지출결의(모듈 없음), `tile/expenses`는 경비다. Cover 안내 글의 타일 수도 45로 고쳤다.
+- Foundations `Module icons` 페이지: `_tile/<id>` 사본도 45개(9개 더함)로 맞추고 같은 그림을 넣었다. modules.json 표는 모듈 44행이고 타일 칸은 사본 인스턴스다. 같은 날 지출결의 모듈(`expense-approval`, D-167)을 전자결재 뒤에 더해 45행이고 `_tile/expense` 카드의 묶음도 그룹웨어로 고쳤다.
+- 그림은 `packages/icons/dist/module-tiles/<id>.svg`를 Playwright로 찍은 512px 투명 PNG다. 그림자 필터가 벡터로 들어오지 않아 PNG로 넣는다. `upload_assets`의 nodeIds로 컴포넌트마다 칠(FIT)로 넣었다.
+- `keys.json`: Components 낱개 234 → 243(타일 36 → 45). 기존 타일 key 36개는 그대로다.
+
+다시 게시할 것(사람): Components의 타일 45개(새 9 · 바뀜 36)다. Foundations는 게시하는 것이 바뀌지 않았다(`_tile` 사본은 게시하지 않는다).
 
 ## 4차 동기화(2026-11-13, 769837e 뒤 변경)
 
@@ -500,6 +511,8 @@ Foundations는 2026-11-10에 게시했다. Components는 PG-02 뒤 아래 순서
 5. Screens 파일의 Libraries 창에서 Trellis · Foundations와 Trellis · Components를 켠다. 그 뒤 에이전트가 PG-03을 한다.
 
 게시 뒤 확인할 것: Screens 파일에서 `figma.importComponentSetByKeyAsync(<keys.json Components.sets.Button>)`이 `remote: true` 세트를 돌려준다. Components를 다시 고치면 다시 게시해야 Screens에 보인다.
+
+다시 게시(2026-12-13 5차 동기화 뒤): 같은 창에서 Publish를 누르면 목록에 새 낱개 9(타일)와 바뀐 낱개 36(타일)이 보인다(위 "5차 동기화"). 4차 동기화 뒤 게시를 아직 하지 않았다면 그 목록도 함께 보인다. 설명 칸에는 "5차 동기화: 모듈 타일 48 격자 45개"처럼 적는다.
 
 다시 게시(2026-11-13 4차 동기화 뒤): 같은 창에서 Publish를 누르면 목록에 새 세트 9 · 낱개 3 · 아이콘 1(3차 동기화)과 바뀐 세트 30 · 낱개 3이 보인다(위 "4차 동기화"). 설명 칸에는 "3차 · 4차 동기화: 새 세트 9, Banner layout, PageHeader 형제, TeamSchedule 오늘 열"처럼 적는다. 게시가 끝나면 모든 세트 · 낱개 컴포넌트의 `getPublishStatusAsync`가 CURRENT여야 한다.
 

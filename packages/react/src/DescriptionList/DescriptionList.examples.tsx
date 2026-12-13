@@ -1,4 +1,5 @@
 import { formatAmount, formatBizNo } from '@terracelab/trellis-contracts';
+import { Link } from '../Link/Link.js';
 import { DescriptionList } from './DescriptionList.js';
 
 const VENDOR = [
@@ -31,5 +32,19 @@ export function Vertical() {
         ]}
       />
     </div>
+  );
+}
+
+/** 값 안 링크 — 본문 색에 옅은 밑줄이 늘 있어 보통 값과 구분된다. 가리키면 밑줄이 진해진다 */
+export function WithLinks() {
+  return (
+    <DescriptionList
+      items={[
+        { label: '거래처', value: <Link href="#partners/P-0101">(주)한빛식자재</Link> },
+        { label: '담당자', value: '오수입 과장' },
+        { label: '계약서', value: <Link href="#contracts/C-2611-004">C-2611-004 공급 계약</Link> },
+        { label: '계약 기간', value: '2026-01-01 ~ 2026-12-31' },
+      ]}
+    />
   );
 }

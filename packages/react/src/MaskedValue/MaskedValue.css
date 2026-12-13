@@ -56,3 +56,14 @@
     (var(--tl-density-body-line-height) - var(--tl-density-control-height-sm)) / 2
   );
 }
+
+/* compact(표 칸, PR-62): 잠김은 자물쇠 하나라 줄이 늘지 않는다. 이유는 툴팁 */
+.tl-masked-value[data-variant='compact'] .tl-masked-value__lock {
+  align-items: center;
+  border-radius: var(--tl-radius-sm);
+  cursor: default;
+}
+
+.tl-masked-value[data-variant='compact'] .tl-masked-value__lock-icon {
+  margin-block-start: 0;
+}

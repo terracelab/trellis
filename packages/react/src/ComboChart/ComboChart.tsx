@@ -101,14 +101,19 @@ export function ComboChart<T extends object>({
     ...tickSteps(yFormat),
   });
 
-  // 아래 차트: 눈금 2개 근처, 0을 넣는다. 음수 · 양수가 섞여도(이익률 −38 ~ +31) 눈금이 0을 지난다(PR-47)
+  // 아래 차트: 눈금 2개 근처, 0을 넣는다. 음수 · 양수가 섞여도(이익률 −38 ~ +31) 눈금이 0을 지난다(PR-47).
+  // 높이가 낮아(기본 84) 범위를 눈금에 맞춰 넓히면 값이 눌린다(−60 ~ +31이 −100 ~ 100 축에서 절반도 못 쓴다).
+  // 범위는 0과 값의 최소 · 최대로 두고 그 안의 눈금만 고른다(PR-55). 값이 모두 같으면 넓혀서 0 ~ 1처럼 편다
   const lowerFmt = lower?.yFormat ?? num;
   const lowerValues: number[] = [0];
   if (lower)
     for (const r of rows)
       for (const s of lower.series) if (isNum(r[s.key])) lowerValues.push(r[s.key] as number);
-  const lowerNice = niceTicks(Math.min(...lowerValues), Math.max(...lowerValues), {
+  const lowerMin = Math.min(...lowerValues);
+  const lowerMax = Math.max(...lowerValues);
+  const lowerNice = niceTicks(lowerMin, lowerMax, {
     count: 2,
+    extend: lowerMin === lowerMax,
     ...tickSteps(lowerFmt),
   });
 

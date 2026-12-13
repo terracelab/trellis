@@ -57,6 +57,13 @@
           }
         },
         {
+          "name": "color/alpha/white/56",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFFFFF8F"
+          }
+        },
+        {
           "name": "color/alpha/blue/16",
           "type": "COLOR",
           "values": {
@@ -3239,6 +3246,42 @@
             },
             "HC Dark": {
               "alias": "Primitives/color/base/white"
+            }
+          }
+        },
+        {
+          "name": "color/fg/watermark",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Primitives/color/alpha/white/56"
+            },
+            "Dark": {
+              "alias": "Primitives/color/alpha/white/56"
+            },
+            "HC Light": {
+              "alias": "Primitives/color/alpha/white/56"
+            },
+            "HC Dark": {
+              "alias": "Primitives/color/alpha/white/56"
+            }
+          }
+        },
+        {
+          "name": "color/fg/watermarkShadow",
+          "type": "COLOR",
+          "values": {
+            "Light": {
+              "alias": "Primitives/color/alpha/black/40"
+            },
+            "Dark": {
+              "alias": "Primitives/color/alpha/black/40"
+            },
+            "HC Light": {
+              "alias": "Primitives/color/alpha/black/40"
+            },
+            "HC Dark": {
+              "alias": "Primitives/color/alpha/black/40"
             }
           }
         },

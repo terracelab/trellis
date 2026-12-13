@@ -1,4 +1,5 @@
 import {
+  acceptsFile,
   FileUploadContract,
   formatPercent,
   formatQuantity,
@@ -37,24 +38,6 @@ function fileIcon(name: string): IconName {
   return 'file';
 }
 
-/** accept(".pdf,.xlsx,image/*")에 맞는지. 끌어 놓은 파일은 브라우저가 거르지 않는다 */
-function accepts(file: File, accept?: string): boolean {
-  if (!accept) return true;
-  const ext = `.${extension(file.name)}`;
-  const type = file.type.toLowerCase();
-  return accept
-    .split(',')
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean)
-    .some((rule) =>
-      rule.startsWith('.')
-        ? ext === rule
-        : rule.endsWith('/*')
-          ? type.startsWith(rule.slice(0, -1))
-          : type === rule,
-    );
-}
-
 export function FileUpload({
   accept,
   multiple = false,
@@ -83,7 +66,7 @@ export function FileUpload({
     const ok: File[] = [];
     const notes: string[] = [];
     for (const f of picked) {
-      if (!accepts(f, accept)) notes.push(t('fileUpload.badType', { name: f.name }));
+      if (!acceptsFile(f, accept)) notes.push(t('fileUpload.badType', { name: f.name }));
       else if (maxSize != null && f.size > maxSize)
         notes.push(t('fileUpload.tooLarge', { name: f.name, size: formatFileSize(maxSize) }));
       else ok.push(f);

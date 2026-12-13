@@ -339,9 +339,9 @@ describe('Composer 멘션 · 명령', () => {
     });
   });
 
-  it('mentions · commands가 없으면 지금과 같다(목록 · 라이브 영역 없음)', () => {
+  it('mentions · commands가 없으면 지금과 같다(목록 없음, 첨부도 없으면 라이브 영역 없음)', () => {
     const onSend = vi.fn();
-    render(<Composer label="메시지" onSend={onSend} />);
+    render(<Composer label="메시지" onSend={onSend} attachable={false} />);
     const input = screen.getByRole('textbox') as HTMLTextAreaElement;
     expect(input).not.toHaveAttribute('aria-autocomplete');
     expect(input.parentElement).toHaveClass('tl-composer__row');

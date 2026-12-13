@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Avatar } from '../Avatar/Avatar.js';
 import { Button } from '../Button/Button.js';
+import { CommandPalette } from '../CommandPalette/CommandPalette.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { Input } from '../Input/Input.js';
 import { SideNav } from '../SideNav/SideNav.js';
@@ -237,6 +238,44 @@ export function Aside() {
             업무 도우미
           </Button>
         </div>
+      </AppShell>
+    </div>
+  );
+}
+
+const paletteGroups = [
+  {
+    id: 'screens',
+    label: '화면',
+    items: [
+      { id: 'members', label: '회원 목록', icon: 'users' as const },
+      { id: 'claims', label: '환불 문의', icon: 'receipt' as const, meta: '3건' },
+      { id: 'reports', label: '신고 처리', icon: 'flag' as const },
+    ],
+  },
+];
+
+/** 검색 · 이동 — onSearchOpen을 주면 위 바 가운데에 검색 단추가 생긴다. 누르거나 ⌘K · Ctrl+K로 팔레트가 열리고, 닫으면 포커스가 단추로 돌아온다. 1024 미만에서는 오른쪽 아이콘 단추 */
+export function SearchPalette() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      style={{
+        height: 'calc(var(--tl-space-64) * 3)',
+        border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        borderRadius: 'var(--tl-radius-lg)',
+        overflow: 'hidden',
+      }}
+    >
+      <AppShell
+        fill="contained"
+        brand="서비스 관리자"
+        onSearchOpen={() => setOpen(true)}
+        actions={<IconButton icon="bell" label="알림" count={2} />}
+        userName="한지원"
+      >
+        <div style={{ padding: 'var(--tl-density-gutter)' }}>본문</div>
+        <CommandPalette open={open} onOpenChange={setOpen} groups={paletteGroups} filter />
       </AppShell>
     </div>
   );

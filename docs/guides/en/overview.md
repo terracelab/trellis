@@ -11,7 +11,7 @@ A trellis is a lattice frame that supports climbing plants. The name means that 
 | Package | Contents | Status |
 | --- | --- | --- |
 | `@terracelab/trellis-tokens` | CSS variables `--tl-*` · TS objects · React Native theme · Tailwind v4 theme · Pretendard Variable font | Available |
-| `@terracelab/trellis-icons` | UI icons, 45 module tile illustrations (all 44 modules plus 1 unassigned: expense approval, sprite · SVG · manifest) | Available |
+| `@terracelab/trellis-icons` | UI icons, 45 module tile illustrations (one for each of the 45 modules, sprite · SVG · manifest) | Available |
 | `@terracelab/trellis-contracts` | Component props types · state vocabulary · number formatting (`formatAmount` and others) | Available |
 | `@terracelab/trellis-react` | 128 web React components: 106 base components and 22 charts (`/charts`). Every component has a doc and examples, and the full list is in `manifest.json` in the bundled docs | Available |
 | `@terracelab/trellis-blocks` | Screen blocks (copy-in source, `pnpm ds:add`), types for the platform's base features and screen layout helpers. The demo app is assembled from them | Available (git submodule) |

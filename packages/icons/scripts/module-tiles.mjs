@@ -12,10 +12,15 @@ export const PKG = fileURLToPath(new URL('..', import.meta.url));
 export const SRC = join(PKG, 'src', 'module-tiles');
 export const DIST = join(PKG, 'dist');
 export const ID_PREFIX = 'tl-tile-';
-export const SIZE = 1024;
+/** 48 격자(D-166). ModuleIcon 48 칸에서 1:1 */
+export const SIZE = 48;
 export const VIEWBOX = `0 0 ${SIZE} ${SIZE}`;
-/** 1024 기준 220 ≈ 21.5%. components.md §7 의 radius 22% */
-export const RADIUS = 220;
+/** 배경 판은 가장자리에서 1 들어간 46×46 */
+export const INSET = 1;
+/** 배경 판 모서리. 46 판 기준 약 28% */
+export const RADIUS = 13;
+/** 배경 그라데이션 id 끝. 원본은 `<이름>-bg`, 정규화 뒤 `tl-tile-<타일 id>-bg` */
+export const BG_SUFFIX = '-bg';
 
 const FORBIDDEN = [
   '<script',
@@ -31,6 +36,11 @@ const FORBIDDEN = [
 const escapeXml = (s) =>
   s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
 const titleId = (id) => `${ID_PREFIX}${id}-title`;
+/** 루트의 fill(새 타일은 "none"). 선만 있는 요소가 검게 채워지지 않도록 정규화 · 스프라이트가 그대로 옮긴다 */
+const rootFill = (rootTag) => {
+  const m = rootTag.match(/\sfill="([^"]*)"/);
+  return m ? ` fill="${m[1]}"` : '';
+};
 
 export function readManifest(dir = SRC) {
   return JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
@@ -60,8 +70,8 @@ export function resolveTile(id, manifest) {
 /** 원본 SVG → 규격 SVG. 멱등: normalize(normalize(x)) === normalize(x). 경로 데이터는 바꾸지 않는다. */
 export function normalize(svg, id, label) {
   const prefix = `${ID_PREFIX}${id}-`;
-  const bg = svg.match(/id="([A-Za-z0-9_-]+?)-tile"/);
-  if (!bg) throw new Error(`${id}: 배경 그라데이션 id "*-tile"이 없다`);
+  const bg = svg.match(new RegExp(`id="([A-Za-z0-9_-]+?)${BG_SUFFIX}"`));
+  if (!bg) throw new Error(`${id}: 배경 그라데이션 id "*${BG_SUFFIX}"이 없다`);
   let out = svg;
   if (bg[1] !== `${ID_PREFIX}${id}`) {
     out = out.replaceAll(`id="${bg[1]}-`, `id="${prefix}`).replaceAll(`#${bg[1]}-`, `#${prefix}`);
@@ -70,7 +80,7 @@ export function normalize(svg, id, label) {
   const root = out.match(/^\s*<svg\b[^>]*>/);
   if (!root) throw new Error(`${id}: <svg> 루트가 없다`);
   out =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="${SIZE}" height="${SIZE}" role="img" aria-labelledby="${titleId(id)}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="${SIZE}" height="${SIZE}"${rootFill(root[0])} role="img" aria-labelledby="${titleId(id)}">` +
     `<title id="${titleId(id)}">${escapeXml(label)}</title>` +
     out.slice(root[0].length);
   const { data } = optimize(out, {
@@ -102,6 +112,7 @@ export function validate(svg, id, label) {
     `viewBox="${VIEWBOX}"`,
     `width="${SIZE}"`,
     `height="${SIZE}"`,
+    'fill="none"',
     'role="img"',
     `aria-labelledby="${titleId(id)}"`,
   ])
@@ -109,13 +120,19 @@ export function validate(svg, id, label) {
   if (!svg.includes(`<title id="${titleId(id)}">${escapeXml(label)}</title>`))
     problems.push(`<title>가 "${label}"이 아니다`);
   const firstRect = svg.match(/<rect\b[^>]*>/);
+  const plate = SIZE - INSET * 2;
   if (
     !firstRect ||
-    !firstRect[0].includes(`rx="${RADIUS}"`) ||
-    !firstRect[0].includes(`width="${SIZE}"`) ||
-    !firstRect[0].includes(`height="${SIZE}"`)
+    ![
+      `x="${INSET}"`,
+      `y="${INSET}"`,
+      `width="${plate}"`,
+      `height="${plate}"`,
+      `rx="${RADIUS}"`,
+      `fill="url(#${prefix}${BG_SUFFIX.slice(1)})"`,
+    ].every((a) => firstRect[0].includes(a))
   )
-    problems.push(`첫 rect가 ${SIZE}×${SIZE} rx ${RADIUS} 배경이 아니다`);
+    problems.push(`첫 rect가 (${INSET},${INSET}) ${plate}×${plate} rx ${RADIUS} 배경 판이 아니다`);
   const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = [...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))];
   if (dup.length) problems.push(`중복 id: ${dup.join(', ')}`);
@@ -130,10 +147,10 @@ export function validate(svg, id, label) {
   return problems;
 }
 
-/** 배경 그라데이션(`*-tile`)의 stop 색. 매니페스트·Figma용 기록이다. */
+/** 배경 그라데이션(`*-bg`)의 stop 색. 매니페스트·Figma용 기록이다. */
 export function tileGradient(svg, id) {
   const block = svg.match(
-    new RegExp(`<linearGradient[^>]*id="${ID_PREFIX}${id}-tile"[\\s\\S]*?</linearGradient>`),
+    new RegExp(`<linearGradient[^>]*id="${ID_PREFIX}${id}${BG_SUFFIX}"[\\s\\S]*?</linearGradient>`),
   );
   if (!block) return null;
   return [...block[0].matchAll(/stop-color="(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1].toUpperCase());
@@ -147,7 +164,7 @@ export function toSymbol(svg, id) {
     .replace(/<\/svg>\s*$/, '')
     .replace(/\s*<title\b[^>]*>[\s\S]*?<\/title>/, '')
     .trim();
-  return `<symbol id="${ID_PREFIX}${id}" viewBox="${VIEWBOX}">\n${inner}\n</symbol>`;
+  return `<symbol id="${ID_PREFIX}${id}" viewBox="${VIEWBOX}"${rootFill(root[0])}>\n${inner}\n</symbol>`;
 }
 
 function jsModule(svgs, sprite, manifest) {
@@ -185,7 +202,7 @@ export interface ModuleTile {
   file: string;
   /** 스프라이트 심볼 id */
   symbol: string;
-  /** 배경 그라데이션 stop 색(위 → 아래) */
+  /** 배경 그라데이션 stop 색(왼쪽 위 → 오른쪽 아래) */
   gradient: string[] | null;
 }
 
@@ -194,6 +211,8 @@ export interface ModuleTileManifest {
   modulesWithoutTile: string[];
   viewBox: string;
   size: number;
+  /** 배경 판이 가장자리에서 들어간 거리 */
+  inset: number;
   radius: number;
   idPrefix: string;
 }
@@ -238,6 +257,7 @@ export function build({ outDir = DIST } = {}) {
     modulesWithoutTile: modules.modules.filter((m) => !bound.has(m.id)).map((m) => m.id),
     viewBox: VIEWBOX,
     size: SIZE,
+    inset: INSET,
     radius: RADIUS,
     idPrefix: ID_PREFIX,
   };

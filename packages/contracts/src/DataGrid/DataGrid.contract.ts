@@ -124,12 +124,19 @@ export interface DataGridProps extends ContractBase {
   defaultSort?: DataGridSort | null;
   onSortChange?: (sort: DataGridSort | null) => void;
   loading?: boolean;
+  /**
+   * 이전 행을 그대로 둔 채 새 결과를 받는 중(PR-67, 다음 쪽 · 새 정렬 · 새 조건). 머리 아래에 얇은 진행 막대만 돈다.
+   * 상태 어휘는 loading과 같고(aria-busy) 모양만 다르다. loading이 함께 오면 loading(스켈레톤)이 먼저다
+   */
+  refreshing?: boolean;
   /** 빈 상태: 무엇이 없는지 + 다음 행동 */
   empty?: unknown;
   /** 합계 행 */
   summary?: boolean;
   /** fill = 부모 남은 높이까지 자라고 넘치면 안에서 스크롤(목록 · 상세 패턴). 줄이 적으면 내용 높이 */
   height?: 'auto' | 'fill';
+  /** auto 열이 이 폭 아래로 줄지 않는다(PR-61). 표 최소 폭 = 열 폭의 합이고, 칸이 좁으면 가로로 스크롤한다. 없으면 auto 열 160 */
+  autoMinWidth?: Exclude<ColumnWidth, 'auto'>;
   /** 웹: (row) => StatusTone | undefined. 행 왼쪽에 상태 띠 */
   rowTone?: unknown;
   /** 좁은 화면(breakpoint.sm 미만): cards = 행마다 카드(기본), scroll = 표 그대로 가로 스크롤(열끼리 비교하는 매트릭스) */
@@ -193,6 +200,11 @@ export const DataGridContract = defineContract<DataGridProps>({
     defaultSort: { type: 'DataGridSort | null', description: '처음 정렬' },
     onSortChange: { type: '(sort) => void', description: '정렬이 바뀔 때(없으면 표가 직접 정렬)' },
     loading: { type: 'boolean', default: false, description: '스켈레톤 행' },
+    refreshing: {
+      type: 'boolean',
+      default: false,
+      description: '이전 행을 둔 채 새 결과를 받는 중(머리 아래 진행 막대)',
+    },
     empty: { type: 'ReactNode', description: '빈 상태' },
     summary: { type: 'boolean', default: false, description: '합계 행' },
     height: {
@@ -200,6 +212,10 @@ export const DataGridContract = defineContract<DataGridProps>({
       default: 'auto',
       values: ['auto', 'fill'],
       description: '높이',
+    },
+    autoMinWidth: {
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      description: 'auto 열의 최소 폭(열 폭 단계). 없으면 160',
     },
     rowTone: {
       type: '(row) => StatusTone | undefined',

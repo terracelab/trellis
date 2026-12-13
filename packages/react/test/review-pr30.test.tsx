@@ -54,7 +54,8 @@ describe('contract parity', () => {
     expectTypeOf<ChangeDiffProps>().toMatchTypeOf<ComponentProps<typeof ChangeDiff>>();
     expectTypeOf<IssueListProps>().toMatchTypeOf<ComponentProps<typeof IssueList>>();
     expectTypeOf<MaskedValueProps>().toMatchTypeOf<ComponentProps<typeof MaskedValue>>();
-    expectTypeOf<Omit<ReasonDialogProps, 'trigger'>>().toMatchTypeOf<
+    // trigger · children은 웹에서 ReactElement · ReactNode로 좁힌다
+    expectTypeOf<Omit<ReasonDialogProps, 'trigger' | 'children'>>().toMatchTypeOf<
       ComponentProps<typeof ReasonDialog>
     >();
     expectTypeOf<KpiCardProps>().toMatchTypeOf<ComponentProps<typeof KpiCard>>();

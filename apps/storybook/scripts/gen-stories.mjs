@@ -21,10 +21,16 @@ export const MATRIX_AXES = ['variant', 'tone', 'shape', 'size'];
  * phone이면 휴대폰 폭(390)으로도 찍는다(라이트 · 다크). 대표 스토리가 덮지 못하는 모양만 올린다(PR-38)
  */
 export const EXTRA_VRT = {
+  // 검색 단추(넓은 폭)와 아이콘 단추(휴대폰 폭)는 대표 스토리(Frame)에 없다(PR-64)
+  AppShell: { SearchPalette: { phone: true } },
   Avatar: { Vacant: {} },
   Banner: { Narrow: {} },
-  DataGrid: { CopyValues: {} },
-  FileViewer: { Pins: {} },
+  Composer: { Images: { phone: true } },
+  DataGrid: { CopyValues: {}, Refreshing: {} },
+  FileViewer: { Pins: {}, Csv: { phone: true }, Text: {}, Video: {}, Watermark: {} },
+  // compact 잠금(자물쇠 하나)은 Matrix(첫 예시 바탕)에 나오지 않는다(PR-62)
+  MaskedValue: { InTable: {} },
+  ProfileHeader: { Entity: {} },
   PersonLabel: { Vacant: {} },
   PageHeader: { Siblings: { phone: true } },
 };

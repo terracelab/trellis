@@ -1,4 +1,5 @@
 // 파일 · 오류(PG-44): FileViewer(그림 확대 · 회전, PDF 쪽 넘기기, 파일 카드, 도구 줄 키보드) · EmptyState notFound · expired · headingLevel
+// CSV · 텍스트 보기와 줄 강조(PR-57)
 import {
   EmptyStateContract,
   FileViewerContract,
@@ -8,6 +9,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState, type ComponentProps } from 'react';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { EmptyState, FileViewer } from '../src/core/index.js';
+import { decodeFileText } from '../src/FileViewer/TextView.js';
 
 const PNG = 'data:image/png;base64,iVBORw0KGgo=';
 
@@ -67,6 +69,10 @@ describe('contract parity', () => {
     expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'pdf');
     rerender(<FileViewer name="자금 일보.xlsx" testID="v" />);
     expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'other');
+    rerender(<FileViewer name="거래내역.csv" mimeType="text/plain" testID="v" />);
+    expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'csv');
+    rerender(<FileViewer name="전송 기록.log" testID="v" />);
+    expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'text');
   });
 });
 
@@ -381,5 +387,219 @@ describe('FileViewer 위치 코멘트(R-02)', () => {
     expect(status()).toHaveTextContent('위치 코멘트를 그만뒀습니다');
     expect(tool('위치 코멘트')).toHaveAttribute('aria-pressed', 'false');
     expect(onPinAdd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('FileViewer CSV · 텍스트(PR-57)', () => {
+  const CSV = [
+    '일자,적요,금액',
+    '2026-11-02,"한빛상사, 10월분","12,480,000"',
+    '2026-11-03,"메모 ""급""',
+    '둘째 줄",-33000',
+    '2026-11-04,카드 대금,48000',
+  ].join('\r\n');
+  const stage = (name: string) => screen.getByRole('group', { name });
+  const line = (n: number) => document.querySelector<HTMLElement>(`tr[data-line="${n}"]`);
+  const bytes = (text: string) => new TextEncoder().encode(text).buffer;
+  const respond = (body: ArrayBuffer, ok = true) =>
+    Promise.resolve({ ok, status: ok ? 200 : 403, arrayBuffer: () => Promise.resolve(body) });
+  /** 받기 대역: 늘 body를 돌려준다 */
+  const fetcher = (body: ArrayBuffer) =>
+    vi.fn<(src: string, init?: RequestInit) => ReturnType<typeof respond>>(() => respond(body));
+
+  it('CSV: 줄 번호가 있는 표. 머리줄 · 따옴표 칸 · 숫자 열 오른쪽 · 줄 수를 그린다', () => {
+    render(<FileViewer name="은행거래내역.csv" size={2048} text={CSV} testID="v" />);
+    expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'csv');
+    expect(screen.getByText('CSV · 2KB · 5줄')).toBeInTheDocument();
+    const table = screen.getByRole('table', { name: '은행거래내역.csv' });
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['줄 1', '일자', '적요', '금액']);
+    // 본문 3행: 줄 번호는 행 머리. 따옴표 안에서 줄이 바뀐 행은 시작 줄 번호(3)를 쓴다
+    expect(
+      within(table)
+        .getAllByRole('rowheader')
+        .map((th) => th.textContent),
+    ).toEqual(['2', '3', '5']);
+    expect(within(line(2)!).getAllByRole('cell')[1]).toHaveTextContent('한빛상사, 10월분');
+    expect(within(line(3)!).getAllByRole('cell')[1]!.textContent).toBe('메모 "급"\r\n둘째 줄');
+    // 금액 열만 숫자뿐이라 머리칸과 칸이 오른쪽에 맞는다
+    expect(within(table).getByRole('columnheader', { name: '금액' })).toHaveAttribute(
+      'data-numeric',
+    );
+    expect(within(table).getByRole('columnheader', { name: '일자' })).not.toHaveAttribute(
+      'data-numeric',
+    );
+    expect(within(line(5)!).getAllByRole('cell')[2]).toHaveAttribute('data-numeric');
+    // 넘치면 스크롤하는 영역은 이름이 있고 키보드로 닿는다
+    expect(stage('표 보기 영역')).toHaveAttribute('tabindex', '0');
+    expect(document.querySelector('[data-highlight]')).toBeNull();
+    expect(screen.queryByRole('button', { name: '다음 강조 줄' })).toBeNull();
+  });
+
+  it('highlightLines: 그 줄의 행을 강조하고(숨은 글자 포함) 처음 강조한 줄로 영역을 스크롤한다', () => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      // 행은 24씩 아래에 있고 영역을 스크롤한 만큼 올라간다
+      const scrolled = this.closest('.tl-file-viewer__stage');
+      const top =
+        Number(this.dataset['line'] ?? 0) * 24 -
+        (scrolled && scrolled !== this ? scrolled.scrollTop : 0);
+      return { top, bottom: top + 24, left: 0, right: 0, width: 0, height: 24 } as DOMRect;
+    });
+    render(<FileViewer name="은행거래내역.csv" text={CSV} highlightLines={[4, 5]} />);
+    // 4번째 줄은 3번째 줄에서 시작한 행(따옴표 안 줄바꿈)에 든다
+    expect(line(3)).toHaveAttribute('data-highlight');
+    expect(line(5)).toHaveAttribute('data-highlight');
+    expect(line(2)).not.toHaveAttribute('data-highlight');
+    expect(within(line(3)!).getByRole('rowheader')).toHaveTextContent('3, 강조한 줄');
+    expect(stage('표 보기 영역').scrollTop).toBe(72);
+    expect(within(toolbar()).getByText('1 / 2')).toBeInTheDocument();
+
+    fireEvent.click(tool('다음 강조 줄'));
+    expect(status()).toHaveTextContent('강조한 줄 2개 중 2번째, 5번째 줄');
+    expect(within(toolbar()).getByText('2 / 2')).toBeInTheDocument();
+    expect(stage('표 보기 영역').scrollTop).toBe(120);
+    // 끝에서 다음은 처음으로, 처음에서 이전은 끝으로 돈다
+    fireEvent.click(tool('다음 강조 줄'));
+    expect(status()).toHaveTextContent('강조한 줄 2개 중 1번째, 3번째 줄');
+    fireEvent.click(tool('이전 강조 줄'));
+    expect(status()).toHaveTextContent('강조한 줄 2개 중 2번째, 5번째 줄');
+  });
+
+  it('머리줄도 강조할 수 있고, highlightLines가 바뀌면 처음 강조한 줄로 돌아간다', () => {
+    const { rerender } = render(
+      <FileViewer name="은행거래내역.csv" text={CSV} highlightLines={[1, 5]} />,
+    );
+    expect(line(1)).toHaveAttribute('data-highlight');
+    expect(within(line(1)!).getAllByRole('columnheader')[0]).toHaveTextContent('줄 1, 강조한 줄');
+    fireEvent.click(tool('다음 강조 줄'));
+    expect(within(toolbar()).getByText('2 / 2')).toBeInTheDocument();
+    rerender(<FileViewer name="은행거래내역.csv" text={CSV} highlightLines={[2, 5]} />);
+    expect(within(toolbar()).getByText('1 / 2')).toBeInTheDocument();
+    // 파일에 없는 줄 번호는 무시한다
+    rerender(<FileViewer name="은행거래내역.csv" text={CSV} highlightLines={[99]} />);
+    expect(document.querySelector('[data-highlight]')).toBeNull();
+    expect(screen.queryByRole('button', { name: '다음 강조 줄' })).toBeNull();
+  });
+
+  it('csvHeader={false}: 머리줄 없이 모든 줄이 본문이다', () => {
+    render(<FileViewer name="금액.csv" text={'100,가\n200,나'} csvHeader={false} />);
+    expect(screen.queryAllByRole('columnheader')).toHaveLength(0);
+    expect(screen.getAllByRole('rowheader').map((th) => th.textContent)).toEqual(['1', '2']);
+    expect(within(line(1)!).getAllByRole('cell')[0]).toHaveAttribute('data-numeric');
+    expect(within(line(1)!).getAllByRole('cell')[1]).not.toHaveAttribute('data-numeric');
+  });
+
+  it('텍스트: 줄 번호와 한 줄씩. 빈 줄도 줄 번호를 지킨다', () => {
+    render(
+      <FileViewer
+        name="전송 기록.log"
+        text={'전송 시작\n\nTI-2611-0116 전송 실패\n'}
+        highlightLines={[3]}
+        testID="v"
+      />,
+    );
+    expect(screen.getByTestId('v')).toHaveAttribute('data-kind', 'text');
+    expect(screen.getByText('LOG · 3줄')).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: '전송 기록.log' })).toHaveAttribute(
+      'data-kind',
+      'text',
+    );
+    expect(screen.getAllByRole('rowheader').map((th) => th.textContent)).toEqual([
+      '1',
+      '2',
+      '3, 강조한 줄',
+    ]);
+    expect(within(line(3)!).getByRole('cell')).toHaveTextContent('TI-2611-0116 전송 실패');
+    expect(stage('글 보기 영역')).toHaveAttribute('tabindex', '0');
+    // 강조한 줄이 하나여도 그 줄로 다시 가는 단추가 있다
+    fireEvent.click(tool('다음 강조 줄'));
+    expect(status()).toHaveTextContent('강조한 줄 1개 중 1번째, 3번째 줄');
+  });
+
+  it('text가 없으면 src를 받아 읽는다. 받는 동안 aria-busy, text가 있으면 받지 않는다', async () => {
+    const fetchMock = fetcher(bytes(CSV));
+    vi.stubGlobal('fetch', fetchMock);
+    const { rerender } = render(<FileViewer name="은행거래내역.csv" src="/files/31" testID="v" />);
+    expect(screen.getByTestId('v')).toHaveAttribute('aria-busy', 'true');
+    expect(await screen.findByRole('table')).toBeInTheDocument();
+    expect(screen.getByTestId('v')).not.toHaveAttribute('aria-busy');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]![0]).toBe('/files/31');
+    rerender(<FileViewer name="메모.txt" src="/files/32" text="화면이 받은 내용" testID="v" />);
+    expect(screen.getByRole('cell')).toHaveTextContent('화면이 받은 내용');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('받지 못하면 오류 블록, 다시 시도로 다시 받는다', async () => {
+    const onRetry = vi.fn();
+    const fetchMock = fetcher(bytes(CSV)).mockImplementationOnce(() => respond(bytes(''), false));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<FileViewer name="은행거래내역.csv" src="/files/31" onRetry={onRetry} testID="v" />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('파일을 불러오지 못했습니다');
+    expect(screen.getByTestId('v')).toHaveAttribute('data-state', 'error');
+    fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('table')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.getByTestId('v')).not.toHaveAttribute('data-state');
+    vi.unstubAllGlobals();
+  });
+
+  it('decodeFileText: UTF-8(BOM) · UTF-16 · EUC-KR(은행 CSV)을 읽는다', () => {
+    expect(decodeFileText(bytes('\uFEFF일자,금액'))).toBe('일자,금액');
+    expect(decodeFileText(new Uint8Array([0xc0, 0xcf, 0xc0, 0xda, 0x2c, 0x31]).buffer)).toBe(
+      '일자,1',
+    );
+    expect(decodeFileText(new Uint8Array([0xff, 0xfe, 0x7c, 0xc7, 0x90, 0xc7]).buffer)).toBe(
+      '일자',
+    );
+  });
+
+  it('2,000줄이 넘으면 강조한 줄 둘레 2,000줄만 그리고 몇째 줄인지 알린다', () => {
+    const text = Array.from({ length: 2500 }, (_, i) => `줄 ${i + 1}`).join('\n');
+    render(<FileViewer name="긴 기록.log" text={text} highlightLines={[2400]} />);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(2000);
+    expect(line(500)).toBeNull();
+    expect(line(501)).not.toBeNull();
+    expect(line(2400)).toHaveAttribute('data-highlight');
+    expect(
+      screen.getByText('전체 2,500줄 중 501~2,500줄을 보입니다. 나머지는 다운로드해서 확인하세요'),
+    ).toBeInTheDocument();
+  });
+
+  it('빈 파일 · 큰 파일은 파일 카드(큰 파일은 받지 않는다)', () => {
+    const fetchMock = fetcher(bytes(CSV));
+    vi.stubGlobal('fetch', fetchMock);
+    const onDownload = vi.fn();
+    const { rerender } = render(<FileViewer name="빈 파일.csv" text="" onDownload={onDownload} />);
+    expect(screen.getByText('내용이 없는 파일입니다')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).toBeNull();
+    rerender(
+      <FileViewer
+        name="5년치 거래내역.csv"
+        src="/files/40"
+        size={48 * 1024 * 1024}
+        onDownload={onDownload}
+      />,
+    );
+    expect(screen.getByText('파일이 커서 미리 보지 않습니다')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.click(tool('다운로드'));
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('loading · error가 먼저다: 내용이 있어도 Skeleton · 오류 블록', () => {
+    const { rerender } = render(<FileViewer name="은행거래내역.csv" text={CSV} loading />);
+    expect(screen.queryByRole('table')).toBeNull();
+    rerender(<FileViewer name="은행거래내역.csv" text={CSV} error="권한이 없습니다" />);
+    expect(screen.getByRole('alert')).toHaveTextContent('권한이 없습니다');
+    expect(screen.queryByRole('table')).toBeNull();
   });
 });

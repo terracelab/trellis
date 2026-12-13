@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Button } from '../Button/Button.js';
+import { Field } from '../Field/Field.js';
+import { QuantityInput } from '../QuantityInput/QuantityInput.js';
 import { ReasonDialog } from './ReasonDialog.js';
 
 /** 결재 반려 — 사유가 다섯 글자가 될 때까지 반려 단추가 꺼져 있다. 바깥을 눌러도 닫히지 않는다 */
@@ -62,5 +65,35 @@ export function States() {
         error="다음 결재자가 이미 승인해 회수할 수 없습니다"
       />
     </div>
+  );
+}
+
+/** 추가 입력 — 늘릴 일수와 사유를 한 번에 받는다. 일수가 1 ~ 90일 밖이면 사유가 있어도 확인이 꺼진다 */
+export function WithFields() {
+  const [days, setDays] = useState<number | null>(30);
+  const daysValid = days !== null && days >= 1 && days <= 90;
+  return (
+    <ReasonDialog
+      trigger={<Button icon="calendar-plus">이용 기간 늘리기</Button>}
+      title="이용 기간을 늘립니다"
+      description="늘린 기간은 오늘부터가 아니라 지금 끝나는 날 뒤에 붙습니다."
+      label="늘리는 사유"
+      placeholder="장애로 3일 동안 쓰지 못한 기간을 보상합니다"
+      confirmLabel="기간 늘리기"
+      fieldsValid={daysValid}
+      onOpenChange={(open) => {
+        if (!open) setDays(30);
+      }}
+      onConfirm={() => {}}
+    >
+      <Field
+        label="늘릴 일수"
+        required
+        help="1 ~ 90일"
+        {...(daysValid ? {} : { error: '1 ~ 90일 사이로 입력하세요' })}
+      >
+        <QuantityInput value={days} onChange={setDays} unit="일" min={1} max={90} />
+      </Field>
+    </ReasonDialog>
   );
 }

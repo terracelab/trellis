@@ -199,7 +199,7 @@ contract 테스트(`packages/contracts/src/_testing/contractTest.ts`, 두 플랫
 ```
 
 - `icon`은 Lucide 이름(없는 이름이면 icons 빌드가 실패한다. 업무 전용 자체 아이콘은 `custom:<name>`). `badge`는 `count`(99+) · `approval`(결재 5상태) · `status`(status 4종) · `none`.
-- 이 파일에서 생성되는 것: `ModuleId` 타입(contracts), 사이드바·런처 메뉴 데이터, `NotificationCard` 아이콘, 모듈 앱 아이콘 svg/react/rn/png(32·40·48, radius 22%; `packages/icons/src/module-tiles/<id>.svg` 일러스트 타일이 있는 모듈은 그것, 없는 모듈은 `gradientFrom → gradientTo` 세로 그라데이션 + 흰 라인 아이콘 — D-36), Figma Module Icons 페이지.
+- 이 파일에서 생성되는 것: `ModuleId` 타입(contracts), 사이드바·런처 메뉴 데이터, `NotificationCard` 아이콘, 모듈 앱 아이콘 svg/react/rn/png(32·40·48, radius 22%; `packages/icons/src/module-tiles/<id>.svg` 일러스트 타일(48 격자, D-166)이 있는 모듈은 그것, 없는 모듈은 `gradientFrom → gradientTo` 세로 그라데이션 + 흰 라인 아이콘 — D-36), Figma Module Icons 페이지.
 - 모듈 추가·삭제는 minor, `id` 변경은 major.
 
 ## 8. 웹 구현 규칙

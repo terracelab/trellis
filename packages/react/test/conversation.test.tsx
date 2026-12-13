@@ -263,7 +263,7 @@ describe('Composer', () => {
     expect(onSend).toHaveBeenCalledWith('회수는 내일 오전입니다', []);
   });
 
-  it('첨부: 고른 파일이 칩으로 보이고 지울 수 있고, 파일만으로도 보낸다', () => {
+  it('첨부: 고른 그림은 썸네일, 다른 파일은 칩으로 보이고 지울 수 있고, 파일만으로도 보낸다', () => {
     const onSend = vi.fn();
     const { container } = render(<Composer label="메시지" onSend={onSend} accept=".jpg,.pdf" />);
     const fileInput = container.querySelector<HTMLInputElement>('input[type="file"]')!;
@@ -271,10 +271,13 @@ describe('Composer', () => {
     const a = new File(['a'], '사진.jpg', { type: 'image/jpeg' });
     const b = new File(['bb'], '명세서.pdf', { type: 'application/pdf' });
     fireEvent.change(fileInput, { target: { files: [a, b] } });
+    // 그림은 썸네일 목록(PR-58), 다른 파일은 칩
+    const thumbs = screen.getByRole('list', { name: '첨부 그림' });
+    expect(within(thumbs).getByRole('img', { name: '사진.jpg' })).toBeInTheDocument();
     const chips = screen.getByRole('list', { name: '첨부 파일' });
-    expect(within(chips).getAllByRole('listitem')).toHaveLength(2);
-    fireEvent.click(within(chips).getByRole('button', { name: '사진.jpg 삭제' }));
     expect(within(chips).getAllByRole('listitem')).toHaveLength(1);
+    fireEvent.click(within(thumbs).getByRole('button', { name: '사진.jpg 삭제' }));
+    expect(screen.queryByRole('list', { name: '첨부 그림' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '보내기' }));
     expect(onSend).toHaveBeenCalledWith('', [b]);
     expect(screen.queryByRole('list', { name: '첨부 파일' })).toBeNull();

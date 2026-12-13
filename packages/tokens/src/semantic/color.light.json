@@ -189,6 +189,16 @@
         "$value": "{color.neutral.900}",
         "$type": "color",
         "$description": "제목 · 강조 값. fg.primary보다 한 단계 진하다(D-97)"
+      },
+      "watermark": {
+        "$value": "{color.alpha.white.56}",
+        "$type": "color",
+        "$description": "사진 · 영상 위 워터마크 글자. 사진은 테마와 상관없어 라이트 · 다크 같은 값(대비 예외, D-169)"
+      },
+      "watermarkShadow": {
+        "$value": "{color.alpha.black.40}",
+        "$type": "color",
+        "$description": "워터마크 글자 그림자. 밝은 사진 위에서 글자 테두리를 세운다(D-169)"
       }
     },
     "border": {

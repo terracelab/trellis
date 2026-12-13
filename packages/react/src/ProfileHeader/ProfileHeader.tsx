@@ -1,5 +1,7 @@
 import {
+  avatarTone,
   EMPLOYMENT_STATUS_TONES,
+  entityMonogram,
   formatDate,
   PRESENCE_TONES,
   ProfileHeaderContract,
@@ -7,11 +9,13 @@ import {
   type ProfileFact,
   type ProfileHeaderProps,
 } from '@terracelab/trellis-contracts';
-import type { ReactNode } from 'react';
+import type { IconName } from '@terracelab/trellis-icons';
+import { useState, type ReactNode } from 'react';
 import { Avatar } from '../Avatar/Avatar.js';
 import { Badge } from '../Badge/Badge.js';
 import { cx } from '../_internal/cx.js';
 import { useMessages, type Translate } from '../_internal/locale.js';
+import { Icon } from '../Icon/Icon.js';
 import { StatusDot } from '../StatusDot/StatusDot.js';
 
 export type ProfileHeaderWebProps = Omit<ProfileHeaderProps, 'facts' | 'actions'> & {
@@ -32,11 +36,48 @@ export function tenureText(
   return t('hr.tenure.m', { months });
 }
 
+/**
+ * 사람이 아닌 대상의 표지(PR-66): 아바타와 같은 둥근 사각형 · 이름 색. 대표 그림 → 아이콘 → 이름 첫 글자 순.
+ * 그림을 불러오지 못하면 아이콘 · 첫 글자로 돌아간다. 이름이 옆에 있어 꾸밈이다
+ */
+function EntityMark({ name, src, icon }: { name: string; src?: string; icon?: IconName }) {
+  const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
+  const showImage = Boolean(src) && brokenSrc !== src;
+  return (
+    <span
+      className="tl-avatar tl-profile-header__avatar"
+      data-size={48}
+      data-shape="square"
+      data-tone={avatarTone(name)}
+      aria-hidden
+    >
+      <span className="tl-avatar__frame">
+        {showImage ? (
+          <img
+            className="tl-avatar__image"
+            src={src}
+            alt=""
+            onError={() => setBrokenSrc(src ?? null)}
+          />
+        ) : icon ? (
+          <Icon name={icon} className="tl-profile-header__mark-icon" />
+        ) : (
+          <span className="tl-avatar__initials">{entityMonogram(name)}</span>
+        )}
+      </span>
+    </span>
+  );
+}
+
 export function ProfileHeader({
+  kind = 'person',
   name,
   nameEn,
   nameHanja,
   src,
+  icon,
+  description,
+  badges = [],
   department,
   role,
   position,
@@ -56,10 +97,12 @@ export function ProfileHeader({
 }: ProfileHeaderWebProps) {
   const t = useMessages();
   const Heading = `h${headingLevel}` as 'h1' | 'h2' | 'h3';
-  // 소속 · 직책 · 직위 · 직급(직위와 같으면 한 번)
-  const meta = [department, role, position, grade && grade !== position ? grade : undefined]
-    .filter(Boolean)
-    .join(' · ');
+  // 둘째 줄: description, 없으면 소속 · 직책 · 직위 · 직급(직위와 같으면 한 번)
+  const meta =
+    description ??
+    [department, role, position, grade && grade !== position ? grade : undefined]
+      .filter(Boolean)
+      .join(' · ');
   const otherNames = [nameHanja, nameEn].filter(Boolean).join(' · ');
   const rows: { label: string; value: ReactNode }[] = [
     ...(employeeNo ? [{ label: t('profileHeader.employeeNo'), value: employeeNo }] : []),
@@ -81,8 +124,17 @@ export function ProfileHeader({
   ];
 
   return (
-    <div className={cx('tl-profile-header', className)} id={id} data-testid={testID}>
-      <Avatar className="tl-profile-header__avatar" name={name} src={src} size={48} decorative />
+    <div
+      className={cx('tl-profile-header', className)}
+      id={id}
+      data-testid={testID}
+      data-kind={kind}
+    >
+      {kind === 'entity' ? (
+        <EntityMark name={name} src={src} icon={icon} />
+      ) : (
+        <Avatar className="tl-profile-header__avatar" name={name} src={src} size={48} decorative />
+      )}
       <div className="tl-profile-header__body">
         <div className="tl-profile-header__title">
           <Heading className="tl-profile-header__name">{name}</Heading>
@@ -92,6 +144,11 @@ export function ProfileHeader({
               {t(`hr.status.${status}`)}
             </Badge>
           )}
+          {badges.map((badge, i) => (
+            <Badge key={`${badge.label}-${i}`} tone={badge.tone ?? 'neutral'} size="sm">
+              {badge.label}
+            </Badge>
+          ))}
           {presence && (
             <StatusDot tone={PRESENCE_TONES[presence]} size="sm">
               {t(`hr.presence.${presence}`)}

@@ -16,6 +16,12 @@
   font-size: var(--tl-type-h2-font-size);
 }
 
+/* 사람이 아닌 대상의 표지 아이콘(PR-66): 표지의 절반 */
+.tl-profile-header__mark-icon.tl-icon {
+  width: var(--tl-size-avatar-32);
+  height: var(--tl-size-avatar-32);
+}
+
 .tl-profile-header__body {
   display: grid;
   gap: var(--tl-space-4);
@@ -104,6 +110,11 @@
   .tl-profile-header__avatar.tl-avatar {
     width: var(--tl-size-avatar-48);
     height: var(--tl-size-avatar-48);
+  }
+
+  .tl-profile-header__mark-icon.tl-icon {
+    width: var(--tl-size-icon-24);
+    height: var(--tl-size-icon-24);
   }
 
   .tl-profile-header__name {

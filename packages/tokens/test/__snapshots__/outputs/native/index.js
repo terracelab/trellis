@@ -55,6 +55,8 @@ export const themes = {
         inverse: "#FFFFFF",
         link: "#CC3A00",
         strong: "#111827",
+        watermark: "#FFFFFF8F",
+        watermarkShadow: "#00000066",
       },
       border: {
         default: "#E5E7EB",
@@ -251,6 +253,8 @@ export const themes = {
         inverse: "#111827",
         link: "#FF8867",
         strong: "#F2F2F2",
+        watermark: "#FFFFFF8F",
+        watermarkShadow: "#00000066",
       },
       border: {
         default: "#3A3A3D",
@@ -498,6 +502,9 @@ export const primitives = {
         "48": "#0000007A",
         "60": "#00000099",
         "64": "#000000A3",
+      },
+      white: {
+        "56": "#FFFFFF8F",
       },
       blue: {
         "16": "#5F91FF29",

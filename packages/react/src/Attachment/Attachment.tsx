@@ -33,6 +33,8 @@ function startDownload(href: string, name: string) {
 export function Attachment({
   files,
   onRemove,
+  onOpen,
+  onDownload,
   layout = 'list',
   downloadable = true,
   id,
@@ -52,11 +54,23 @@ export function Attachment({
     >
       {files.map((file, i) => {
         const type = file.type ?? inferAttachmentType(file.name);
-        const canDownload = downloadable && file.href != null;
+        // onDownload가 있으면 주소 없이도 다운로드 버튼을 보인다(받기는 화면이 시작한다, PR-56)
+        const canDownload = downloadable && (file.href != null || onDownload != null);
         return (
           <li key={`${i}-${file.name}`} className="tl-attachment__file" data-type={type}>
             <Icon name={TYPE_ICON[type]} size={chips ? 16 : 20} className="tl-attachment__icon" />
-            {file.href != null && !downloadable ? (
+            {onOpen ? (
+              // 이름을 누르면 화면이 연다(권한 확인 · 감사 기록 뒤 미리 보기). 주소를 목록에 주지 않아도 된다
+              <button
+                type="button"
+                className="tl-attachment__name tl-focusable"
+                title={file.name}
+                aria-label={t('common.open', { name: file.name })}
+                onClick={() => onOpen(file, i)}
+              >
+                {file.name}
+              </button>
+            ) : file.href != null && !downloadable ? (
               <a
                 className="tl-attachment__name tl-focusable"
                 href={file.href}
@@ -79,7 +93,11 @@ export function Attachment({
                     icon="download"
                     label={t('common.download', { name: file.name })}
                     size={buttonSize}
-                    onPress={() => startDownload(file.href as string, file.name)}
+                    onPress={() =>
+                      onDownload
+                        ? onDownload(file, i)
+                        : startDownload(file.href as string, file.name)
+                    }
                   />
                 )}
                 {onRemove && (

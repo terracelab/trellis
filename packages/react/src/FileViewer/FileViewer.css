@@ -84,6 +84,18 @@
   background: var(--tl-color-border-divider);
 }
 
+/* 보기 영역과 그 위에 겹치는 워터마크를 묶는다. 워터마크는 영역이 스크롤해도 제자리다 */
+.tl-file-viewer__view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tl-file-viewer[data-height='fill'] .tl-file-viewer__view {
+  flex: 1 1 auto;
+}
+
 /* 보기 영역: 높이 단계는 space.64 배수(sm 240 · md 400 · lg 560), fill은 남은 높이 */
 .tl-file-viewer__stage {
   position: relative;
@@ -244,6 +256,178 @@ button.tl-file-viewer__pin {
   min-height: 0;
   border: 0;
   background: var(--tl-color-bg-sunken);
+}
+
+/* 영상(PR-65): 브라우저 재생 도구. 영역 높이를 채우고 비율은 그대로(남는 곳은 영역 바탕) */
+.tl-file-viewer__video {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: var(--tl-color-bg-sunken);
+}
+
+/* 워터마크(PR-65, D-169): 비스듬한 격자로 영역 대각선을 덮는다. 테마와 상관없이 흰 글자 + 검은 그림자라
+   밝은 그림에서는 그림자가, 어두운 그림에서는 글자가 보인다. 누르기 · 끌기는 아래로 지나간다 */
+.tl-file-viewer__watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 영상: 아래 재생 도구 줄(재생 · 시각 · 탐색 막대)에는 얹지 않는다 */
+.tl-file-viewer[data-kind='video'] .tl-file-viewer__watermark {
+  bottom: var(--tl-space-64);
+}
+
+.tl-file-viewer__watermark-grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: var(--tl-space-48);
+  transform: translate(-50%, -50%) rotate(-30deg);
+}
+
+.tl-file-viewer__watermark-row {
+  display: flex;
+  column-gap: var(--tl-space-64);
+}
+
+.tl-file-viewer__watermark-row:nth-child(even) {
+  transform: translateX(var(--tl-file-viewer-watermark-shift, 0));
+}
+
+/* 글자는 CSS 내용이라 페이지 찾기 · 복사 · 대비 검사에 걸리지 않는다(장식, D-169) */
+.tl-file-viewer__watermark-text {
+  flex: none;
+  color: var(--tl-color-fg-watermark);
+  font-size: var(--tl-type-label-font-size);
+  line-height: var(--tl-type-label-line-height);
+  font-weight: var(--tl-font-weight-600);
+  text-shadow: 0 0 var(--tl-space-2) var(--tl-color-fg-watermark-shadow);
+  white-space: nowrap;
+}
+
+.tl-file-viewer__watermark-text::before {
+  content: attr(data-text);
+}
+
+/* ── CSV · 텍스트(PR-57): 줄 번호 열 + 내용. 머리줄과 줄 번호 열은 스크롤해도 남는다 ── */
+.tl-file-viewer__stage[data-view='lines'] {
+  background: var(--tl-color-bg-surface);
+}
+
+/* 일부만 그릴 때(2,000줄 넘는 파일) 몇째 줄인지 알리는 한 줄 */
+.tl-file-viewer__note {
+  margin: 0;
+  padding: var(--tl-space-4) var(--tl-space-12);
+  border-bottom: var(--tl-border-width-1) solid var(--tl-color-border-divider);
+  color: var(--tl-color-fg-secondary);
+  font-size: var(--tl-type-caption-font-size);
+  line-height: var(--tl-type-caption-line-height);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+.tl-file-viewer__table {
+  flex: none;
+  min-width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  background: var(--tl-color-bg-surface);
+  color: var(--tl-color-fg-primary);
+  font-size: var(--tl-density-body-font-size);
+  line-height: var(--tl-density-body-line-height);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+.tl-file-viewer__table :where(th, td) {
+  padding: var(--tl-space-4) var(--tl-space-8);
+  border-bottom: var(--tl-border-width-1) solid var(--tl-color-border-divider);
+  background: var(--tl-color-bg-surface);
+  font-weight: var(--tl-font-weight-400);
+  text-align: start;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+/* CSV 칸: 긴 글자는 말줄임(전체는 title). 숫자뿐인 열은 오른쪽에 맞춘다 */
+.tl-file-viewer__table[data-kind='csv'] td {
+  max-width: calc(var(--tl-space-64) * 5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-file-viewer__table :where(th, td)[data-numeric] {
+  text-align: end;
+}
+
+.tl-file-viewer__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tl-color-bg-sunken);
+  font-size: var(--tl-type-label-font-size);
+  font-weight: var(--tl-font-weight-600);
+}
+
+/* 줄 번호: 왼쪽에 붙어 가로로 밀어도 남는다 */
+.tl-file-viewer__table .tl-file-viewer__line {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--tl-space-40);
+  min-width: var(--tl-space-40);
+  border-right: var(--tl-border-width-1) solid var(--tl-color-border-divider);
+  color: var(--tl-color-fg-tertiary);
+  font-size: var(--tl-type-caption-font-size);
+  font-weight: var(--tl-font-weight-400);
+  text-align: end;
+  user-select: none;
+}
+
+.tl-file-viewer__table thead .tl-file-viewer__line {
+  z-index: 3;
+}
+
+/* 텍스트: 고정폭 글자, 긴 줄은 줄 번호 옆에서 접힌다. 글은 칸이 아니라 줄 사이 선을 긋지 않는다 */
+.tl-file-viewer__table[data-kind='text'] {
+  width: 100%;
+}
+
+.tl-file-viewer__table[data-kind='text'] :where(th, td) {
+  padding-block: var(--tl-space-2);
+  border-bottom: 0;
+}
+
+.tl-file-viewer__text {
+  width: 100%;
+  font-family: var(--tl-font-family-mono);
+  font-size: var(--tl-type-label-font-size);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 강조한 줄: 선택 행 바탕(알파를 면 위에 겹친다) + 굵은 줄 번호. 왼쪽 띠는 쓰지 않는다(D-57) */
+.tl-file-viewer__table tr[data-highlight] > :where(th, td) {
+  background: linear-gradient(var(--tl-color-bg-row-selected), var(--tl-color-bg-row-selected))
+    var(--tl-color-bg-surface);
+}
+
+.tl-file-viewer__table thead tr[data-highlight] > th {
+  background: linear-gradient(var(--tl-color-bg-row-selected), var(--tl-color-bg-row-selected))
+    var(--tl-color-bg-sunken);
+}
+
+.tl-file-viewer__table tr[data-highlight] > .tl-file-viewer__line {
+  color: var(--tl-color-fg-primary);
+  font-weight: var(--tl-font-weight-600);
 }
 
 /* 파일 카드 · 오류 블록은 영역 가운데 */

@@ -26,6 +26,12 @@
   color: var(--tl-color-fg-primary);
 }
 
+/* DescriptionList 값 안 링크(PR-61, D-168): 색은 위와 같은 본문 색이고 밑줄을 늘 옅게 긋는다. 값 칸은 링크와
+   보통 값이 위아래로 섞여 색 없이는 누를 수 있는지 모른다. 가리키면 아래 hover 규칙이 진하게 바꾼다 */
+:where(.tl-description-list) .tl-link[data-variant='default'] {
+  text-decoration-color: var(--tl-color-border-strong);
+}
+
 .tl-link:focus-visible {
   text-decoration-color: currentcolor;
 }

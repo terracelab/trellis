@@ -33,3 +33,8 @@ export function ReceivingVertical() {
     </div>
   );
 }
+
+/** 폭에 따라(auto) — 화면이 breakpoint.md보다 좁으면 세로로, 넓으면 가로로 그린다 */
+export function AutoOrientation() {
+  return <Stepper steps={ORDER_STEPS} orientation="auto" label="주문 단계" />;
+}

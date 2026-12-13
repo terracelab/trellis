@@ -1,12 +1,13 @@
 ---
 props:
   steps: Steps (name, description, state)
-  orientation: Direction
+  orientation: Direction (auto turns vertical on narrow screens)
   size: Size
   label: List name (aria-label)
 examples:
   OrderStages: Order stages — The current step has a ring. Finished steps have a check and a darker line.
   ReceivingVertical: Receiving (vertical) — Vertical in a narrow panel. A stalled step uses the danger color.
+  AutoOrientation: By width (auto) — Vertical when the screen is narrower than breakpoint.md, horizontal when wider.
 ---
 # Stepper
 ## Purpose
@@ -16,7 +17,7 @@ root (`tl-stepper`, `<ol>`) · step · marker (circle, md `space.24` · sm `spac
 ## Props
 Generated from the contract.
 ## Variants
-orientation horizontal · vertical × size sm · md. 4 step states: done (`brand.default` background + check, `brand.onBrand`) · current (`brand.default` 2px border + number `fg.link`, name 600) · todo (`border.default` border + number `fg.tertiary`, name `fg.secondary`) · error (`status.danger.default` background + x, `status.danger.on`).
+orientation horizontal · vertical × size sm · md. `auto` (PR-61) is vertical when the screen is narrower than breakpoint.md and horizontal when it is wider. 4 step states: done (`brand.default` background + check, `brand.onBrand`) · current (`brand.default` 2px border + number `fg.link`, name 600) · todo (`border.default` border + number `fg.tertiary`, name `fg.secondary`) · error (`status.danger.default` background + x, `status.danger.on`).
 ## States
 default (it shows a data state and has no interaction). A step's error is drawn with the step states above. hover, active, focus, disabled and loading do not apply.
 ## Behavior
@@ -30,6 +31,6 @@ When horizontal, native puts the name below the marker (narrow width). Props are
 ## Avoid
 More than 7 steps. Using the colors of the 5 approval states (use ApprovalLine for approval lines). Sentences as step names. Code review checks these.
 ## Stories
-Default · Vertical · Error · Small.
+Default · Vertical · Error · Small · AutoOrientation (by width).
 ## References
 D-48 industry vocabulary (ORDER_STAGES · FILING_STATES · RECEIVING_STATES).

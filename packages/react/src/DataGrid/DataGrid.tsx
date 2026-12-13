@@ -280,10 +280,12 @@ export function DataGrid<T extends object>({
   defaultSort = null,
   onSortChange,
   loading = false,
+  refreshing = false,
   empty,
   summary = false,
   summaryLabel: summaryLabelProp,
   height = 'auto',
+  autoMinWidth,
   rowTone,
   mobile = 'cards',
   onCellChange,
@@ -696,6 +698,9 @@ export function DataGrid<T extends object>({
     return <EmptyState size="sm" kind={kind} title={title} description={description} />;
   };
   const blocked = !loading && (!!error || isEmpty);
+  // 이전 행을 둔 채 새 결과를 받는 중(PR-67): 머리 아래 진행 막대. 스켈레톤(loading)이 먼저다
+  const refreshBar = refreshing && !loading;
+  const bar = refreshBar && <div className="tl-data-grid__refresh" aria-hidden="true" />;
   const treeToggle = (d: RowItem<T>, label: string) =>
     d.hasChildren ? (
       <button
@@ -820,10 +825,11 @@ export function DataGrid<T extends object>({
         data-testid={testID}
         data-mode="cards"
         data-height={height}
-        aria-busy={loading || undefined}
+        aria-busy={loading || refreshBar || undefined}
         role="region"
         aria-label={caption}
       >
+        {bar}
         {filterCount > 0 && !loading && !error && (
           <div className="tl-data-grid__cards-filters">
             <span>{t('dataGrid.filtersActive', { count: filterCount })}</span>
@@ -885,8 +891,10 @@ export function DataGrid<T extends object>({
   // ── 표 ──
   const actionsOn = !!rowActions;
   const colCount = shown.length + (selectable ? 1 : 0) + (actionsOn ? 1 : 0) + (settingsOn ? 1 : 0);
+  // auto 열은 autoMinWidth 단계(PR-61), 없으면 2.5(160)
+  const autoUnits = autoMinWidth ? WIDTH_UNITS[autoMinWidth]! : WIDTH_UNITS.auto!;
   const minUnits = shown.reduce(
-    (a, c) => a + (WIDTH_UNITS[c.width ?? 'auto'] ?? 2.5),
+    (a, c) => a + (c.width && c.width !== 'auto' ? WIDTH_UNITS[c.width]! : autoUnits),
     (selectable ? CHECK_UNITS : 0) +
       (settingsOn ? CHECK_UNITS : 0) +
       (actionsOn ? ACTION_UNITS : 0),
@@ -1198,7 +1206,7 @@ export function DataGrid<T extends object>({
       data-virtual={virtualOn || undefined}
       data-grid={gridMode || undefined}
       data-head-rows={headRows === 2 ? 2 : undefined}
-      aria-busy={loading || undefined}
+      aria-busy={loading || refreshBar || undefined}
       // 가로로 스크롤되는 표를 키보드로도 움직일 수 있게(axe scrollable-region-focusable)
       tabIndex={0}
       role="region"
@@ -1212,6 +1220,7 @@ export function DataGrid<T extends object>({
     >
       {/* 가장자리 그림자 자리: 높이 0, 스크롤해도 보이는 면 왼쪽 위에 붙어 있다 */}
       <div className="tl-data-grid__edges" aria-hidden="true" />
+      {bar}
       {/* 칸 복사 알림(R-08). 라이브 영역은 처음부터 있어야 바뀐 글자가 읽힌다 */}
       {shown.some((c) => c.copyable) && (
         <span className="tl-sr-only" role="status">

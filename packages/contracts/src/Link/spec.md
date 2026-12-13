@@ -14,7 +14,7 @@ variant 3 × underline 2.
 | subtle | `fg.secondary` | `fg.primary` + 밑줄 | 출처 · 덜 중요한 링크 |
 | plain | `fg.primary` 500 | 밑줄(키보드 초점도) | 표 칸 · 목록 안 이름 링크 |
 
-plain(D-146 제안): 링크 색 `fg.link`는 회사 색이라 기본 주황(brand.600)이 위험 빨강(red.600)과 ΔE 4.7로 붙는다. 표 · 목록에서 위험 배지 옆 이름이 오류처럼 읽혀 표 · 목록 안 링크는 본문 색으로 둔다. 칸 · 줄 전체가 링크이고 둘레에 링크 아닌 글이 섞이지 않으므로 색이 없어도 구분된다(WCAG 1.4.1). 그래서 plain은 칸 · 줄의 글 전체가 링크일 때만 쓴다. 링크 뒤에 같은 줄 글이 이어지면("한서연 님이 신청") default를 쓴다. 배지 · 날짜처럼 모양이 다른 것은 옆에 와도 된다. 가리키거나 키보드로 오면 밑줄이 생긴다. DataGrid 칸 · DescriptionList 안의 default 링크는 variant를 주지 않아도 plain 모양이다. 문장 안 링크는 default + always 그대로다.
+plain(D-146 제안): 링크 색 `fg.link`는 회사 색이라 기본 주황(brand.600)이 위험 빨강(red.600)과 ΔE 4.7로 붙는다. 표 · 목록에서 위험 배지 옆 이름이 오류처럼 읽혀 표 · 목록 안 링크는 본문 색으로 둔다. 칸 · 줄 전체가 링크이고 둘레에 링크 아닌 글이 섞이지 않으므로 색이 없어도 구분된다(WCAG 1.4.1). 그래서 plain은 칸 · 줄의 글 전체가 링크일 때만 쓴다. 링크 뒤에 같은 줄 글이 이어지면("한서연 님이 신청") default를 쓴다. 배지 · 날짜처럼 모양이 다른 것은 옆에 와도 된다. 가리키거나 키보드로 오면 밑줄이 생긴다. DataGrid 칸 안의 default 링크는 variant를 주지 않아도 plain 모양이다. DescriptionList 값 안의 default 링크는 같은 본문 색에 옅은 밑줄(`border.strong`)이 늘 있다(PR-61, D-168). 문장 안 링크는 default + always 그대로다.
 
 underline hover(기본) = 가리킬 때 밑줄(표 칸 · 목록처럼 링크인 줄 아는 자리), always = 늘 밑줄(문장 안 링크는 색만으로 구분하지 않는다, WCAG 1.4.1). TrellisProvider `linkUnderline`(`data-links="underline"`)이면 모두 늘 밑줄이다.
 ## States

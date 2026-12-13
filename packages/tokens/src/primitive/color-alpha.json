@@ -23,6 +23,13 @@
           "$description": "검정 64% — 다크 오버레이(D-14)"
         }
       },
+      "white": {
+        "56": {
+          "$value": "#FFFFFF8F",
+          "$type": "color",
+          "$description": "흰색 56% — 사진 · 영상 위 워터마크 글자(D-169)"
+        }
+      },
       "blue": {
         "16": {
           "$value": "#5F91FF29",

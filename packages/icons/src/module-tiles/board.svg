@@ -1,40 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="tl-tile-board-title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-labelledby="tl-tile-board-title">
   <title id="tl-tile-board-title">게시판</title>
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-board-tile)"/>
   <defs>
-    <linearGradient id="tl-tile-board-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#5FD383"/>
-      <stop offset=".5" stop-color="#27A553"/>
-      <stop offset="1" stop-color="#087633"/>
+    <linearGradient id="tl-tile-board-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
     </linearGradient>
-    <radialGradient id="tl-tile-board-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-board-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-board-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
     </linearGradient>
-    <filter id="tl-tile-board-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-board-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-board-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-board-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0FDFA"/>
+    </linearGradient>
+    <filter id="tl-tile-board-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#0F766E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-board-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <filter id="tl-tile-board-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#0F766E" flood-opacity="0.25"/>
     </filter>
-    <clipPath id="tl-tile-board-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-board-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-board-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-board-blur)"/>
-    <g filter="url(#tl-tile-board-shadow)">
-      <path d="M364 256h296l-45 68v147c0 31 14 61 38 81l67 57v54H548v171l-36 61-36-61V663H304v-54l67-57c24-20 38-50 38-81V324l-45-68Z" fill="url(#tl-tile-board-white)"/>
-      <path d="M396 308h232" stroke="#D0DAE5" stroke-width="18" stroke-linecap="round"/>
-      <path d="M420 603h184" stroke="#AEBECC" stroke-width="16" stroke-linecap="round"/>
-      <path d="M512 664v169" stroke="#D8E2EC" stroke-width="14"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-board-bg)" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-board-shadow)">
+    <rect x="10" y="12" width="25" height="24" rx="5.5" fill="url(#tl-tile-board-paper)"/>
+    <rect x="14" y="16" width="8.5" height="8.5" rx="2.5" fill="url(#tl-tile-board-main)"/>
+    <rect x="24.5" y="17" width="6.5" height="2.4" rx="1.2" fill="url(#tl-tile-board-soft)"/>
+    <rect x="24.5" y="21.5" width="5" height="2.4" rx="1.2" fill="url(#tl-tile-board-soft)"/>
+    <rect x="14" y="28" width="17" height="2.8" rx="1.4" fill="url(#tl-tile-board-soft)"/>
+  </g>
+  <g filter="url(#tl-tile-board-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-board-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="33.5" cy="32.5" r="2.2" fill="#FFFFFF"/>
+    <path d="M33.5 34.5V36.8" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
   </g>
 </svg>

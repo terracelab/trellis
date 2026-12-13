@@ -293,6 +293,63 @@ describe('차트 마크', () => {
     ).toMatch(/^M/);
   });
 
+  it('ComboChart: lower는 범위를 눈금에 맞춰 넓히지 않는다(−60 ~ +31이 −100 ~ 100에 눌리지 않는다, PR-55)', () => {
+    const data = ['6월', '7월', '8월', '9월', '10월'].map((month, i) => ({
+      month,
+      sales: [42, 88, 131, 176, 240][i]!,
+      rate: [-60, -22, 4, 12, 31][i]!,
+    }));
+    const { container } = render(
+      <ComboChart
+        data={data}
+        x="month"
+        bars={[{ key: 'sales', label: '매출' }]}
+        lower={{
+          series: [{ key: 'rate', label: '이익률', type: 'bar' }],
+          unit: '%',
+          yFormat: (v) => `${v}%`,
+        }}
+        ariaLabel="월별 매출과 이익률"
+      />,
+    );
+    const lower = container.querySelector('.tl-combo-chart__lower')!;
+    const ticks = [...lower.querySelectorAll('.tl-chart__axis--y .tl-chart__tick')].map(
+      (t) => t.textContent,
+    );
+    // 눈금은 범위 안의 것만(−50 · 0). −100 · 100으로 넓히지 않는다
+    expect(ticks).toEqual(['-50%', '0%']);
+    // 가장 낮은 값(−60) 막대는 그림 영역 바닥까지, 가장 높은 값(31) 막대는 꼭대기까지 간다
+    // 막대 경로(barPath)에서 y 좌표만: 쉼표나 V 뒤에 오고 바로 다음이 명령 글자인 숫자
+    const all = [...lower.querySelectorAll('.tl-combo-chart__bar')].flatMap((p) =>
+      [...(p.getAttribute('d') ?? '').matchAll(/[,V](-?\d+(?:\.\d+)?)(?=[A-Z]|$)/g)].map((m) =>
+        Number(m[1]),
+      ),
+    );
+    expect(all.length).toBeGreaterThan(0);
+    const height = Number(lower.querySelector('svg')!.getAttribute('height'));
+    // 위 여백 8 · 아래 x축 30(ComboChart LOWER_GAP · X_AXIS)
+    expect(Math.min(...all)).toBeCloseTo(8, 0);
+    expect(Math.max(...all)).toBeCloseTo(height - 30, 0);
+  });
+
+  it('ComboChart: lower 값이 모두 0이어도 그린다(범위를 0 ~ 1로 편다, PR-55)', () => {
+    const data = ['1월', '2월'].map((month) => ({ month, sales: 10, rate: 0 }));
+    const { container } = render(
+      <ComboChart
+        data={data}
+        x="month"
+        bars={[{ key: 'sales', label: '매출' }]}
+        lower={{ series: [{ key: 'rate', label: '이익률' }], unit: '%' }}
+        ariaLabel="월별 매출과 이익률"
+      />,
+    );
+    const d = container
+      .querySelector('.tl-combo-chart__lower .tl-combo-chart__line')
+      ?.getAttribute('d');
+    expect(d).toMatch(/^M/);
+    expect(d).not.toMatch(/NaN|Infinity/);
+  });
+
   it('ComboChart: 아래 차트가 선뿐이어도 점은 위 막대의 가운데에 선다', async () => {
     const { container } = render(
       <ComboChart

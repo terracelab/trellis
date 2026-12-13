@@ -64,6 +64,41 @@ export function Lower() {
   );
 }
 
+// 창업 첫 반기 매출(백만 원)과 영업이익률(%). 앞 두 달은 적자
+const FIRST_HALF = [
+  ['06월', 42, -60],
+  ['07월', 88, -22],
+  ['08월', 131, 4],
+  ['09월', 176, 12],
+  ['10월', 240, 31],
+  ['11월', 214, 18],
+] as const;
+
+/** 아래 차트 음수 — 적자 달이 섞인 이익률. 아래 차트는 0과 값의 범위만큼만 그려 막대가 눌리지 않는다 */
+export function LowerNegative() {
+  const data = FIRST_HALF.map(([month, sales, rate]) => ({
+    month,
+    sales: sales * 1_000_000,
+    rate,
+  }));
+  return (
+    <ComboChart
+      data={data}
+      x="month"
+      bars={[{ key: 'sales', label: '매출' }]}
+      unit="원"
+      height={200}
+      yFormat={formatCompactWon}
+      lower={{
+        series: [{ key: 'rate', label: '영업이익률', type: 'bar', color: 'series-3' }],
+        unit: '%',
+        yFormat: (v) => formatPercent(v),
+      }}
+      ariaLabel="6월부터 11월까지 월 매출과 아래 영업이익률. 6월 −60%에서 10월 31%까지 올랐다"
+    />
+  );
+}
+
 // 채널별 매출(백만 원). 색은 채널에 고정한다
 const CHANNELS = [
   ['07월', 612, 388, 214],

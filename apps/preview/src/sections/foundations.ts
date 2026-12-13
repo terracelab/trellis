@@ -168,7 +168,9 @@ export function iconsSection(): string {
     .map((id) => modules.modules.find((m) => m.id === id)!.label)
     .join(' · ');
   const unassigned = moduleTileManifest.tiles.filter((t) => !t.module);
-  const unassignedNote = `미배정 ${unassigned.length}(${unassigned.map((t) => t.label).join(' · ')})`;
+  const unassignedNote = unassigned.length
+    ? `미배정 ${unassigned.length}(${unassigned.map((t) => t.label).join(' · ')})`
+    : '미배정 0';
   const sizes = (['accounting', 'approval', 'my-docs', 'customers'] as const)
     .map((id) => ([32, 40, 48] as const).map((s) => moduleIcon(id, s)).join(''))
     .join('');

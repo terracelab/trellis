@@ -42,10 +42,15 @@ export interface ComposerProps extends ContractBase {
    * meta(멘션한 사람 id · 명령)는 mentions · commands가 있을 때만 넘긴다
    */
   onSend: (text: string, files: unknown[], meta?: ComposerSendMeta) => void;
-  /** 파일 첨부 단추 */
+  /**
+   * 파일 첨부. 첨부 단추로 고르거나, 입력 칸에 그림 · 파일을 붙여넣거나(클립보드), 끌어다 놓는다(PR-58).
+   * 그림은 보내기 전에 썸네일로, 다른 파일은 칩으로 보인다. false면 셋 다 받지 않는다
+   */
   attachable?: boolean;
-  /** 받을 형식(.pdf,.xlsx · image/*) */
+  /** 받을 형식(.pdf,.xlsx · image/*). 고른 파일 · 붙여넣은 파일 · 놓은 파일을 모두 거른다 */
   accept?: string;
+  /** 처음 붙여 둘 파일(웹 File). 쓰다 만 메시지를 되살리거나 다른 화면에서 받은 파일을 넘길 때 */
+  defaultFiles?: readonly unknown[];
   /** 글자 수 제한. 있으면 글자 수를 보인다 */
   maxLength?: number;
   /** 늘어나는 최대 줄 수. 넘으면 칸 안에서 스크롤 */
@@ -84,8 +89,13 @@ export const ComposerContract = defineContract<ComposerProps>({
       required: true,
       description: '보내기(글자 · 붙인 파일, 멘션 · 명령이 있으면 사람 id와 명령)',
     },
-    attachable: { type: 'boolean', default: true, description: '파일 첨부 단추' },
-    accept: { type: 'string', description: '받을 파일 형식' },
+    attachable: {
+      type: 'boolean',
+      default: true,
+      description: '파일 첨부(단추 · 붙여넣기 · 끌어다 놓기)',
+    },
+    accept: { type: 'string', description: '받을 파일 형식(붙여넣기 · 놓기도 거른다)' },
+    defaultFiles: { type: 'File[]', description: '처음 붙여 둘 파일' },
     maxLength: { type: 'number', description: '글자 수 제한(글자 수 표시)' },
     maxRows: { type: 'number', default: 6, description: '늘어나는 최대 줄 수' },
     enterToSend: {
@@ -108,6 +118,7 @@ export const ComposerContract = defineContract<ComposerProps>({
       'Enter(보내기)',
       'Shift+Enter(줄바꿈)',
       'Ctrl+Enter',
+      'Ctrl+V(그림 · 파일 붙여넣기)',
       'Tab',
       'ArrowUp · ArrowDown(멘션 · 명령 목록)',
       'Enter · Tab(목록에서 고르기)',

@@ -23,6 +23,9 @@ export declare const tokens: {
         readonly "60": "var(--tl-color-alpha-black-60)";
         readonly "64": "var(--tl-color-alpha-black-64)";
       };
+      readonly white: {
+        readonly "56": "var(--tl-color-alpha-white-56)";
+      };
       readonly blue: {
         readonly "16": "var(--tl-color-alpha-blue-16)";
       };
@@ -259,6 +262,8 @@ export declare const tokens: {
       readonly inverse: "var(--tl-color-fg-inverse)";
       readonly link: "var(--tl-color-fg-link)";
       readonly strong: "var(--tl-color-fg-strong)";
+      readonly watermark: "var(--tl-color-fg-watermark)";
+      readonly watermarkShadow: "var(--tl-color-fg-watermark-shadow)";
     };
     readonly border: {
       readonly default: "var(--tl-color-border-default)";
@@ -692,6 +697,9 @@ export declare const primitives: {
         readonly "60": "#00000099";
         readonly "64": "#000000A3";
       };
+      readonly white: {
+        readonly "56": "#FFFFFF8F";
+      };
       readonly blue: {
         readonly "16": "#5F91FF29";
       };
@@ -1007,6 +1015,7 @@ export type TokenName =
   | "color.alpha.black.48"
   | "color.alpha.black.60"
   | "color.alpha.black.64"
+  | "color.alpha.white.56"
   | "color.alpha.blue.16"
   | "color.alpha.neutral.16"
   | "color.alpha.red.16"
@@ -1253,6 +1262,8 @@ export type TokenName =
   | "color.fg.inverse"
   | "color.fg.link"
   | "color.fg.strong"
+  | "color.fg.watermark"
+  | "color.fg.watermarkShadow"
   | "color.border.default"
   | "color.border.strong"
   | "color.border.focus"

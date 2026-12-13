@@ -120,12 +120,26 @@ function useOpenState(
   return [value, set] as const;
 }
 
+/** 맥 · 아이폰 · 아이패드면 ⌘, 아니면 Ctrl(단축키 표시용. SSR에서는 Ctrl) */
+function isApple(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+}
+
+/** ⌘K · Ctrl+K. 한글 입력 상태면 key가 "ㅏ"라 자판 위치(code)로도 본다 */
+function isSearchKey(e: globalThis.KeyboardEvent): boolean {
+  if (e.isComposing || e.altKey || e.shiftKey || !(e.metaKey || e.ctrlKey)) return false;
+  return e.key.toLowerCase() === 'k' || e.code === 'KeyK';
+}
+
 export function AppShell({
   brand,
   brandCollapsed,
   scope,
   sidebar,
   search,
+  onSearchOpen,
+  searchPlaceholder,
   actions,
   user,
   userName,
@@ -238,6 +252,24 @@ export function AppShell({
   const narrow = useBreakpoint() === 'base';
   const userNode = <UserSlot narrow={narrow} user={user} userName={userName} userMenu={userMenu} />;
   const hasUser = user != null || Boolean(userName);
+
+  // 검색 · 이동(PR-64): ⌘K · Ctrl+K는 어디에 포커스가 있든 부른다. 최신 콜백을 ref로 들고 리스너는 한 번만 단다
+  const searchOpen = useRef(onSearchOpen);
+  searchOpen.current = onSearchOpen;
+  const canSearch = onSearchOpen != null;
+  useEffect(() => {
+    if (!canSearch) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!isSearchKey(e)) return;
+      e.preventDefault();
+      searchOpen.current?.();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [canSearch]);
+  const apple = isApple();
+  const searchText = searchPlaceholder ?? tr('appShell.search');
+
   const style =
     width === undefined
       ? undefined
@@ -304,9 +336,39 @@ export function AppShell({
         {/* 사이드바가 없거나 좁은 화면(사이드바가 덮개)일 때만 바에 로고가 보인다 */}
         <div className="tl-app-shell__brand">{brand}</div>
         {scope != null && <div className="tl-app-shell__scope">{scope}</div>}
-        {search != null && <div className="tl-app-shell__search">{search}</div>}
-        {(actions != null || hasUser) && (
+        {search != null ? (
+          <div className="tl-app-shell__search">{search}</div>
+        ) : (
+          canSearch && (
+            <div className="tl-app-shell__search">
+              {/* 검색 칸 모양 단추: 누르면 앱이 팔레트를 연다. 닫히면 포커스가 이 단추로 돌아온다 */}
+              <button
+                type="button"
+                className="tl-app-shell__search-button tl-focusable"
+                aria-haspopup="dialog"
+                aria-keyshortcuts={apple ? 'Meta+K' : 'Control+K'}
+                onClick={() => onSearchOpen?.()}
+              >
+                <Icon name="search" className="tl-app-shell__search-icon" />
+                <span className="tl-app-shell__search-text">{searchText}</span>
+                <kbd className="tl-app-shell__search-key" aria-hidden>
+                  {apple ? '⌘K' : 'Ctrl K'}
+                </kbd>
+              </button>
+            </div>
+          )
+        )}
+        {(actions != null || hasUser || canSearch) && (
           <div className="tl-app-shell__actions">
+            {canSearch && (
+              // search 칸이 숨는 폭(1024 미만)에서만 보이는 아이콘 단추
+              <IconButton
+                className="tl-app-shell__search-compact"
+                icon="search"
+                label={searchText}
+                onPress={() => onSearchOpen?.()}
+              />
+            )}
             {actions}
             {hasUser && <div className="tl-app-shell__user">{userNode}</div>}
           </div>

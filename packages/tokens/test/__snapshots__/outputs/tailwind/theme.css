@@ -36,6 +36,8 @@
   --color-fg-inverse: var(--tl-color-fg-inverse);
   --color-fg-link: var(--tl-color-fg-link);
   --color-fg-strong: var(--tl-color-fg-strong);
+  --color-fg-watermark: var(--tl-color-fg-watermark);
+  --color-fg-watermark-shadow: var(--tl-color-fg-watermark-shadow);
   --color-border-default: var(--tl-color-border-default);
   --color-border-strong: var(--tl-color-border-strong);
   --color-border-focus: var(--tl-color-border-focus);

@@ -1,18 +1,26 @@
-// 플랫폼 기본 · 감사 로그
+// 플랫폼 기본 · 감사 로그. 조건 · 쪽은 주소에 남는다(useListQuery, 서버 페이지 목록 가이드)
 import {
   Badge,
   DataGrid,
   FilterBar,
   Input,
+  listField,
   PageHeader,
   Pagination,
   PeriodPicker,
   Select,
+  useListQuery,
+  type ListFilters,
 } from '@terracelab/trellis-react';
 import modules from '@terracelab/trellis-tokens/modules';
-import { useState } from 'react';
 import { TODAY } from '../../../_data/index.js';
-import { AUDIT, USERS, type AuditEntry } from '../../../_platform/index.js';
+import {
+  AUDIT,
+  USERS,
+  useScreenParams,
+  useScreens,
+  type AuditEntry,
+} from '../../../_platform/index.js';
 import { ExportButton, monthStart, Page, type CsvColumn } from '../../../_ui/index.js';
 
 const label = (id: string) => modules.modules.find((m) => m.id === id)?.label ?? '플랫폼';
@@ -28,18 +36,36 @@ const CSV: CsvColumn<AuditEntry>[] = [
   { label: 'IP', value: 'ip' },
 ];
 
-export default function Audit() {
-  const [q, setQ] = useState('');
-  const [actor, setActor] = useState<string | null>('all');
-  const [period, setPeriod] = useState({ from: monthStart(TODAY), to: TODAY });
-  const [page, setPage] = useState(1);
-  const rows = AUDIT.filter(
+const ACTORS = ['all', '시스템', ...USERS.map((u) => u.name)];
+const FIELDS = {
+  q: listField.text(),
+  actor: listField.oneOf(ACTORS, { initial: 'all' }),
+  period: listField.dateRange({ initial: { from: monthStart(TODAY), to: TODAY } }),
+};
+
+/** 조건에 맞는 기록. 실제 서비스에서는 서버가 거르고 한 쪽만 돌려준다 */
+const matching = ({ q, actor, period }: ListFilters<typeof FIELDS>) =>
+  AUDIT.filter(
     (a) =>
       (actor === 'all' || !actor || a.actor === actor) &&
       (!q || `${a.action}${a.target}`.includes(q)) &&
-      a.at.slice(0, 10) >= period.from &&
-      a.at.slice(0, 10) <= period.to,
+      (!period || (a.at.slice(0, 10) >= period.from && a.at.slice(0, 10) <= period.to)),
   );
+
+export default function Audit() {
+  const screens = useScreens();
+  const list = useListQuery({
+    fields: FIELDS,
+    // 검색 단추가 없는 한 줄 FilterBar라 고르면 바로 적용(검색어는 입력이 멈춘 뒤)
+    apply: 'instant',
+    params: useScreenParams(),
+    onParamsChange: (next, { replace }) => screens.go('platform/audit/log', next, { replace }),
+    fetch: async (query) => {
+      const all = matching(query.filters);
+      const start = (query.page - 1) * query.pageSize;
+      return { rows: all.slice(start, start + query.pageSize), total: all.length };
+    },
+  });
   return (
     <Page
       fill
@@ -49,7 +75,12 @@ export default function Audit() {
           title="감사 로그"
           description="5년 보관 · 수정할 수 없습니다"
           actions={
-            <ExportButton module="platform" name="감사 로그" rows={rows} columns={CSV}>
+            <ExportButton
+              module="platform"
+              name="감사 로그"
+              rows={matching(list.query.filters)}
+              columns={CSV}
+            >
               엑셀 다운로드
             </ExportButton>
           }
@@ -57,30 +88,24 @@ export default function Audit() {
       }
     >
       <FilterBar
+        {...list.filterBar}
         search={
           <Input
             type="search"
             icon="search"
             placeholder="동작 · 대상"
-            value={q}
-            onChange={setQ}
+            {...list.field('q')}
             clearable
             size="sm"
           />
         }
-        resultCount={rows.length}
-        onReset={() => {
-          setQ('');
-          setActor('all');
-        }}
       >
-        <PeriodPicker label="기간" value={period} onChange={setPeriod} today={TODAY} size="sm" />
+        <PeriodPicker label="기간" {...list.field('period')} today={TODAY} size="sm" />
         <Select
           size="sm"
           width="auto"
           label="사용자"
-          value={actor}
-          onChange={setActor}
+          {...list.field('actor')}
           options={[
             { value: 'all', label: '사용자 전체' },
             { value: '시스템', label: '시스템' },
@@ -89,9 +114,9 @@ export default function Audit() {
         />
       </FilterBar>
       <DataGrid
+        {...list.grid}
         caption="감사 로그"
         height="fill"
-        rows={rows}
         rowKey="id"
         rowTone={(a) => (risky(a.action) ? 'warning' : undefined)}
         columns={[
@@ -113,7 +138,7 @@ export default function Audit() {
           },
         ]}
       />
-      <Pagination page={page} total={1_284} pageSize={20} onPageChange={setPage} />
+      <Pagination {...list.pagination} />
     </Page>
   );
 }

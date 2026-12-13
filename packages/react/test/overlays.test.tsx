@@ -366,6 +366,44 @@ describe('Attachment', () => {
     expect(screen.getByRole('link', { name: '사진.png' })).toHaveAttribute('href', '/a.png');
   });
 
+  it('onOpen: 이름이 단추가 되고 누르면 그 파일과 순서를 넘긴다(PR-56)', () => {
+    const onOpen = vi.fn();
+    const files = [
+      { name: '세금계산서.pdf', size: 148_480 },
+      { name: '카드전표.jpg', size: 412_672, href: '/receipt.jpg' },
+    ];
+    render(<Attachment files={files} onOpen={onOpen} downloadable={false} />);
+    // 보이는 글자(파일 이름)로 시작하는 이름
+    const open = screen.getByRole('button', { name: '카드전표.jpg 열기' });
+    expect(open).toHaveTextContent('카드전표.jpg');
+    expect(open).toHaveAttribute('type', 'button');
+    fireEvent.click(open);
+    expect(onOpen).toHaveBeenCalledWith(files[1], 1);
+    // href가 있어도 링크 대신 단추(주소를 바로 열지 않는다)
+    expect(screen.queryByRole('link')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '세금계산서.pdf 열기' }));
+    expect(onOpen).toHaveBeenLastCalledWith(files[0], 0);
+  });
+
+  it('onDownload: 주소가 없어도 다운로드 버튼이 보이고 받기를 시작하지 않는다(PR-56)', () => {
+    const onDownload = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const files = [
+      { name: '거래내역.csv', size: 18_432 },
+      { name: '견적서.pdf', size: 186_368, href: '/q.pdf' },
+    ];
+    const { rerender } = render(<Attachment files={files} onDownload={onDownload} />);
+    fireEvent.click(screen.getByRole('button', { name: '거래내역.csv 다운로드' }));
+    expect(onDownload).toHaveBeenCalledWith(files[0], 0);
+    fireEvent.click(screen.getByRole('button', { name: '견적서.pdf 다운로드' }));
+    expect(onDownload).toHaveBeenLastCalledWith(files[1], 1);
+    // 주소가 있어도 onDownload가 먼저다(받기는 화면이 시작한다)
+    expect(click).not.toHaveBeenCalled();
+    rerender(<Attachment files={files} onDownload={onDownload} downloadable={false} />);
+    expect(screen.queryByRole('button', { name: /다운로드/ })).toBeNull();
+    click.mockRestore();
+  });
+
   it('formatAttachmentSize · inferAttachmentType', () => {
     expect(formatAttachmentSize(812)).toBe('812B');
     expect(formatAttachmentSize(186_368)).toBe('182KB');

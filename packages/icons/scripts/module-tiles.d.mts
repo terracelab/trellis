@@ -6,7 +6,9 @@ export const DIST: string;
 export const ID_PREFIX: string;
 export const SIZE: number;
 export const VIEWBOX: string;
+export const INSET: number;
 export const RADIUS: number;
+export const BG_SUFFIX: string;
 
 export interface ManifestEntry {
   module: string | null;
@@ -32,6 +34,7 @@ export interface BuildResult {
   modulesWithoutTile: string[];
   viewBox: string;
   size: number;
+  inset: number;
   radius: number;
   idPrefix: string;
 }

@@ -647,3 +647,65 @@
     display: none;
   }
 }
+
+/* 검색 · 이동 단추(PR-64): 입력 칸 모양이지만 누르면 팔레트가 열린다 */
+.tl-app-shell__search-button {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-space-8);
+  width: 100%;
+  min-width: 0;
+  height: var(--tl-density-control-height-md);
+  padding: 0 var(--tl-space-8);
+  border: var(--tl-border-width-1) solid var(--tl-color-border-strong);
+  border-radius: var(--tl-radius-md);
+  background: var(--tl-color-bg-surface);
+  color: var(--tl-color-fg-tertiary);
+  font: inherit;
+  font-size: var(--tl-density-input-font-size);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--tl-duration-fast) var(--tl-easing-standard);
+}
+
+.tl-app-shell__search-button:hover {
+  border-color: var(--tl-color-border-hover);
+}
+
+.tl-app-shell__search-icon {
+  flex: none;
+}
+
+.tl-app-shell__search-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-app-shell__search-key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--tl-space-20);
+  padding: 0 var(--tl-space-4);
+  border: var(--tl-border-width-1) solid var(--tl-color-border-default);
+  border-radius: var(--tl-radius-xs);
+  background: var(--tl-color-bg-surface);
+  color: var(--tl-color-fg-tertiary);
+  font: inherit;
+  font-size: var(--tl-type-caption-font-size);
+  line-height: 1;
+}
+
+/* 좁은 폭의 검색 아이콘 단추: search 칸이 숨을 때만 */
+.tl-app-shell__actions .tl-app-shell__search-compact {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .tl-app-shell__actions .tl-app-shell__search-compact {
+    display: inline-flex;
+  }
+}

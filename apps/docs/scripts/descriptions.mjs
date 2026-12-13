@@ -49,6 +49,10 @@ export const GUIDE_DESCRIPTIONS = {
     ko: 'react-hook-form을 Trellis 입력에 잇는 form 엔트리의 사용법입니다. 검증 시점 · 스키마 · 서버 오류를 다룹니다.',
     en: 'How to use the form entry that connects react-hook-form to Trellis inputs. Covers validation timing, schemas and server errors.',
   },
+  lists: {
+    ko: '서버가 한 쪽씩 돌려주는 목록 화면을 FilterBar · DataGrid · Pagination으로 잇는 훅입니다. 조건 적용 시점 · 주소 질의 · 받는 동안의 표시를 다룹니다.',
+    en: 'Hooks that connect FilterBar, DataGrid and Pagination for lists the server returns one page at a time. Covers when conditions apply, the URL query and what shows while loading.',
+  },
   patterns: {
     ko: '화면 유형마다 정해진 컴포넌트 조합과 규칙입니다. 맞는 화면 블록을 복사해서 시작합니다.',
     en: 'The component combinations and rules fixed for each screen type. Start by copying the matching screen block.',

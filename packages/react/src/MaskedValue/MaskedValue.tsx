@@ -5,6 +5,7 @@ import { useMessages } from '../_internal/locale.js';
 import { Icon } from '../Icon/Icon.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { ReasonDialog } from '../ReasonDialog/ReasonDialog.js';
+import { Tooltip } from '../Tooltip/Tooltip.js';
 
 export type MaskedValueWebProps = MaskedValueProps & { className?: string };
 
@@ -12,10 +13,13 @@ export function MaskedValue({
   value,
   label,
   onReveal,
+  revealErrorText,
+  reasonMinLength = 1,
   revealSeconds = 60,
   copyable = false,
   canReveal = true,
   lockedReason,
+  variant = 'default',
   id,
   testID,
   className,
@@ -26,10 +30,13 @@ export function MaskedValue({
   const [original, setOriginal] = useState<string | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [asking, setAsking] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // 거부되면 대화 상자에 보일 문구. null이면 오류 없음
+  const [failure, setFailure] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const revealed = original !== null;
   const locked = !canReveal;
+  const compact = variant === 'compact';
+  const lockText = lockedReason ?? t('maskedValue.locked');
 
   const alive = useRef(true);
   useEffect(() => {
@@ -64,14 +71,25 @@ export function MaskedValue({
     conceal(false);
   }, [value]);
 
+  // 앱이 준 거부 이유(서버 문구 · 요청 번호). 없거나 비었거나 문구를 만들다 실패하면 기본 문구
+  const failureText = (error: unknown): string => {
+    let text: string | undefined;
+    try {
+      text = revealErrorText?.(error);
+    } catch {
+      text = undefined;
+    }
+    return text?.trim() ? text : t('maskedValue.failed');
+  };
+
   const reveal = async (reason: string) => {
     if (!onReveal) return;
-    setFailed(false);
+    setFailure(null);
     let text: string;
     try {
       text = await onReveal(reason);
     } catch (e) {
-      if (alive.current) setFailed(true);
+      if (alive.current) setFailure(failureText(e));
       throw e; // ReasonDialog가 열린 채 오류를 보이게
     }
     if (!alive.current) return;
@@ -95,21 +113,38 @@ export function MaskedValue({
       className={cx('tl-masked-value', className)}
       id={id}
       data-testid={testID}
+      data-variant={variant}
       data-revealed={revealed || undefined}
       data-state={locked ? 'disabled' : undefined}
     >
       <span className="tl-masked-value__text">{revealed ? original : value}</span>
       {locked ? (
-        <span className="tl-masked-value__lock">
-          <Icon name="lock" className="tl-masked-value__lock-icon" />
-          {lockedReason ?? t('maskedValue.locked')}
-        </span>
+        compact ? (
+          // 표 칸: 자물쇠 하나. 이유는 포커스 · 마우스로 툴팁, 스크린리더는 이름으로 읽는다
+          <Tooltip content={lockText}>
+            <span
+              className="tl-masked-value__lock tl-focusable"
+              role="img"
+              aria-label={lockText}
+              tabIndex={0}
+            >
+              <Icon name="lock" className="tl-masked-value__lock-icon" />
+            </span>
+          </Tooltip>
+        ) : (
+          <span className="tl-masked-value__lock">
+            <Icon name="lock" className="tl-masked-value__lock-icon" />
+            {lockText}
+          </span>
+        )
       ) : onReveal ? (
         <>
           {revealed && (
             <span className="tl-masked-value__timer">
               <Icon name="timer" className="tl-masked-value__timer-icon" />
-              {t('maskedValue.remaining', { seconds: remaining })}
+              {t(compact ? 'maskedValue.remainingShort' : 'maskedValue.remaining', {
+                seconds: remaining,
+              })}
             </span>
           )}
           {revealed && copyable && (
@@ -134,13 +169,14 @@ export function MaskedValue({
             open={asking}
             onOpenChange={(next) => {
               setAsking(next);
-              if (!next) setFailed(false);
+              if (!next) setFailure(null);
             }}
             title={t('maskedValue.reveal', { label })}
             description={t('maskedValue.description', { seconds })}
             confirmLabel={t('maskedValue.confirm')}
+            minLength={reasonMinLength}
             onConfirm={reveal}
-            {...(failed ? { error: t('maskedValue.failed') } : {})}
+            {...(failure !== null ? { error: failure } : {})}
           />
         </>
       ) : null}

@@ -11,3 +11,5 @@ export * from './charts/index.js';
 export * from './core/index.js';
 export * from './_shared/validate.js';
 export * from './_shared/csv.js';
+export * from './_shared/files.js';
+export * from './_shared/list-query.js';

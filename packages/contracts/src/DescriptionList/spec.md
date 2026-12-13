@@ -10,7 +10,7 @@ columns 1 · 2 · 3 × layout horizontal(라벨 열 120, compact · 140, comfort
 ## States
 default · hover · focus(복사 버튼).
 ## 동작
-span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀐다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다.
+span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀐다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다. 값 안 Link(variant 없음)는 본문 색에 옅은 밑줄(`border.strong`)이 늘 있고 가리키면 밑줄이 진해진다(PR-61, D-168). 값 칸은 링크와 보통 값이 섞여 색이 없으면 누를 수 있는지 모르기 때문이다.
 ## 접근성
 `<dl>` · `<dt>` · `<dd>` 짝. 복사 버튼 이름은 "<라벨> 복사"이고, 복사하면 숨긴 상태 글자 "복사했습니다"를 읽는다. 키보드 Tab으로 복사 버튼에 닿고 Enter · Space로 누른다.
 ## 밀도
@@ -20,6 +20,6 @@ span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 
 ## 금지 사항
 입력 칸을 값 자리에 넣기(FormSection) · 라벨에 콜론 · 금액을 왼쪽 정렬 문자열로 → 리뷰.
 ## 스토리
-Horizontal · Vertical · Copyable · ThreeColumns.
+Horizontal · Vertical · Copyable · ThreeColumns · WithLinks(값 안 링크).
 ## 참고
 content.md §4 사업자등록번호 · 금액, Field(라벨 열 120).

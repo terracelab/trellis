@@ -1,5 +1,12 @@
 import { ReasonDialogContract, type ReasonDialogProps } from '@terracelab/trellis-contracts';
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactElement } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
 import { Button } from '../Button/Button.js';
@@ -7,8 +14,10 @@ import { Dialog } from '../Dialog/Dialog.js';
 import { Field } from '../Field/Field.js';
 import { Textarea } from '../Textarea/Textarea.js';
 
-export type ReasonDialogWebProps = Omit<ReasonDialogProps, 'trigger'> & {
+export type ReasonDialogWebProps = Omit<ReasonDialogProps, 'trigger' | 'children'> & {
   trigger?: ReactElement;
+  /** 사유 칸 위 추가 입력(Field로 감싼 칸 한두 개) */
+  children?: ReactNode;
   className?: string;
 };
 
@@ -37,6 +46,8 @@ export function ReasonDialog({
   onConfirm,
   loading = false,
   error,
+  children,
+  fieldsValid = true,
   id,
   testID,
   className,
@@ -49,6 +60,9 @@ export function ReasonDialog({
   const [failed, setFailed] = useState(false);
   const busy = loading || pending;
   const enough = reasonLength(reason) >= Math.max(1, minLength);
+  const ready = enough && fieldsValid;
+  // 추가 입력 칸에 무언가 넣었으면 Esc로 닫지 않는다(사유 칸과 같은 규칙)
+  const [touched, setTouched] = useState(false);
 
   // 비동기 확인이 끝나기 전에 사라지면 상태를 바꾸지 않는다
   const alive = useRef(true);
@@ -70,24 +84,29 @@ export function ReasonDialog({
     setReason('');
     setFailed(false);
     setPending(false);
+    setTouched(false);
   }, [current]);
 
   // Esc는 사유 칸이 비었을 때만 닫는다. Dialog의 Esc · 바깥 누름 닫기는 아래 onOpenChange에서 받지 않는다
-  const latest = useRef({ reason, busy, setOpen });
-  latest.current = { reason, busy, setOpen };
+  const body = useRef<HTMLDivElement>(null);
+  const latest = useRef({ reason, busy, touched, setOpen });
+  latest.current = { reason, busy, touched, setOpen };
   useEffect(() => {
     if (!current) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== 'Escape' || e.isComposing) return;
-      const { reason: text, busy: working, setOpen: close } = latest.current;
-      if (!working && text.trim() === '') close(false);
+      // 추가 입력의 펼침 목록(Select · 달력)처럼 대화 상자 밖에 뜬 층의 Esc는 그 층이 받는다
+      const dialog = body.current?.closest('[role="dialog"]');
+      if (dialog && e.target instanceof Node && !dialog.contains(e.target)) return;
+      const { reason: text, busy: working, touched: edited, setOpen: close } = latest.current;
+      if (!working && !edited && text.trim() === '') close(false);
     };
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
   }, [current]);
 
   const confirm = async () => {
-    if (!enough || busy) return;
+    if (!ready || busy) return;
     setFailed(false);
     try {
       const result = onConfirm?.(reason.trim());
@@ -139,7 +158,7 @@ export function ReasonDialog({
           </Button>
           <Button
             variant={tone === 'danger' ? 'danger' : 'primary'}
-            disabled={!enough}
+            disabled={!ready}
             loading={busy}
             onPress={() => void confirm()}
           >
@@ -149,9 +168,21 @@ export function ReasonDialog({
       }
     >
       <div
+        ref={body}
         className="tl-reason-dialog__body"
-        data-state={busy ? 'loading' : message ? 'error' : !enough ? 'disabled' : undefined}
+        data-state={busy ? 'loading' : message ? 'error' : !ready ? 'disabled' : undefined}
       >
+        {children != null && children !== false && (
+          // 입력 · 바꿈 · 누름이 올라오면 손댄 것으로 본다(Esc로 닫지 않게). 증감 단추 · 펼침 목록도 누름이다
+          <div
+            className="tl-reason-dialog__fields"
+            onInput={() => setTouched(true)}
+            onChange={() => setTouched(true)}
+            onClick={() => setTouched(true)}
+          >
+            {children}
+          </div>
+        )}
         <Field
           label={label ?? t('reasonDialog.label')}
           required

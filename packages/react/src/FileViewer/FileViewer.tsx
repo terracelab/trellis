@@ -2,8 +2,10 @@ import {
   clampPage,
   FileViewerContract,
   fileViewerKind,
+  fileViewerLineWindow,
   fileViewerPdfSrc,
   formatAttachmentSize,
+  formatQuantity,
   inferAttachmentType,
   nextZoom,
   rotatePinPoint,
@@ -16,12 +18,14 @@ import type { IconName } from '@terracelab/trellis-icons';
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
+  type SyntheticEvent,
 } from 'react';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -30,6 +34,8 @@ import { EmptyState } from '../EmptyState/EmptyState.js';
 import { Icon } from '../Icon/Icon.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { Skeleton } from '../Skeleton/Skeleton.js';
+import { buildTextModel, TextTable, useFileText } from './TextView.js';
+import { Watermark, type WatermarkArea } from './Watermark.js';
 
 export type FileViewerWebProps = FileViewerProps & { className?: string };
 
@@ -74,11 +80,17 @@ function saveFile(src: string, name: string) {
 
 /**
  * 파일 미리 보기(PG-44). 그림은 확대 · 축소 · 맞춤 · 회전, PDF는 브라우저 내장 보기에 쪽 · 배율을 넘기고,
+ * 영상은 브라우저 재생 도구로 틀고 만료된 주소를 다시 받는다(PR-65).
+ * CSV · 텍스트는 줄 번호가 있는 표로 보이고 강조한 줄에서 연다(PR-57).
  * 다른 형식은 파일 카드와 다운로드. 도구 줄은 탭 정지 하나(roving tabindex)이고 ← → Home End로 옮긴다
  */
 export function FileViewer({
   name,
   src,
+  poster,
+  refreshSrc,
+  watermark,
+  text,
   size,
   mimeType,
   kind,
@@ -93,6 +105,8 @@ export function FileViewer({
   onRetry,
   onDownload,
   downloadable = true,
+  highlightLines,
+  csvHeader = true,
   pins,
   activePin,
   onPinPress,
@@ -108,7 +122,6 @@ export function FileViewer({
   const shown = kind ?? fileViewerKind(name, mimeType);
   const dot = name.lastIndexOf('.');
   const ext = dot < 0 ? '' : name.slice(dot + 1).toUpperCase();
-  const meta = [ext, size != null ? formatAttachmentSize(size) : ''].filter(Boolean).join(' · ');
 
   const [innerPage, setInnerPage] = useState(() => clampPage(defaultPage, pageCount));
   const current = clampPage(page ?? innerPage, pageCount);
@@ -126,11 +139,27 @@ export function FileViewer({
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const toolRefs = useRef(new Map<string, HTMLButtonElement>());
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   // 위치 코멘트(R-02): 켜면 그림을 눌러 자리를 고른다. draft는 회전한 그림 위 0~1 자리(방향 키로 옮긴다)
   const [placing, setPlacing] = useState(false);
   const [draft, setDraft] = useState({ x: 0.5, y: 0.5 });
+  // 영상(PR-65): 만료된 주소를 refreshSrc로 다시 받은 주소. 받은 때의 src에 묶어 src가 바뀌면 버린다.
+  // n은 같은 주소를 다시 받아도 영상을 새로 여는 열쇠다
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [fresh, setFresh] = useState<{ base: string; url: string; n: number } | null>(null);
+  const videoSrc = fresh && fresh.base === src ? fresh.url : src;
+  // 다시 받는 중이거나, 다시 받은 주소가 아직 재생 준비를 마치지 않았다(그 사이 실패하면 오류 블록)
+  const refreshing = useRef(false);
+  // 다시 연 영상에서 되살릴 시각 · 재생 여부
+  const resume = useRef<{ time: number; play: boolean } | null>(null);
+  // 영상 화면 크기(재생 도구 안에서 비율대로 놓인 자리를 워터마크가 잴 때 쓴다)
+  const [videoSize, setVideoSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    refreshing.current = false;
+    resume.current = null;
+  }, [src]);
 
   // 다른 파일이면 맞춤 · 회전 0, 이름이 바뀌면 처음 쪽(렌더 중에 이전 값과 비교해 바로 맞춘다)
   const fileKey = `${name}\n${src ?? ''}`;
@@ -147,11 +176,81 @@ export function FileViewer({
     setInnerPage(clampPage(defaultPage, pageCount));
   }
 
-  const failed = Boolean(error) || broken;
+  // CSV · 텍스트(PR-57): 글자를 받아 줄 모델로 만든다. 받지 못하면 오류 블록, 다시 시도는 다시 받는다
+  const isTextual = (shown === 'csv' || shown === 'text') && !loading && !error;
+  const fileText = useFileText(isTextual, src, text, size, reload);
+  const readyText = fileText.status === 'ready' ? fileText.text : null;
+  const model = useMemo(
+    () =>
+      readyText == null || (shown !== 'csv' && shown !== 'text')
+        ? null
+        : buildTextModel(shown, readyText, csvHeader),
+    [readyText, shown, csvHeader],
+  );
+  // 강조한 행: 줄 번호가 그 행의 줄 범위에 들면 강조한다. marks는 행의 시작 줄(작은 순), rowAt은 본문 행 순서
+  const highlightKey = highlightLines?.join(',') ?? '';
+  const marks = useMemo(() => {
+    const lines: number[] = [];
+    const rowAt: number[] = [];
+    if (!model || !highlightKey) return { lines, rowAt, set: new Set<number>() };
+    const wanted = new Set(highlightKey.split(',').map(Number));
+    const hit = (row: { line: number; endLine: number }) => {
+      for (let l = row.line; l <= row.endLine; l += 1) if (wanted.has(l)) return true;
+      return false;
+    };
+    if (model.header && hit(model.header)) {
+      lines.push(model.header.line);
+      rowAt.push(0);
+    }
+    model.rows.forEach((row, i) => {
+      if (!hit(row)) return;
+      lines.push(row.line);
+      rowAt.push(i);
+    });
+    return { lines, rowAt, set: new Set(lines) };
+  }, [model, highlightKey]);
+  const [markAt, setMarkAt] = useState(0);
+  // 같은 줄로 다시 갈 때도 스크롤하게 누를 때마다 올린다
+  const [jump, setJump] = useState(0);
+  const markKey = `${fileKey}\n${highlightKey}`;
+  const [seenMarkKey, setSeenMarkKey] = useState(markKey);
+  if (seenMarkKey !== markKey) {
+    setSeenMarkKey(markKey);
+    setMarkAt(0);
+  }
+  const markIndex = Math.min(markAt, Math.max(0, marks.lines.length - 1));
+  const lineWindow = fileViewerLineWindow(model?.rows.length ?? 0, marks.rowAt[markIndex]);
+  const windowed = model != null && lineWindow.end - lineWindow.start < model.rows.length;
+
+  // 강조한 줄이 보기 영역 가운데에 오게 한다. 영역 안에서만 스크롤한다(페이지는 움직이지 않는다)
+  const markLine = marks.lines[markIndex];
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !model || markLine == null) return;
+    const row = stage.querySelector<HTMLElement>(`tr[data-line="${markLine}"]`);
+    if (!row) return;
+    const head = stage.querySelector<HTMLElement>('thead')?.offsetHeight ?? 0;
+    const top = row.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+    stage.scrollTop = Math.max(
+      0,
+      stage.scrollTop + top - head - (stage.clientHeight - head - row.offsetHeight) / 2,
+    );
+  }, [model, markLine, jump, lineWindow.start]);
+
+  const failed = Boolean(error) || broken || fileText.status === 'error';
   const hasSrc = Boolean(src);
+  const meta = [
+    ext,
+    size != null ? formatAttachmentSize(size) : '',
+    model ? t('fileViewer.lineCount', { count: formatQuantity(model.lineCount) }) : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const isImage = shown === 'image' && hasSrc && !loading && !failed;
   const isPdf = shown === 'pdf' && hasSrc && !loading && !failed;
   const pdfOk = isPdf && pdfViewerAvailable();
+  const isVideo = shown === 'video' && hasSrc && !loading && !failed;
+  const marked = Boolean(watermark?.trim()) && (isImage || isVideo);
 
   // 그림 영역의 안쪽 크기(맞춤 배율 계산). 크기가 바뀌면 다시 잰다
   useEffect(() => {
@@ -209,6 +308,14 @@ export function FileViewer({
     if (onDownload) onDownload();
     else if (src) saveFile(src, name);
   };
+  const goMark = (target: number) => {
+    const count = marks.lines.length;
+    if (count === 0) return;
+    const next = ((target % count) + count) % count;
+    setMarkAt(next);
+    setJump((j) => j + 1);
+    say(t('fileViewer.highlightOf', { count, index: next + 1, line: marks.lines[next]! }));
+  };
   const canPin = isImage && onPinAdd != null;
   const togglePlacing = () => {
     if (placing) {
@@ -248,8 +355,89 @@ export function FileViewer({
     if (onRetry) onRetry();
     setBrokenSrc(null);
     setLoaded(null);
+    refreshing.current = false;
+    resume.current = null;
     setReload((r) => r + 1);
   };
+  // 영상을 받지 못했다: 주소가 만료됐을 수 있어 refreshSrc가 있으면 한 번 새 주소를 받는다
+  const onVideoError = () => {
+    const base = src ?? '';
+    if (!refreshSrc || refreshing.current) {
+      setBrokenSrc(base);
+      return;
+    }
+    const video = videoRef.current;
+    refreshing.current = true;
+    resume.current = {
+      time: video?.currentTime ?? 0,
+      play: video ? !video.paused && !video.ended : false,
+    };
+    refreshSrc().then(
+      (url) => {
+        if (url) setFresh((f) => ({ base, url, n: (f?.n ?? 0) + 1 }));
+        else setBrokenSrc(base);
+      },
+      () => setBrokenSrc(base),
+    );
+  };
+  // 다시 연 영상: 보던 시각으로 옮기고, 재생 중이었으면 이어서 튼다
+  const onVideoMeta = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget;
+    if (video.videoWidth > 0 && video.videoHeight > 0)
+      setVideoSize({ w: video.videoWidth, h: video.videoHeight });
+    const at = resume.current;
+    if (!at) return;
+    resume.current = null;
+    if (at.time > 0) video.currentTime = at.time;
+    if (at.play) video.play()?.catch(() => undefined);
+  };
+  // 워터마크가 덮을 자리: 그림은 지금 그린 그림 틀, 영상은 재생 도구 안에서 비율대로 놓인 화면.
+  // 그 밖(빈 여백)은 자른다
+  const watermarkArea = (): WatermarkArea | null => {
+    if (isImage) return natural ? (frameRef.current?.getBoundingClientRect() ?? null) : null;
+    const video = videoRef.current;
+    if (!video || !videoSize) return null;
+    const r = video.getBoundingClientRect();
+    const fit = Math.min(r.width / videoSize.w, r.height / videoSize.h);
+    const w = videoSize.w * fit;
+    const h = videoSize.h * fit;
+    const left = r.left + (r.width - w) / 2;
+    const top = r.top + (r.height - h) / 2;
+    return { left, top, right: left + w, bottom: top + h };
+  };
+  const watermarkKey = isImage
+    ? `image ${natural ? `${natural.w}x${natural.h}` : ''} ${scale} ${rotation}`
+    : `video ${videoSize ? `${videoSize.w}x${videoSize.h}` : ''}`;
+  // 워터마크가 있는 영상은 영상만 따로 띄우는 전체 화면 · 화면 속 화면에서 바로 나온다.
+  // 재생 도구 단추는 controlsList로 끄지만 그것을 모르는 브라우저(Safari · Firefox)도 있다
+  const videoKey = `${reload}-${fresh?.n ?? 0}`;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!marked || !isVideo || !video) return;
+    const leaveFullscreen = () => {
+      if (document.fullscreenElement === video) document.exitFullscreen?.()?.catch(() => undefined);
+    };
+    const leaveNative = () =>
+      (video as HTMLVideoElement & { webkitExitFullscreen?: () => void }).webkitExitFullscreen?.();
+    const leavePip = () => {
+      if (document.pictureInPictureElement === video)
+        document.exitPictureInPicture?.()?.catch(() => undefined);
+    };
+    document.addEventListener('fullscreenchange', leaveFullscreen);
+    video.addEventListener('webkitbeginfullscreen', leaveNative);
+    video.addEventListener('enterpictureinpicture', leavePip);
+    return () => {
+      document.removeEventListener('fullscreenchange', leaveFullscreen);
+      video.removeEventListener('webkitbeginfullscreen', leaveNative);
+      video.removeEventListener('enterpictureinpicture', leavePip);
+    };
+  }, [marked, isVideo, videoKey]);
+  const videoControls = [
+    downloadable ? '' : 'nodownload',
+    marked ? 'nofullscreen noremoteplayback' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   // 도구 묶음: 쪽 · 배율 · 파일. 빈 묶음은 빼고 묶음 사이에 선을 둔다
   const nav: Tool[] = [];
@@ -277,6 +465,25 @@ export function FileViewer({
         label: t('fileViewer.nextPage'),
         onPress: () => goPage(current + 1),
         disabled: pageCount != null && current >= pageCount,
+      },
+    );
+  }
+  if (model && marks.lines.length > 0) {
+    nav.push(
+      {
+        type: 'button',
+        key: 'prevMark',
+        icon: 'chevron-up',
+        label: t('fileViewer.prevHighlight'),
+        onPress: () => goMark(markIndex - 1),
+      },
+      { type: 'value', key: 'mark', text: `${markIndex + 1} / ${marks.lines.length}` },
+      {
+        type: 'button',
+        key: 'nextMark',
+        icon: 'chevron-down',
+        label: t('fileViewer.nextHighlight'),
+        onPress: () => goMark(markIndex + 1),
       },
     );
   }
@@ -425,11 +632,11 @@ export function FileViewer({
     stageRef.current?.releasePointerCapture?.(e.pointerId);
   };
 
-  const fileCard = (title: string, description: string) => (
+  const fileCard = (title: string, description?: string) => (
     <EmptyState
       icon={TYPE_ICON[inferAttachmentType(name)]}
       title={title}
-      description={description}
+      {...(description ? { description } : {})}
       action={
         canDownload ? (
           <Button icon="download" onPress={download}>
@@ -454,7 +661,11 @@ export function FileViewer({
         title={error || t('fileViewer.error')}
         description={t('fileViewer.errorHint')}
         action={
-          shown === 'image' || onRetry ? (
+          shown === 'image' ||
+          shown === 'video' ||
+          shown === 'csv' ||
+          shown === 'text' ||
+          onRetry ? (
             <Button icon="refresh-cw" onPress={retry}>
               {t('fileViewer.retry')}
             </Button>
@@ -466,6 +677,7 @@ export function FileViewer({
     body = (
       <div className="tl-file-viewer__canvas" ref={canvasRef}>
         <div
+          ref={frameRef}
           className="tl-file-viewer__frame"
           style={
             natural
@@ -551,6 +763,29 @@ export function FileViewer({
         )}
       </div>
     );
+  else if (isVideo)
+    body = (
+      <video
+        key={videoKey}
+        ref={videoRef}
+        className="tl-file-viewer__video"
+        src={videoSrc}
+        poster={poster}
+        controls
+        playsInline
+        preload="metadata"
+        aria-label={alt ?? name}
+        controlsList={videoControls || undefined}
+        disablePictureInPicture={marked || undefined}
+        disableRemotePlayback={marked || undefined}
+        onContextMenu={downloadable ? undefined : (e) => e.preventDefault()}
+        onError={onVideoError}
+        onLoadedMetadata={onVideoMeta}
+        onCanPlay={() => {
+          refreshing.current = false;
+        }}
+      />
+    );
   else if (isPdf && pdfOk && src)
     body = (
       <object
@@ -566,9 +801,31 @@ export function FileViewer({
     );
   else if (isPdf)
     body = fileCard(t('fileViewer.pdfUnsupported'), t('fileViewer.pdfUnsupportedHint'));
+  else if (fileText.status === 'loading')
+    body = (
+      <div className="tl-file-viewer__pad">
+        <Skeleton shape="rect" width="100%" height="100%" />
+      </div>
+    );
+  else if (fileText.status === 'large')
+    body = fileCard(t('fileViewer.tooLarge'), t('fileViewer.unsupportedHint'));
+  else if (model && model.lineCount > 0)
+    body = (
+      <TextTable
+        model={model}
+        name={name}
+        start={lineWindow.start}
+        end={lineWindow.end}
+        marked={marks.set}
+        lineLabel={t('fileViewer.lineHeader')}
+        markedLabel={t('fileViewer.highlighted')}
+      />
+    );
+  else if (model) body = fileCard(t('fileViewer.emptyFile'));
   else body = fileCard(t('fileViewer.unsupported'), t('fileViewer.unsupportedHint'));
 
-  const busy = loading || (isImage && !natural);
+  const lined = model != null && model.lineCount > 0 && !failed;
+  const busy = loading || (isImage && !natural) || fileText.status === 'loading';
   const pannable = isImage && zoom !== 'fit' && scale > fitScale + 0.001;
 
   return (
@@ -631,31 +888,59 @@ export function FileViewer({
           </div>
         )}
       </div>
-      <div
-        className="tl-file-viewer__stage"
-        id={stageId}
-        ref={stageRef}
-        {...(isImage
-          ? {
-              role: 'group',
-              'aria-label': t('fileViewer.stage'),
-              'aria-describedby': hintId,
-              tabIndex: 0,
-              onKeyDown: onStageKey,
-              onPointerDown,
-              onPointerMove,
-              onPointerUp: endDrag,
-              onPointerCancel: endDrag,
-              onDoubleClick: () => !placing && natural && setZoomTo(zoom === 'fit' ? 1 : 'fit'),
-              'data-pannable': (pannable && !placing) || undefined,
-            }
-          : {})}
-      >
-        {body}
-        {isImage && (
-          <span id={hintId} hidden>
-            {t('fileViewer.stageHint')}
-          </span>
+      {lined && windowed && model && (
+        <p className="tl-file-viewer__note">
+          {t('fileViewer.lineWindow', {
+            total: formatQuantity(model.lineCount),
+            from: formatQuantity(model.rows[lineWindow.start]?.line ?? 1),
+            to: formatQuantity(model.rows[lineWindow.end - 1]?.endLine ?? model.lineCount),
+          })}
+        </p>
+      )}
+      <div className="tl-file-viewer__view">
+        <div
+          className="tl-file-viewer__stage"
+          id={stageId}
+          ref={stageRef}
+          {...(lined
+            ? {
+                // 넘치면 스크롤하는 영역이라 키보드로 닿아야 한다
+                role: 'group',
+                'aria-label': t(shown === 'csv' ? 'fileViewer.tableStage' : 'fileViewer.textStage'),
+                tabIndex: 0,
+                'data-view': 'lines',
+              }
+            : {})}
+          {...(isImage
+            ? {
+                role: 'group',
+                'aria-label': t('fileViewer.stage'),
+                'aria-describedby': hintId,
+                tabIndex: 0,
+                onKeyDown: onStageKey,
+                onPointerDown,
+                onPointerMove,
+                onPointerUp: endDrag,
+                onPointerCancel: endDrag,
+                onDoubleClick: () => !placing && natural && setZoomTo(zoom === 'fit' ? 1 : 'fit'),
+                'data-pannable': (pannable && !placing) || undefined,
+              }
+            : {})}
+        >
+          {body}
+          {isImage && (
+            <span id={hintId} hidden>
+              {t('fileViewer.stageHint')}
+            </span>
+          )}
+        </div>
+        {marked && watermark && (
+          <Watermark
+            text={watermark}
+            area={watermarkArea}
+            watch={stageRef}
+            areaKey={watermarkKey}
+          />
         )}
       </div>
       <span className="tl-sr-only" role="status">

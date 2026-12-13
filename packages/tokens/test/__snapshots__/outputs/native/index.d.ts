@@ -54,6 +54,8 @@ export type Theme = {
       readonly inverse: string;
       readonly link: string;
       readonly strong: string;
+      readonly watermark: string;
+      readonly watermarkShadow: string;
     };
     readonly border: {
       readonly default: string;
@@ -254,6 +256,9 @@ export declare const primitives: {
         readonly "48": "#0000007A";
         readonly "60": "#00000099";
         readonly "64": "#000000A3";
+      };
+      readonly white: {
+        readonly "56": "#FFFFFF8F";
       };
       readonly blue: {
         readonly "16": "#5F91FF29";

@@ -1,47 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="tl-tile-hr-payroll-title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-labelledby="tl-tile-hr-payroll-title">
   <title id="tl-tile-hr-payroll-title">인사·급여</title>
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-hr-payroll-tile)"/>
   <defs>
-    <linearGradient id="tl-tile-hr-payroll-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#56BAFF"/>
-      <stop offset=".5" stop-color="#2077EC"/>
-      <stop offset="1" stop-color="#0A4BBF"/>
+    <linearGradient id="tl-tile-hr-payroll-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
     </linearGradient>
-    <radialGradient id="tl-tile-hr-payroll-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-hr-payroll-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-hr-payroll-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
-    <filter id="tl-tile-hr-payroll-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-hr-payroll-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-hr-payroll-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-hr-payroll-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <filter id="tl-tile-hr-payroll-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#92400E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-hr-payroll-small" x="-45%" y="-45%" width="200%" height="210%">
-      <feDropShadow dx="4" dy="11" stdDeviation="10" flood-color="#193052" flood-opacity=".28"/>
+    <filter id="tl-tile-hr-payroll-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#92400E" flood-opacity="0.25"/>
     </filter>
-    <filter id="tl-tile-hr-payroll-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
-    <clipPath id="tl-tile-hr-payroll-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-hr-payroll-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-hr-payroll-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-hr-payroll-blur)"/>
-    <g filter="url(#tl-tile-hr-payroll-shadow)">
-      <path d="M298 733c10-149 94-229 214-229s204 80 214 229c3 44-33 80-77 80H375c-44 0-80-36-77-80Z" fill="url(#tl-tile-hr-payroll-white)"/>
-      <circle cx="512" cy="349" r="133" fill="url(#tl-tile-hr-payroll-white)"/>
-      <path d="M409 326c25-82 94-122 163-95" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" opacity=".8"/>
-    </g>
-    <g transform="translate(316 660)" filter="url(#tl-tile-hr-payroll-small)">
-      <rect width="392" height="160" rx="42" fill="#55D5B3"/>
-      <path d="M70 82h252" stroke="#E9FFF8" stroke-width="20" stroke-linecap="round"/>
-      <path d="M99 120h194" stroke="#E9FFF8" stroke-width="13" stroke-linecap="round" opacity=".7"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-hr-payroll-bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-hr-payroll-shadow)">
+    <rect x="10" y="13" width="26" height="21" rx="5.5" fill="url(#tl-tile-hr-payroll-paper)"/>
+    <circle cx="18.5" cy="21" r="3.4" fill="url(#tl-tile-hr-payroll-main)"/>
+    <path d="M13.5 29.5C13.5 26.8 15.7 25.2 18.5 25.2C21.3 25.2 23.5 26.8 23.5 29.5" fill="url(#tl-tile-hr-payroll-main)"/>
+    <rect x="25.5" y="18.5" width="7" height="2.4" rx="1.2" fill="url(#tl-tile-hr-payroll-soft)"/>
+    <rect x="25.5" y="23" width="5.5" height="2.4" rx="1.2" fill="url(#tl-tile-hr-payroll-soft)"/>
+  </g>
+  <g filter="url(#tl-tile-hr-payroll-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-hr-payroll-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.4 30.8L31.9 36.2L33.5 31.7L35.1 36.2L36.6 30.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29.8 32.6H37.2M30.2 34.4H36.8" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
   </g>
 </svg>

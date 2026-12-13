@@ -13,7 +13,7 @@ examples:
 ## Purpose
 Use it to show one business module (accounting, mail, inventory and so on) as an app icon tile. It appears in the launcher, favorites, notification cards and the sidebar header. For general UI icons, use Icon.
 ## Anatomy
-root (square, `size.module-icon-32/40/48`, radius 22%) · tile (illustration SVG, `@terracelab/trellis-icons/module-tiles`) or fallback (vertical gradient `color.module.<group>.gradient-from → gradient-to` + the module's Lucide icon in `fg.inverse` at 56% of the tile).
+root (square, `size.module-icon-32/40/48`, clipped at radius 22%) · tile (illustration SVG, `@terracelab/trellis-icons/module-tiles`; 48 grid, a 46 plate inset by 1 with radius 13 and a badge at the bottom right, D-166) or fallback (vertical gradient `color.module.<group>.gradient-from → gradient-to` + the module's Lucide icon in `fg.inverse` at 56% of the tile).
 ## Props
 Generated from the contract.
 ## Variants

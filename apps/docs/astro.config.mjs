@@ -127,6 +127,7 @@ export default defineConfig({
           items: [
             item('차트 고르기', 'Choosing a chart', 'docs/guide/charts'),
             item('화면 패턴', 'Screen patterns', 'docs/guide/patterns'),
+            item('서버 페이지 목록', 'Server-paged lists', 'docs/guide/lists'),
             item('대시보드 만들기', 'Building dashboards', 'docs/guide/dashboards'),
             item('에이전트 대화 화면', 'Agent conversation screens', 'docs/guide/conversation'),
           ],

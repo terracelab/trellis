@@ -14,6 +14,7 @@
   --tl-color-alpha-black-48: #0000007A;
   --tl-color-alpha-black-60: #00000099;
   --tl-color-alpha-black-64: #000000A3;
+  --tl-color-alpha-white-56: #FFFFFF8F;
   --tl-color-alpha-blue-16: #5F91FF29;
   --tl-color-alpha-neutral-16: #9CA3AF29;
   --tl-color-alpha-red-16: #F6727029;
@@ -265,6 +266,8 @@
   --tl-color-fg-inverse: var(--tl-color-base-white);
   --tl-color-fg-link: var(--tl-color-brand-600);
   --tl-color-fg-strong: var(--tl-color-neutral-900);
+  --tl-color-fg-watermark: var(--tl-color-alpha-white-56);
+  --tl-color-fg-watermark-shadow: var(--tl-color-alpha-black-40);
   --tl-color-border-default: var(--tl-color-neutral-200);
   --tl-color-border-strong: var(--tl-color-neutral-300);
   --tl-color-border-focus: var(--tl-color-brand-600);
@@ -391,6 +394,8 @@
   --tl-color-fg-inverse: var(--tl-color-neutral-900);
   --tl-color-fg-link: var(--tl-color-brand-400);
   --tl-color-fg-strong: var(--tl-color-graphite-50);
+  --tl-color-fg-watermark: var(--tl-color-alpha-white-56);
+  --tl-color-fg-watermark-shadow: var(--tl-color-alpha-black-40);
   --tl-color-border-default: var(--tl-color-graphite-600);
   --tl-color-border-strong: var(--tl-color-graphite-500);
   --tl-color-border-focus: var(--tl-color-brand-400);

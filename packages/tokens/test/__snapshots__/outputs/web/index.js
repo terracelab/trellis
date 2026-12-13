@@ -23,6 +23,9 @@ export const tokens = {
         "60": "var(--tl-color-alpha-black-60)",
         "64": "var(--tl-color-alpha-black-64)",
       },
+      white: {
+        "56": "var(--tl-color-alpha-white-56)",
+      },
       blue: {
         "16": "var(--tl-color-alpha-blue-16)",
       },
@@ -259,6 +262,8 @@ export const tokens = {
       inverse: "var(--tl-color-fg-inverse)",
       link: "var(--tl-color-fg-link)",
       strong: "var(--tl-color-fg-strong)",
+      watermark: "var(--tl-color-fg-watermark)",
+      watermarkShadow: "var(--tl-color-fg-watermark-shadow)",
     },
     border: {
       default: "var(--tl-color-border-default)",
@@ -692,6 +697,9 @@ export const primitives = {
         "60": "#00000099",
         "64": "#000000A3",
       },
+      white: {
+        "56": "#FFFFFF8F",
+      },
       blue: {
         "16": "#5F91FF29",
       },
@@ -1008,6 +1016,7 @@ export const tokenNames = [
   "color.alpha.black.48",
   "color.alpha.black.60",
   "color.alpha.black.64",
+  "color.alpha.white.56",
   "color.alpha.blue.16",
   "color.alpha.neutral.16",
   "color.alpha.red.16",
@@ -1254,6 +1263,8 @@ export const tokenNames = [
   "color.fg.inverse",
   "color.fg.link",
   "color.fg.strong",
+  "color.fg.watermark",
+  "color.fg.watermarkShadow",
   "color.border.default",
   "color.border.strong",
   "color.border.focus",

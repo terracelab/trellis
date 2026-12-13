@@ -11,7 +11,7 @@ packages/tokens/
     primitive/
       color.json        color.base.{white,black} · color.{blue,neutral,graphite,red,green,amber,violet,teal}.{50,…,950} — gen-color-scale 생성물(고정 색)
       color-brand.json  color.brand.{50,…,950} · color.shell.{100,300,600,700,750,800,850,900,925,950} · color.alpha.brand.{8,16,24} — 테마 엔진 생성물(회사 색, gen:theme, D-98)
-      color-alpha.json  color.alpha.{black,blue,neutral,red,green,amber,violet,teal}.* — 오버레이 · 다크 subtle
+      color-alpha.json  color.alpha.{black,white,blue,neutral,red,green,amber,violet,teal}.* — 오버레이 · 다크 subtle · 워터마크(white.56, D-169)
       color-cvd.json    color.cvd.{vermilion,blue,orange,sky,purple,gray} · color.cvd.dark.* — 색각 친화 차트 원색(D-97)
       space.json        space.{0,2,4,6,8,10,12,14,16,18,20,24,28,32,40,48,64}  (px 값이 키, D-13. 2 · 6 · 10 · 14 · 18 · 28은 식자재 ERP, D-97)
       radius.json       radius.{xs=4,sm=6,md=8,lg=12,xl=16,full=9999}
@@ -78,6 +78,8 @@ packages/tokens/
 | `color.fg.inverse` | base.white | neutral.900 | 고정 | 진한 배경 위 글자 |
 | `color.fg.link` | brand.600 | brand.400 | 회사 색 | 링크 |
 | `color.fg.strong` | neutral.900 | graphite.50 | 고정 | 제목 · 강조 값. fg.primary보다 한 단계 진하다(D-97) |
+| `color.fg.watermark` | alpha.white.56 | alpha.white.56 | 고정 | 사진 · 영상 위 워터마크 글자. 사진은 테마와 상관없어 라이트 · 다크 같은 값(대비 예외, D-169) |
+| `color.fg.watermarkShadow` | alpha.black.40 | alpha.black.40 | 고정 | 워터마크 글자 그림자. 밝은 사진 위에서 글자 테두리를 세운다(D-169) |
 | `color.border.default` | neutral.200 | graphite.600 | 고정 | 입력·카드 테두리 |
 | `color.border.strong` | neutral.300 | graphite.500 | 고정 | 강조 테두리, 다크에서 그림자 대체 |
 | `color.border.focus` | brand.600 | brand.400 | 회사 색 | 포커스 링 2px |

@@ -6,9 +6,9 @@ wrapper(`bg.surface`, `border.divider`, `radius.lg`, 가로 스크롤) · head(�
 ## Props
 contract 표.
 ## Variants
-selectable · summary · height auto · fill(남은 높이까지만 자라고 줄이 적으면 내용에서 끝난다) · 열 폭 xs ~ xl · mobile cards(기본) · scroll · 칸 편집(column.editable + onCellChange) · 열 필터(column.filter text · values) · 열 설정(columnSettings, storageKey) · 묶음(groupBy) · 트리(childrenKey) · 가상 스크롤(virtualize). dividers rows · all · auto · rowActions · column.link · column.emphasis · column.headerUnit · DataGridLines(두 줄 칸). PR-30: error(오류 블록) · filtered(검색 결과 없음 모양) · groups + column.group(열 묶음 머리) · isDirty · dirtyHint(저장 전 칸) · scrollToKey · flashKey(행 찾아가기) · column.priority low(폭 1024~1279에서 숨김). R-08: column.copyable · copyText(칸 복사. 숫자 서식은 구분 기호 없이 숫자만, 글자 열은 보이는 글자. 빈 칸 · 편집 칸 · 좁은 화면 카드에는 단추가 없다. 신고서 값을 국세청 사이트에 옮겨 적는 표에 쓴다).
+selectable · summary · height auto · fill(남은 높이까지만 자라고 줄이 적으면 내용에서 끝난다) · 열 폭 xs ~ xl · mobile cards(기본) · scroll · 칸 편집(column.editable + onCellChange) · 열 필터(column.filter text · values) · 열 설정(columnSettings, storageKey) · 묶음(groupBy) · 트리(childrenKey) · 가상 스크롤(virtualize). dividers rows · all · auto · rowActions · column.link · column.emphasis · column.headerUnit · DataGridLines(두 줄 칸). PR-67: refreshing(이전 행을 둔 채 받는 중). PR-30: error(오류 블록) · filtered(검색 결과 없음 모양) · groups + column.group(열 묶음 머리) · isDirty · dirtyHint(저장 전 칸) · scrollToKey · flashKey(행 찾아가기) · column.priority low(폭 1024~1279에서 숨김). R-08: column.copyable · copyText(칸 복사. 숫자 서식은 구분 기호 없이 숫자만, 글자 열은 보이는 글자. 빈 칸 · 편집 칸 · 좁은 화면 카드에는 단추가 없다. 신고서 값을 국세청 사이트에 옮겨 적는 표에 쓴다).
 ## States
-default · hover · focus(행, 편집 칸이 있는 표는 칸) · loading(스켈레톤 6행). 오류는 상태가 아니라 `error` prop이 행 대신 오류 블록을 세운다.
+default · hover · focus(행, 편집 칸이 있는 표는 칸) · loading(스켈레톤 6행. 이전 행을 둔 채 받는 중이면 `refreshing`: 머리 아래 진행 막대). 오류는 상태가 아니라 `error` prop이 행 대신 오류 블록을 세운다.
 ## 동작
 onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 한국어 순). 행 안의 버튼 · 링크 · 체크박스를 누르면 onRowPress는 부르지 않는다. 표는 고정 폭 열의 합 + 자동 열마다 160만큼 최소 폭을 가져, 좁은 화면에서 자동 열이 사라지지 않고 가로로 스크롤된다. 금액 열에 finance를 켜면 양수 빨강 · 음수 파랑. 폭이 `breakpoint.sm`보다 좁으면 행마다 카드가 된다(mobile=cards). 열 자리는 `column.mobile`이 정하고, 없으면 첫 글자 열이 title, 첫 금액 열(없으면 첫 숫자 열)이 trailing, 남은 열은 순서대로 세 개까지 meta, 그 뒤는 숨는다. 카드에서는 정렬 머리가 없어 지금 정렬(기본 정렬)을 따른다. 열끼리 비교해야 하는 표(재고 매트릭스 · 시산표)는 mobile=scroll로 표를 그대로 두고 가로로 민다. 빈 값은 정렬 방향과 관계없이 맨 뒤에 선다.
 
@@ -24,6 +24,8 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 
 **가상 스크롤.** `virtualize` auto(기본)는 height fill이고 화면 줄(묶음 머리 포함)이 200개를 넘을 때 켜진다. 보이는 줄 + 위아래 12줄만 그리고, 줄 높이는 그린 뒤 잰다(wrap 열도 된다). 머리 · 합계는 그대로 고정이고, 표에 `aria-rowcount`, 줄마다 `aria-rowindex`를 단다. 좁은 화면 카드는 페이지가 스크롤되므로 가상 스크롤을 쓰지 않는다. 행 행동 칸(rowActions) 안을 누르면 onRowPress가 일어나지 않는다. 포털로 그린 Menu 팝업 안 클릭도 행 열기로 올라가지 않는다. 좁은 화면 카드에서는 행동이 카드 오른쪽 chevron 앞에 온다. 머리 단위는 머리 글자에 이미 괄호가 있으면("금액(원)") 붙이지 않고, headerUnit=false로 끈다. 저절로 붙는 열이 5개 이상이면(급여표처럼 좁은 금액 열이 이어질 때) 머리가 잘리므로 붙이지 않는다. 그때는 표 제목 · 부제 · 건수 줄에 "단위 원"을 한 번 쓴다.
 **오류 · 빈 상태(PR-30).** 행 대신 서는 블록은 모두 EmptyState sm이고 카드 모양(좁은 화면)에서도 같다. 순서는 loading(스켈레톤) → `error` → 열 필터 결과 없음 → 빈 목록이다. `error`가 있으면 행 · 합계 대신 kind="error" 블록이 선다. 제목은 `error.message`(없으면 "목록을 불러오지 못했습니다"), 설명은 "잠시 뒤 다시 시도하세요", `requestId`가 있으면 "요청 ID …" 한 줄, `onRetry`가 있으면 "다시 시도" 단추다. 이미 보이는 행을 새로 고치다 실패한 경우는 `error`를 주지 않고 행을 둔 채 Toast로 알린다. 열 필터로 맞는 행이 없으면 kind="noResult"에 "조건에 맞는 항목이 없습니다"와 "필터 모두 지우기" 단추. 빈 목록은 `empty`를 쓴다. 글자면 첫 문장이 제목, 나머지가 설명이다("이번 달 전표가 없습니다. 전표 입력에서 추가하세요"). 노드면 그대로 그린다(EmptyState를 직접 넘길 때). 바깥 조건(FilterBar 검색어 · 기본값이 아닌 필터)이 걸려 있으면 `filtered`를 켠다. 빈 목록이 검색 아이콘의 noResult 모양이 되고, `empty`가 없으면 제목이 "조건에 맞는 항목이 없습니다"다.
+
+**새 결과를 받는 중(PR-67).** `refreshing`을 켜면 행 · 합계를 그대로 두고 머리 아래(카드 모양은 맨 위)에 얇은 진행 막대(`brand.accent`, 높이 `space.2`)가 오간다. 다음 쪽 · 새 정렬 · 새 조건을 받는 동안 행이 스켈레톤으로 바뀌어 화면이 깜빡이지 않게 한다. 상태 어휘는 loading과 같아 표에 `aria-busy`가 붙고 모양만 다르다. 보일 행이 없는 처음은 `loading`이고, 둘 다 켜면 `loading`이 먼저다. 막대는 가로로 스크롤해도 보이는 면 폭에 붙어 있다. 움직임 줄이기에서는 멈춘 옅은 줄이다. 서버 페이지 목록은 useListQuery가 둘을 나눠 넘긴다(가이드 "서버 페이지 목록").
 
 **키보드 칸 이동(PR-30).** 편집 칸(`column.editable` + `onCellChange`)이 있는 표는 `role="grid"`가 되고 표 안 Tab 정류장이 하나(지금 칸)다. 처음 들어오면 첫 행의 첫 편집 칸이다. 단추 · 입력이 있는 칸은 그 단추가, 없는 칸은 칸 자신이 포커스를 받는다. 칸 안 단추가 여럿이면(행 행동 칸) 좌우 방향키가 단추를 하나씩 지난다. 머리 칸(정렬 · 필터 · 열 설정)은 Tab으로 간다. 편집 칸이 없는 표는 지금처럼 table이고 행이 Tab · Enter로 열린다. 한 글자 단축키(j · k)는 두지 않는다. 가상 스크롤 표도 같다(그리지 않은 줄로 가면 그 줄을 화면에 들인 뒤 포커스한다).
 
@@ -52,12 +54,12 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 ## 접근성
 `<table>` + `<caption>`(숨김), 스크롤 상자는 `role="region"` + 표 이름 + `tabIndex=0`(키보드로 가로 스크롤), 정렬 열은 `aria-sort`, 선택은 체크박스 이름 "<행 이름> 선택", 행 열기는 Enter. 카드는 `<ul>` 목록이고 카드가 Tab · Enter로 열리며, 전체 선택은 목록 위 체크박스. 편집 칸 단추의 이름은 보이는 값 + ", <열> 수정"(음성 입력이 보이는 값으로 누를 수 있다), 입력 칸 이름은 열 이름, 틀린 값은 `aria-invalid` + `aria-describedby`로 이유(`role="alert"`). 필터 · 열 설정 · 펼침 단추는 이름이 있는 단추이고 상태를 이름(필터 적용됨) · `aria-expanded`로 알린다. 열을 옮긴 뒤 포커스는 같은 열의 단추에 남는다. 묶음 소계 칸은 숨은 "소계"를 앞에 읽는다. PR-30: 편집 칸이 있는 표는 `<table role="grid">` + 칸 `role="gridcell"` + `aria-rowcount` · `aria-colcount` · 행 `aria-rowindex` · 칸 `aria-colindex`이고 roving tabindex(지금 칸만 0)다. 화면 낭독기가 표 안에서 방향키를 표에 넘긴다. 열 묶음 머리는 `scope="colgroup"` + colSpan. 오류 블록은 `role="alert"`라 나타날 때 읽힌다. 저장 전 칸은 점(색) 말고 숨은 글자로도 알린다. 칸 포커스 링은 `border.focus` 2px 안쪽.
 ## 밀도
-행 `density.row-height`(32 · 40 · 48), 칸 좌우 `space.12`, 글자 `density.body-font-size`. 카드는 밀도와 관계없이 안쪽 `space.12` `space.16`.
+행 `density.row-height`(32 · 40 · 48), 칸 좌우 `space.12`, 글자 `density.body-font-size`. 표 최소 폭은 열 폭의 합이고 auto 열은 160으로 센다. `autoMinWidth`(PR-61)를 주면 auto 열을 그 단계 폭(xs 64 ~ xl 256)으로 세어, 카드 안 좁은 표에서 이름 열이 뭉개지는 대신 가로로 스크롤한다. 카드는 밀도와 관계없이 안쪽 `space.12` `space.16`.
 ## 플랫폼 차이
 네이티브는 ListTable(FlatList, 고정 열, 인라인 편집 없음). 칸 편집 · 열 필터 · 열 설정 · 묶음 · 트리 · 가상 스크롤은 지금 웹만 한다(props는 contract에 있고 네이티브는 무시한다).
 ## 금지 사항
 숫자 왼쪽 정렬 · 금액에 원 단위 문자열을 직접 붙이기(format 사용) · 행마다 다른 높이 · 휴대폰에서 열 많은 표를 가로 스크롤로 두기(비교용 매트릭스만 scroll) · 서버 페이지 목록에 열 필터(받은 행만 거른다. FilterBar 사용) · 편집 칸마다 따로 저장 단추 · 묶음과 트리 함께 쓰기 · 저장 전 칸을 왼쪽 띠 · 칸 바탕으로 표시(D-57) · 표에 한 글자 단축키 · 오류를 빈 표 + Toast로만 알리기(error 사용) → 리뷰.
 ## 스토리
-Ledger · Selectable · Empty · Loading · Fill · Cards(좁은 화면) · Editable(키보드 칸 이동 · 저장 전 칸 · 행 찾아가기) · FiltersAndColumns · Grouped · Tree · ThousandRows · ErrorAndNoResult · ColumnGroups · CopyValues(칸 복사).
+Ledger · Selectable · Empty · Loading · Fill · Cards(좁은 화면) · Editable(키보드 칸 이동 · 저장 전 칸 · 행 찾아가기) · FiltersAndColumns · Grouped · Tree · ThousandRows · ErrorAndNoResult · ColumnGroups · CopyValues(칸 복사) · AutoMinWidth(카드 안 좁은 표) · Refreshing(받는 중, PR-67).
 ## 참고
-components.md §10 ListDetail, 트랙 E PE-07(ledger 프리셋). PR-26(행동 칸 · 링크 열 · 세로선 · 머리 단위 · 결과 열 · 두 줄 칸). PR-30(오류 · 빈 상태 kind · 키보드 칸 이동 · 열 묶음 · 저장 전 칸 · 행 찾아가기 · priority, notes/component-parity-2026-11.md §5 25~29). WAI-ARIA APG Data Grid(구조만).
+components.md §10 ListDetail, 트랙 E PE-07(ledger 프리셋). PR-26(행동 칸 · 링크 열 · 세로선 · 머리 단위 · 결과 열 · 두 줄 칸). PR-30(오류 · 빈 상태 kind · 키보드 칸 이동 · 열 묶음 · 저장 전 칸 · 행 찾아가기 · priority, notes/component-parity-2026-11.md §5 25~29). PR-67(refreshing, useListQuery). WAI-ARIA APG Data Grid(구조만).

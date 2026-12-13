@@ -1,5 +1,19 @@
 # @terracelab/trellis-tokens
 
+## 1.4.0
+
+### Minor Changes
+
+- 그룹웨어 모듈 지출결의(`expense-approval`, 아이콘 `coins`, badge `approval`)를 전자결재 바로 뒤에 더했다(D-167). 모듈은 45개다. 미배정이던 지출결의 타일(`expense`)이 이 모듈에 묶여 `ModuleIcon module="expense-approval"`이 타일로 그려지고, 미배정 타일은 없다. 타일 id `expense`는 그대로다.
+- 워터마크 색 토큰(D-169, PR-65).
+
+  - primitive `color.alpha.white.56`(흰색 56%).
+  - semantic `color.fg.watermark`(사진 · 영상 위 워터마크 글자)와 `color.fg.watermarkShadow`(그 글자 그림자, 검정 40%). 바탕이 사진이라 라이트 · 다크 같은 값이다.
+
+## 1.3.0
+
+No changes in this release.
+
 ## 1.2.0
 
 No changes in this release.

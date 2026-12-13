@@ -2,7 +2,7 @@
 ## 용도
 업무 모듈(회계 · 메일 · 재고 …) 하나를 앱 아이콘 타일로 보여 줄 때 쓴다. 런처 · 즐겨찾기 · 알림 카드 · 사이드바 머리에 쓰고, 일반 UI 아이콘은 Icon.
 ## 해부(Anatomy)
-root(정사각, `size.module-icon-32/40/48`, 반경 22%) · tile(일러스트 SVG, `@terracelab/trellis-icons/module-tiles`) 또는 fallback(`color.module.<group>.gradient-from → gradient-to` 세로 그라데이션 + 모듈 Lucide 아이콘 `fg.inverse`, 타일의 56%).
+root(정사각, `size.module-icon-32/40/48`, 반경 22%로 자름) · tile(일러스트 SVG, `@terracelab/trellis-icons/module-tiles`. 48 격자, 1 들어간 46 판 반경 13 + 오른쪽 아래 배지, D-166) 또는 fallback(`color.module.<group>.gradient-from → gradient-to` 세로 그라데이션 + 모듈 Lucide 아이콘 `fg.inverse`, 타일의 56%).
 ## Props
 contract 표.
 ## Variants

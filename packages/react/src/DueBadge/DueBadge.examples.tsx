@@ -23,3 +23,24 @@ export function Done() {
     </div>
   );
 }
+
+const NOW = '2026-11-08T10:00:00+09:00';
+
+/** 시간 단위(답변 목표 24시간) — 한 시간 안은 분, 4시간 안은 주의 색, 지나면 위험 색 */
+export function Hours() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-8)', flexWrap: 'wrap' }}>
+      <DueBadge unit="hour" due="2026-11-08T07:30:00+09:00" today={NOW} />
+      <DueBadge unit="hour" due="2026-11-08T10:40:00+09:00" today={NOW} />
+      <DueBadge unit="hour" due="2026-11-08T13:00:00+09:00" today={NOW} />
+      <DueBadge unit="hour" due="2026-11-09T06:00:00+09:00" today={NOW} />
+      <DueBadge
+        unit="hour"
+        due="2026-11-08T09:00:00+09:00"
+        today={NOW}
+        done
+        doneLabel="답변 완료"
+      />
+    </div>
+  );
+}

@@ -124,8 +124,8 @@ export function PlatformProvider({
   screens?: readonly string[] | ((id: string) => boolean);
   /** 화면 주소 만들기. 기본은 해시(#/id?k=v). 앱 라우터를 쓰면 바꾼다 */
   screenHref?: (id: string, params?: Params) => string;
-  /** 화면 이동. 기본은 screenHref 주소로 해시를 바꾼다 */
-  navigate?: (id: string, params?: Params) => void;
+  /** 화면 이동. 기본은 screenHref 주소로 해시를 바꾼다. replace면 뒤로 가기 기록을 남기지 않는다 */
+  navigate?: (id: string, params?: Params, options?: { replace?: boolean }) => void;
   /**
    * 지금 화면 주소 값(블록의 useScreenParams). 없으면 해시(#/id?k=v)에서 읽는다(데모).
    * 브라우저 라우터가 이 Provider 안에 있으면 여기 대신 레이아웃 경로에서 ScreenParamsProvider로 넘긴다
@@ -144,9 +144,10 @@ export function PlatformProvider({
     return {
       has,
       href: screenHref,
-      go: (id, params) => {
+      go: (id, params, options) => {
         if (!has(id)) return;
-        if (navigate) navigate(id, params);
+        if (navigate) navigate(id, params, options);
+        else if (options?.replace) window.location.replace(screenHref(id, params));
         else window.location.hash = screenHref(id, params).replace(/^#/, '');
       },
     };

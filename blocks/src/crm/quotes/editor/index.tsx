@@ -107,6 +107,32 @@ export default function QuoteEditor() {
   const opp = OPPORTUNITIES.find((o) => o.id === oppId);
   const subject = `[${COMPANY.name}] 견적서 ${QUOTE.no}${opp ? ` · ${opp.title}` : ''}`;
 
+  const sendButton = (
+    <Button
+      key="send"
+      variant={state === 'draft' ? 'primary' : 'secondary'}
+      icon="mail"
+      disabled={!canSend || locked}
+      onPress={() => {
+        setTried(true);
+        if (ready) setMail(true);
+      }}
+    >
+      메일 발송
+    </Button>
+  );
+  const convertButton = (
+    <Button
+      key="convert"
+      variant={state === 'sent' ? 'primary' : 'secondary'}
+      icon="circle-check"
+      disabled={!canSend || locked || !ready}
+      onPress={() => setConvert(true)}
+    >
+      수주로 전환
+    </Button>
+  );
+
   return (
     <Page
       header={
@@ -438,25 +464,8 @@ export default function QuoteEditor() {
         <Button icon="eye" onPress={() => setPreview(true)}>
           미리 보기
         </Button>
-        <Button
-          variant={state === 'draft' ? 'primary' : 'secondary'}
-          icon="mail"
-          disabled={!canSend || locked}
-          onPress={() => {
-            setTried(true);
-            if (ready) setMail(true);
-          }}
-        >
-          메일 발송
-        </Button>
-        <Button
-          variant={state === 'sent' ? 'primary' : 'secondary'}
-          icon="circle-check"
-          disabled={!canSend || locked || !ready}
-          onPress={() => setConvert(true)}
-        >
-          수주로 전환
-        </Button>
+        {/* 주 동작(primary)은 맨 오른쪽에 둔다: 작성 중에는 메일 발송, 보낸 뒤에는 수주로 전환 */}
+        {state === 'draft' ? [convertButton, sendButton] : [sendButton, convertButton]}
       </ActionBar>
 
       <Dialog

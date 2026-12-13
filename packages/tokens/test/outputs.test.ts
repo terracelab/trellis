@@ -91,9 +91,10 @@ describe('outputs', () => {
       .split('/* semantic · light (기본) */')[1]!
       .split(':root,\n[data-density')[0]!;
     const values = [...semantic.matchAll(/--tl-[a-z0-9-]+: ([^;]+);/g)].map((m) => m[1]!);
-    // semantic 122종(115 + PR-28 brand.tint · brand.accent · bg.rowSelected · fg.strong · border.focusStrong · border.hover · nav.sub, D-97) × 라이트·다크
+    // semantic 124종(115 + PR-28 brand.tint · brand.accent · bg.rowSelected · fg.strong · border.focusStrong · border.hover · nav.sub, D-97
+    // + PR-65 fg.watermark · fg.watermarkShadow, D-169) × 라이트·다크
     // + 고대비 라이트 · 다크 각 43(회사 색 21 · 회색 톤 9 · 상태 · 금융 · 결재 글자 · 차트 13) + 색각 친화 각 6
-    expect(values.length).toBe(122 * 2 + 43 * 2 * 2 + 6 * 2);
+    expect(values.length).toBe(124 * 2 + 43 * 2 * 2 + 6 * 2);
     for (const v of values) expect(v).toMatch(/^var\(--tl-color-[a-z0-9-]+\)$/);
   });
 

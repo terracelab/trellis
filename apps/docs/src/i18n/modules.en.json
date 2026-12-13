@@ -52,6 +52,7 @@
     "mission": "Missions",
     "general": "General affairs",
     "agent": "Agents",
+    "expense-approval": "Expense approvals",
     "contract": "Contracts"
   }
 }

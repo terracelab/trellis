@@ -167,8 +167,11 @@ export interface ScreenLinks {
   has(id: string): boolean;
   /** 화면 주소. 기본은 해시 라우터(#/erp/tax/invoice-list?id=…) */
   href(id: string, params?: Readonly<Record<string, string>>): string;
-  /** 그 화면으로 이동. 없는 화면이면 아무것도 하지 않는다 */
-  go(id: string, params?: Readonly<Record<string, string>>): void;
+  /**
+   * 그 화면으로 이동. 없는 화면이면 아무것도 하지 않는다.
+   * replace = 뒤로 가기 기록을 남기지 않는다(목록의 쪽 크기 · 검색어 바로 적용, PR-67)
+   */
+  go(id: string, params?: Readonly<Record<string, string>>, options?: { replace?: boolean }): void;
 }
 
 /**

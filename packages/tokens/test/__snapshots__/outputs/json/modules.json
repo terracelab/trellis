@@ -129,6 +129,13 @@
       "badge": "approval"
     },
     {
+      "id": "expense-approval",
+      "group": "groupware",
+      "label": "지출결의",
+      "icon": "coins",
+      "badge": "approval"
+    },
+    {
       "id": "attendance",
       "group": "groupware",
       "label": "근태",
