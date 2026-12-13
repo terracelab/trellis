@@ -12,7 +12,7 @@ import { ModuleIcon } from '@terracelab/trellis-react';
 
 ## 해부(Anatomy)
 
-root(정사각, `size.module-icon-32/40/48`, 반경 22%) · tile(일러스트 SVG, `@terracelab/trellis-icons/module-tiles`) 또는 fallback(`color.module.<group>.gradient-from → gradient-to` 세로 그라데이션 + 모듈 Lucide 아이콘 `fg.inverse`, 타일의 56%).
+root(정사각, `size.module-icon-32/40/48`, 반경 22%로 자름) · tile(일러스트 SVG, `@terracelab/trellis-icons/module-tiles`. 48 격자, 1 들어간 46 판 반경 13 + 오른쪽 아래 배지, D-166) 또는 fallback(`color.module.<group>.gradient-from → gradient-to` 세로 그라데이션 + 모듈 Lucide 아이콘 `fg.inverse`, 타일의 56%).
 
 ## Props
 

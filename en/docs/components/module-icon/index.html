@@ -146,7 +146,7 @@
 <div class="sl-heading-wrapper level-h2"><h2 id="purpose">Purpose</h2><a class="sl-anchor-link" href="#purpose"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Purpose”</span></a></div>
 <p>Use it to show one business module (accounting, mail, inventory and so on) as an app icon tile. It appears in the launcher, favorites, notification cards and the sidebar header. For general UI icons, use Icon.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="anatomy">Anatomy</h2><a class="sl-anchor-link" href="#anatomy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Anatomy”</span></a></div>
-<p>root (square, <code dir="auto">size.module-icon-32/40/48</code>, radius 22%) · tile (illustration SVG, <code dir="auto">@terracelab/trellis-icons/module-tiles</code>) or fallback (vertical gradient <code dir="auto">color.module.&lt;group&gt;.gradient-from → gradient-to</code> + the module’s Lucide icon in <code dir="auto">fg.inverse</code> at 56% of the tile).</p>
+<p>root (square, <code dir="auto">size.module-icon-32/40/48</code>, clipped at radius 22%) · tile (illustration SVG, <code dir="auto">@terracelab/trellis-icons/module-tiles</code>; 48 grid, a 46 plate inset by 1 with radius 13 and a badge at the bottom right, D-166) or fallback (vertical gradient <code dir="auto">color.module.&lt;group&gt;.gradient-from → gradient-to</code> + the module’s Lucide icon in <code dir="auto">fg.inverse</code> at 56% of the tile).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="props">Props</h2><a class="sl-anchor-link" href="#props"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Props”</span></a></div>
 <table>
 <thead>
@@ -208,224 +208,172 @@
 <p>Examples render inside <code dir="auto">TrellisProvider locale="en"</code>, so component text such as buttons, accessible names and empty states is in English. The sample data is Korean business data and stays in Korean.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="illustrated-tiles">Illustrated tiles</h3><a class="sl-anchor-link" href="#illustrated-tiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Illustrated tiles”</span></a></div>
 <p>Modules that have a tile draw the illustration.</p>
-<astro-island uid="Z27F17N" prefix="r3" component-url="/_astro/LiveExample.BM_3bN5P.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Tiles&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12)"><span data-size="40" data-module="accounting" role="img" aria-label="회계" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-accounting-_r3R_3_-tile)"/>
+<astro-island uid="Zuf9Gg" prefix="r3" component-url="/_astro/LiveExample.B83Zq8pY.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Tiles&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12)"><span data-size="40" data-module="accounting" role="img" aria-label="회계" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-accounting-_r3R_3_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#62C3FF"/>
-      <stop offset=".5" stop-color="#2D87EA"/>
-      <stop offset="1" stop-color="#1552BD"/>
+    <linearGradient id="tl-tile-accounting-_r3R_3_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
     </linearGradient>
-    <radialGradient id="tl-tile-accounting-_r3R_3_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-accounting-_r3R_3_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-accounting-_r3R_3_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
-    <linearGradient id="tl-tile-accounting-_r3R_3_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-accounting-_r3R_3_-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
     </linearGradient>
-    <linearGradient id="tl-tile-accounting-_r3R_3_-gold" x1="610" y1="600" x2="850" y2="850" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF5B2"/>
-      <stop offset=".35" stop-color="#FFD24F"/>
-      <stop offset=".75" stop-color="#E69510"/>
-      <stop offset="1" stop-color="#AF5703"/>
+    <linearGradient id="tl-tile-accounting-_r3R_3_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
     </linearGradient>
-    <filter id="tl-tile-accounting-_r3R_3_-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-accounting-_r3R_3_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <filter id="tl-tile-accounting-_r3R_3_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#92400E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-accounting-_r3R_3_-small" x="-45%" y="-45%" width="200%" height="210%">
-      <feDropShadow dx="4" dy="11" stdDeviation="10" flood-color="#193052" flood-opacity=".28"/>
+    <filter id="tl-tile-accounting-_r3R_3_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#92400E" flood-opacity="0.25"/>
     </filter>
-    <filter id="tl-tile-accounting-_r3R_3_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
-    <clipPath id="tl-tile-accounting-_r3R_3_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-accounting-_r3R_3_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-accounting-_r3R_3_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-accounting-_r3R_3_-blur)"/>
-    <g transform="translate(243 175) rotate(-4 250 320)" filter="url(#tl-tile-accounting-_r3R_3_-shadow)">
-      <path d="M452 47c37 10 60 43 60 81v457l-55 42V101l-5-54Z" fill="url(#tl-tile-accounting-_r3R_3_-edge)"/>
-      <rect width="468" height="626" rx="76" fill="url(#tl-tile-accounting-_r3R_3_-white)"/>
-      <rect x="60" y="62" width="348" height="145" rx="34" fill="#D7E2EC"/>
-      <rect x="79" y="81" width="310" height="107" rx="22" fill="#104A75"/>
-      <path d="M108 121h207" stroke="#9CE8FF" stroke-width="13" stroke-linecap="round"/>
-      <g fill="#D9E3EC">
-        <rect x="60" y="255" width="88" height="70" rx="22"/>
-        <rect x="190" y="255" width="88" height="70" rx="22"/>
-        <rect x="60" y="355" width="88" height="70" rx="22"/>
-        <rect x="190" y="355" width="88" height="70" rx="22"/>
-        <rect x="60" y="455" width="88" height="70" rx="22"/>
-        <rect x="190" y="455" width="88" height="70" rx="22"/>
-      </g>
-      <g fill="#2486EA">
-        <rect x="320" y="255" width="88" height="70" rx="22"/>
-        <rect x="320" y="355" width="88" height="70" rx="22"/>
-        <rect x="320" y="455" width="88" height="70" rx="22"/>
-      </g>
-    </g>
-    <g transform="translate(640 696) scale(0.94)" filter="url(#tl-tile-accounting-_r3R_3_-small)">
-      <path d="M0 80v71c0 38 52 68 116 68s116-30 116-68V80H0Z" fill="#D48108"/>
-      <ellipse cx="116" cy="80" rx="116" ry="68" fill="url(#tl-tile-accounting-_r3R_3_-gold)"/>
-      <ellipse cx="116" cy="80" rx="88" ry="49" fill="none" stroke="#DF9615" stroke-width="10"/>
-      <path d="M24 131c22 24 56 36 92 36 39 0 72-13 92-36" fill="none" stroke="#FFD75B" stroke-width="7" opacity=".65"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-accounting-_r3R_3_-bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-accounting-_r3R_3_-shadow)">
+    <rect x="11" y="10" width="22" height="27" rx="5" fill="url(#tl-tile-accounting-_r3R_3_-paper)"/>
+    <rect x="14.5" y="13.5" width="15" height="6" rx="2" fill="url(#tl-tile-accounting-_r3R_3_-main)"/>
+    <rect x="15.5" y="14.5" width="7" height="1.5" rx="0.75" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="14.5" y="22.5" width="4" height="3.5" rx="1.2" fill="url(#tl-tile-accounting-_r3R_3_-soft)"/>
+    <rect x="20" y="22.5" width="4" height="3.5" rx="1.2" fill="url(#tl-tile-accounting-_r3R_3_-soft)"/>
+    <rect x="25.5" y="22.5" width="4" height="3.5" rx="1.2" fill="url(#tl-tile-accounting-_r3R_3_-soft)"/>
+    <rect x="14.5" y="28" width="4" height="3.5" rx="1.2" fill="url(#tl-tile-accounting-_r3R_3_-soft)"/>
+    <rect x="20" y="28" width="9.5" height="3.5" rx="1.2" fill="url(#tl-tile-accounting-_r3R_3_-main)"/>
+  </g>
+  <g filter="url(#tl-tile-accounting-_r3R_3_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-accounting-_r3R_3_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.4 30.8L31.9 36.2L33.5 31.7L35.1 36.2L36.6 30.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29.8 32.6H37.2M30.2 34.4H36.8" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="approval" role="img" aria-label="전자결재" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-approval-_r3R_5_-tile)"/>
+</span><span data-size="40" data-module="approval" role="img" aria-label="전자결재" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-approval-_r3R_5_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#82F0D9"/>
-      <stop offset=".5" stop-color="#34BEAD"/>
-      <stop offset="1" stop-color="#138C92"/>
+    <linearGradient id="tl-tile-approval-_r3R_5_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
     </linearGradient>
-    <radialGradient id="tl-tile-approval-_r3R_5_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-approval-_r3R_5_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-approval-_r3R_5_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
     </linearGradient>
-    <linearGradient id="tl-tile-approval-_r3R_5_-gold" x1="610" y1="600" x2="850" y2="850" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF5B2"/>
-      <stop offset=".35" stop-color="#FFD24F"/>
-      <stop offset=".75" stop-color="#E69510"/>
-      <stop offset="1" stop-color="#AF5703"/>
+    <linearGradient id="tl-tile-approval-_r3R_5_-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
     </linearGradient>
-    <filter id="tl-tile-approval-_r3R_5_-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-approval-_r3R_5_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-approval-_r3R_5_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0FDFA"/>
+    </linearGradient>
+    <filter id="tl-tile-approval-_r3R_5_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#0F766E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-approval-_r3R_5_-small" x="-45%" y="-45%" width="200%" height="210%">
-      <feDropShadow dx="4" dy="11" stdDeviation="10" flood-color="#193052" flood-opacity=".28"/>
+    <filter id="tl-tile-approval-_r3R_5_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#0F766E" flood-opacity="0.25"/>
     </filter>
-    <filter id="tl-tile-approval-_r3R_5_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
-    <clipPath id="tl-tile-approval-_r3R_5_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-approval-_r3R_5_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-approval-_r3R_5_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-approval-_r3R_5_-blur)"/>
-    <g transform="rotate(-8 500 515)" filter="url(#tl-tile-approval-_r3R_5_-shadow)">
-      <path d="M313 263h392v529l-35-25-35 25-35-25-35 25-35-25-35 25-35-25-35 25-35-25-37 25V263Z" fill="url(#tl-tile-approval-_r3R_5_-white)"/>
-      <g fill="#B8C7D6">
-        <rect x="390" y="376" width="236" height="18" rx="9"/>
-        <rect x="390" y="438" width="180" height="16" rx="8"/>
-        <rect x="390" y="500" width="215" height="16" rx="8"/>
-      </g>
-      <circle cx="605" cy="642" r="67" fill="#51D7B9"/>
-      <path d="m570 643 25 25 48-55" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g transform="translate(252 498) rotate(24 100 180)" filter="url(#tl-tile-approval-_r3R_5_-small)">
-      <path d="M67 0h66v318l-33 65-33-65V0Z" fill="#FFFFFF"/>
-      <path d="M67 54h66v264H67Z" fill="#187EA5"/>
-      <path d="m67 318 33 65 33-65Z" fill="url(#tl-tile-approval-_r3R_5_-gold)"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-approval-_r3R_5_-bg)" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-approval-_r3R_5_-shadow)">
+    <rect x="11" y="10" width="22" height="27" rx="5" fill="url(#tl-tile-approval-_r3R_5_-paper)"/>
+    <rect x="15" y="15" width="14" height="2.8" rx="1.4" fill="url(#tl-tile-approval-_r3R_5_-main)"/>
+    <rect x="15" y="20.5" width="11" height="2.4" rx="1.2" fill="url(#tl-tile-approval-_r3R_5_-soft)"/>
+    <rect x="15" y="25.5" width="8.5" height="2.4" rx="1.2" fill="url(#tl-tile-approval-_r3R_5_-soft)"/>
+  </g>
+  <g filter="url(#tl-tile-approval-_r3R_5_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-approval-_r3R_5_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.6L32.5 35.6L36.5 31.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="purchasing" role="img" aria-label="구매" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-purchasing-_r3R_7_-tile)"/>
+</span><span data-size="40" data-module="purchasing" role="img" aria-label="구매" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-purchasing-_r3R_7_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#AE7BFF"/>
-      <stop offset=".5" stop-color="#7043DC"/>
-      <stop offset="1" stop-color="#41249E"/>
+    <linearGradient id="tl-tile-purchasing-_r3R_7_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
     </linearGradient>
-    <radialGradient id="tl-tile-purchasing-_r3R_7_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-purchasing-_r3R_7_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-purchasing-_r3R_7_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
-    <filter id="tl-tile-purchasing-_r3R_7_-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-purchasing-_r3R_7_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-purchasing-_r3R_7_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <filter id="tl-tile-purchasing-_r3R_7_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#92400E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-purchasing-_r3R_7_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <filter id="tl-tile-purchasing-_r3R_7_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#92400E" flood-opacity="0.25"/>
     </filter>
-    <clipPath id="tl-tile-purchasing-_r3R_7_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-purchasing-_r3R_7_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-purchasing-_r3R_7_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-purchasing-_r3R_7_-blur)"/>
-    <g transform="rotate(5 500 510)" filter="url(#tl-tile-purchasing-_r3R_7_-shadow)">
-      <path d="M298 274h66v388c0 45 36 81 81 81h304v67H430c-73 0-132-59-132-132V274Z" fill="url(#tl-tile-purchasing-_r3R_7_-white)"/>
-      <rect x="383" y="318" width="244" height="213" rx="28" fill="#FFFFFF"/>
-      <path d="M383 370h244" stroke="#C8D3DE" stroke-width="10"/>
-      <path d="M505 318v213" stroke="#C8D3DE" stroke-width="10"/>
-      <rect x="534" y="535" width="210" height="178" rx="27" fill="#E6ECF3"/>
-      <path d="M534 580h210M639 535v178" stroke="#B9C7D6" stroke-width="10"/>
-      <circle cx="447" cy="803" r="48" fill="#213760"/>
-      <circle cx="694" cy="803" r="48" fill="#213760"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-purchasing-_r3R_7_-bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-purchasing-_r3R_7_-shadow)">
+    <path d="M18 16V14.5C18 12 20 10.5 22.5 10.5C25 10.5 27 12 27 14.5V16" stroke="#92400E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M12.5 16.5C12.5 15.1 13.6 14 15 14H30C31.4 14 32.5 15.1 32.5 16.5L34 32.5C34.2 34.6 32.5 36.5 30.4 36.5H14.6C12.5 36.5 10.8 34.6 11 32.5L12.5 16.5Z" fill="url(#tl-tile-purchasing-_r3R_7_-main)"/>
+    <path d="M14.5 17H30.5" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+    <rect x="17" y="21.5" width="11" height="6" rx="2.5" fill="url(#tl-tile-purchasing-_r3R_7_-paper)" opacity="0.9"/>
+  </g>
+  <g filter="url(#tl-tile-purchasing-_r3R_7_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-purchasing-_r3R_7_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.5H36.5M33.5 30.5V36.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="mail" role="img" aria-label="메일" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-mail-_r3R_9_-tile)"/>
+</span><span data-size="40" data-module="mail" role="img" aria-label="메일" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-mail-_r3R_9_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#B17BFF"/>
-      <stop offset=".5" stop-color="#754CE1"/>
-      <stop offset="1" stop-color="#4726AE"/>
+    <linearGradient id="tl-tile-mail-_r3R_9_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
     </linearGradient>
-    <radialGradient id="tl-tile-mail-_r3R_9_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-mail-_r3R_9_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#CBD7E4"/>
+    <linearGradient id="tl-tile-mail-_r3R_9_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
     </linearGradient>
-    <filter id="tl-tile-mail-_r3R_9_-shadow" x="-35%" y="-35%" width="180%" height="190%">
-      <feDropShadow dx="8" dy="22" stdDeviation="22" flood-color="#12305A" flood-opacity=".3"/>
+    <linearGradient id="tl-tile-mail-_r3R_9_-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-mail-_r3R_9_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-mail-_r3R_9_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0FDFA"/>
+    </linearGradient>
+    <filter id="tl-tile-mail-_r3R_9_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#0F766E" flood-opacity="0.2"/>
     </filter>
-    <filter id="tl-tile-mail-_r3R_9_-small" x="-45%" y="-45%" width="200%" height="210%">
-      <feDropShadow dx="4" dy="11" stdDeviation="10" flood-color="#193052" flood-opacity=".28"/>
+    <filter id="tl-tile-mail-_r3R_9_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#0F766E" flood-opacity="0.25"/>
     </filter>
-    <filter id="tl-tile-mail-_r3R_9_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
-    <clipPath id="tl-tile-mail-_r3R_9_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
   </defs>
-  <g clip-path="url(#tl-tile-mail-_r3R_9_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-mail-_r3R_9_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#102D60" opacity=".25" filter="url(#tl-tile-mail-_r3R_9_-blur)"/>
-    <g filter="url(#tl-tile-mail-_r3R_9_-shadow)">
-      <path d="M220 373h584v383c0 43-35 78-78 78H298c-43 0-78-35-78-78V373Z" fill="url(#tl-tile-mail-_r3R_9_-white)"/>
-      <path d="m236 392 276 221 276-221" fill="none" stroke="#B9C8D7" stroke-width="24" stroke-linejoin="round"/>
-      <path d="m239 798 204-189M785 798 581 609" stroke="#D1DAE4" stroke-width="17"/>
-      <g transform="translate(407 218)" filter="url(#tl-tile-mail-_r3R_9_-small)">
-        <circle cx="105" cy="105" r="105" fill="#51D9B7"/>
-        <circle cx="105" cy="105" r="76" fill="#E9FFF9"/>
-        <circle cx="105" cy="105" r="31" fill="none" stroke="#28AA9B" stroke-width="17"/>
-        <path d="M136 105v31c0 15 18 20 30 9 13-12 18-32 18-50" fill="none" stroke="#28AA9B" stroke-width="17" stroke-linecap="round"/>
-      </g>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-mail-_r3R_9_-bg)" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-mail-_r3R_9_-shadow)">
+    <rect x="10" y="14" width="26" height="20" rx="5.5" fill="url(#tl-tile-mail-_r3R_9_-paper)"/>
+    <path d="M11.5 16.5L23 25.5L34.5 16.5" stroke="url(#tl-tile-mail-_r3R_9_-main)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.5 19C10.5 15.8 12.2 14 15.5 14H30.5C33.8 14 35.5 15.8 35.5 19L23 26.5L10.5 19Z" fill="url(#tl-tile-mail-_r3R_9_-soft)" opacity="0.55"/>
+  </g>
+  <g filter="url(#tl-tile-mail-_r3R_9_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-mail-_r3R_9_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="33.5" cy="33.5" r="2.2" fill="#FFFFFF"/>
   </g>
 </svg>
 </span></div></div><!--astro:end--></astro-island>
@@ -433,230 +381,164 @@
 </div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">Tiles</span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> (</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&lt;</span><span style="--0:#CAECE6">div</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">style</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#E2817F;--1:#B23834">{</span><span style="--0:#7FDBCA;--1:#8844AE">{ display: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">flex</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#7FDBCA;--1:#8844AE"> gap: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">var(--tl-space-12)</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#7FDBCA;--1:#8844AE"> }</span><span style="--0:#E2817F;--1:#B23834">}</span><span style="--0:#7FDBCA;--1:#8844AE">&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">accounting</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">approval</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">purchasing</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">mail</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&lt;/</span><span style="--0:#CAECE6">div</span><span style="--0:#7FDBCA">&gt;</span></span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="클립보드로 복사" data-copied="복사 완료!" data-code="import { ModuleIcon } from &#x27;@terracelab/trellis-react&#x27;;function Tiles() {  return (    <div style={{ display: &#x27;flex&#x27;, gap: &#x27;var(--tl-space-12)&#x27; }}>      <ModuleIcon module=&quot;accounting&quot; />      <ModuleIcon module=&quot;approval&quot; />      <ModuleIcon module=&quot;purchasing&quot; />      <ModuleIcon module=&quot;mail&quot; />    </div>  );}"><div></div></button></div></figure></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="generated-fallback">Generated fallback</h3><a class="sl-anchor-link" href="#generated-fallback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Generated fallback”</span></a></div>
 <p>Modules without a tile get a group color gradient and a line icon.</p>
-<astro-island uid="Z1ybK84" prefix="r4" component-url="/_astro/LiveExample.BM_3bN5P.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Fallback&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12)"><span data-size="40" data-module="tax" role="img" aria-label="세무" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-tax-_r4R_3_-tile)"/>
+<astro-island uid="Go8eA" prefix="r4" component-url="/_astro/LiveExample.B83Zq8pY.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Fallback&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12)"><span data-size="40" data-module="tax" role="img" aria-label="세무" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-tax-_r4R_3_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#62C3FF"/>
-      <stop offset=".5" stop-color="#2D87EA"/>
-      <stop offset="1" stop-color="#1552BD"/>
+    <linearGradient id="tl-tile-tax-_r4R_3_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
     </linearGradient>
-    <radialGradient id="tl-tile-tax-_r4R_3_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-tax-_r4R_3_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-tax-_r4R_3_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
-    <linearGradient id="tl-tile-tax-_r4R_3_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-tax-_r4R_3_-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
     </linearGradient>
-    <filter id="tl-tile-tax-_r4R_3_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-tax-_r4R_3_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-tax-_r4R_3_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <filter id="tl-tile-tax-_r4R_3_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#92400E" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-tax-_r4R_3_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-tax-_r4R_3_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#92400E" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-tax-_r4R_3_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-tax-_r4R_3_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#1552BD" opacity=".25" filter="url(#tl-tile-tax-_r4R_3_-blur)"/>
-    <g transform="rotate(-2 512 512)">
-      <path d="M234 718h556v61H234zM253 389h518v48H253z" fill="url(#tl-tile-tax-_r4R_3_-edge)"/>
-      <path d="m512 232 293 166H219z" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-      <path d="m512 285 170 92H342z" fill="#2D87EA" opacity=".22"/>
-      <g>
-        <path d="M294 426h76v284h-76z" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-        <path d="M350 426h20v284h-20z" fill="url(#tl-tile-tax-_r4R_3_-edge)"/>
-      </g>
-      <g>
-        <path d="M414 426h76v284h-76z" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-        <path d="M470 426h20v284h-20z" fill="url(#tl-tile-tax-_r4R_3_-edge)"/>
-      </g>
-      <g>
-        <path d="M534 426h76v284h-76z" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-        <path d="M590 426h20v284h-20z" fill="url(#tl-tile-tax-_r4R_3_-edge)"/>
-      </g>
-      <g>
-        <path d="M654 426h76v284h-76z" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-        <path d="M710 426h20v284h-20z" fill="url(#tl-tile-tax-_r4R_3_-edge)"/>
-      </g>
-      <rect x="230" y="704" width="564" height="48" rx="12" fill="url(#tl-tile-tax-_r4R_3_-white)"/>
-      <circle cx="731" cy="711" r="62" fill="#2D87EA"/>
-      <path d="m709 736 44-50" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="711" cy="692" r="9" fill="#FFFFFF"/>
-      <circle cx="752" cy="732" r="9" fill="#FFFFFF"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-tax-_r4R_3_-bg)" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-tax-_r4R_3_-shadow)">
+    <path d="M12 13C12 11.3 13.3 10 15 10H29C30.7 10 32 11.3 32 13V35L29 33L26 35L23 33L20 35L17 33L14 35L12 33.5V13Z" fill="url(#tl-tile-tax-_r4R_3_-paper)"/>
+    <rect x="15.5" y="15" width="13" height="2.6" rx="1.3" fill="url(#tl-tile-tax-_r4R_3_-main)"/>
+    <rect x="15.5" y="20.5" width="9.5" height="2.4" rx="1.2" fill="url(#tl-tile-tax-_r4R_3_-soft)"/>
+    <rect x="15.5" y="25.5" width="11" height="2.4" rx="1.2" fill="url(#tl-tile-tax-_r4R_3_-soft)"/>
+  </g>
+  <g filter="url(#tl-tile-tax-_r4R_3_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-tax-_r4R_3_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="31.5" cy="31.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="35.5" cy="35.5" r="1.2" fill="#FFFFFF"/>
+    <path d="M35.8 31.2L31.2 35.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="inventory" role="img" aria-label="재고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-inventory-_r4R_5_-tile)"/>
+</span><span data-size="40" data-module="inventory" role="img" aria-label="재고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-inventory-_r4R_5_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFCE91"/>
-      <stop offset=".5" stop-color="#F5A524"/>
-      <stop offset="1" stop-color="#CD8600"/>
+    <linearGradient id="tl-tile-inventory-_r4R_5_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-inventory-_r4R_5_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-inventory-_r4R_5_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-inventory-_r4R_5_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="tl-tile-inventory-_r4R_5_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-inventory-_r4R_5_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
     </linearGradient>
-    <filter id="tl-tile-inventory-_r4R_5_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-inventory-_r4R_5_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="tl-tile-inventory-_r4R_5_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#075985" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-inventory-_r4R_5_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-inventory-_r4R_5_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#075985" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-inventory-_r4R_5_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-inventory-_r4R_5_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#CD8600" opacity=".25" filter="url(#tl-tile-inventory-_r4R_5_-blur)"/>
-    <g transform="rotate(-3 512 512)">
-      <g>
-        <rect x="237" y="521" width="258" height="237" rx="24" fill="url(#tl-tile-inventory-_r4R_5_-edge)"/>
-        <rect x="237" y="521" width="237" height="214" rx="22" fill="url(#tl-tile-inventory-_r4R_5_-white)"/>
-        <path d="M333 521h46v83l-23-12-23 12z" fill="#F5A524"/>
-        <rect x="267" y="680" width="61" height="12" rx="6" fill="#F5A524" opacity=".5"/>
-      </g>
-      <g>
-        <rect x="521" y="521" width="258" height="237" rx="24" fill="url(#tl-tile-inventory-_r4R_5_-edge)"/>
-        <rect x="521" y="521" width="237" height="214" rx="22" fill="url(#tl-tile-inventory-_r4R_5_-white)"/>
-        <path d="M617 521h46v83l-23-12-23 12z" fill="#F5A524"/>
-        <rect x="551" y="680" width="61" height="12" rx="6" fill="#F5A524" opacity=".5"/>
-      </g>
-      <g>
-        <rect x="380" y="272" width="258" height="237" rx="24" fill="url(#tl-tile-inventory-_r4R_5_-edge)"/>
-        <rect x="380" y="272" width="237" height="214" rx="22" fill="url(#tl-tile-inventory-_r4R_5_-white)"/>
-        <path d="M476 272h46v83l-23-12-23 12z" fill="#F5A524"/>
-        <rect x="410" y="431" width="61" height="12" rx="6" fill="#F5A524" opacity=".5"/>
-      </g>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-inventory-_r4R_5_-bg)" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-inventory-_r4R_5_-shadow)">
+    <path d="M22.5 10.5L34.5 16.5V30L22.5 36L10.5 30V16.5L22.5 10.5Z" fill="url(#tl-tile-inventory-_r4R_5_-main)"/>
+    <path d="M22.5 10.5L34.5 16.5L22.5 22.5L10.5 16.5L22.5 10.5Z" fill="url(#tl-tile-inventory-_r4R_5_-paper)" opacity="0.85"/>
+    <path d="M22.5 22.5V36" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.8"/>
+  </g>
+  <g filter="url(#tl-tile-inventory-_r4R_5_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-inventory-_r4R_5_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.6L32.5 35.6L36.5 31.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="orders" role="img" aria-label="주문" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-orders-_r4R_7_-tile)"/>
+</span><span data-size="40" data-module="orders" role="img" aria-label="주문" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-orders-_r4R_7_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFA29D"/>
-      <stop offset=".5" stop-color="#E5484D"/>
-      <stop offset="1" stop-color="#A31A27"/>
+    <linearGradient id="tl-tile-orders-_r4R_7_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-orders-_r4R_7_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-orders-_r4R_7_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-orders-_r4R_7_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
     </linearGradient>
-    <linearGradient id="tl-tile-orders-_r4R_7_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-orders-_r4R_7_-soft" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
     </linearGradient>
-    <filter id="tl-tile-orders-_r4R_7_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-orders-_r4R_7_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="tl-tile-orders-_r4R_7_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <filter id="tl-tile-orders-_r4R_7_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#4C1D95" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-orders-_r4R_7_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-orders-_r4R_7_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#4C1D95" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-orders-_r4R_7_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-orders-_r4R_7_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#A31A27" opacity=".25" filter="url(#tl-tile-orders-_r4R_7_-blur)"/>
-    <g transform="rotate(-3 512 512)">
-      <path d="M389 395v-70c0-68 55-123 123-123s123 55 123 123v70h-40v-70a83 83 0 0 0-166 0v70z" fill="#E5484D"/>
-      <path d="M294 367h436l37 373c3 30-20 55-50 55H307c-30 0-53-25-50-55z" fill="url(#tl-tile-orders-_r4R_7_-edge)"/>
-      <path d="M294 367h410l32 356c3 26-18 48-44 48H307c-30 0-53-25-50-55z" fill="url(#tl-tile-orders-_r4R_7_-white)"/>
-      <circle cx="409" cy="407" r="12" fill="#E5484D"/>
-      <circle cx="615" cy="407" r="12" fill="#E5484D"/>
-      <circle cx="718" cy="719" r="68" fill="#38AD73"/>
-      <path d="m687 720 22 23 42-48" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-orders-_r4R_7_-bg)" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-orders-_r4R_7_-shadow)">
+    <rect x="11" y="10" width="22" height="27" rx="5" fill="url(#tl-tile-orders-_r4R_7_-paper)"/>
+    <rect x="15" y="15" width="14" height="2.8" rx="1.4" fill="url(#tl-tile-orders-_r4R_7_-main)"/>
+    <rect x="15" y="20.5" width="14" height="2.4" rx="1.2" fill="url(#tl-tile-orders-_r4R_7_-soft)"/>
+    <rect x="15" y="25.5" width="9" height="2.4" rx="1.2" fill="url(#tl-tile-orders-_r4R_7_-soft)"/>
+  </g>
+  <g filter="url(#tl-tile-orders-_r4R_7_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-orders-_r4R_7_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.6L32.5 35.6L36.5 31.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="equipment" role="img" aria-label="설비" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-equipment-_r4R_9_-tile)"/>
+</span><span data-size="40" data-module="equipment" role="img" aria-label="설비" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-equipment-_r4R_9_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#9CA3AF"/>
-      <stop offset=".5" stop-color="#646B78"/>
-      <stop offset="1" stop-color="#374151"/>
+    <linearGradient id="tl-tile-equipment-_r4R_9_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-equipment-_r4R_9_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-equipment-_r4R_9_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-equipment-_r4R_9_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="tl-tile-equipment-_r4R_9_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-equipment-_r4R_9_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
     </linearGradient>
-    <filter id="tl-tile-equipment-_r4R_9_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-equipment-_r4R_9_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="tl-tile-equipment-_r4R_9_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#1E3A8A" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-equipment-_r4R_9_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-equipment-_r4R_9_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#1E3A8A" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-equipment-_r4R_9_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-equipment-_r4R_9_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#374151" opacity=".25" filter="url(#tl-tile-equipment-_r4R_9_-blur)"/>
-    <g transform="rotate(-3 512 512)">
-      <g transform="translate(477 477)">
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(0)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(36)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(72)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(108)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(144)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(180)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(216)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(252)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(288)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-47" y="-258" width="94" height="114" rx="17" transform="rotate(324)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <circle r="207" fill="url(#tl-tile-equipment-_r4R_9_-edge)"/>
-        <circle cy="-11" r="207" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <circle cy="-11" r="98" fill="#7D8C9E"/>
-        <circle cy="-4" r="78" fill="#374151"/>
-      </g>
-      <g transform="translate(697 676) rotate(14)">
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(0)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(45)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(90)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(135)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(180)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(225)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(270)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <rect x="-27" y="-126" width="54" height="68" rx="10" transform="rotate(315)" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <circle r="99" fill="url(#tl-tile-equipment-_r4R_9_-edge)"/>
-        <circle cy="-7" r="99" fill="url(#tl-tile-equipment-_r4R_9_-white)"/>
-        <circle cy="-7" r="43" fill="#374151"/>
-      </g>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-equipment-_r4R_9_-bg)" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-equipment-_r4R_9_-shadow)">
+    <circle cx="22.5" cy="23.5" r="8.5" fill="url(#tl-tile-equipment-_r4R_9_-main)"/>
+    <path d="M22.5 11.5V15M22.5 32V35.5M10.5 23.5H14M31 23.5H34.5M14 15L16.5 17.5M28.5 29.5L31 32M31 15L28.5 17.5M16.5 29.5L14 32" stroke="url(#tl-tile-equipment-_r4R_9_-main)" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="22.5" cy="23.5" r="4.2" fill="url(#tl-tile-equipment-_r4R_9_-paper)"/>
+  </g>
+  <g filter="url(#tl-tile-equipment-_r4R_9_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-equipment-_r4R_9_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M31.5 35.5L35.5 31.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
   </g>
 </svg>
 </span></div></div><!--astro:end--></astro-island>
@@ -664,142 +546,115 @@
 </div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">Fallback</span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> (</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&lt;</span><span style="--0:#CAECE6">div</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">style</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#E2817F;--1:#B23834">{</span><span style="--0:#7FDBCA;--1:#8844AE">{ display: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">flex</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#7FDBCA;--1:#8844AE"> gap: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">var(--tl-space-12)</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#7FDBCA;--1:#8844AE"> }</span><span style="--0:#E2817F;--1:#B23834">}</span><span style="--0:#7FDBCA;--1:#8844AE">&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">tax</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">inventory</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">orders</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#8844AE">&lt;</span><span style="--0:#F78C6C;--1:#AA0982">ModuleIcon</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">module</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">equipment</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> /&gt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&lt;/</span><span style="--0:#CAECE6">div</span><span style="--0:#7FDBCA">&gt;</span></span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="클립보드로 복사" data-copied="복사 완료!" data-code="import { ModuleIcon } from &#x27;@terracelab/trellis-react&#x27;;function Fallback() {  return (    <div style={{ display: &#x27;flex&#x27;, gap: &#x27;var(--tl-space-12)&#x27; }}>      <ModuleIcon module=&quot;tax&quot; />      <ModuleIcon module=&quot;inventory&quot; />      <ModuleIcon module=&quot;orders&quot; />      <ModuleIcon module=&quot;equipment&quot; />    </div>  );}"><div></div></button></div></figure></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="sizes">Sizes</h3><a class="sl-anchor-link" href="#sizes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sizes”</span></a></div>
 <p>Favorites 32 · notification card 40 · launcher 48.</p>
-<style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="ZQuE6O" prefix="r5" component-url="/_astro/LiveExample.BM_3bN5P.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Sizes&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12);align-items:end"><span data-size="32" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-warehouse-_r5R_3_-tile)"/>
+<style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z2ofF4g" prefix="r5" component-url="/_astro/LiveExample.B83Zq8pY.js" component-export="default" renderer-url="/_astro/client.B2xPyUxA.js" props="{&quot;component&quot;:[0,&quot;ModuleIcon&quot;],&quot;example&quot;:[0,&quot;Sizes&quot;],&quot;locale&quot;:[0,&quot;en&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveExample&quot;,&quot;value&quot;:true}" await-children><div class="tl-site-example not-content" data-component="ModuleIcon"><div style="display:flex;gap:var(--tl-space-12);align-items:end"><span data-size="32" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-warehouse-_r5R_3_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFCE91"/>
-      <stop offset=".5" stop-color="#F5A524"/>
-      <stop offset="1" stop-color="#CD8600"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_3_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-warehouse-_r5R_3_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_3_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_3_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_3_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_3_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
     </linearGradient>
-    <filter id="tl-tile-warehouse-_r5R_3_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_3_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="tl-tile-warehouse-_r5R_3_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#075985" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-warehouse-_r5R_3_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-warehouse-_r5R_3_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#075985" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-warehouse-_r5R_3_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-warehouse-_r5R_3_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#CD8600" opacity=".25" filter="url(#tl-tile-warehouse-_r5R_3_-blur)"/>
-    <g>
-      <path d="m226 410 286-177 286 177v357H226z" fill="url(#tl-tile-warehouse-_r5R_3_-edge)"/>
-      <path d="m226 410 286-177 253 177v332H226z" fill="url(#tl-tile-warehouse-_r5R_3_-white)"/>
-      <path d="m209 401 303-190 303 190-25 35-278-173-278 173z" fill="url(#tl-tile-warehouse-_r5R_3_-white)"/>
-      <rect x="337" y="426" width="313" height="316" rx="9" fill="#8FA1B5"/>
-      <path d="M350 441h287v83H350z" fill="url(#tl-tile-warehouse-_r5R_3_-edge)"/>
-      <path d="M364 463h258v12H364zM364 491h258v12H364z" fill="#A7B7C9"/>
-      <rect x="422" y="602" width="188" height="140" rx="14" fill="url(#tl-tile-warehouse-_r5R_3_-white)"/>
-      <path d="M495 602h41v57h-41z" fill="#F5A524"/>
-      <rect x="399" y="742" width="238" height="28" rx="7" fill="#F5A524"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-warehouse-_r5R_3_-bg)" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-warehouse-_r5R_3_-shadow)">
+    <path d="M10 20L22.5 11.5L35 20V35H10V20Z" fill="url(#tl-tile-warehouse-_r5R_3_-paper)"/>
+    <path d="M9 20.5L22.5 11L36 20.5" stroke="url(#tl-tile-warehouse-_r5R_3_-main)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="16" y="23.5" width="13" height="11.5" rx="2.5" fill="url(#tl-tile-warehouse-_r5R_3_-main)"/>
+  </g>
+  <g filter="url(#tl-tile-warehouse-_r5R_3_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-warehouse-_r5R_3_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.5H36.5M34.2 31.2L36.5 33.5L34.2 35.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
-</span><span data-size="40" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-warehouse-_r5R_5_-tile)"/>
+</span><span data-size="40" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-warehouse-_r5R_5_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFCE91"/>
-      <stop offset=".5" stop-color="#F5A524"/>
-      <stop offset="1" stop-color="#CD8600"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_5_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-warehouse-_r5R_5_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_5_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_5_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_5_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_5_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
     </linearGradient>
-    <filter id="tl-tile-warehouse-_r5R_5_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_5_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="tl-tile-warehouse-_r5R_5_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#075985" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-warehouse-_r5R_5_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-warehouse-_r5R_5_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#075985" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-warehouse-_r5R_5_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-warehouse-_r5R_5_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#CD8600" opacity=".25" filter="url(#tl-tile-warehouse-_r5R_5_-blur)"/>
-    <g>
-      <path d="m226 410 286-177 286 177v357H226z" fill="url(#tl-tile-warehouse-_r5R_5_-edge)"/>
-      <path d="m226 410 286-177 253 177v332H226z" fill="url(#tl-tile-warehouse-_r5R_5_-white)"/>
-      <path d="m209 401 303-190 303 190-25 35-278-173-278 173z" fill="url(#tl-tile-warehouse-_r5R_5_-white)"/>
-      <rect x="337" y="426" width="313" height="316" rx="9" fill="#8FA1B5"/>
-      <path d="M350 441h287v83H350z" fill="url(#tl-tile-warehouse-_r5R_5_-edge)"/>
-      <path d="M364 463h258v12H364zM364 491h258v12H364z" fill="#A7B7C9"/>
-      <rect x="422" y="602" width="188" height="140" rx="14" fill="url(#tl-tile-warehouse-_r5R_5_-white)"/>
-      <path d="M495 602h41v57h-41z" fill="#F5A524"/>
-      <rect x="399" y="742" width="238" height="28" rx="7" fill="#F5A524"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-warehouse-_r5R_5_-bg)" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-warehouse-_r5R_5_-shadow)">
+    <path d="M10 20L22.5 11.5L35 20V35H10V20Z" fill="url(#tl-tile-warehouse-_r5R_5_-paper)"/>
+    <path d="M9 20.5L22.5 11L36 20.5" stroke="url(#tl-tile-warehouse-_r5R_5_-main)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="16" y="23.5" width="13" height="11.5" rx="2.5" fill="url(#tl-tile-warehouse-_r5R_5_-main)"/>
+  </g>
+  <g filter="url(#tl-tile-warehouse-_r5R_5_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-warehouse-_r5R_5_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.5H36.5M34.2 31.2L36.5 33.5L34.2 35.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
-</span><span data-size="48" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true" focusable="false">
-  <rect width="1024" height="1024" rx="220" fill="url(#tl-tile-warehouse-_r5R_7_-tile)"/>
+</span><span data-size="48" data-module="warehouse" role="img" aria-label="입출고" class="tl-module-icon" data-kind="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="tl-tile-warehouse-_r5R_7_-tile" x1="105" y1="65" x2="920" y2="965" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFCE91"/>
-      <stop offset=".5" stop-color="#F5A524"/>
-      <stop offset="1" stop-color="#CD8600"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_7_-bg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
     </linearGradient>
-    <radialGradient id="tl-tile-warehouse-_r5R_7_-light" cx="0" cy="0" r="1" gradientTransform="translate(250 155) rotate(45) scale(710 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
-      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".04"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_7_-white" x1="310" y1="190" x2="695" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".55" stop-color="#F5F8FC"/>
-      <stop offset="1" stop-color="#F5F8FC"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_7_-main" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="tl-tile-warehouse-_r5R_7_-edge" x1="600" y1="250" x2="750" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E9EFF6"/>
-      <stop offset=".55" stop-color="#BCC9D8"/>
-      <stop offset="1" stop-color="#8FA1B5"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_7_-badge" x1="26" y1="26" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
     </linearGradient>
-    <filter id="tl-tile-warehouse-_r5R_7_-blur" x="-30%" y="-100%" width="160%" height="300%">
-      <feGaussianBlur stdDeviation="17"/>
+    <linearGradient id="tl-tile-warehouse-_r5R_7_-paper" x1="12" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="tl-tile-warehouse-_r5R_7_-shadow" x="2" y="4" width="44" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#075985" flood-opacity="0.2"/>
     </filter>
-    <clipPath id="tl-tile-warehouse-_r5R_7_-clip">
-      <rect width="1024" height="1024" rx="220"/>
-    </clipPath>
+    <filter id="tl-tile-warehouse-_r5R_7_-bshadow" x="18" y="18" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#075985" flood-opacity="0.25"/>
+    </filter>
   </defs>
-  <g clip-path="url(#tl-tile-warehouse-_r5R_7_-clip)">
-    <rect width="1024" height="1024" fill="url(#tl-tile-warehouse-_r5R_7_-light)"/>
-    <ellipse cx="518" cy="827" rx="292" ry="56" fill="#CD8600" opacity=".25" filter="url(#tl-tile-warehouse-_r5R_7_-blur)"/>
-    <g>
-      <path d="m226 410 286-177 286 177v357H226z" fill="url(#tl-tile-warehouse-_r5R_7_-edge)"/>
-      <path d="m226 410 286-177 253 177v332H226z" fill="url(#tl-tile-warehouse-_r5R_7_-white)"/>
-      <path d="m209 401 303-190 303 190-25 35-278-173-278 173z" fill="url(#tl-tile-warehouse-_r5R_7_-white)"/>
-      <rect x="337" y="426" width="313" height="316" rx="9" fill="#8FA1B5"/>
-      <path d="M350 441h287v83H350z" fill="url(#tl-tile-warehouse-_r5R_7_-edge)"/>
-      <path d="M364 463h258v12H364zM364 491h258v12H364z" fill="#A7B7C9"/>
-      <rect x="422" y="602" width="188" height="140" rx="14" fill="url(#tl-tile-warehouse-_r5R_7_-white)"/>
-      <path d="M495 602h41v57h-41z" fill="#F5A524"/>
-      <rect x="399" y="742" width="238" height="28" rx="7" fill="#F5A524"/>
-    </g>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#tl-tile-warehouse-_r5R_7_-bg)" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="1"/>
+  <g filter="url(#tl-tile-warehouse-_r5R_7_-shadow)">
+    <path d="M10 20L22.5 11.5L35 20V35H10V20Z" fill="url(#tl-tile-warehouse-_r5R_7_-paper)"/>
+    <path d="M9 20.5L22.5 11L36 20.5" stroke="url(#tl-tile-warehouse-_r5R_7_-main)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="16" y="23.5" width="13" height="11.5" rx="2.5" fill="url(#tl-tile-warehouse-_r5R_7_-main)"/>
+  </g>
+  <g filter="url(#tl-tile-warehouse-_r5R_7_-bshadow)">
+    <circle cx="33.5" cy="33.5" r="7" fill="url(#tl-tile-warehouse-_r5R_7_-badge)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M29 30C30.5 28.4 33 27.8 35.5 28.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M30.5 33.5H36.5M34.2 31.2L36.5 33.5L34.2 35.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
 </span></div></div><!--astro:end--></astro-island>
