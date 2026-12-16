@@ -45,6 +45,8 @@ default · loading(skeleton `bg.sunken`, 높이 유지) · error(`status.danger.
 
 `table`이 있으면 toggle이 생기고 누르면 차트 자리에 `<table>`이 들어온다(같은 높이, 세로 스크롤). `refreshing`이면 차트 opacity `opacity.disabled`(0.5)로 두고 상호작용은 유지. `error`가 있으면 loading보다 우선.
 
+좁은 폭: 제목 칸이 열 글자(160)보다 좁아지면 도구(action · 표로 보기)가 제목 아래 줄로 내려간다(PR-68). 390 휴대폰 폭에서 제목 · 부제가 가는 기둥으로 눌리지 않는다. 도구 줄 안에서는 줄을 바꾸지 않고, 폭이 모자라면 폭 100% 부품(Select)이 줄어든다.
+
 ## 접근성
 
 root `<figure aria-labelledby=title>`(figure 기본 역할. role="group"은 figure에 허용되지 않는다). 표는 `<caption>`에 title, 숫자 열 `<th scope="col">`. toggle `aria-pressed`. 오류 메시지는 `role="status"`.
@@ -135,6 +137,54 @@ function States() {
         height={120}
         empty="기간에 판매가 없습니다. 기간을 넓혀 보세요"
       />
+    </div>
+  );
+}
+```
+
+### 좁은 폭의 도구
+
+제목 칸이 열 글자보다 좁아지면 action과 표로 보기가 제목 아래 줄로 내려간다
+
+```tsx
+import { Select } from '@terracelab/trellis-react';
+import { TrendChart, ChartCard } from '@terracelab/trellis-react/charts';
+
+function NarrowAction() {
+  const data = [
+    { month: '07월', plays: 182_000 },
+    { month: '08월', plays: 201_000 },
+    { month: '09월', plays: 196_500 },
+    { month: '10월', plays: 224_300 },
+  ];
+  return (
+    <div style={{ width: 'calc(var(--tl-space-64) * 5.375)' }}>
+      <ChartCard
+        title="월별 재생 수"
+        subtitle="회 · 최근 4개월 · 앨범 영상만"
+        height={180}
+        action={
+          <Select
+            label="기간"
+            size="sm"
+            defaultValue="4m"
+            options={[
+              { value: '4m', label: '최근 4개월' },
+              { value: '12m', label: '최근 12개월' },
+            ]}
+          />
+        }
+        table={{ columns: ['월', '재생 수(회)'], rows: data.map((d) => [d.month, d.plays]) }}
+      >
+        <TrendChart
+          data={data}
+          x="month"
+          series={[{ key: 'plays', label: '재생 수', type: 'area' }]}
+          unit="회"
+          height={180}
+          ariaLabel="최근 4개월 재생 수. 10월 22만 4,300회"
+        />
+      </ChartCard>
     </div>
   );
 }

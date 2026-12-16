@@ -86,6 +86,7 @@ default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 | title | string | 머리 제목이자 랜드마크 이름(업무 도우미) |
 | open · defaultOpen · onOpenChange | boolean · boolean · (open) => void | 열림(제어 · 비제어, 기본 닫힘) |
 | actions | ReactNode | 머리 오른쪽 동작(닫기 앞) |
+| size | 'md' · 'lg' | 처음 폭 단계(PR-69): md = `space.40` × 10(400) · lg = × 13(520, 대화 + 회원 맥락처럼 넓은 상세). 없으면 틀의 기본 폭(`defaultAsideWidth`, 없으면 400). 틀의 `asideWidth`(제어)가 이기고, 사람이 손잡이로 바꾼 폭은 단계가 다른 옆 칸이 열릴 때까지 간다 |
 | children | ReactNode | 옆 칸 내용 |
 
 `useAppShellAsideId()`는 옆 칸의 DOM id를 돌려준다(여는 단추의 `aria-controls`). 틀 밖이면 undefined.
@@ -401,6 +402,77 @@ function Aside() {
             업무 도우미
           </Button>
         </div>
+      </AppShell>
+    </div>
+  );
+}
+```
+
+### 옆 칸 처음 폭
+
+본문 안 AppShellAside의 size로 옆 칸마다 처음 폭을 정한다(md 400 · lg 520). 단계가 다른 옆 칸이 열리면 손잡이로 바꾼 폭을 걷고 그 옆 칸의 처음 폭으로 연다
+
+```tsx
+import { useState } from 'react';
+import { Button, AppShell, AppShellAside } from '@terracelab/trellis-react';
+
+function AsideSize() {
+  const [panel, setPanel] = useState<'memo' | 'member' | null>('member');
+  const memo = panel === 'memo';
+  return (
+    <div
+      style={{
+        height: 'calc(var(--tl-space-64) * 6)',
+        border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        borderRadius: 'var(--tl-radius-lg)',
+        overflow: 'hidden',
+      }}
+    >
+      <AppShell fill="contained" brand="테라스원">
+        <div
+          style={{
+            padding: 'var(--tl-density-gutter)',
+            display: 'flex',
+            gap: 'var(--tl-space-8)',
+          }}
+        >
+          <Button
+            icon="pen-line"
+            aria-expanded={panel === 'memo'}
+            aria-controls="tl-app-aside"
+            onPress={() => setPanel(memo ? null : 'memo')}
+          >
+            메모
+          </Button>
+          <Button
+            icon="user"
+            aria-expanded={panel === 'member'}
+            aria-controls="tl-app-aside"
+            onPress={() => setPanel(panel === 'member' ? null : 'member')}
+          >
+            회원 상세
+          </Button>
+        </div>
+        <AppShellAside
+          title={memo ? '메모' : '회원 상세'}
+          size={memo ? 'md' : 'lg'}
+          open={panel !== null}
+          onOpenChange={(open) => {
+            if (!open) setPanel(null);
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              padding: 'var(--tl-space-16)',
+              color: 'var(--tl-color-fg-secondary)',
+            }}
+          >
+            {memo
+              ? '짧은 메모는 처음 폭 400(md)으로 엽니다'
+              : '회원 정보와 문의 대화를 함께 보는 칸은 처음 폭 520(lg)으로 엽니다'}
+          </p>
+        </AppShellAside>
       </AppShell>
     </div>
   );

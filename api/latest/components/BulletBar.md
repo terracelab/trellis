@@ -50,6 +50,8 @@ default(상태 4는 데이터 상태이지 상호작용 상태가 아니다).
 
 목표가 아니라 평균 같은 기준과 견줄 때는 `targetLabel`에 기준 이름을 준다. 값 글자가 "16.5% / 평균 9.1%"가 되고 접근성 글자의 "목표"도 그 이름으로 바뀐다. 이때는 달성 · 주의가 뜻이 없으니 `showState={false}` · `showRatio={false}`를 같이 준다. showState가 false면 막대도 기본 색(`series-1`)으로 칠한다. 색만으로 상태를 말하지 않기 위해서다.
 
+막대 너비는 값이 바뀔 때 언제나 옮겨 간다(CSS `width` 전환, `duration.slower` · `easing.standard`, 움직임 줄이기면 0). 다른 차트의 animateChanges(D-172, 기본 꺼짐)와 달리 늘 켜져 있다. 이 prop으로 맞추는 일은 넘겼다(PR-82).
+
 ## 접근성
 
 `role="meter" aria-valuenow/max aria-label`. `aria-valuetext`는 "값, 목표 값, 목표 대비 비율, 상태" 순서이고 보이지 않는 것은 뺀다. 상태는 색 + 아이콘 + 글자.

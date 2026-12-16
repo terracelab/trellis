@@ -26,11 +26,12 @@ header · section(label `type.caption` 600 fg.tertiary, 그룹 색 점, 접기 c
 | `revealActive` | `boolean` | `true` |  | 지금 화면이 접힌 묶음 안이면 연다 |
 | `header` | `ReactNode` |  |  | 위 영역 |
 | `footer` | `ReactNode` |  |  | 아래 영역 |
+| `footerCollapsed` | `ReactNode` |  |  | 접혔을 때 아래 영역(아이콘 하나). 없으면 접힌 동안 footer를 숨긴다 |
 | `label` | `string` | `"주 메뉴"` |  | 내비게이션 이름 |
 
 ## Variants
 
-collapsed(아이콘만, 라벨은 title), 묶음 접기.
+collapsed(아이콘만, 라벨은 title), 묶음 접기. 접힌 동안 footer는 숨긴다. 접힌 폭(64)에서 글자가 한 자씩 줄바꿈되기 때문이다. 접혀도 보일 것(아이콘 단추 하나)은 `footerCollapsed`로 따로 준다(PR-68).
 
 ## States
 
@@ -233,6 +234,70 @@ function ActiveInCollapsed() {
         revealActive={false}
         sections={groups.map((s) => (s.collapsible ? { ...s, open: false } : s))}
       />
+    </div>
+  );
+}
+```
+
+### 접힌 사이드바의 아래 영역
+
+펼치면 footer(이름 · 역할), 접히면 footerCollapsed(얼굴 하나). footerCollapsed가 없으면 접힌 동안 footer를 숨긴다
+
+```tsx
+import { Avatar, SideNav } from '@terracelab/trellis-react';
+
+const groups = [
+  {
+    id: 'home',
+    items: [{ id: 'dashboard', label: '대시보드', icon: 'layout-dashboard' as const }],
+  },
+  {
+    id: 'operations',
+    label: 'Operations',
+    group: 'erp' as const,
+    collapsible: true,
+    items: [
+      { id: 'tax-calendar', label: '세무 캘린더', icon: 'calendar' as const },
+      { id: 'contracts', label: '계약', icon: 'file-text' as const },
+    ],
+  },
+  {
+    id: 'employees',
+    label: 'Employees',
+    group: 'groupware' as const,
+    collapsible: true,
+    items: [
+      { id: 'members', label: '구성원', icon: 'users' as const },
+      { id: 'payroll', label: '급여', icon: 'banknote' as const },
+    ],
+  },
+];
+
+function CollapsedFooter() {
+  const box = {
+    height: 'calc(var(--tl-space-64) * 4)',
+    border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+  };
+  const footer = (
+    <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--tl-space-8)' }}>
+      <Avatar name="한지원" size={24} />
+      운영 한지원
+    </span>
+  );
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)' }}>
+      <div style={{ ...box, width: 'var(--tl-layout-sidebar-width)' }}>
+        <SideNav activeId="members" sections={groups} footer={footer} />
+      </div>
+      <div style={{ ...box, width: 'var(--tl-layout-sidebar-collapsed-width)' }}>
+        <SideNav
+          activeId="members"
+          collapsed
+          sections={groups}
+          footer={footer}
+          footerCollapsed={<Avatar name="한지원" size={24} />}
+        />
+      </div>
     </div>
   );
 }

@@ -30,6 +30,7 @@ root(`role="img"`) · grid(`chart.grid` 가로선만) · y-axis(개수 눈금, �
 | `format` | `(value: number) => string` |  |  | 경계 서식. 기본은 formatAmount |
 | `height` | `number` | `240` |  | 차트 높이(SVG 사용자 단위). 카드가 높이를 고정해 로딩 때 레이아웃이 뛰지 않게 한다 |
 | `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+| `animateChanges` | `boolean` | `false` |  | 값이 바뀌면 이전 값에서 새 값으로 옮긴다(duration.slower). 움직임 줄이기면 바로 새 값 |
 
 ## Variants
 
@@ -45,6 +46,8 @@ default · hover(가리킨 구간 바탕 `bg.sunken` + 툴팁). focus · active 
 
 구간은 왼쪽 닫힘 [시작, 끝)이고 마지막 구간만 양쪽 닫힘이다. 경계는 보기 좋은 눈금 간격(1 · 2 · 2.5 · 5 × 10ⁿ, 서식이 `formatCompactWon`이면 2.5를 뺀다)이고, `binWidth`를 주면 그 폭의 배수다. 값이 모두 정수이고 폭도 정수면 구간 라벨은 "40 ~ 44시간"(끝 − 1)이고, 마지막 구간은 끝을 그대로 적는다. 값이 모두 같으면 구간 하나를 가운데 막대 하나로 그린다. 빈 배열이면 막대가 없다(빈 상태는 ChartCard `empty`). 숫자가 아닌 값은 세지 않는다. 기준선이 구간 범위 밖이면 그리지 않는다. 툴팁은 구간 라벨 · 개수(`countUnit`) · 비율(소수 1자리)이다.
 
+`animateChanges`(기본 false)면 값이 바뀔 때 이전 값에서 새 값으로 옮긴다(D-172). 시간은 `duration.slower`, 곡선은 `easing.standard`다. 움직임 줄이기(기기 설정 · TrellisProvider `motion="reduce"`)면 바로 새 값을 그린다. 시작값이 같은 구간끼리 건수를 옮긴다. 구간 경계가 바뀌면 새 구간은 0에서 자란다. 경계를 맞추려면 `binWidth`를 준다. y 끝도 함께 옮긴다. 옮기는 것은 그림뿐이다. 축 눈금 · 툴팁 · ariaLabel은 처음부터 새 값이고 숫자를 세어 올리지 않는다. 구간 자리는 바로 새 자리다.
+
 ## 접근성
 
 [차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("지난주 직원 48명의 근무시간 분포. 45 ~ 49시간이 가장 많고 52시간을 넘은 사람은 5명")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 표 대체 열은 구간 · 개수 · 비율이다. 막대 색은 한 색이라 범례가 없다(제목이 이름).
@@ -56,6 +59,8 @@ default · hover(가리킨 구간 바탕 `bg.sunken` + 툴팁). focus · active 
 ## 플랫폼 차이
 
 네이티브는 같은 props로 `react-native-svg` 막대를 그린다(Phase 3). 툴팁은 막대를 눌러 고정 표시한다.
+
+네이티브는 차트 구현(P1-19) 때 animateChanges에 같은 보간 함수(contracts `charts/geom`의 tween)를 쓴다.
 
 ## 금지 사항
 
@@ -158,6 +163,50 @@ function OrderAmounts() {
       format={formatCompactWon}
       ariaLabel="11월 주문 30건의 금액 분포. 20만 ~ 40만 원이 가장 많다"
     />
+  );
+}
+```
+
+### 값 바뀜 전환
+
+기간을 바꾸면 시작값이 같은 구간끼리 막대가 옮겨 간다(animateChanges). 구간 폭을 고정하면 구간이 맞는다
+
+```tsx
+import { useState } from 'react';
+import { Histogram } from '@terracelab/trellis-react/charts';
+import { SegmentedControl } from '@terracelab/trellis-react';
+
+function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const hours =
+    period === 'this'
+      ? [38, 40, 41, 42, 42, 43, 44, 44, 45, 45, 46, 47, 48, 48, 50, 52]
+      : [36, 39, 40, 40, 41, 41, 42, 42, 42, 43, 43, 44, 45, 46, 47, 49];
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <Histogram
+          data={hours}
+          binWidth={2}
+          unit="시간"
+          label="주간 근무 시간"
+          countUnit="명"
+          height={200}
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 직원 16명의 주간 근무 시간 분포`}
+        />
+      </div>
+    </div>
   );
 }
 ```

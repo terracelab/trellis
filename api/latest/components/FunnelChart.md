@@ -25,6 +25,7 @@ root(`role="img"`) · row(단계마다 한 줄, 높이 `density.row-height`) · 
 | `conversion` | `'previous' \| 'overall' \| 'both'` | `"previous"` |  | 비율 칸: 앞 단계 대비 · 첫 단계 대비 · 둘 다 |
 | `summary` | `boolean` | `true` |  | 아래 전체 전환율 한 줄 |
 | `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+| `animateChanges` | `boolean` | `false` |  | 값이 바뀌면 이전 값에서 새 값으로 옮긴다(duration.slower). 움직임 줄이기면 바로 새 값 |
 
 ## Variants
 
@@ -40,6 +41,8 @@ default · hover(줄 바탕 `bg.sunken`, 막대 title에 값 · 비율). focus �
 
 막대 길이는 첫 단계가 아니라 가장 큰 값 대비다(중간 단계가 다시 늘어도 넘치지 않는다). 막대는 모두 왼쪽에서 시작한다. 가운데 맞춘 깔때기 모양은 길이를 비교하기 어려워 쓰지 않는다. 값이 0인 단계도 줄은 남고 막대만 없다. 앞 단계가 0이면 비율은 "–"다. 비율은 소수 한 자리(`formatPercent`)다. 단계 수에 제한은 없고 색이 하나라 "기타"로 접지 않는다. 단계가 7개를 넘으면 표가 낫다.
 
+`animateChanges`(기본 false)면 값이 바뀔 때 이전 값에서 새 값으로 옮긴다(D-172). 시간은 `duration.slower`, 곡선은 `easing.standard`다. 움직임 줄이기(기기 설정 · TrellisProvider `motion="reduce"`)면 바로 새 값을 그린다. 같은 이름의 단계 막대 너비를 옮긴다. 기준(가장 큰 값)도 함께 옮겨 첫 프레임에 튀지 않는다. 옮기는 것은 막대뿐이다. 값 · 비율 글자와 ariaLabel은 처음부터 새 값이고 숫자를 세어 올리지 않는다.
+
 ## 접근성
 
 [차트 고르기](../guides/charts.md). root는 `role="img"` + ariaLabel("이번 분기 영업 단계. 문의 480건에서 계약 30건, 전환율 6.3%")이고 숫자 확인은 ChartCard "표로 보기"가 맡는다. 단계 이름 · 값 · 비율 글자는 글자 토큰(`fg.*`)이고 막대 색을 입히지 않는다. 막대는 `chart.track` 위에서도 3:1 이상이다.
@@ -51,6 +54,8 @@ default · hover(줄 바탕 `bg.sunken`, 막대 title에 값 · 비율). focus �
 ## 플랫폼 차이
 
 네이티브는 같은 props로 `react-native-svg` 막대를 그린다(Phase 3). 툴팁 대신 줄을 누르면 값 · 비율이 고정 표시된다.
+
+네이티브는 차트 구현(P1-19) 때 animateChanges에 같은 보간 함수(contracts `charts/geom`의 tween)를 쓴다.
 
 ## 금지 사항
 
@@ -141,6 +146,49 @@ function Amount() {
       summary={false}
       ariaLabel="이번 달 견적 금액 12.8억에서 수금 5.2억"
     />
+  );
+}
+```
+
+### 값 바뀜 전환
+
+기간을 바꾸면 같은 단계의 막대가 이전 길이에서 새 길이로 옮겨 간다(animateChanges). 비율 글자는 바로 새 값이다
+
+```tsx
+import { useState } from 'react';
+import { FunnelChart } from '@terracelab/trellis-react/charts';
+import { SegmentedControl } from '@terracelab/trellis-react';
+
+function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const [visit, cart, order, paid] =
+    period === 'this' ? [4820, 1260, 512, 468] : [4310, 1380, 430, 371];
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <FunnelChart
+          data={[
+            { label: '방문', value: visit! },
+            { label: '장바구니', value: cart! },
+            { label: '주문', value: order! },
+            { label: '결제', value: paid! },
+          ]}
+          unit="명"
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 방문에서 결제까지 단계별 인원`}
+        />
+      </div>
+    </div>
   );
 }
 ```

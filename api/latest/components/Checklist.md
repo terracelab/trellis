@@ -25,6 +25,7 @@ root(`div` role=group, `tl-checklist`) · summary(Progress sm "완료 n / 전체
 | `today` | `string` |  |  | 기한 계산 기준일(ISO, 기본 오늘) |
 | `loading` | `boolean` | `false` |  | 불러오는 중(Skeleton 줄) |
 | `emptyText` | `string` |  |  | 항목이 없을 때 글자 |
+| `labels` | `Partial<Record<ChecklistState, string>>` |  |  | 상태 글자 바꾸기(done · doing · pending · blocked, 없는 것은 기본 글자) |
 
 ## Variants
 
@@ -58,6 +59,8 @@ onChange가 있으면 앞 표시가 체크 단추다. 누르거나 Space를 치�
 | Tab | 체크 단추 · 행동 단추를 차례로 |
 | Space | 체크 단추: 완료 ↔ 대기 |
 | Enter | 행동 단추를 누른다 |
+
+상태 글자(PR-69): 줄마다 찍는 글자와 진행 요약의 글자는 기본 대기 · 진행 · 보류 · 완료다. 서비스 어휘(할 일 · 진행 중 · 막힘 · 끝남)를 쓰는 화면은 `labels`로 바꿔 한 화면에 두 어휘가 섞이지 않게 한다. 없는 상태는 기본 글자다. 표시 아이콘 · 색은 상태 값(done · doing · pending · blocked)을 따르고 글자만 바뀐다.
 
 ## 접근성
 
@@ -202,6 +205,47 @@ function Loading() {
         label="12월 결산 준비"
         items={[]}
         emptyText="12월 결산 항목이 없습니다. 11월 마감 뒤에 만듭니다"
+      />
+    </div>
+  );
+}
+```
+
+### 상태 글자 바꾸기
+
+서비스 어휘(할 일 · 진행 중 · 막힘 · 끝남)를 쓰는 화면은 labels로 맞춘다. 표시 아이콘 · 색은 그대로
+
+```tsx
+import { Checklist } from '@terracelab/trellis-react';
+
+const TODAY = '2026-11-06';
+
+function Labels() {
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 6)' }}>
+      <Checklist
+        label="앱 출시 점검"
+        today={TODAY}
+        labels={{ pending: '할 일', doing: '진행 중', blocked: '막힘', done: '끝남' }}
+        items={[
+          { id: 'terms', title: '이용약관 검토', state: 'done', owner: '정민호', meta: '11-04' },
+          {
+            id: 'pay',
+            title: '결제 연결 시험',
+            description: '카드 · 계좌이체 2가지',
+            state: 'doing',
+            owner: '박서연',
+            due: '2026-11-12',
+          },
+          {
+            id: 'push',
+            title: '알림 인증서 등록',
+            description: '인증서 발급을 기다리는 중입니다',
+            state: 'blocked',
+            owner: '한서연',
+          },
+          { id: 'review', title: '스토어 심사 제출', state: 'pending', due: '2026-11-20' },
+        ]}
       />
     </div>
   );

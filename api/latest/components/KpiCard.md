@@ -23,6 +23,8 @@ root(`bg.surface`, `border.divider`, `radius.lg`, 안쪽 `density.card-padding`,
 | `unit` | `string` |  |  | 단위(amount · compactWon 기본 원) |
 | `format` | `'number' \| 'amount' \| 'percent' \| 'currency' \| 'compactWon'` | `"number"` |  | 숫자 서식(contracts format 함수) |
 | `currency` | `'KRW' \| 'USD' \| 'EUR' \| 'JPY' \| 'CNY'` | `"KRW"` |  | format = currency의 통화 |
+| `digits` | `number` |  |  | 소수 자리 수(number · amount 기본 0, percent 기본 1) |
+| `finance` | `'income' \| 'expense'` |  |  | 값 글자의 돈 방향 색(수입 빨강 · 지출 파랑, 부호와 상관없이) |
 | `delta` | `{ value: number; label: string; format?: 'percent' \| 'point' \| 'amount' \| 'number'; polarity?: 'finance' \| 'up-good' \| 'up-bad' }` |  |  | 비교 증감(Delta, 기본 percent · finance) |
 | `caption` | `string` |  |  | 기준 · 기간 |
 | `icon` | `IconName` |  |  | 라벨 앞 아이콘 |
@@ -46,6 +48,8 @@ default · hover(`border.strong`, `bg.canvas`) · active(`bg.sunken`) · focus(�
 ## 동작
 
 증감 줄은 Delta 컴포넌트(size sm)다. 숫자는 contracts 서식 함수로만 만든다(number · amount = `formatAmount`, percent = `formatPercent`, currency = `formatCurrency`, compactWon = `formatCompactWon`). 단위는 숫자 뒤에 작게 붙인다(amount · compactWon 기본 원). 증감은 비교 대상을 앞에 두고 부호를 항상 붙인다("전월 대비 +12.4%"). 비율끼리의 차이(불량률 · 점유율 · 이익률)는 delta.format point로 %p를 쓴다("전일 대비 +0.3%p"). 비율 값에 %를 붙이면 상대 변화로 읽힌다. 색은 방향만 말한다. finance(기본)는 증가 `finance.income`(빨강) · 감소 `finance.expense`(파랑), up-good · up-bad는 상태 아이콘(trending-up · trending-down, success · danger)만 색이고 글자는 중립이다. 0은 중립 minus 아이콘. error면 값 · 증감 대신 "불러오지 못함"(error가 글자면 그 문구)을 보이고, onRetry가 있으면 "다시 시도" 단추를 둔다. 이때 카드는 onPress가 있어도 버튼이 아니다(단추 안에 단추를 두지 않는다). masked면 값 · 단위 · 증감 대신 가림 글자와 이유 한 줄(masked가 글자면 그 이유, 아니면 "볼 권한이 없습니다")을 보인다. 증감도 값을 짐작하게 하므로 숨긴다.
+
+소수 자리(PR-69): `digits`로 정한다(number · amount 기본 0, percent 기본 1, 0 ~ 6). 실패율 1.17%처럼 반올림하면 뜻이 바뀌는 값에 준다. 돈 방향 색(PR-69): `finance="income"`이면 값 글자가 `finance.income`(빨강), `"expense"`면 `finance.expense`(파랑)다. 부호와 상관없이 값의 뜻으로 고정한다(원가 합 · 문자 단가처럼 양수지만 나가는 돈). 라벨이 뜻을 말해야 한다(색만으로 알리지 않는다). 증감(delta) 색과는 따로다.
 
 ## 접근성
 
@@ -252,6 +256,38 @@ function Small() {
         unit="일"
         delta={{ value: -2, label: '전월 대비', format: 'number', polarity: 'up-bad' }}
       />
+    </div>
+  );
+}
+```
+
+### 소수 자리 · 돈 방향 색
+
+반올림하면 뜻이 바뀌는 값은 digits로 자리를 정한다. 환불 · 단가처럼 양수여도 나가는 돈은 finance="expense"
+
+```tsx
+import { KpiCard } from '@terracelab/trellis-react';
+
+function DigitsAndFinance() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(min(100%, calc(var(--tl-space-64) * 3)), 1fr))',
+        gap: 'var(--tl-space-12)',
+      }}
+    >
+      <KpiCard label="이번 달 입금" value={48250000} format="amount" finance="income" />
+      <KpiCard label="이번 달 환불" value={3120000} format="amount" finance="expense" />
+      <KpiCard
+        label="발송 실패율"
+        value={1.17}
+        format="percent"
+        digits={2}
+        delta={{ value: -0.3, label: '전주 대비', format: 'point', polarity: 'up-bad' }}
+      />
+      <KpiCard label="건당 문자 단가" value={8.4} unit="원" digits={1} finance="expense" />
     </div>
   );
 }

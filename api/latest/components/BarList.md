@@ -29,6 +29,7 @@ root · axis(범주 라벨 `chart.axis`) · bars(`color`, 끝 radius `radius.sm`
 | `extremes` | `boolean` | `false` |  | 최고 · 최저 막대에만 값 글자 |
 | `onBarPress` | `(item: Slice) => void` |  |  | 막대를 누를 때. 주면 막대가 단추(Tab · Enter · Space) |
 | `ariaLabel` | `string` |  | 필수 | 차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름 |
+| `animateChanges` | `boolean` | `false` |  | 값이 바뀌면 이전 값에서 새 값으로 옮긴다(duration.slower). 움직임 줄이기면 바로 새 값 |
 
 ## Variants
 
@@ -53,6 +54,8 @@ default · hover(막대 강조 + 툴팁) · focus(onBarPress일 때 막대 바�
 | Tab | 다음 막대(onBarPress일 때) |
 | Enter · Space | 그 막대 누르기 |
 
+`animateChanges`(기본 false)면 값이 바뀔 때 이전 값에서 새 값으로 옮긴다(D-172). 시간은 `duration.slower`, 곡선은 `easing.standard`다. 움직임 줄이기(기기 설정 · TrellisProvider `motion="reduce"`)면 바로 새 값을 그린다. 같은 이름의 막대끼리 옮긴다. 새 항목은 0에서 자라고, 없어진 항목은 자리가 새 목록으로 정해져 바로 빠진다. 값 축 끝도 함께 옮겨 첫 프레임에 튀지 않는다. 옮기는 것은 그림뿐이다. 축 눈금 · 툴팁 · ariaLabel은 처음부터 새 값이고 숫자를 세어 올리지 않는다. 값 글자는 막대 끝을 따라가고 글자는 새 값이다.
+
 ## 접근성
 
 [차트 고르기](../guides/charts.md). `onBarPress`가 있으면 루트는 `role="img"` 대신 `role="group"`(이름은 `ariaLabel`)이고 막대마다 `role="button"` · `tabIndex=0` · 이름 "범주 값단위"(예: "금 171건")를 가진다. img 안의 단추는 화면 낭독기에 보이지 않기 때문이다. 포커스 링은 막대 바깥 2 띄워 `border.focus` 2로 그려 막대 색과 겹치지 않는다.
@@ -63,7 +66,7 @@ default · hover(막대 강조 + 툴팁) · focus(onBarPress일 때 막대 바�
 
 ## 플랫폼 차이
 
-없음.
+네이티브는 차트 구현(P1-19) 때 animateChanges에 같은 보간 함수(contracts `charts/geom`의 tween)를 쓴다.
 
 ## 금지 사항
 
@@ -177,6 +180,54 @@ function Pressable() {
       onBarPress={() => {}}
       ariaLabel="상태별 입고 건수. 막대를 누르면 그 상태의 목록을 연다"
     />
+  );
+}
+```
+
+### 값 바뀜 전환
+
+기간을 바꾸면 같은 이름의 막대가 이전 길이에서 새 길이로 옮겨 간다(animateChanges)
+
+```tsx
+import { useState } from 'react';
+import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { BarList } from '@terracelab/trellis-react/charts';
+import { SegmentedControl } from '@terracelab/trellis-react';
+
+function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const values = period === 'this' ? [612, 318, 246, 164, 128] : [540, 352, 198, 171, 96];
+  const data = ['서울 본사', '경기 남부', '부산·경남', '대구·경북', '광주·전라'].map(
+    (label, i) => ({
+      label,
+      value: values[i]! * 1_000_000,
+    }),
+  );
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 달' },
+          { value: 'last', label: '지난달' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <BarList
+          data={data}
+          unit="원"
+          layout="horizontal"
+          height={data.length * 30 + 16}
+          format={formatCompactWon}
+          showValues
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 달' : '지난달'} 지사별 매출`}
+        />
+      </div>
+    </div>
   );
 }
 ```
