@@ -23,7 +23,9 @@ The shorter exit in principle 3 and the fade in principle 5 are not in the compo
 | `--tl-duration-spin` | 900ms | One turn of a spinning indicator |
 | `--tl-duration-pulse` | 1500ms | One cycle of a repeating indicator (skeleton, progress line, blink) |
 
-The first draw of a chart takes `calc(var(--tl-duration-slower) * 2)`. Lines are revealed from the left and bars grow from the baseline.
+The first draw of a chart takes `calc(var(--tl-duration-slower) * 2)`. Lines are revealed from the left and bars grow from the baseline. Segmented bars are revealed from the left and donuts are drawn clockwise from 12 o'clock.
+
+When the data changes, charts do not move by default. A chart with `animateChanges` moves from the old values to the new ones over `--tl-duration-slower`. The rules are in [Choosing a chart](./charts.md).
 
 ## Easing tokens
 
@@ -49,7 +51,7 @@ Do not use the numeric names (`--tl-duration-100`) or `--tl-easing-decelerate` a
 
 - When hover, active or selection changes a color, put a `transition` on that element.
 - Prefer `transform` and `opacity`. Animate width and height only when the content below has to move.
-- Do not count numbers up. In charts only lines and bars move.
+- Do not count numbers up. In charts only lines and bars move, and value text shows the new value from the start.
 - When the screen changes, the new content appears once with a slight rise. It does not slide by direction.
 - While content loads, draw a [Skeleton](../components/Skeleton.md) of the same shape right away. Skeleton appears after 150ms, so the app does not add its own delay.
 

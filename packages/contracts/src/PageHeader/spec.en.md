@@ -27,6 +27,8 @@ With or without breadcrumbs · back · tabs. siblings (PR-27): 2 to 4 screens of
 default.
 ## Behavior
 Below a width of 1024, the actions move below the title. With siblings, the title line holds only the siblings and meta moves to the description line (PR-38). On phones (width below `breakpoint.sm`) the sibling line never wraps: it is one horizontally scrolling line (snapping), and only that line scrolls so the current screen is visible (the page does not move). The overflowing right end fades out. On phones (width below `breakpoint.sm`) and in touch density, the back button becomes a large thumb-sized button. Its size is `density.control-height-lg` and never smaller than `size.touch.min` (44). In touch density it is 56. The icon grows to 20, and a one-line title is centered on the button height.
+
+Location (breadcrumbs) and sibling links (PR-69): an in-app address moves through TrellisProvider `navigate`, as Link and PersonLabel do. The document does not reload, so screen state stays. For siblings, `onSiblingPress` comes first when given. Presses that open a new tab (Ctrl, Cmd, Shift, Alt, middle button) and outside addresses are left to the browser.
 ## Accessibility
 The title is `<h1>`, and the location is `<nav aria-label="위치">` (Breadcrumb).
 ## Density

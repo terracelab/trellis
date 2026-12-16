@@ -39,6 +39,8 @@ export interface SideNavProps extends ContractBase {
   header?: unknown;
   /** 아래(근무 시간 · 설정) */
   footer?: unknown;
+  /** 접혔을 때(64 폭) 아래 영역. 없으면 접힌 동안 footer를 숨긴다 */
+  footerCollapsed?: unknown;
   label?: string;
 }
 
@@ -62,6 +64,10 @@ export const SideNavContract = defineContract<SideNavProps>({
     },
     header: { type: 'ReactNode', description: '위 영역' },
     footer: { type: 'ReactNode', description: '아래 영역' },
+    footerCollapsed: {
+      type: 'ReactNode',
+      description: '접혔을 때 아래 영역(아이콘 하나). 없으면 접힌 동안 footer를 숨긴다',
+    },
     label: { type: 'string', default: '주 메뉴', description: '내비게이션 이름' },
   },
   states: ['default', 'hover', 'active', 'focus'],
@@ -70,6 +76,6 @@ export const SideNavContract = defineContract<SideNavProps>({
     keyboard: ['Tab', 'Enter', 'Space(묶음 접기)'],
     labelling: 'label-prop',
   },
-  slots: ['header', 'footer'],
+  slots: ['header', 'footer', 'footerCollapsed'],
   platforms: { web: true, native: false },
 });

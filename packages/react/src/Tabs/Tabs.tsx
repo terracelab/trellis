@@ -4,34 +4,12 @@ import {
   type TabItem,
   type TabsProps,
 } from '@terracelab/trellis-contracts';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Tabs as T } from '../_headless/index.js';
 import { cx } from '../_internal/cx.js';
+import { useOverflowEdges } from '../_internal/overflow-edges.js';
 
 export type TabWebItem = Omit<TabItem, 'content'> & { content?: ReactNode };
-
-/** 탭 줄이 넘치는 쪽: 그쪽 끝을 흐리게 해 더 있음을 보인다(좁은 화면) */
-function useOverflowEdges(ref: React.RefObject<HTMLElement | null>) {
-  const [edges, setEdges] = useState('');
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      const start = el.scrollLeft > 1;
-      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-      setEdges(start && end ? 'start end' : start ? 'start' : end ? 'end' : '');
-    };
-    update();
-    el.addEventListener('scroll', update, { passive: true });
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
-    ro?.observe(el);
-    return () => {
-      el.removeEventListener('scroll', update);
-      ro?.disconnect();
-    };
-  }, [ref]);
-  return edges;
-}
 
 export function Tabs({
   items,

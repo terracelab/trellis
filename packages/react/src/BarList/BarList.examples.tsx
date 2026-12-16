@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { formatCompactWon } from '@terracelab/trellis-contracts';
 import { BarList } from './BarList.js';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.js';
 
 /** 세로 — 요일처럼 짧은 범주 */
 export function Vertical() {
@@ -79,5 +81,43 @@ export function Pressable() {
       onBarPress={() => {}}
       ariaLabel="상태별 입고 건수. 막대를 누르면 그 상태의 목록을 연다"
     />
+  );
+}
+
+/** 값 바뀜 전환 — 기간을 바꾸면 같은 이름의 막대가 이전 길이에서 새 길이로 옮겨 간다(animateChanges) */
+export function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const values = period === 'this' ? [612, 318, 246, 164, 128] : [540, 352, 198, 171, 96];
+  const data = ['서울 본사', '경기 남부', '부산·경남', '대구·경북', '광주·전라'].map(
+    (label, i) => ({
+      label,
+      value: values[i]! * 1_000_000,
+    }),
+  );
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 달' },
+          { value: 'last', label: '지난달' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <BarList
+          data={data}
+          unit="원"
+          layout="horizontal"
+          height={data.length * 30 + 16}
+          format={formatCompactWon}
+          showValues
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 달' : '지난달'} 지사별 매출`}
+        />
+      </div>
+    </div>
   );
 }

@@ -279,4 +279,5 @@ contract 테스트(`packages/contracts/src/_testing/contractTest.ts`, 두 플랫
 - 색: props는 `ChartColor` 슬롯(`series-1`~`series-5` · `compare` · `income` · `expense` · `success` · `warning` · `danger`)만. 토큰은 `color.chart.*`(§tokens.md 2). 계열은 항목에 고정, 순위 재채색 금지, 5개 초과는 "기타"(`foldSeries`, 회색 `compare`를 다섯째 옆에).
 - 축은 하나(이중 축 금지). 모든 차트는 `ChartCard.table`로 표 대체를 제공한다. 차트 루트 `role="img"` + `ariaLabel` 필수.
 - 웹 차트는 자체 SVG다(D-162). 좌표 계산은 contracts `charts/geom`, 축 · 툴팁 · 호버 부품은 `packages/react/src/_internal/chart/`. 네이티브는 같은 contract로 `react-native-svg`(Phase 3).
+- 움직임: 첫 그리기는 모든 차트가 같은 규칙이다(`duration.slower` × 2, 띠 · 도넛 포함). 데이터가 바뀌어 다시 그릴 때는 기본으로 움직이지 않고, `animateChanges`를 켠 차트만 이전 값에서 새 값으로 옮긴다(D-172). 다시 받는 동안 앱은 이전 데이터를 그대로 두고 `refreshing`으로 흐리게만 한다. 규칙은 `charts/README.md`의 "움직임".
 - 숫자: `formatAmount`(천 단위, U+2212) · 큰 금액 축 `formatCompactWon`(만·억) · 비율 `formatPercent`(소수 1자리, 차이는 %p).

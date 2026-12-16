@@ -33,6 +33,7 @@ default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 | title | string | 머리 제목이자 랜드마크 이름(업무 도우미) |
 | open · defaultOpen · onOpenChange | boolean · boolean · (open) => void | 열림(제어 · 비제어, 기본 닫힘) |
 | actions | ReactNode | 머리 오른쪽 동작(닫기 앞) |
+| size | 'md' · 'lg' | 처음 폭 단계(PR-69): md = `space.40` × 10(400) · lg = × 13(520, 대화 + 회원 맥락처럼 넓은 상세). 없으면 틀의 기본 폭(`defaultAsideWidth`, 없으면 400). 틀의 `asideWidth`(제어)가 이기고, 사람이 손잡이로 바꾼 폭은 단계가 다른 옆 칸이 열릴 때까지 간다 |
 | children | ReactNode | 옆 칸 내용 |
 
 `useAppShellAsideId()`는 옆 칸의 DOM id를 돌려준다(여는 단추의 `aria-controls`). 틀 밖이면 undefined.
@@ -53,6 +54,6 @@ default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 ## 금지 사항
 본문 폭을 1440으로 가두기(업무 화면은 넓게) · 바에 primary 버튼 · 범위 스위처 · 사용자를 사이드바 맨 아래에 두기(지금 누구로 어느 범위를 보는지는 바에서 늘 보인다, PR-26) · 옆 칸 대신 Drawer로 업무 화면 옆 대화 열기(Drawer는 모달이라 본문을 못 쓴다) · 옆 칸 두 개 · 옆 칸에 왼쪽 굵은 색 띠(D-57) · 틀과 SideNav에 접힘을 따로 넘겨 어긋나게 두기 · 옆 칸 폭을 px 아무 값으로 고정하기(손잡이 범위 320 ~ 720).
 ## 스토리
-Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside · SearchPalette.
+Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside · AsideSize(옆 칸마다 처음 폭, PR-69) · SearchPalette.
 ## 참고
 D-40 사이드바 구성 · PR-26(scope · user · busy) · PR-27(사이드바를 화면 높이로 세우고 브랜드 짙은 면, brand는 사이드바 맨 위. 바는 본문 열 위에만) · R-T12(휴대폰 폭 user 아바타 단추 · useBreakpoint) · PG-33(옆 칸 aside · AppShellAside, patterns/ConversationalWork 화면 2) · R-37(스크롤바 · color-scheme · 바 높이) · R-41(옆 칸 폭 · 사이드바 접기 · 저절로 접힘 · brandCollapsed, D-130) · AgentReplay(재생 층). 쓰는 블록: `ecm/my-docs/ask`.

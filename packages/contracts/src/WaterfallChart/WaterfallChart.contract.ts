@@ -10,6 +10,8 @@ export interface WaterfallChartProps extends ContractBase {
   polarity?: 'updown' | 'neutral';
   /** 기준선(예산·전년) */
   reference?: { value: number; label: string };
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -34,6 +36,7 @@ export const WaterfallChartContract = defineContract<WaterfallChartProps>({
     },
     reference: { type: '{ value; label }', description: '기준선' },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },

@@ -10,7 +10,7 @@ size 5(xs · sm · md · lg · xl), width auto · full. 선택지 앞 표시(lea
 ## States
 default · hover(`border.strong`) · focus(`border.focus` + 링) · disabled(`bg.sunken`) · error(`status.danger.default` 테두리). active · loading은 해당 없음.
 ## 동작
-Base UI Select(multiple). 항목을 누를 때마다 넣고 빼며, 팝업은 열린 채로 있다. Escape · 바깥 누름으로 닫힌다. 바뀔 때마다 onChange(고른 값 전부, 선택지 순서)를 부른다. 필터는 바로 반영한다(적용 버튼 없음). 아무것도 고르지 않은 상태가 "전체"다. 필터에서 note는 건수("12건")처럼 고르기 전에 보면 좋은 한두 단어에 쓴다. 폭이 `breakpoint.sm`보다 좁으면 화면 아래 시트로 열리고, 행을 누르면 넣고 빼며, 선택 해제 · 완료가 아래에 있다. 선택지가 0개면 Select와 같은 "선택할 항목이 없습니다"(messages `select.empty`)를 보인다.
+Base UI Select(multiple). 항목을 누를 때마다 넣고 빼며, 팝업은 열린 채로 있다. Escape · 바깥 누름으로 닫힌다. 바뀔 때마다 onChange(고른 값 전부, 선택지 순서)를 부른다. 필터는 바로 반영한다(적용 버튼 없음). 아무것도 고르지 않은 상태가 "전체"다. 필터에서 note는 건수("12건")처럼 고르기 전에 보면 좋은 한두 단어에 쓴다. 폭이 `breakpoint.sm`보다 좁으면 화면 아래 시트로 열리고, 행을 누르면 넣고 빼며, 선택 해제 · 완료가 아래에 있다. 선택지가 0개면 Select와 같은 "선택할 항목이 없습니다"(messages `select.empty`)를 보인다. options가 바뀌어도 value를 스스로 바꾸지 않고 onChange도 부르지 않는다. options에 없는 값은 요약에서 빠지고 폼에도 보내지 않는다. 남는 값이 없으면 placeholder를 보인다. 사람이 항목을 누르면 그때 options에 있는 값만 남겨 onChange를 부른다(D-171).
 ## 접근성
 넓은 화면: `role="combobox"` 트리거 + `aria-multiselectable` listbox. Field 라벨이 이름이 된다. 좁은 화면: 트리거는 `aria-haspopup="dialog"` 버튼, 시트는 `role="dialog"` + 제목, 행은 `role="checkbox"` + `aria-checked`. 포커스 링은 항상 보인다. 앞 표시는 `aria-hidden`, note는 선택지 글자와 함께 읽는다. 빈 안내는 `role="status"`.
 ## 밀도

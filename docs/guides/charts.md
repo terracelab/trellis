@@ -36,6 +36,30 @@
 - 값 글자는 끝점 · 최고값만. 나머지는 툴팁과 표. 덜 끝난 기간(이번 달)은 빼거나 부제에 "집계 중".
 - 높이는 `height`로 고정해 로딩 때 레이아웃이 뛰지 않게 합니다. 폭은 부모를 채웁니다.
 
+## 값이 바뀔 때 · 다시 받는 동안
+
+- 기간을 바꾸면 차트는 기본으로 새 값을 바로 그립니다. 값이 옮겨 가는 모습을 보이려면 차트에 `animateChanges`를 줍니다. 이전 값에서 새 값으로 `--tl-duration-slower` 동안 옮겨 갑니다.
+- 옮기는 것은 그림뿐입니다. 축 눈금 · 툴팁 · 표는 처음부터 새 값이고 숫자를 세어 올리지 않습니다.
+- 선 · 면은 x가 같을 때만 옮깁니다. 이번 주와 지난 주를 요일로 견주면 옮겨 가고, 날짜가 다르면 첫 그리기를 다시 합니다.
+- 움직임 줄이기면 언제나 새 값을 바로 그립니다.
+- 다시 받는 동안 이전 데이터를 그대로 넘깁니다. 스켈레톤으로 바꾸면 차트가 처음부터 다시 그려지고 옮길 값도 없어집니다. 받는 중이면 `ChartCard`나 `Card`에 `refreshing`을 주어 흐리게만 둡니다. 스켈레톤(`loading`)은 보일 값이 없는 처음에만 씁니다.
+
+데이터 라이브러리를 쓰면 기간을 바꿔도 이전 결과를 두는 설정(이전 데이터 유지)을 켭니다. 받는 중 표시는 카드에 직접 줍니다.
+
+```tsx
+// keepPrevious: 기간이 바뀌어 받는 동안에도 이전 결과를 data로 둔다(라이브러리마다 이름이 다르다)
+const result = useQuery({ key: ['sales', period], fetch: () => api.sales(period), keepPrevious: true });
+<ChartCard
+  title="요일별 매출"
+  loading={result.pending && !result.data}
+  refreshing={result.fetching && !!result.data}
+>
+  {result.data && (
+    <TrendChart data={result.data} x="day" series={SERIES} animateChanges ariaLabel={label} />
+  )}
+</ChartCard>
+```
+
 ## 숫자 서식
 
 축은 `formatCompactWon`(만 · 억), 값은 `formatAmount`(천 단위 · U+2212), 비율은 `formatPercent`(소수 1자리, 차이는 `%p`).

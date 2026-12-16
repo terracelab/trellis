@@ -95,6 +95,15 @@ button.tl-kpi-card {
   letter-spacing: var(--tl-type-amount-lg-letter-spacing);
 }
 
+/* 돈 방향 색(PR-69): 부호와 상관없이 값의 뜻으로. 라벨이 뜻을 말한다(색만으로 알리지 않는다) */
+.tl-kpi-card__number[data-finance='income'] {
+  color: var(--tl-color-finance-income);
+}
+
+.tl-kpi-card__number[data-finance='expense'] {
+  color: var(--tl-color-finance-expense);
+}
+
 .tl-kpi-card[data-size='lg'] .tl-kpi-card__number {
   font-size: var(--tl-type-display-font-size);
   line-height: var(--tl-type-display-line-height);

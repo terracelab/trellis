@@ -6,7 +6,7 @@ header · section(label `type.caption` 600 fg.tertiary, 그룹 색 점, 접기 c
 ## Props
 contract 표.
 ## Variants
-collapsed(아이콘만, 라벨은 title), 묶음 접기.
+collapsed(아이콘만, 라벨은 title), 묶음 접기. 접힌 동안 footer는 숨긴다. 접힌 폭(64)에서 글자가 한 자씩 줄바꿈되기 때문이다. 접혀도 보일 것(아이콘 단추 하나)은 `footerCollapsed`로 따로 준다(PR-68).
 ## States
 default · hover(`bg.sunken`) · active(선택) · focus.
 ## 동작
@@ -32,6 +32,6 @@ collapsed를 주지 않으면 AppShell 사이드바 접힘을 따른다(R-41). A
 ## 금지 사항
 색을 항목마다 칠하기(색은 그룹 점 · danger 카운트뿐, D-40).
 ## 스토리
-Trade · ControlledSections · ActiveInCollapsed.
+Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter.
 ## 참고
 D-40 · R-42(묶음 열림 제어 · 드러내기 · 지금 위치 표시, D-131) · R-37(사이드바 스크롤바).

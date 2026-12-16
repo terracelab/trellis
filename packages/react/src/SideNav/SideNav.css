@@ -46,6 +46,13 @@
   border-top: var(--tl-border-width-1) solid var(--tl-color-nav-border);
 }
 
+/* 접힌 폭에서는 footerCollapsed(아이콘 하나)를 가운데에 */
+.tl-side-nav[data-collapsed] .tl-side-nav__footer {
+  display: flex;
+  justify-content: center;
+  padding-inline: 0;
+}
+
 .tl-side-nav__section {
   display: grid;
   gap: var(--tl-space-4);

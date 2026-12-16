@@ -103,6 +103,11 @@ export interface AppShellAsideProps extends ContractBase {
   onOpenChange?: (open: boolean) => void;
   /** 머리 오른쪽 동작(닫기 앞) */
   actions?: unknown;
+  /**
+   * 처음 폭 단계: md = space.40 × 10(400) · lg = × 13(520, 대화 + 회원 맥락처럼 넓은 상세). 없으면 틀의 기본 폭.
+   * 틀의 asideWidth(제어)가 이기고, 사람이 손잡이로 바꾼 폭은 단계가 다른 옆 칸이 열릴 때까지 간다(PR-69)
+   */
+  size?: 'md' | 'lg';
   children?: unknown;
 }
 

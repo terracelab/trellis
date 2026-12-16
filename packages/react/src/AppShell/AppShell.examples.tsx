@@ -5,7 +5,7 @@ import { CommandPalette } from '../CommandPalette/CommandPalette.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { Input } from '../Input/Input.js';
 import { SideNav } from '../SideNav/SideNav.js';
-import { AppShell } from './AppShell.js';
+import { AppShell, AppShellAside } from './AppShell.js';
 
 /** 틀 — 글로벌 바 · 사이드바 · 본문(문서 안에서는 contained) */
 export function Frame() {
@@ -238,6 +238,69 @@ export function Aside() {
             업무 도우미
           </Button>
         </div>
+      </AppShell>
+    </div>
+  );
+}
+
+/** 옆 칸 처음 폭 — 본문 안 AppShellAside의 size로 옆 칸마다 처음 폭을 정한다(md 400 · lg 520). 단계가 다른 옆 칸이 열리면 손잡이로 바꾼 폭을 걷고 그 옆 칸의 처음 폭으로 연다 */
+export function AsideSize() {
+  const [panel, setPanel] = useState<'memo' | 'member' | null>('member');
+  const memo = panel === 'memo';
+  return (
+    <div
+      style={{
+        height: 'calc(var(--tl-space-64) * 6)',
+        border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        borderRadius: 'var(--tl-radius-lg)',
+        overflow: 'hidden',
+      }}
+    >
+      <AppShell fill="contained" brand="테라스원">
+        <div
+          style={{
+            padding: 'var(--tl-density-gutter)',
+            display: 'flex',
+            gap: 'var(--tl-space-8)',
+          }}
+        >
+          <Button
+            icon="pen-line"
+            aria-expanded={panel === 'memo'}
+            aria-controls="tl-app-aside"
+            onPress={() => setPanel(memo ? null : 'memo')}
+          >
+            메모
+          </Button>
+          <Button
+            icon="user"
+            aria-expanded={panel === 'member'}
+            aria-controls="tl-app-aside"
+            onPress={() => setPanel(panel === 'member' ? null : 'member')}
+          >
+            회원 상세
+          </Button>
+        </div>
+        <AppShellAside
+          title={memo ? '메모' : '회원 상세'}
+          size={memo ? 'md' : 'lg'}
+          open={panel !== null}
+          onOpenChange={(open) => {
+            if (!open) setPanel(null);
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              padding: 'var(--tl-space-16)',
+              color: 'var(--tl-color-fg-secondary)',
+            }}
+          >
+            {memo
+              ? '짧은 메모는 처음 폭 400(md)으로 엽니다'
+              : '회원 정보와 문의 대화를 함께 보는 칸은 처음 폭 520(lg)으로 엽니다'}
+          </p>
+        </AppShellAside>
       </AppShell>
     </div>
   );

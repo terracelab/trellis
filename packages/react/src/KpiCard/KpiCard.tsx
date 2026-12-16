@@ -32,22 +32,25 @@ export function kpiValue(
   unit?: string,
   currency: CurrencyCode = 'KRW',
   locale: Locale = 'ko',
+  digits?: number,
 ): { text: string; unit?: string } {
   const won = formatMessage(locale, 'common.unitWon');
   if (typeof value === 'string') return { text: value, ...(unit ? { unit } : {}) };
+  // 소수 자리(PR-69): number · amount 기본 0, percent 기본 1. 0 ~ 6자리만
+  const d = digits === undefined ? undefined : Math.min(6, Math.max(0, Math.round(digits)));
   switch (format) {
     case 'amount':
-      return { text: formatAmount(value), unit: unit ?? won };
+      return { text: formatAmount(value, { digits: d ?? 0 }), unit: unit ?? won };
     case 'compactWon':
       return { text: formatCompactWon(value), unit: unit ?? won };
     case 'percent':
-      return { text: formatPercent(value).slice(0, -1), unit: '%' };
+      return { text: formatPercent(value, d ?? 1).slice(0, -1), unit: '%' };
     case 'currency':
       return currency === 'KRW'
         ? { text: formatAmount(value), unit: won }
         : { text: formatCurrency(value, currency) };
     default:
-      return { text: formatAmount(value), ...(unit ? { unit } : {}) };
+      return { text: formatAmount(value, { digits: d ?? 0 }), ...(unit ? { unit } : {}) };
   }
 }
 
@@ -65,6 +68,8 @@ export function KpiCard({
   unit,
   format = 'number',
   currency = 'KRW',
+  digits,
+  finance,
   delta,
   caption,
   icon,
@@ -81,7 +86,7 @@ export function KpiCard({
   const t = useMessages();
   const locale = useLocale();
   const labelId = useId();
-  const shown = kpiValue(value, format, unit, currency, locale);
+  const shown = kpiValue(value, format, unit, currency, locale, digits);
   const failed = Boolean(error) && !loading;
   const hidden = Boolean(masked) && !loading && !failed;
 
@@ -135,7 +140,9 @@ export function KpiCard({
   ) : (
     <>
       <span className="tl-kpi-card__value">
-        <span className="tl-kpi-card__number">{shown.text}</span>
+        <span className="tl-kpi-card__number" data-finance={finance}>
+          {shown.text}
+        </span>
         {shown.unit && <span className="tl-kpi-card__unit">{shown.unit}</span>}
       </span>
       {delta && (

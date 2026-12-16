@@ -23,6 +23,16 @@ export interface KpiCardProps extends ContractBase {
   format?: 'number' | 'amount' | 'percent' | 'currency' | 'compactWon';
   /** format = currency일 때 통화 */
   currency?: CurrencyCode;
+  /**
+   * 소수 자리 수(number · amount · percent). 기본 number · amount 0, percent 1.
+   * 실패율 1.17%처럼 반올림하면 뜻이 바뀌는 값에 준다(PR-68 요청, PR-69)
+   */
+  digits?: number;
+  /**
+   * 값이 뜻하는 돈의 방향. income = 들어오는 돈(finance.income 빨강), expense = 나가는 돈(finance.expense 파랑).
+   * 부호와 상관없이 고정한다(원가 합 · 문자 단가처럼 양수지만 나가는 돈). 라벨이 뜻을 말해야 한다(색만으로 알리지 않는다)
+   */
+  finance?: 'income' | 'expense';
   delta?: KpiDelta;
   /** 기준 · 기간(11월 1일~8일 누계) */
   caption?: string;
@@ -59,6 +69,15 @@ export const KpiCardContract = defineContract<KpiCardProps>({
       type: "'KRW' | 'USD' | 'EUR' | 'JPY' | 'CNY'",
       default: 'KRW',
       description: 'format = currency의 통화',
+    },
+    digits: {
+      type: 'number',
+      description: '소수 자리 수(number · amount 기본 0, percent 기본 1)',
+    },
+    finance: {
+      type: "'income' | 'expense'",
+      values: ['income', 'expense'],
+      description: '값 글자의 돈 방향 색(수입 빨강 · 지출 파랑, 부호와 상관없이)',
     },
     delta: {
       type: "{ value: number; label: string; format?: 'percent' | 'point' | 'amount' | 'number'; polarity?: 'finance' | 'up-good' | 'up-bad' }",

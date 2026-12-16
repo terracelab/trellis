@@ -1,9 +1,10 @@
 import { SelectContract, type SelectProps } from '@terracelab/trellis-contracts';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Select as S } from '../_headless/index.js';
 import { cx } from '../_internal/cx.js';
 import { useFieldControl } from '../_internal/field.js';
 import { OptionMark } from '../_internal/option-mark.js';
+import { CommitEnd, CommitStart, isAutoChange } from '../_internal/select-change.js';
 import { Sheet, useSheetMode } from '../_internal/sheet.js';
 import { Icon } from '../Icon/Icon.js';
 import { useMessages } from '../_internal/locale.js';
@@ -33,7 +34,10 @@ export function Select({
   const [inner, setInner] = useState<string | null>(defaultValue ?? null);
   const current = value === undefined ? inner : value;
   const [open, setOpen] = useState(false);
+  // options에 없는 값은 고르지 않은 것처럼 보인다(placeholder). value는 앱의 것이라 바꾸지 않는다(D-171)
   const selected = options.find((o) => o.value === current);
+  const shown = selected ? selected.value : null;
+  const committing = useRef(false);
   const choose = (next: string | null) => {
     if (value === undefined) setInner(next);
     onChange?.(next);
@@ -82,7 +86,7 @@ export function Select({
             <Icon name="chevron-down" />
           </span>
         </button>
-        {name && <input type="hidden" name={name} value={current ?? ''} />}
+        {name && <input type="hidden" name={name} value={shown ?? ''} />}
         <Sheet open={open} onOpenChange={setOpen} title={title}>
           {options.length === 0 ? (
             <p className="tl-select__empty" role="status">
@@ -123,14 +127,20 @@ export function Select({
   return (
     <S.Root
       items={items}
-      value={current}
-      onValueChange={(v) => choose((v as string | null) ?? null)}
+      value={shown}
+      onValueChange={(v, details) => {
+        // 목록이 바뀌어 Base UI가 스스로 고친 값(null이든 처음 값이든)은 넘기지 않는다(D-171)
+        if (isAutoChange(details, committing)) return;
+        choose((v as string | null) ?? null);
+      }}
       open={open}
       onOpenChange={setOpen}
       disabled={field.disabled}
       required={field.required}
       name={name}
     >
+      {/* 커밋 동안 Base UI가 스스로 고친 값을 가린다(D-171). 앞 · 끝 자식이라 S.Root 안쪽 layout effect를 감싼다 */}
+      <CommitStart flag={committing} />
       <S.Trigger {...trigger}>
         <OptionMark leading={selected?.leading} />
         <S.Value className="tl-select__value" placeholder={placeholder} />
@@ -170,6 +180,7 @@ export function Select({
           </S.Popup>
         </S.Positioner>
       </S.Portal>
+      <CommitEnd flag={committing} />
     </S.Root>
   );
 }

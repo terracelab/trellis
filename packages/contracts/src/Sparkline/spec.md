@@ -11,6 +11,7 @@ svg(`role="img"`) · area(옅은 영역, 선 색 opacity 0.12) · line(1.5px `co
 | height | number | 32 | | 높이 |
 | area | boolean | true | | 영역 |
 | color | ChartColor | 'series-1' | | 선 색 |
+| animateChanges | boolean | false | | 값이 바뀌면 이전 값에서 새 값으로 옮긴다(움직임 줄이기면 바로) |
 | ariaLabel | string | — | ✓ | 한 문장 설명 |
 ## Variants
 area 유무.
@@ -18,15 +19,17 @@ area 유무.
 default. 나머지 해당 없음(툴팁 없음).
 ## 동작
 값이 2개 미만이면 평평한 선. 자체 SVG.
+
+`animateChanges`(기본 false)면 값이 바뀔 때 이전 값에서 새 값으로 옮긴다(D-172). 시간은 `duration.slower`, 곡선은 `easing.standard`다. 움직임 줄이기(기기 설정 · TrellisProvider `motion="reduce"`)면 바로 새 값을 그린다. 점 수가 같으면 점마다 옮기고 위아래 끝도 함께 옮긴다. 점 수가 다르면 바로 새 값으로 그린다. Sparkline에는 첫 그리기 애니메이션이 없다. 옮기는 것은 선뿐이다. ariaLabel은 처음부터 새 값이다.
 ## 접근성
 `ariaLabel`에 시작→끝 값을 넣는다.
 ## 밀도
 타일 footer에서 width 140 · height 24 권장.
 ## 플랫폼 차이
-없음.
+네이티브는 차트 구현(P1-19) 때 animateChanges에 같은 보간 함수(contracts `charts/geom`의 tween)를 쓴다.
 ## 금지 사항
 스탯 타일 장식용 남발(값 없는 추이) → 리뷰.
 ## 스토리
-Default · NoArea · InStatCard.
+Default · NoArea · InStatCard · AnimateChanges.
 ## 참고
 —

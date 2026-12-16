@@ -58,6 +58,11 @@ export interface ChecklistProps extends ContractBase {
   loading?: boolean;
   /** 항목이 없을 때 글자(무엇이 없는지 + 다음 행동) */
   emptyText?: string;
+  /**
+   * 상태 글자 바꾸기(줄마다 찍는 글자 · 진행 요약). 서비스 어휘(할 일 · 진행 중 · 막힘 · 끝남)를 쓰는 화면에서
+   * 한 화면에 두 어휘가 섞이지 않게 한다. 없는 상태는 기본 글자(대기 · 진행 · 보류 · 완료, PR-69)
+   */
+  labels?: Partial<Record<ChecklistState, string>>;
 }
 
 /** 진행 요약: 상태별 수와 끝나지 않았는데 기한이 지난 수 */
@@ -116,6 +121,10 @@ export const ChecklistContract = defineContract<ChecklistProps>({
     today: { type: 'string', description: '기한 계산 기준일(ISO, 기본 오늘)' },
     loading: { type: 'boolean', default: false, description: '불러오는 중(Skeleton 줄)' },
     emptyText: { type: 'string', description: '항목이 없을 때 글자' },
+    labels: {
+      type: 'Partial<Record<ChecklistState, string>>',
+      description: '상태 글자 바꾸기(done · doing · pending · blocked, 없는 것은 기본 글자)',
+    },
   },
   states: ['default', 'hover', 'focus', 'disabled', 'loading'],
   a11y: { keyboard: ['Tab', 'Space(체크)', 'Enter(행동 단추)'], labelling: 'label-prop' },

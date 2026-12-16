@@ -17,6 +17,7 @@ import { SURFACE, TRACK, chartColor, slotAt } from '../_internal/chart/colors.js
 import { axisWidth, formatCompactWon, num, tickSteps } from '../_internal/chart/format.js';
 import { plotBox } from '../_internal/chart/frame.js';
 import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { frameKey, useChartTween } from '../_internal/chart/tween.js';
 import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -29,6 +30,9 @@ const TICK_GAP = 8;
 const LABEL_GAP = 5;
 /** x 라벨 사이 최소 간격(옛 minTickGap 24) */
 const X_GAP = 24;
+/** 프레임 안의 y 끝 키(행 키와 겹치지 않게 \u0000으로 시작) */
+const LO = '\u0000lo';
+const HI = '\u0000hi';
 
 export function TrendChart<T extends object>({
   data,
@@ -44,6 +48,7 @@ export function TrendChart<T extends object>({
   yDomain = ['auto', 'auto'],
   band,
   forecast,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -95,6 +100,24 @@ export function TrendChart<T extends object>({
     ...(values.length ? [yFormat(dataHi), yFormat(dataLo)] : ['0']),
   ]);
 
+  // 값이 바뀌면(animateChanges) 표시 값과 y 끝을 함께 옮긴다. 축 · 툴팁 · 끝 라벨 글자는 새 값 그대로다.
+  // 점 수나 x가 바뀌면 옮기지 않고 첫 그리기를 다시 한다(D-172)
+  const target: Record<string, number> = { [LO]: domain[0], [HI]: domain[1] };
+  const tweenKeys = [
+    ...series.map((s) => s.key),
+    ...(hasBand ? [forecast!.lower!, forecast!.upper!] : []),
+  ];
+  rows.forEach((r, i) => {
+    for (const k of tweenKeys) if (isNum(r[k])) target[frameKey(i, k)] = r[k] as number;
+  });
+  const { frame, generation } = useChartTween(target, {
+    animate: animateChanges,
+    host: rootRef,
+    xs: rows.map((r) => r[x as string]),
+  });
+  /** 그림에 쓰는 값: 옮기는 중이면 프레임 값, 아니면 새 값 */
+  const shown = (i: number, key: string) => frame[frameKey(i, key)] ?? (at(i, key) as number);
+
   const box = plotBox(width, height, {
     top: 12,
     right: endLabel ? 64 : 12,
@@ -103,12 +126,17 @@ export function TrendChart<T extends object>({
   });
   const xs = pointScale(data.length, [box.left, box.right]);
   const y = linearScale(domain, [box.bottom, box.top], { clamp: bothFixed });
+  // 선 · 면 · 점은 옮기는 중의 y 끝으로 그린다(첫 프레임에 이전 자리 그대로라 튀지 않는다)
+  const markDomain: [number, number] = [frame[LO] ?? domain[0], frame[HI] ?? domain[1]];
+  const ym = linearScale(markDomain, [box.bottom, box.top], { clamp: bothFixed });
   // 영역은 0까지(범위에 0이 없으면 가까운 끝까지) 닫는다
-  const baseY = y.map(Math.min(Math.max(0, domain[0]), domain[1]));
+  const baseY = ym.map(Math.min(Math.max(0, markDomain[0]), markDomain[1]));
   const pts = (key: string, from = 0, to = data.length - 1): (ChartPoint | null)[] =>
     rows.map((r, i) => {
       const v = r[key];
-      return i >= from && i <= to && isNum(v) ? { x: xs.center(i), y: y.map(v) } : null;
+      return i >= from && i <= to && isNum(v)
+        ? { x: xs.center(i), y: ym.map(shown(i, key)) }
+        : null;
     });
   // 빈 값은 건너뛰고 잇는다(옛 connectNulls)
   const joined = (p: (ChartPoint | null)[]) => p.filter((q): q is ChartPoint => q !== null);
@@ -213,7 +241,7 @@ export function TrendChart<T extends object>({
           key={`${s.key}-end`}
           className="tl-chart__end-label"
           x={xs.center(last) + 8}
-          y={y.map(lastV) + 4}
+          y={ym.map(shown(last, s.key)) + 4}
           textAnchor="start"
         >
           {yFormat(lastV)}
@@ -311,7 +339,11 @@ export function TrendChart<T extends object>({
                 const l = r[forecast!.lower!];
                 const h = r[forecast!.upper!];
                 return i >= fFrom && isNum(l) && isNum(h)
-                  ? { x: xs.center(i), y0: y.map(l), y1: y.map(h) }
+                  ? {
+                      x: xs.center(i),
+                      y0: ym.map(shown(i, forecast!.lower!)),
+                      y1: ym.map(shown(i, forecast!.upper!)),
+                    }
                   : null;
               }),
               curve,
@@ -321,7 +353,9 @@ export function TrendChart<T extends object>({
           />
         )}
         {hover && <HoverGuide box={box} x={xs.center(hover.index)} />}
-        <g className="tl-trend-chart__series">{marks}</g>
+        <g className="tl-trend-chart__series" key={generation}>
+          {marks}
+        </g>
         {dots}
         {hover &&
           series.map((s, i) => {
@@ -331,7 +365,7 @@ export function TrendChart<T extends object>({
                 key={`active-${s.key}`}
                 className="tl-trend-chart__active-dot"
                 cx={xs.center(hover.index)}
-                cy={y.map(v)}
+                cy={ym.map(shown(hover.index, s.key))}
                 r={4}
                 fill={colorOf(i)}
                 stroke={SURFACE}

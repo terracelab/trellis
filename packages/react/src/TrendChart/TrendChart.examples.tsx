@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { formatAmount, formatCompactWon } from '@terracelab/trellis-contracts';
 import { ChartCard } from '../ChartCard/ChartCard.js';
 import { TrendChart } from './TrendChart.js';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.js';
 
 const CASH = [
   781, 787, 779, 790, 796, 792, 802, 808, 804, 813, 818, 815, 823, 827, 824, 831, 836, 832, 840,
@@ -107,5 +109,42 @@ export function Forecast() {
         ariaLabel="주별 판매량. 12주 524EA에서 18주 예측 568EA, 80% 구간 500~636EA"
       />
     </ChartCard>
+  );
+}
+
+/** 값 바뀜 전환 — 기간을 바꾸면 선 · 면이 이전 값에서 새 값으로 옮겨 간다(animateChanges). x가 같을 때만 옮기고, 다르면 첫 그리기를 다시 한다 */
+export function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const sales =
+    period === 'this' ? [182, 214, 198, 236, 268, 312, 254] : [168, 176, 205, 188, 226, 148, 130];
+  const data = ['월', '화', '수', '목', '금', '토', '일'].map((day, i) => ({
+    day,
+    sales: sales[i]! * 10_000,
+  }));
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <TrendChart
+          data={data}
+          x="day"
+          series={[{ key: 'sales', label: '매출', type: 'area' }]}
+          unit="원"
+          height={200}
+          yFormat={formatCompactWon}
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 요일별 매출`}
+        />
+      </div>
+    </div>
   );
 }

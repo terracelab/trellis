@@ -43,6 +43,8 @@ export interface TrendChartProps<T extends object = Record<string, unknown>> ext
   band?: { from: number; to: number; label?: string };
   /** 예측 구간: from번째 행부터 점선 + 신뢰 구간 음영 */
   forecast?: TrendForecast;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -77,6 +79,7 @@ export const TrendChartContract = defineContract<TrendChartProps>({
       description: '예측: from번째 행부터 같은 계열을 점선으로, lower~upper를 신뢰 구간 음영으로',
     },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },

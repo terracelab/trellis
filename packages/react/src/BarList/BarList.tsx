@@ -15,6 +15,7 @@ import { chartColor } from '../_internal/chart/colors.js';
 import { axisWidth, num } from '../_internal/chart/format.js';
 import { plotBox } from '../_internal/chart/frame.js';
 import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { itemKeys, useChartTween } from '../_internal/chart/tween.js';
 import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx, isDev } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -23,6 +24,9 @@ import { useMessages } from '../_internal/locale.js';
 const X_AXIS = 30;
 /** 축 글자와 그림 사이 */
 const TICK_GAP = 8;
+/** 프레임 안의 값 축 끝 키(항목 키와 겹치지 않게 \u0000으로 시작) */
+const LO = '\u0000lo';
+const HI = '\u0000hi';
 
 export function BarList({
   data,
@@ -35,6 +39,7 @@ export function BarList({
   color = 'series-1',
   extremes = false,
   onBarPress,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -77,7 +82,21 @@ export function BarList({
     ? linearScale(domain, [box.left, box.right], { clamp: max !== undefined })
     : linearScale(domain, [box.bottom, box.top], { clamp: max !== undefined });
   const thick = Math.min(band.bandwidth, MAX_BAR);
-  const zero = scale.map(0);
+
+  // 값이 바뀌면(animateChanges) 같은 이름의 막대를 이전 길이에서 새 길이로 옮기고 값 축 끝도 함께 옮긴다.
+  // 새 항목은 0에서 자란다. 눈금 · 값 글자 · 툴팁은 새 값 그대로다(D-172)
+  const keys = itemKeys(data.map((d) => d.label));
+  const target: Record<string, number> = { [LO]: domain[0], [HI]: domain[1] };
+  data.forEach((d, i) => {
+    if (Number.isFinite(d.value)) target[keys[i]!] = d.value;
+  });
+  const { frame } = useChartTween(target, { animate: animateChanges, host: rootRef });
+  const markScale = linearScale(
+    [frame[LO] ?? domain[0], frame[HI] ?? domain[1]],
+    horizontal ? [box.left, box.right] : [box.bottom, box.top],
+    { clamp: max !== undefined },
+  );
+  const zero = markScale.map(0);
 
   const { hover, layer } = useChartHover(rootRef, (x, y) => {
     if (x < box.left || x > box.right || y < box.top || y > box.bottom) return -1;
@@ -95,7 +114,7 @@ export function BarList({
 
   const bars = data.map((d, i) => {
     const c = band.center(i);
-    const end = scale.map(d.value);
+    const end = markScale.map(frame[keys[i]!] ?? d.value);
     const neg = d.value < 0;
     const rect = horizontal
       ? { x: Math.min(zero, end), y: c - thick / 2, w: Math.abs(end - zero), h: thick }

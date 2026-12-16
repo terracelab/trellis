@@ -50,19 +50,6 @@
 }
 
 @media (max-width: 639px) {
-  /* inner-override: Card · ChartCard 머리가 좁은 화면에서 동작(순위 · 지역 · 상태)을 제목 아래로 내리지 않아 제목이 세로로 눌린다(보강 요청: 머리 줄바꿈) */
-  .tl-block-fr-card .tl-chart-card__head,
-  .tl-block-fr-card .tl-card__head {
-    flex-wrap: wrap;
-  }
-
-  /* inner-override: 위와 같은 이유. 내려간 동작 줄이 폭을 다 쓰고 안에서 줄을 바꾼다(보강 요청) */
-  .tl-block-fr-card .tl-chart-card__tools,
-  .tl-block-fr-card .tl-card__action {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-  }
-
   .tl-block-fr-filters {
     justify-content: flex-start;
   }

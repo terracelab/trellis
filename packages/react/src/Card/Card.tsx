@@ -46,6 +46,7 @@ export function Card({
   tone,
   headingLevel,
   landmark = false,
+  refreshing = false,
   children,
   id,
   testID,
@@ -68,6 +69,7 @@ export function Card({
       data-padding={padding}
       data-emphasis={emphasis === 'default' ? undefined : emphasis}
       data-tone={tone}
+      data-refreshing={refreshing || undefined}
       aria-labelledby={landmark && title != null ? titleId : undefined}
       style={tone ? ({ '--tl-card-tone': toneVars(tone).solid } as CSSProperties) : undefined}
     >

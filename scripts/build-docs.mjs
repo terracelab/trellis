@@ -173,7 +173,12 @@ function parseSpec(md) {
 }
 
 /** <Name>.examples.tsx → [{ name, title, description, code }] — 코드는 공개 entry import로 바꿔 복사해 쓸 수 있게 */
+/**
+ * 예시 파일 → 문서 예시. entry는 상대 import를 바꿀 패키지 경로다. 함수면 import 경로마다 고른다
+ * (차트 예시가 Select 같은 core 부품을 함께 쓸 때, PR-68)
+ */
 export function parseExamples(src, entry) {
+  const entryOf = typeof entry === 'function' ? entry : () => entry;
   const lines = src.split('\n');
   const consts = new Map();
   for (let i = 0; i < lines.length; i += 1) {
@@ -220,14 +225,16 @@ export function parseExamples(src, entry) {
     }
     const usedConsts = [...consts].filter(([name]) => used.has(name)).map(([, code]) => code);
     const body = [...usedConsts, fn].join('\n\n');
-    const local = new Set();
+    const local = new Map();
     const ext = new Map();
     for (const imp of imports) {
       for (const name of imp.names) {
         const bare = name.replace(/^type\s+/, '');
         if (!new RegExp(`\\b${bare}\\b`).test(body)) continue;
-        if (imp.from.startsWith('.')) local.add(name);
-        else ext.set(imp.from, [...(ext.get(imp.from) ?? []), name]);
+        if (imp.from.startsWith('.')) {
+          const to = entryOf(imp.from);
+          local.set(to, [...(local.get(to) ?? []), name]);
+        } else ext.set(imp.from, [...(ext.get(imp.from) ?? []), name]);
       }
     }
     // 이름이 전부 type이면 `import type { … }`
@@ -237,7 +244,7 @@ export function parseExamples(src, entry) {
         : `import { ${names.join(', ')} } from '${from}';`;
     const head = [
       ...[...ext].map(([from, names]) => importLine(names, from)),
-      ...(local.size ? [importLine([...local], entry)] : []),
+      ...[...local].map(([from, names]) => importLine(names, from)),
     ].join('\n');
     out.push({
       name: m[2],
@@ -498,10 +505,18 @@ export async function buildDocs({ outDir = DEFAULT_OUT, verifyNode = true } = {}
       const name = contract.name;
       const specFile = P('packages/contracts/src', name, 'spec.md');
       if (!existsSync(specFile)) throw new Error(`spec.md 없음: ${name}`);
-      const isChart = chartsIndex.includes(`../${name}/`);
-      const entry = isChart ? '@terracelab/trellis-react/charts' : '@terracelab/trellis-react';
+      const chartEntry = (dir) =>
+        chartsIndex.includes(`../${dir}/`)
+          ? '@terracelab/trellis-react/charts'
+          : '@terracelab/trellis-react';
+      const entry = chartEntry(name);
       const exFile = P('packages/react/src', name, `${name}.examples.tsx`);
-      const examples = existsSync(exFile) ? parseExamples(read(exFile), entry) : [];
+      // './X.js'는 이 부품 자리, '../Select/Select.js'는 그 부품의 자리(차트 · core)
+      const examples = existsSync(exFile)
+        ? parseExamples(read(exFile), (from) =>
+            chartEntry(/^\.\.\/([^/]+)\//.exec(from)?.[1] ?? name),
+          )
+        : [];
       // 스토리는 apps/storybook/scripts/gen-stories.mjs가 만들고 커밋하지 않는다. 저장소에 남는 증거는
       // 그 스토리를 찍은 VRT 스냅샷 폴더다(컴포넌트 DoD 4 · 7). 손으로 쓴 스토리 파일이 있으면 그것도 센다
       const hasStory =
@@ -519,7 +534,7 @@ export async function buildDocs({ outDir = DEFAULT_OUT, verifyNode = true } = {}
         name,
         summary,
         entry,
-        category: isChart ? 'chart' : 'core',
+        category: entry.endsWith('/charts') ? 'chart' : 'core',
         cssClass: `tl-${kebab(name)}`,
         status: hasStory ? 'stable' : 'preview',
         props: Object.entries(contract.props)

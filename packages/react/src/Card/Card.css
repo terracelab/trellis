@@ -9,14 +9,16 @@
 
 .tl-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--tl-space-12);
+  gap: var(--tl-space-8) var(--tl-space-12);
   padding: var(--tl-density-card-padding) var(--tl-density-card-padding) 0;
 }
 
+/* 제목 칸이 열 글자(160)보다 좁아지면 action을 제목 아래 줄로 내린다(PR-68, ChartCard와 같다) */
 .tl-card__titles {
   display: grid;
-  flex: 1 1 auto;
+  flex: 1 1 calc(var(--tl-space-64) * 2.5);
   min-width: 0;
   gap: var(--tl-space-4);
 }
@@ -77,15 +79,24 @@
 
 .tl-card__action {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
   align-items: center;
   gap: var(--tl-space-8);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tl-card__body {
   flex: 1 1 auto;
   min-width: 0;
   padding: var(--tl-density-card-padding);
+  transition: opacity var(--tl-duration-normal) var(--tl-easing-standard);
+}
+
+/* 다시 불러오는 중(PR-82): 이전 내용을 흐리게 두고 자리 · 상호작용은 그대로(ChartCard와 같다) */
+.tl-card[data-refreshing] .tl-card__body {
+  /* opacity 토큰이 없다(제안: opacity.disabled = 0.5). 단위 없는 비율 */
+  opacity: 0.5;
 }
 
 .tl-card[data-padding='none'] .tl-card__body {

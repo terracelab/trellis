@@ -137,6 +137,25 @@
   outline: 0;
 }
 
+/* 펼침 층(Menu · Select · 날짜 · 기간 · 시각 · 코드 찾기 · 표 필터 · Popover)이 열려 있으면 알림을 그 바로 아래로 내린다.
+   고정 ActionBar에서 위로 연 메뉴가 알림과 같은 오른쪽 아래를 써서, 알림이 메뉴 항목을 가렸다(PR-68).
+   대화 상자(z.modal)보다는 위에 둔다 */
+:root:has(
+    :is(
+      .tl-menu__positioner,
+      .tl-select__positioner,
+      .tl-date-field__positioner,
+      .tl-period-picker__positioner,
+      .tl-time-field__positioner,
+      .tl-code-search__positioner,
+      .tl-data-grid__popover-positioner,
+      .tl-popover__positioner
+    )[data-open]
+  )
+  .tl-toast__viewport {
+  z-index: calc(var(--tl-z-dropdown) - 1);
+}
+
 @media (max-width: 480px) {
   .tl-toast__viewport {
     right: var(--tl-space-16);

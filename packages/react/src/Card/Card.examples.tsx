@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '../Button/Button.js';
 import { Card } from './Card.js';
 
@@ -69,5 +70,31 @@ export function NoBody() {
         <br />첫 출근 안내 메일 보냄
       </Card>
     </div>
+  );
+}
+
+/** 다시 불러오는 중 — 새 값을 받는 동안 이전 내용을 흐리게 두고 자리는 그대로 둔다(refreshing). 스켈레톤으로 바꾸면 내용이 다시 그려진다 */
+export function Refreshing() {
+  const [refreshing, setRefreshing] = useState(false);
+  const reload = () => {
+    setRefreshing(true);
+    setTimeout(() => setRefreshing(false), 1500);
+  };
+  return (
+    <Card
+      title="이번 주 입고 예정"
+      subtitle="11월 2주 · 거래처 6곳"
+      refreshing={refreshing}
+      action={
+        <Button size="sm" variant="ghost" icon="refresh-cw" onPress={reload} disabled={refreshing}>
+          새로 고침
+        </Button>
+      }
+      footer="합계 18건 · 4,820EA"
+    >
+      11월 10일(화) 한빛식품 · 120EA
+      <br />
+      11월 12일(목) 대원유통 · 340EA
+    </Card>
   );
 }

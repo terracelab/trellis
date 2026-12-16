@@ -67,8 +67,11 @@ export interface DataGridColumn {
   sticky?: boolean | 'start' | 'end';
   /** 합계 행: sum = 더하기, count = 건수 */
   total?: 'sum' | 'count';
-  /** 금액 방향 색: 양수 = 수입 빨강, 음수 = 지출 파랑(CLAUDE.md 금융 색) */
-  finance?: boolean;
+  /**
+   * 금액 방향 색(CLAUDE.md 금융 색). true = 부호로(양수 수입 빨강 · 음수 지출 파랑).
+   * 'income' · 'expense' = 열의 뜻으로 고정(원가 · 문자 단가처럼 양수지만 나가는 돈, PR-69). 0 · 빈 칸은 색이 없다
+   */
+  finance?: boolean | 'income' | 'expense';
   /** 글자가 길면 줄바꿈(기본은 말줄임) */
   wrap?: boolean;
   /**

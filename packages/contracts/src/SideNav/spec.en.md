@@ -8,11 +8,13 @@ props:
   revealActive: Opens a collapsed section when the current screen is inside it
   header: Top area
   footer: Bottom area
+  footerCollapsed: Bottom area while collapsed (one icon). Without it the footer is hidden while collapsed
   label: Navigation name
 examples:
   Trade: Trading company menu — Group color dots, counts and sub-features.
   ControlledSections: Controlled sections — The app decides and remembers which sections are open with open and onSectionOpenChange. When the current screen moves into a collapsed section, SideNav reports it with onSectionOpenChange(id, true).
   ActiveInCollapsed: Current screen in a collapsed section — The section header turns to the current-screen color and weight, and screen readers read `지금 화면 있음` (current page inside).
+  CollapsedFooter: Bottom area of a collapsed sidebar — Expanded, it shows footer (name and role). Collapsed, it shows footerCollapsed (one face). Without footerCollapsed the footer is hidden while collapsed.
 ---
 # SideNav
 ## Purpose
@@ -22,7 +24,7 @@ header · section (label `type.caption` 600 fg.tertiary, group color dot, collap
 ## Props
 Generated from the contract.
 ## Variants
-collapsed (icons only, the label goes in title), collapsible sections.
+collapsed (icons only, the label goes in title), collapsible sections. The footer is hidden while collapsed, because text in the 64-wide column breaks one letter per line. Pass `footerCollapsed` for what should stay visible (one icon button) (PR-68).
 ## States
 default · hover (`bg.sunken`) · active (selected) · focus.
 ## Behavior
@@ -48,6 +50,6 @@ Not available on native (tab bar + full menu screen instead).
 ## Avoid
 Coloring each item (color is only for group dots and danger counts, D-40).
 ## Stories
-Trade · ControlledSections · ActiveInCollapsed.
+Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter.
 ## References
 D-40 · R-42 (section open control, revealing and marking the current screen, D-131) · R-37 (sidebar scrollbar).

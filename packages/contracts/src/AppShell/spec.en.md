@@ -39,6 +39,7 @@ examples:
   CollapsibleSidebar: Collapsible sidebar — Giving onSidebarCollapsedChange adds a collapse button at the bottom of the sidebar. When collapsed, the frame passes collapsed to SideNav and the top shows brandCollapsed (a short name).
   AsideWidth: Side panel width — Drag the handle on the side panel's left edge, or use ← → Home End, to change the width (320 to 720, main content at least 560). Double-click or Enter restores the default. When the main content gets narrower than 1024, the sidebar collapses on its own.
   Aside: Side panel — A panel docked right of the main content. It is not modal, so the main content stays usable. Below 1024 it opens as a bottom sheet. Blocks fill it from inside the main content with AppShellAside.
+  AsideSize: Starting width per side panel — `size` on AppShellAside in the main content sets each panel's starting width (md 400, lg 520). When a panel with a different step opens, a width set with the handle is dropped and that panel opens at its own starting width.
   SearchPalette: Search and go — With onSearchOpen, a search button appears in the middle of the top bar. Clicking it or pressing ⌘K or Ctrl+K opens the palette, and closing it returns focus to the button. Below 1024 it is an icon button on the right.
 ---
 # AppShell
@@ -66,6 +67,7 @@ Side panel (PG-33): fill it with `aside` (on the frame) or with `AppShellAside` 
 | title | string | Header title and landmark name |
 | open · defaultOpen · onOpenChange | boolean · boolean · (open) => void | Open state (controlled or uncontrolled, closed by default) |
 | actions | ReactNode | Header actions (before close) |
+| size | 'md' · 'lg' | Starting width step (PR-69): md = `space.40` × 10 (400), lg = × 13 (520, for wide detail such as a conversation with member context). Without it, the frame's default width (`defaultAsideWidth`, else 400). The frame's `asideWidth` (controlled) wins, and a width a person set with the handle lasts until a side panel with a different step opens |
 | children | ReactNode | Panel content |
 
 Side panel width (R-41): on wide screens (lg and up) drag the handle on the panel's left edge to change its width. Dragging left widens it. The range is `space.40` × 8 (320) to × 18 (720). As a column next to the main content (xl and up) the main content never gets narrower than `space.40` × 14 (560). As an overlapping panel (lg to xl) it can grow to the main content width. Keyboard: ← widens and → narrows (by `space.16`), Home goes to the minimum, End to the maximum, Enter back to the default. A double-click also restores the default. While dragging only the screen changes, and on release `onAsideWidthChange(width)` is called once. The width is controlled (`asideWidth`) or uncontrolled (`defaultAsideWidth`, 400 by default), and the app decides whether to remember it. AppShellAside (blocks inside the main content) uses the same handle. The bottom sheet on narrow screens has no handle.
@@ -84,6 +86,6 @@ Native uses a tab bar plus a stack (components.md §9). It takes screens as prop
 ## Avoid
 Capping the main content width at 1440 (business screens are wide). A primary button in the bar. Putting the scope switcher or the user at the bottom of the sidebar (who you are and what scope you are viewing stay visible in the bar, PR-26). Passing the collapsed state to the frame and to SideNav separately so they drift apart. Fixing the side panel at an arbitrary px width (the handle range is 320 to 720).
 ## Stories
-Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside · SearchPalette.
+Default · Collapsed · Mobile · MobileTabs · UserMenu · CollapsibleSidebar · AsideWidth · Aside · AsideSize (starting width per side panel, PR-69) · SearchPalette.
 ## References
 D-40 (sidebar structure) · PR-26 (scope · user · busy) · PR-27 (full-height sidebar on the dark brand surface, brand at the top of the sidebar, the bar sits over the content column only) · R-T12 (avatar button for the user at phone width, useBreakpoint) · R-37 (scrollbars, color-scheme, bar height) · R-41 (side panel width, sidebar collapse, automatic collapse, brandCollapsed, D-130) · AgentReplay (replay layer).

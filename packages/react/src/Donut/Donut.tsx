@@ -4,11 +4,12 @@ import {
   DonutContract,
   type DonutProps,
 } from '@terracelab/trellis-contracts';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { ChartTip } from '../_internal/chart/ChartTip.js';
 import { chartColor, slotAt } from '../_internal/chart/colors.js';
 import { num, pct } from '../_internal/chart/format.js';
 import { useChartHover } from '../_internal/chart/hover.js';
+import { itemKeys, useChartTween, useLeavingItems } from '../_internal/chart/tween.js';
 import { cx, isDev } from '../_internal/cx.js';
 
 /** 고리 바깥 · 안 반지름(반지름 대비). 두께 = 반지름의 28%(spec) */
@@ -26,6 +27,7 @@ export function Donut({
   centerValue,
   legend = true,
   format = num,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -40,7 +42,6 @@ export function Donut({
   const ri = c * INNER;
   // 0 · 음수 조각은 그리지 않고 범례에만 둔다
   const arcs = donutSlices(data.map((d) => d.value));
-  const drawn = arcs.filter((a) => a !== null).length;
   const ringRef = useRef<HTMLDivElement>(null);
   const { hover, layer } = useChartHover(ringRef, (x, y) => {
     const dx = x - c;
@@ -52,6 +53,19 @@ export function Donut({
     return arcs.find((s) => s && a >= s.startAngle && a < s.endAngle)?.index ?? -1;
   });
   const hovered = hover ? slices[hover.index] : undefined;
+
+  // 값이 바뀌면(animateChanges) 같은 이름의 조각 각도를 이전 값에서 새 값으로 옮긴다. 새 조각은 0에서 열리고
+  // 없어진 조각은 제자리에서 0으로 닫힌다. 툴팁(arcs) · 범례 · 가운데 글자는 새 값 그대로다(D-172)
+  const maskId = `${useId().replace(/:/g, '')}-reveal`;
+  const keys = itemKeys(slices.map((s) => s.label));
+  const target: Record<string, number> = {};
+  slices.forEach((s, i) => {
+    if (s.value > 0) target[keys[i]!] = s.value;
+  });
+  const { frame } = useChartTween(target, { animate: animateChanges, host: ringRef });
+  const shownSlices = useLeavingItems(keys, slices, frame);
+  const shownArcs = donutSlices(shownSlices.map(({ key }) => frame[key] ?? 0));
+  const shownDrawn = shownArcs.filter((a) => a !== null).length;
 
   return (
     <div
@@ -73,24 +87,48 @@ export function Donut({
           focusable="false"
           {...layer}
         >
-          {arcs.map((a) =>
-            a ? (
-              <path
-                key={a.index}
-                className="tl-donut__slice"
-                d={arcPath({
-                  cx: c,
-                  cy: c,
-                  innerRadius: ri,
-                  outerRadius: ro,
-                  startAngle: a.startAngle,
-                  endAngle: a.endAngle,
-                  gap: drawn > 1 ? GAP : 0,
-                })}
-                fill={slices[a.index]!.fill}
-              />
-            ) : null,
-          )}
+          {/* 첫 그리기: 12시에서 시계 방향으로 드러난다(가림막 고리의 선 길이를 늘린다). 끝나면 가림막이 온 고리다 */}
+          <mask
+            id={maskId}
+            className="tl-donut__mask"
+            maskUnits="userSpaceOnUse"
+            x={0}
+            y={0}
+            width={size}
+            height={size}
+          >
+            <circle
+              className="tl-donut__reveal"
+              cx={c}
+              cy={c}
+              r={(ro + ri) / 2}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={ro - ri + 4}
+              pathLength={1}
+              transform={`rotate(-90 ${c} ${c})`}
+            />
+          </mask>
+          <g mask={`url(#${maskId})`}>
+            {shownArcs.map((a) =>
+              a ? (
+                <path
+                  key={shownSlices[a.index]!.key}
+                  className="tl-donut__slice"
+                  d={arcPath({
+                    cx: c,
+                    cy: c,
+                    innerRadius: ri,
+                    outerRadius: ro,
+                    startAngle: a.startAngle,
+                    endAngle: a.endAngle,
+                    gap: shownDrawn > 1 ? GAP : 0,
+                  })}
+                  fill={shownSlices[a.index]!.item.fill}
+                />
+              ) : null,
+            )}
+          </g>
         </svg>
         {(centerLabel || centerValue) && (
           <div className="tl-donut__center" aria-hidden="true">

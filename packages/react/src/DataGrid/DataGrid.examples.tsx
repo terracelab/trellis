@@ -721,3 +721,64 @@ export function AutoMinWidth() {
     </div>
   );
 }
+
+const REFUNDS = [
+  {
+    id: 'rf-31',
+    no: 'RF-2612-031',
+    customer: '(주)한빛무역',
+    reason: '중복 결제',
+    team: '결제 운영',
+    amount: 1_320_000,
+  },
+  {
+    id: 'rf-30',
+    no: 'RF-2612-030',
+    customer: '서진상사',
+    reason: '해지 일할 환불',
+    team: '결제 운영',
+    amount: 480_000,
+  },
+  {
+    id: 'rf-27',
+    no: 'RF-2612-027',
+    customer: '다온푸드',
+    reason: '배송 지연 보상',
+    team: '고객 지원',
+    amount: 95_000,
+  },
+  {
+    id: 'rf-24',
+    no: 'RF-2612-024',
+    customer: '미래물산',
+    reason: '부분 취소',
+    team: '고객 지원',
+    amount: 210_000,
+  },
+];
+
+/** 열 없이 묶기 · 지출 색 고정 — 처리 팀으로 묶지만 팀 열은 따로 두지 않는다. 환불액은 양수여도 나가는 돈이라 finance="expense" */
+export function GroupedRefunds() {
+  return (
+    <DataGrid
+      caption="12월 환불"
+      rows={REFUNDS}
+      rowKey="id"
+      groupBy="team"
+      summary
+      columns={[
+        { key: 'no', header: '환불 번호', width: 'lg' },
+        { key: 'customer', header: '거래처' },
+        { key: 'reason', header: '사유' },
+        {
+          key: 'amount',
+          header: '환불액',
+          width: 'md',
+          format: 'amount',
+          total: 'sum',
+          finance: 'expense',
+        },
+      ]}
+    />
+  );
+}

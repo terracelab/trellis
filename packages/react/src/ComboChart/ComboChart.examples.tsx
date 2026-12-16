@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { formatCompactWon, formatPercent } from '@terracelab/trellis-contracts';
 import { ChartCard } from '../ChartCard/ChartCard.js';
 import { ComboChart } from './ComboChart.js';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.js';
 
 const MONTHS = [
   ['11월', 1284, 1152, 12.4],
@@ -193,5 +195,43 @@ export function Other() {
         ariaLabel="최근 3개월 분류별 매출. 곡류가 가장 크고 유제품 · 잡화는 기타로 묶었다"
       />
     </ChartCard>
+  );
+}
+
+/** 값 바뀜 전환 — 기간을 바꾸면 같은 요일 막대가 이전 높이에서 새 높이로 옮겨 간다(animateChanges). 눈금은 바로 새 값이다 */
+export function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const orders = period === 'this' ? [42, 51, 47, 58, 66, 81, 63] : [38, 40, 52, 44, 57, 39, 34];
+  const data = ['월', '화', '수', '목', '금', '토', '일'].map((day, i) => ({
+    day,
+    orders: orders[i]!,
+    goal: 50,
+  }));
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <ComboChart
+          data={data}
+          x="day"
+          bars={[{ key: 'orders', label: '주문' }]}
+          lines={[{ key: 'goal', label: '목표', dashed: true }]}
+          unit="건"
+          height={200}
+          yFormat={(v) => String(v)}
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 요일별 주문 건수와 목표 50건`}
+        />
+      </div>
+    </div>
   );
 }

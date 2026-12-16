@@ -12,13 +12,17 @@
 
 .tl-chart-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--tl-space-12);
+  gap: var(--tl-space-8) var(--tl-space-12);
 }
 
+/* 제목 칸이 열 글자(160)보다 좁아지면 도구(action · 표로 보기)를 제목 아래 줄로 내린다(PR-68).
+   좁은 폭(390)에서 제목 · 부제가 가는 기둥으로 눌리지 않게 */
 .tl-chart-card__titles {
   display: grid;
+  flex: 1 1 calc(var(--tl-space-64) * 2.5);
   gap: var(--tl-space-4);
   min-width: 0;
 }
@@ -38,15 +42,19 @@
   line-height: var(--tl-type-caption-line-height);
 }
 
+/* 도구 줄 안에서는 줄을 바꾸지 않는다. 폭이 모자라면 폭 100% 부품(Select)이 줄어든다 */
 .tl-chart-card__tools {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: var(--tl-space-8);
-  flex: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tl-chart-card__toggle,
 .tl-chart-card__retry {
+  flex: none;
   height: var(--tl-density-control-height-sm);
   padding-inline: var(--tl-space-8);
   border: var(--tl-border-width-1) solid var(--tl-color-border-default);
@@ -56,6 +64,7 @@
   font: inherit;
   font-size: var(--tl-type-caption-font-size);
   font-weight: var(--tl-font-weight-500);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--tl-duration-fast) var(--tl-easing-standard),

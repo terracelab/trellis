@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { binLabel, binValues, formatCompactWon } from '@terracelab/trellis-contracts';
 import { ChartCard } from '../ChartCard/ChartCard.js';
 import { Histogram } from './Histogram.js';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.js';
 
 // 직원 48명의 지난주 근무시간(시간)
 const HOURS = [
@@ -83,5 +85,40 @@ export function OrderAmounts() {
       format={formatCompactWon}
       ariaLabel="11월 주문 30건의 금액 분포. 20만 ~ 40만 원이 가장 많다"
     />
+  );
+}
+
+/** 값 바뀜 전환 — 기간을 바꾸면 시작값이 같은 구간끼리 막대가 옮겨 간다(animateChanges). 구간 폭을 고정하면 구간이 맞는다 */
+export function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const hours =
+    period === 'this'
+      ? [38, 40, 41, 42, 42, 43, 44, 44, 45, 45, 46, 47, 48, 48, 50, 52]
+      : [36, 39, 40, 40, 41, 41, 42, 42, 42, 43, 43, 44, 45, 46, 47, 49];
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <Histogram
+          data={hours}
+          binWidth={2}
+          unit="시간"
+          label="주간 근무 시간"
+          countUnit="명"
+          height={200}
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 직원 16명의 주간 근무 시간 분포`}
+        />
+      </div>
+    </div>
   );
 }

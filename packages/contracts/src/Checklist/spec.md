@@ -30,6 +30,9 @@ onChange가 있으면 앞 표시가 체크 단추다. 누르거나 Space를 치�
 | Tab | 체크 단추 · 행동 단추를 차례로 |
 | Space | 체크 단추: 완료 ↔ 대기 |
 | Enter | 행동 단추를 누른다 |
+
+상태 글자(PR-69): 줄마다 찍는 글자와 진행 요약의 글자는 기본 대기 · 진행 · 보류 · 완료다. 서비스 어휘(할 일 · 진행 중 · 막힘 · 끝남)를 쓰는 화면은 `labels`로 바꿔 한 화면에 두 어휘가 섞이지 않게 한다. 없는 상태는 기본 글자다. 표시 아이콘 · 색은 상태 값(done · doing · pending · blocked)을 따르고 글자만 바뀐다.
+
 ## 접근성
 root는 `role="group"` + `aria-label`(label). 체크 단추는 `role="checkbox"` + `aria-checked`, 이름은 "{제목} 완료 표시"다. 상태는 아이콘 모양과 보이는 글자(완료 · 진행 · 대기 · 보류)로도 전하므로 색에 기대지 않는다. 앞 표시 아이콘은 꾸밈이다. 지난 기한의 글자는 본문 색이라 4.5:1 이상이고 색은 경고 아이콘만 쓴다. 요약 막대는 Progress의 `progressbar`(값 글자 "2 / 6건"). 손가락 입력에서는 앞 표시 칸이 44가 된다.
 ## 밀도
@@ -39,6 +42,6 @@ root는 `role="group"` + `aria-label`(label). 체크 단추는 `role="checkbox"`
 ## 금지 사항
 줄 바탕을 상태색으로 칠하기 · 왼쪽 굵은 색 띠(D-57) · 상태를 회색 알약 배지로 줄마다 · 남은 수를 회색 알약으로 · 상태를 색만으로(모양 · 글자 없이) · 끝난 항목에 취소선 · 항목을 상태순으로 다시 정렬(일의 차례가 사라진다) · 한 항목에 행동 단추 둘 이상 → 리뷰. 블록이 `ul` + Badge로 점검 목록을 직접 짜기 → Checklist(SY-9).
 ## 스토리
-Closing · Onboarding · Loading.
+Closing · Onboarding · Loading · Labels(상태 글자 바꾸기, PR-69).
 ## 참고
 SY-9 · PG-37(시산표 블록의 결산 준비 목록을 이것으로 바꾼다). 진행 막대는 Progress, 기한 날 수는 `dueDays`(contracts `_shared/format.ts`), 상태 어휘 `CHECKLIST_STATES` · 요약 `checklistProgress`(contract). IssueList(같은 줄 모양의 검증 목록). 블록: `erp/accounting/trial-balance`. 벤치마크는 구조만.

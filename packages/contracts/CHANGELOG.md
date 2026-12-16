@@ -1,5 +1,69 @@
 # @terracelab/trellis-contracts
 
+## 1.6.0
+
+### Minor Changes
+
+- 차트 `animateChanges` · 띠 · 도넛 첫 그리기 · Card `refreshing`(PR-82, D-172).
+
+  - 차트 10종(TrendChart · ComboChart · BarList · WaterfallChart · Histogram · FunnelChart · SegmentedBar · Donut · RadialMeter · Sparkline)에 `animateChanges`를 더했다. 기본은 꺼져 있어 지금처럼 새 값을 바로 그린다. 켜면 값이 바뀔 때 이전 값에서 새 값으로 `duration.slower`(300ms) 동안 옮겨 간다.
+  - 같은 x나 이름끼리 옮기고, 새 항목은 0에서 시작한다. 선 · 면은 점 수와 x가 같을 때만 옮기고, 다르면 첫 그리기를 다시 한다. 띠 · 도넛에서 없어진 조각은 제자리에서 0으로 줄어든다.
+  - 움직임 줄이기(기기 설정 · TrellisProvider `motion="reduce"`)면 켜 두어도 새 값을 바로 그린다.
+  - 옮기는 동안에도 축 눈금 · 툴팁 · 표는 새 값이다. `ariaLabel`과 값 글자도 그렇다. 숫자를 세어 올리지 않는다.
+  - SegmentedBar는 왼쪽에서 드러나고 Donut은 12시에서 시계 방향으로 그리는 첫 그리기를 더했다. 다른 차트와 같은 시간이고 늘 켜져 있다.
+  - `Card`에 `refreshing`을 더했다. ChartCard와 같이 본문을 흐리게 두고 자리는 그대로 둔다.
+  - 다시 받는 동안에는 이전 데이터를 그대로 넘긴다. 스켈레톤으로 바꾸면 차트가 처음부터 다시 그려져 옮길 값이 없어진다. 받는 중이면 `refreshing`으로 흐리게만 둔다(차트 · 목록 안내).
+- 차트 값 보간 함수를 `charts/geom`에 더했다(PR-82). 값이 바뀔 때 이전 값에서 새 값으로 옮겨 가는 계산이고 DOM · React를 모른다. 웹 차트의 `animateChanges`가 쓰고, 네이티브 차트도 같은 함수를 쓴다.
+
+  - `tweenFrame` · `tweenAt` · `retarget`: 키로 짝을 맞춘다. 새 키는 0에서 시작하고 없어진 키는 0으로 간다. 옮기는 중에 또 바뀌면 지금 보이는 값에서 다시 시작한다.
+  - `rowsFrame` · `frameRows` · `sameFrame` · `sameXs` · `mergeKeys`: 행 배열과 프레임을 오가고, 점 수와 x가 같은지 보고, 띠 · 도넛 조각 순서를 합친다.
+  - `cubicBezier` · `parseEasing` · `parseDuration`: 토큰 글자(`cubic-bezier(…)` · `300ms`)를 곡선과 밀리초로 읽는다.
+
+### Patch Changes
+
+- 함께 올라간 패키지
+  - @terracelab/trellis-icons@1.6.0
+  - @terracelab/trellis-tokens@1.6.0
+
+## 1.5.1
+
+### Patch Changes
+
+- `Select` · `MultiSelect`가 선택지가 바뀔 때 고른 값을 지우지 않는다(PR-81).
+
+  - 값과 options가 한 렌더에서 함께 바뀌면 Base UI가 직전 값을 찾지 못해 `onChange(null)`이나 처음 값을 한 번 더 보냈다. 목록 변경을 보고 Base UI가 스스로 고친 값은 이제 `onChange`로 넘기지 않는다. 값을 바꿀지는 앱이 정한다. 닫힌 단추에서 글자를 쳐서 고르기와 브라우저 자동 완성은 그대로다.
+  - `value`가 options에 없으면 날 값 글자 대신 placeholder를 보이고, `name`이 있으면 폼에 빈 값을 보낸다. 그 값이 options에 돌아오면 다시 보인다.
+- 함께 올라간 패키지
+  - @terracelab/trellis-icons@1.5.1
+  - @terracelab/trellis-tokens@1.5.1
+
+## 1.5.0
+
+### Minor Changes
+
+- 서비스 관리자 보강 요청의 버그 · 좁은 폭 여섯(PR-68).
+
+  - `Toast`: Menu · Select · 날짜 · 기간 · 시각 · 코드 찾기 · 표 필터 · Popover가 열려 있으면 알림 영역을 펼침 층 바로 아래로 내린다. 고정 ActionBar에서 위로 연 메뉴 항목을 알림이 가렸다.
+  - `DataGrid`: 선택 · 열린 · 방금 바뀐 행 안의 보조 글자(`fg.tertiary`)를 `fg.secondary`로 올린다. 다크에서 밝은 회사 색이면 4.5:1에 못 미쳤다.
+  - `SideNav` `footerCollapsed`: 접힌 동안 footer를 숨기고 이것을 보인다. 접힌 폭에서 footer 글자가 한 자씩 줄바꿈됐다.
+  - `ChartCard` · `Card`: 제목 칸이 열 글자(160)보다 좁아지면 action · 표로 보기를 제목 아래 줄로 내린다.
+  - `WaterfallChart`: caption이 하나라도 칸 폭을 넘으면 caption 줄을 빼고 툴팁 제목 뒤에 적는다.
+  - `SegmentedControl`: 넘치면 이 줄만 가로로 밀고(넘친 쪽 끝 흐림) 고른 칸이 보이게 민다.
+- 서비스 관리자 보강 요청의 작은 props(PR-69).
+
+  - `KpiCard` `digits`: 소수 자리(number · amount 기본 0, percent 기본 1, 0 ~ 6). `finance`: 값의 뜻으로 수입 빨강 · 지출 파랑(부호와 상관없다).
+  - `DataGrid`: 열 `finance`가 `'income'` · `'expense'`도 받아 부호와 상관없이 색을 고정한다. `groupBy` 열이 columns에 없어도 행 값으로 묶는다.
+  - `Checklist` `labels`: 상태 글자를 바꾼다. 진행 요약 막대 이름과 남은 항목 요약도 같은 글자를 쓴다.
+  - `listField.value()` · `listField.date()`: 값 목록 없이 하나를 고르는 주소 필드(사람 ID · 앨범 ID · 날짜).
+  - `PageHeader`: 경로 · 형제 링크가 앱 안 주소면 TrellisProvider `navigate`로 옮긴다. 문서를 다시 읽지 않아 화면 상태가 남는다.
+  - `AppShellAside` `size`: 옆 칸마다 처음 폭 단계('md' 400 · 'lg' 520).
+
+### Patch Changes
+
+- 함께 올라간 패키지
+  - @terracelab/trellis-icons@1.5.0
+  - @terracelab/trellis-tokens@1.5.0
+
 ## 1.4.0
 
 ### Minor Changes

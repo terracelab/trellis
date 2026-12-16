@@ -35,6 +35,8 @@ The state comes from `ratio = value / target`. With up-good, a ratio of 1 or mor
 The right end shows the ratio (value ÷ target, as a whole percent), so the ratios of several rows line up. When the value is already a percentage of a target of 100, the ratio equals the value, so turn it off with `showRatio={false}`. With a target of 0 no ratio is shown.
 
 To compare with a reference such as an average instead of a target, give its name in `targetLabel`. The value text becomes `16.5% / 평균 9.1%` (16.5% / average 9.1%), and the accessible text uses that name instead of `목표` (target). Achieved and warning mean nothing here, so pass `showState={false}` and `showRatio={false}` as well. With showState false the bar also uses the default color (`series-1`), so the state is never shown by color alone.
+
+The bar width always moves when the value changes (a CSS `width` transition with `duration.slower` and `easing.standard`, 0 under reduced motion). Unlike animateChanges on the other charts (D-172, off by default), it is always on. Aligning it with that prop is deferred (PR-82).
 ## Accessibility
 Uses `role="meter" aria-valuenow/max aria-label`. `aria-valuetext` reads value, target, ratio against the target, then state, and leaves out what is not shown. State is shown with color, an icon and text.
 ## Density

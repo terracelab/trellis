@@ -26,6 +26,8 @@ export interface CardProps extends ContractBase {
   headingLevel?: 2 | 3 | 4;
   /** region 랜드마크(section + 제목 이름). 기본 false: 같은 제목 카드가 여러 개면 같은 이름 랜드마크가 겹친다 */
   landmark?: boolean;
+  /** 데이터가 있는데 다시 불러오는 중: 본문을 흐리게 두고 자리는 유지(ChartCard와 같다, PR-82) */
+  refreshing?: boolean;
   children?: unknown;
 }
 
@@ -60,6 +62,7 @@ export const CardContract = defineContract<CardProps>({
       description: '제목 단계(없으면 문맥: 화면 h2, 카드 안 h3)',
     },
     landmark: { type: 'boolean', default: false, description: 'region 랜드마크로(section)' },
+    refreshing: { type: 'boolean', default: false, description: '다시 불러오는 중(흐리게)' },
     children: { type: 'ReactNode', description: '내용' },
   },
   states: ['default'],

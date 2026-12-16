@@ -1,4 +1,5 @@
 import { formatCompactWon } from '@terracelab/trellis-contracts';
+import { Select } from '../Select/Select.js';
 import { TrendChart } from '../TrendChart/TrendChart.js';
 import { ChartCard } from './ChartCard.js';
 
@@ -60,6 +61,46 @@ export function States() {
         height={120}
         empty="기간에 판매가 없습니다. 기간을 넓혀 보세요"
       />
+    </div>
+  );
+}
+
+/** 좁은 폭의 도구 — 제목 칸이 열 글자보다 좁아지면 action과 표로 보기가 제목 아래 줄로 내려간다 */
+export function NarrowAction() {
+  const data = [
+    { month: '07월', plays: 182_000 },
+    { month: '08월', plays: 201_000 },
+    { month: '09월', plays: 196_500 },
+    { month: '10월', plays: 224_300 },
+  ];
+  return (
+    <div style={{ width: 'calc(var(--tl-space-64) * 5.375)' }}>
+      <ChartCard
+        title="월별 재생 수"
+        subtitle="회 · 최근 4개월 · 앨범 영상만"
+        height={180}
+        action={
+          <Select
+            label="기간"
+            size="sm"
+            defaultValue="4m"
+            options={[
+              { value: '4m', label: '최근 4개월' },
+              { value: '12m', label: '최근 12개월' },
+            ]}
+          />
+        }
+        table={{ columns: ['월', '재생 수(회)'], rows: data.map((d) => [d.month, d.plays]) }}
+      >
+        <TrendChart
+          data={data}
+          x="month"
+          series={[{ key: 'plays', label: '재생 수', type: 'area' }]}
+          unit="회"
+          height={180}
+          ariaLabel="최근 4개월 재생 수. 10월 22만 4,300회"
+        />
+      </ChartCard>
     </div>
   );
 }

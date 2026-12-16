@@ -7,10 +7,12 @@ props:
   conversion: "Rate column: from the previous stage · from the first stage · both"
   summary: One line below with the overall conversion
   ariaLabel: The chart in one sentence (what, which period, from where to where). The name for `role="img"`
+  animateChanges: Moves from the old values to the new ones when the data changes (duration.slower). Draws the new values at once under reduced motion
 examples:
   Pipeline: Sales stages — Count reaching each stage and the conversion from the previous stage. The table view shows the same numbers.
   Both: Both rates — Conversion from the previous stage and cumulative conversion from the first stage side by side.
   Amount: Amount — An amount funnel in `원` (won) without the summary line.
+  AnimateChanges: Change transition — Switching the period moves each step's bar from the old length to the new one (animateChanges). Rate text switches at once.
 ---
 # FunnelChart
 ## Purpose
@@ -25,15 +27,19 @@ Generated from the contract. A stage (FunnelStage) is `{ label, value }` and the
 default · hover (row background `bg.sunken`, value and rate in the bar title). focus, active, disabled, loading and error do not apply (ChartCard handles them).
 ## Behavior
 Bar length is relative to the largest value, not the first stage, so a middle stage that grows again does not overflow. All bars start at the left. A centered funnel shape makes lengths hard to compare, so it is not used. A stage with value 0 keeps its row without a bar. When the previous stage is 0, the rate shows "–". Rates have one decimal place (`formatPercent`). There is no limit on the number of stages and nothing folds into "other" because there is only one color. Above 7 stages a table works better.
+
+With `animateChanges` (default false), the marks move from the old values to the new ones when the data changes (D-172). It takes `duration.slower` with `easing.standard`. Under reduced motion (the device setting or TrellisProvider `motion="reduce"`), the new values are drawn at once. Steps with the same label move their bar width. The base (the largest value) moves too, so the first frame does not jump. While moving, value and rate text and ariaLabel already show the new values, and numbers never count up.
 ## Accessibility
 See `charts/README.md`. The root is `role="img"` with ariaLabel, and the ChartCard table view covers reading the numbers. Stage names, values and rates use text tokens (`fg.*`), never the bar color. Bars keep 3:1 or more on `chart.track`.
 ## Density
 Row height `density.row-height` (compact 36 · comfortable 40 · touch 48). Below `breakpoint.sm`, the stage name moves to its own line above the bar and only one rate column shows (from the previous stage when both).
 ## Platform differences
 Native draws `react-native-svg` bars with the same props (Phase 3). Instead of a tooltip, pressing a row pins the value and rate.
+
+Native uses the same interpolation functions (tween in contracts `charts/geom`) for animateChanges when the charts are built (P1-19).
 ## Avoid
 A different color per stage (it is one measure, code review) · a centered funnel shape (code review) · no table view (code review) · computing conversion in screen code (use `funnelSteps`, code review).
 ## Stories
-Pipeline (sales stages) · Both (previous and cumulative) · Amount (amount unit, no summary).
+Pipeline (sales stages) · Both (previous and cumulative) · Amount (amount unit, no summary) · AnimateChanges.
 ## References
 SY-12 · PG-40. dataviz skill: one measure gets one color, and bars start from the same baseline.

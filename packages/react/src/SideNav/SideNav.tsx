@@ -217,13 +217,15 @@ export function SideNav({
   collapsed: collapsedProp,
   header,
   footer,
+  footerCollapsed,
   label: labelProp,
   id,
   testID,
   className,
-}: Omit<SideNavProps, 'header' | 'footer'> & {
+}: Omit<SideNavProps, 'header' | 'footer' | 'footerCollapsed'> & {
   header?: ReactNode;
   footer?: ReactNode;
+  footerCollapsed?: ReactNode;
   className?: string;
 }) {
   const t = useMessages();
@@ -253,7 +255,10 @@ export function SideNav({
           />
         ))}
       </div>
-      {footer != null && <div className="tl-side-nav__footer">{footer}</div>}
+      {/* 접힌 폭(64)에서 footer 글자는 한 자씩 줄바꿈된다. 접히면 footerCollapsed만(PR-68) */}
+      {(collapsed ? footerCollapsed : footer) != null && (
+        <div className="tl-side-nav__footer">{collapsed ? footerCollapsed : footer}</div>
+      )}
     </nav>
   );
 }

@@ -15,6 +15,7 @@ import { chartColor } from '../_internal/chart/colors.js';
 import { axisWidth, tickSteps } from '../_internal/chart/format.js';
 import { plotBox } from '../_internal/chart/frame.js';
 import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { useChartTween } from '../_internal/chart/tween.js';
 import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -23,6 +24,9 @@ import { useMessages } from '../_internal/locale.js';
 const TICK_GAP = 8;
 /** 막대 사이 바탕색 간격(charts/README `border.width.2`) */
 const BAR_GAP = 2;
+/** 프레임 안의 y 끝 키(구간 키와 겹치지 않게 \u0000으로 시작) */
+const LO = '\u0000lo';
+const HI = '\u0000hi';
 
 type Row = Record<string, unknown>;
 
@@ -38,6 +42,7 @@ export function Histogram<T extends object>({
   reference,
   format,
   height = 240,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -80,6 +85,17 @@ export function Histogram<T extends object>({
   const domain: [number, number] = first && lastBin && !single ? [first.x0, lastBin.x1] : [0, 1];
   const xs = linearScale(domain, [box.left, box.right]);
   const ys = linearScale(yNice.domain, [box.bottom, box.top]);
+
+  // 값이 바뀌면(animateChanges) 시작값이 같은 구간끼리 건수를 옮기고 y 끝도 함께 옮긴다.
+  // 구간 자리 · 눈금 · 툴팁은 새 값 그대로다(D-172)
+  const binKey = (x0: number) => `x${x0}`;
+  const target: Record<string, number> = { [LO]: yNice.domain[0], [HI]: yNice.domain[1] };
+  for (const b of result.bins) target[binKey(b.x0)] = b.count;
+  const { frame } = useChartTween(target, { animate: animateChanges, host: rootRef });
+  const ym = linearScale(
+    [frame[LO] ?? yNice.domain[0], frame[HI] ?? yNice.domain[1]],
+    [box.bottom, box.top],
+  );
 
   const bars = result.bins.map((b) => {
     if (single) {
@@ -154,7 +170,7 @@ export function Histogram<T extends object>({
         )}
         <g className="tl-histogram__bars">
           {bars.map((b, i) => {
-            const top = ys.map(b.count);
+            const top = ym.map(frame[binKey(result.bins[i]!.x0)] ?? b.count);
             return (
               <path
                 key={i}

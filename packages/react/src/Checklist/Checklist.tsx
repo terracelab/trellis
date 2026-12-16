@@ -68,6 +68,7 @@ export function Checklist({
   today,
   loading = false,
   emptyText,
+  labels,
   id,
   testID,
   className,
@@ -75,8 +76,10 @@ export function Checklist({
   const t = useMessages();
   const day = today ?? isoToday();
   const progress = checklistProgress(items, day);
+  // 상태 글자: labels가 있으면 그 글자(서비스 어휘), 없으면 기본(PR-69)
+  const stateText = (s: ChecklistState) => labels?.[s] || t(`checklist.${s}`);
   const rest = REST_ORDER.filter((s) => progress[s] > 0)
-    .map((s) => t('checklist.remaining', { state: t(`checklist.${s}`), count: progress[s] }))
+    .map((s) => t('checklist.remaining', { state: stateText(s), count: progress[s] }))
     .join(' · ');
 
   return (
@@ -92,7 +95,7 @@ export function Checklist({
       {showProgress && !loading && items.length > 0 && (
         <div className="tl-checklist__summary">
           <Progress
-            label={t('checklist.progress')}
+            label={labels?.done || t('checklist.progress')}
             value={progress.done}
             max={progress.total}
             unit={t('common.itemsSuffix')}
@@ -117,7 +120,7 @@ export function Checklist({
             const due = dueText(item, day, t);
             const meta: ReactNode[] = [
               <span key="state" className="tl-checklist__state">
-                {t(`checklist.${item.state}`)}
+                {stateText(item.state)}
               </span>,
               item.owner ? <span key="owner">{item.owner}</span> : null,
               due ? (

@@ -36,6 +36,30 @@ These are the 22 charts in `@terracelab/trellis-react/charts`. Pick the form fro
 - Show value labels only at the end point and the maximum. The rest goes in tooltips and the table. Leave out an unfinished period (this month) or write `집계 중` (still counting) in the subtitle.
 - Fix the height with `height` so the layout does not jump while loading. The width fills the parent.
 
+## When values change and while reloading
+
+- When the period changes, a chart draws the new values at once by default. To show the values moving, give the chart `animateChanges`. It moves from the old values to the new ones over `--tl-duration-slower`.
+- Only the marks move. Axis ticks, the tooltip and the table show the new values from the start, and numbers never count up.
+- Lines and areas move only when the x values match. Comparing this week with last week by day of the week moves them, and different dates run the first draw again.
+- Under reduced motion the new values are always drawn at once.
+- While reloading, keep passing the previous data. Switching to a skeleton redraws the chart from scratch and leaves no values to move from. While loading, give `ChartCard` or `Card` the `refreshing` prop so it only dims. Use the skeleton (`loading`) only for the first load, when there is nothing to show yet.
+
+With a data library, turn on its setting that keeps the previous result while a new period loads. Give the loading state to the card yourself.
+
+```tsx
+// keepPrevious: keep the previous result as data while the new period loads (each library names it differently)
+const result = useQuery({ key: ['sales', period], fetch: () => api.sales(period), keepPrevious: true });
+<ChartCard
+  title="요일별 매출"
+  loading={result.pending && !result.data}
+  refreshing={result.fetching && !!result.data}
+>
+  {result.data && (
+    <TrendChart data={result.data} x="day" series={SERIES} animateChanges ariaLabel={label} />
+  )}
+</ChartCard>
+```
+
 ## Number formats
 
 Axes use `formatCompactWon` (`만` 10,000 · `억` 100,000,000), values use `formatAmount` (thousands separators · U+2212), and ratios use `formatPercent` (one decimal place, differences in `%p`, percentage points).

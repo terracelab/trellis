@@ -47,6 +47,8 @@ export interface FunnelChartProps extends ContractBase {
   conversion?: 'previous' | 'overall' | 'both';
   /** 아래 요약 줄(첫 단계 → 마지막 단계 전체 전환율) */
   summary?: boolean;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -75,6 +77,7 @@ export const FunnelChartContract = defineContract<FunnelChartProps>({
     },
     summary: { type: 'boolean', default: true, description: '아래 전체 전환율 한 줄' },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },

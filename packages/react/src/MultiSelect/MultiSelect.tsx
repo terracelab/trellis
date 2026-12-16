@@ -3,11 +3,12 @@ import {
   multiSelectSummary,
   type MultiSelectProps,
 } from '@terracelab/trellis-contracts';
-import { useId, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Select as S } from '../_headless/index.js';
 import { cx } from '../_internal/cx.js';
 import { useFieldControl } from '../_internal/field.js';
 import { OptionMark } from '../_internal/option-mark.js';
+import { CommitEnd, CommitStart, isAutoChange } from '../_internal/select-change.js';
 import { Sheet, useSheetMode } from '../_internal/sheet.js';
 import { Button } from '../Button/Button.js';
 import { Icon } from '../Icon/Icon.js';
@@ -41,14 +42,21 @@ export function MultiSelect({
   const [inner, setInner] = useState<readonly string[]>(defaultValue ?? EMPTY);
   const current = value === undefined ? inner : value;
   const [open, setOpen] = useState(false);
+  const committing = useRef(false);
   // 선택지 순서로 돌려준다(누른 순서와 상관없이 같은 값이 같은 배열)
   const commit = (next: readonly string[]) => {
     const ordered = options.map((o) => o.value).filter((v) => next.includes(v));
     if (value === undefined) setInner(ordered);
     onChange?.(ordered);
   };
+  // options에 없는 값은 고르지 않은 것처럼 보인다. value는 앱의 것이라 바꾸지 않는다(D-171).
+  // 모두 있으면 같은 배열을 그대로 넘긴다(Base UI가 값이 바뀐 것으로 보지 않게)
+  const shown = useMemo(() => {
+    const known = new Set(options.map((o) => o.value));
+    return current.every((v) => known.has(v)) ? current : current.filter((v) => known.has(v));
+  }, [current, options]);
   const summary = multiSelectSummary(options, current, placeholder, locale);
-  const empty = current.length === 0;
+  const empty = shown.length === 0;
   // 닫힌 칸의 앞 표시 = 요약 글자에 이름이 보이는 첫 선택지의 표시
   const first = options.find((o) => current.includes(o.value));
   const trigger = {
@@ -89,7 +97,7 @@ export function MultiSelect({
             <Icon name="chevron-down" />
           </span>
         </button>
-        {name && current.map((v) => <input key={v} type="hidden" name={name} value={v} />)}
+        {name && shown.map((v) => <input key={v} type="hidden" name={name} value={v} />)}
         <Sheet
           open={open}
           onOpenChange={setOpen}
@@ -146,14 +154,20 @@ export function MultiSelect({
     <S.Root
       multiple
       items={items}
-      value={current as string[]}
-      onValueChange={(v) => commit((v as string[] | null) ?? EMPTY)}
+      value={shown as string[]}
+      onValueChange={(v, details) => {
+        // 목록이 바뀌어 Base UI가 걸러 낸 배열은 넘기지 않는다(D-171)
+        if (isAutoChange(details, committing)) return;
+        commit((v as string[] | null) ?? EMPTY);
+      }}
       open={open}
       onOpenChange={setOpen}
       disabled={field.disabled}
       required={field.required}
       name={name}
     >
+      {/* 커밋 동안 Base UI가 스스로 고친 값을 가린다(D-171). 앞 · 끝 자식이라 S.Root 안쪽 layout effect를 감싼다 */}
+      <CommitStart flag={committing} />
       <S.Trigger {...trigger}>
         <OptionMark leading={first?.leading} />
         <S.Value className="tl-select__value" data-placeholder={empty ? '' : undefined}>
@@ -195,6 +209,7 @@ export function MultiSelect({
           </S.Popup>
         </S.Positioner>
       </S.Portal>
+      <CommitEnd flag={committing} />
     </S.Root>
   );
 }

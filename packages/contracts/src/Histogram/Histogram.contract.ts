@@ -23,6 +23,8 @@ export interface HistogramProps<T extends object = Record<string, unknown>> exte
   /** 경계 서식 */
   format?: ValueFormatter;
   height?: number;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -51,6 +53,7 @@ export const HistogramContract = defineContract<HistogramProps>({
     format: { type: '(value: number) => string', description: '경계 서식. 기본은 formatAmount' },
     height: { ...CHART_PROP_META.height, default: 240 },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },

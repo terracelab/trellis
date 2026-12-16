@@ -12,6 +12,7 @@ props:
 examples:
   ApprovalFilter: Approval status filter — A count on each segment.
   Views: View switch — Icons, small size and full parent width.
+  Narrow: Narrow width — When five options with counts are longer than the line, only this line scrolls sideways. The overflowing edge fades, and the line is scrolled so the selected segment (launched) shows.
 ---
 # SegmentedControl
 ## Purpose
@@ -27,6 +28,8 @@ size sm · md (`density.control-height-sm/md`), fullWidth (equal-width segments)
 default · hover (segment `fg.primary`) · focus (segment ring) · disabled (all `fg.disabled`). active, loading and error do not apply.
 ## Behavior
 A press changes the value right away. Tabbing in puts focus on the selected segment, and arrow keys move and select. One segment is always selected (the first one when there is no defaultValue). count shows 99+ above 99.
+
+Overflow (PR-68): when the segments are longer than the line, like five options with counts at a narrow width, only this line scrolls sideways (the scrollbar is hidden and the overflowing edge fades, as in Tabs). When the selected segment is hidden, only this line scrolls to show it, and the page does not move. The focus ring is then drawn inside the segment. `fullWidth` does not scroll, because its segments shrink and cut the label with …. Past six options, use Select.
 ## Accessibility
 Built on Base UI RadioGroup, with `role="radiogroup"` and `role="radio"` on each segment. A segment's name is its label plus the count, like `진행 12건` (in progress, 12 items), where `건` is hidden text on screen. Inside Field, the Field label is the group name. Outside Field, the label prop is. The focus ring always shows on the segment.
 ## Density
@@ -36,6 +39,6 @@ Native is a row of Pressables with the same look and no arrow keys.
 ## Avoid
 More than 5 segments (use Select or Tabs). A different action per segment (use a group of buttons). Icons without a label. Code review checks these.
 ## Stories
-Default · Count · Icon · FullWidth · Sizes · Disabled.
+Default · Count · Icon · FullWidth · Sizes · Disabled · Narrow.
 ## References
 Base UI Radio Group. The count format in status filters is the same as the D-35 count badge.

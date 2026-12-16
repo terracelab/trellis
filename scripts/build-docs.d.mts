@@ -37,7 +37,7 @@ export interface BuildReport {
 }
 export declare function parseExamples(
   src: string,
-  entry: string,
+  entry: string | ((from: string) => string),
 ): { name: string; title: string; description: string; code: string }[];
 export declare function publicPaths(body: string): string;
 export declare function verify(outDir: string, manifest: BuiltManifest): BuildReport;

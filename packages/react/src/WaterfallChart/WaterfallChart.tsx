@@ -12,8 +12,9 @@ import { barPath } from '../_internal/chart/bar.js';
 import { ChartTip } from '../_internal/chart/ChartTip.js';
 import { chartColor } from '../_internal/chart/colors.js';
 import { axisWidth, formatCompactWon, num, signed, tickSteps } from '../_internal/chart/format.js';
-import { plotBox } from '../_internal/chart/frame.js';
+import { plotBox, textWidth } from '../_internal/chart/frame.js';
 import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { itemKeys, useChartTween } from '../_internal/chart/tween.js';
 import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx, isDev } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -32,8 +33,11 @@ export interface WaterfallRow {
   direction: 'up' | 'down' | 'flat';
 }
 
-/** 누계를 계산해 막대(받침 + 길이)로 바꾼다. total 단계는 누계를 그린다 */
-export function buildWaterfall(steps: readonly WaterfallStep[]): WaterfallRow[] {
+/**
+ * 누계를 계산해 막대(받침 + 길이)로 바꾼다. total 단계는 누계를 그린다.
+ * warn=false는 옮기는 중의 값(animateChanges)이다. 반올림 차이로 total 경고가 나지 않게 한다
+ */
+export function buildWaterfall(steps: readonly WaterfallStep[], warn = true): WaterfallRow[] {
   let cum = 0;
   return steps.map((s) => {
     if (s.kind === 'start') {
@@ -41,7 +45,7 @@ export function buildWaterfall(steps: readonly WaterfallStep[]): WaterfallRow[] 
       return { ...s, base: 0, size: s.value, cumulative: cum, direction: 'flat' as const };
     }
     if (s.kind === 'total') {
-      if (isDev && Math.round(s.value) !== Math.round(cum))
+      if (warn && isDev && Math.round(s.value) !== Math.round(cum))
         console.warn(`[trellis] WaterfallChart total(${s.value})이 누계(${cum})와 다릅니다.`);
       return { ...s, base: 0, size: cum, cumulative: cum, direction: 'flat' as const };
     }
@@ -68,6 +72,9 @@ function interval(r: WaterfallRow): [number, number] {
 const TICK_GAP = 8;
 /** 막대 두께 상한(옛 maxBarSize 40) */
 const MAX_WATERFALL_BAR = 40;
+/** 프레임 안의 y 끝 키(단계 키와 겹치지 않게 \u0000으로 시작) */
+const LO = '\u0000lo';
+const HI = '\u0000hi';
 
 export function WaterfallChart({
   steps,
@@ -76,6 +83,7 @@ export function WaterfallChart({
   format = num,
   polarity = 'updown',
   reference,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -96,18 +104,43 @@ export function WaterfallChart({
   const hi = Math.max(0, ...spans.map((s) => s[1]));
   const nice = niceTicks(lo, hi, { count: 4, ...tickSteps(formatCompactWon) });
   const yW = axisWidth(nice.ticks.map(formatCompactWon));
-  const box = plotBox(width, height, {
-    top: 12,
-    right: reference ? 56 : 12,
-    bottom: hasCaption ? 56 : 24,
-    left: yW,
-  });
-  const band = bandScale(rows.length, [box.left, box.right], {
+  const right = reference ? 56 : 12;
+  const band = bandScale(rows.length, [yW, Math.max(yW, width - right)], {
     paddingInner: 0.3,
     paddingOuter: 0.15,
   });
+  // caption이 하나라도 칸 폭을 넘으면 줄을 통째로 빼고 툴팁에 적는다(좁은 폭에서 서로 겹친다, PR-68)
+  const showCaption =
+    hasCaption && rows.every((r) => !r.caption || textWidth(r.caption) + TICK_GAP <= band.step);
+  const box = plotBox(width, height, {
+    top: 12,
+    right,
+    bottom: showCaption ? 56 : 24,
+    left: yW,
+  });
   const y = linearScale(nice.domain, [box.bottom, box.top]);
   const thick = Math.min(band.bandwidth, MAX_WATERFALL_BAR);
+
+  // 값이 바뀌면(animateChanges) 같은 이름의 단계 값을 옮기고 누계 · 막대를 다시 계산한다. y 끝도 함께 옮긴다.
+  // 눈금 · 기준선 · 툴팁은 새 값 그대로다(D-172)
+  const keys = itemKeys(steps.map((st) => st.label));
+  const target: Record<string, number> = { [LO]: nice.domain[0], [HI]: nice.domain[1] };
+  steps.forEach((st, i) => {
+    if (Number.isFinite(st.value)) target[keys[i]!] = st.value;
+  });
+  const { frame } = useChartTween(target, { animate: animateChanges, host: rootRef });
+  const moving = frame !== target;
+  const shownRows = moving
+    ? buildWaterfall(
+        steps.map((st, i) => ({ ...st, value: frame[keys[i]!] ?? st.value })),
+        false,
+      )
+    : rows;
+  const shownSpans = moving ? shownRows.map(interval) : spans;
+  const ym = linearScale(
+    [frame[LO] ?? nice.domain[0], frame[HI] ?? nice.domain[1]],
+    [box.bottom, box.top],
+  );
   const refY =
     reference && reference.value >= nice.domain[0] && reference.value <= nice.domain[1]
       ? y.map(reference.value)
@@ -145,12 +178,16 @@ export function WaterfallChart({
         <XTicks
           y={box.bottom + TICK_GAP}
           all
-          labels={rows.map((r, i) => ({ x: band.center(i), text: r.label, caption: r.caption }))}
+          labels={rows.map((r, i) => ({
+            x: band.center(i),
+            text: r.label,
+            caption: showCaption ? r.caption : undefined,
+          }))}
         />
         {/* 단계 사이 연결선: 앞 막대의 누계 높이에서 다음 막대까지 */}
         <g className="tl-waterfall-chart__connectors" aria-hidden="true">
-          {rows.slice(0, -1).map((r, i) => {
-            const cy = y.map(r.cumulative);
+          {shownRows.slice(0, -1).map((r, i) => {
+            const cy = ym.map(r.cumulative);
             return (
               <line
                 key={i}
@@ -165,11 +202,12 @@ export function WaterfallChart({
         </g>
         <g className="tl-waterfall-chart__bars">
           {rows.map((r, i) => {
-            const [a, b] = spans[i]!;
-            const top = y.map(b);
-            const bottom = y.map(a);
-            // 0선 아래에만 있는 막대(음수 누계)는 아래 끝을 둥글린다
-            const below = b <= 0 && a < 0;
+            const [a, b] = shownSpans[i]!;
+            const top = ym.map(b);
+            const bottom = ym.map(a);
+            // 0선 아래에만 있는 막대(음수 누계)는 아래 끝을 둥글린다. 모양(방향 · 색)은 새 값으로 정한다
+            const [ra, rb] = spans[i]!;
+            const below = rb <= 0 && ra < 0;
             return (
               <path
                 key={i}
@@ -210,7 +248,11 @@ export function WaterfallChart({
           y={hover.y}
           boxWidth={width}
           boxHeight={height}
-          title={hovered.label}
+          title={
+            !showCaption && hovered.caption
+              ? `${hovered.label} · ${hovered.caption}`
+              : hovered.label
+          }
           rows={[
             {
               name: hovered.kind === 'delta' ? t('chart.delta') : t('common.value'),

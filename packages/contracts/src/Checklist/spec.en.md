@@ -7,10 +7,12 @@ props:
   today: Reference date for due dates (ISO, today by default)
   loading: Loading (Skeleton rows)
   emptyText: Text when there are no items
+  labels: State text overrides (done · doing · pending · blocked; missing ones keep the default)
 examples:
   Closing: Month-end closing — Check buttons mark items done, and each item has one button that goes to the screen for that task.
   Onboarding: Onboarding — The state changes when the task is finished on another screen, so the list is read only without check buttons.
   Loading: Loading and empty — A Skeleton of the same shape while loading, and the next step when there are no items.
+  Labels: State text — Screens that use the service's own words (`할 일` · `진행 중` · `막힘` · `끝남`) match them with `labels`. Marks and colors stay the same.
 ---
 # Checklist
 ## Purpose
@@ -44,6 +46,9 @@ Progress summary: Progress (sm) shows done / total, and the bar turns to the suc
 | Tab | Check buttons and action buttons in order |
 | Space | Check button: done ↔ to do |
 | Enter | Presses the action button |
+
+State text (PR-69): the text on each line and in the progress summary defaults to `대기` · `진행` · `보류` · `완료` (to do, in progress, on hold, done). Screens that use the service's own words pass `labels`, so one screen does not mix two vocabularies. States left out keep the default text. Marks and colors follow the state value (done · doing · pending · blocked); only the text changes.
+
 ## Accessibility
 The root is `role="group"` with `aria-label` (label). A check button is `role="checkbox"` with `aria-checked`, named `{title} 완료 표시` (mark {title} as done). The state also shows through the icon shape and a visible word, so it does not rely on color. Mark icons are decorative. Overdue text keeps the body color for 4.5:1 or more; only the warning icon carries color. The summary bar is Progress's `progressbar` (value text `2 / 6건`). With touch input the mark becomes 44 square.
 ## Density
@@ -53,6 +58,6 @@ Native uses a Pressable check mark (`accessibilityRole="checkbox"` · `accessibi
 ## Avoid
 Filling rows with state colors, a thick colored left rail (D-57), a gray pill badge per row for the state, gray pills for the remaining counts, state by color only (without shape or word), strike-through on finished items, re-sorting items by state (the order of the work is lost) and more than one action button per item. Code review checks these. Blocks building a checklist from `ul` and Badge themselves → Checklist (SY-9).
 ## Stories
-Closing · Onboarding · Loading.
+Closing · Onboarding · Loading · Labels (state text, PR-69).
 ## References
 SY-9 · PG-37 (replaces the closing list in the trial balance block). Progress bar is Progress, due days are `dueDays` (contracts `_shared/format.ts`), state vocabulary `CHECKLIST_STATES` and summary `checklistProgress` (contract). IssueList (validation list with the same row shape). Block: `erp/accounting/trial-balance`. Benchmarks for structure only.

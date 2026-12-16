@@ -82,4 +82,10 @@ export const CHART_PROP_META = {
     required: true,
     description: '차트를 한 문장으로(무엇을, 어느 기간, 어디서 어디로). role="img"의 이름',
   },
+  animateChanges: {
+    type: 'boolean',
+    default: false,
+    description:
+      '값이 바뀌면 이전 값에서 새 값으로 옮긴다(duration.slower). 움직임 줄이기면 바로 새 값',
+  },
 } as const;

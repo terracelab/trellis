@@ -18,7 +18,7 @@ export interface ListDateRange {
 
 /**
  * 목록 조건 한 칸. V = 들고 있는 값, In = 입력 컴포넌트가 onChange로 보내는 값.
- * listField.text · oneOf · manyOf · dateRange로 만든다
+ * listField.text · oneOf · value · date · manyOf · dateRange로 만든다
  */
 export interface ListField<V, In = V> {
   readonly kind: 'text' | 'one' | 'many' | 'range';
@@ -126,6 +126,36 @@ export const listField = {
       format: (v) => (v === initial ? null : (v ?? '')),
       equal: (a, b) => a === b,
     };
+  },
+
+  /**
+   * 값 목록 없이 하나 고르기(서버에서 오는 담당자 id · 앨범 id처럼 미리 정할 수 없는 값, PR-69).
+   * 빈 값이 아닌 글자를 받는다. accept가 있으면 그것이 받는 값만, 모르는 값은 기본값
+   */
+  value(
+    options: FieldOptions & { initial?: string | null; accept?: (value: string) => boolean } = {},
+  ): ListField<string | null, string | null> {
+    const initial = options.initial ?? null;
+    const accept = options.accept;
+    const known = (v: unknown): v is string =>
+      typeof v === 'string' && v !== '' && (!accept || accept(v));
+    return {
+      kind: 'one',
+      initial,
+      instant: options.instant ?? false,
+      coerce: (v) => (v === null ? null : known(v) ? v : initial),
+      clean: (v) => v,
+      parse: (raw) => (known(raw) ? raw : raw === '' && initial !== null ? null : undefined),
+      format: (v) => (v === initial ? null : (v ?? '')),
+      equal: (a, b) => a === b,
+    };
+  },
+
+  /** 날짜 하나(DateField). 주소에는 YYYY-MM-DD. 틀린 날짜는 기본값(PR-69) */
+  date(
+    options: FieldOptions & { initial?: string | null } = {},
+  ): ListField<string | null, string | null> {
+    return listField.value({ ...options, accept: isDate });
   },
 
   /** 여러 개 고르기(MultiSelect). 주소에는 쉼표로 잇는다(값에 쉼표를 쓰지 않는다) */

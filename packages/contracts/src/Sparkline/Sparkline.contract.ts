@@ -7,6 +7,8 @@ export interface SparklineProps extends ContractBase {
   height?: number;
   area?: boolean;
   color?: ChartColor;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -25,6 +27,7 @@ export const SparklineContract = defineContract<SparklineProps>({
     area: { type: 'boolean', default: true, description: '선 아래 옅은 영역' },
     color: { type: 'ChartColor', default: 'series-1', description: '선 색' },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },

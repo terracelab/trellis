@@ -156,3 +156,28 @@ export function Small() {
     </div>
   );
 }
+
+/** 소수 자리 · 돈 방향 색 — 반올림하면 뜻이 바뀌는 값은 digits로 자리를 정한다. 환불 · 단가처럼 양수여도 나가는 돈은 finance="expense" */
+export function DigitsAndFinance() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(min(100%, calc(var(--tl-space-64) * 3)), 1fr))',
+        gap: 'var(--tl-space-12)',
+      }}
+    >
+      <KpiCard label="이번 달 입금" value={48250000} format="amount" finance="income" />
+      <KpiCard label="이번 달 환불" value={3120000} format="amount" finance="expense" />
+      <KpiCard
+        label="발송 실패율"
+        value={1.17}
+        format="percent"
+        digits={2}
+        delta={{ value: -0.3, label: '전주 대비', format: 'point', polarity: 'up-bad' }}
+      />
+      <KpiCard label="건당 문자 단가" value={8.4} unit="원" digits={1} finance="expense" />
+    </div>
+  );
+}

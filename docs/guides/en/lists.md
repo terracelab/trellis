@@ -59,10 +59,12 @@ export function AlbumList() {
 |---|---|---|---|
 | `listField.text()` | Input | Text. Leading and trailing spaces are removed when applied | `q=Han` |
 | `listField.oneOf(values, { initial })` | Select · SegmentedControl | One of values, or null | `plan=plus` |
+| `listField.value({ initial, accept })` | Select · CodeSearch (options from the server) | One non-empty text value, or null. With `accept`, only values it accepts | `assignee=admin-12` |
+| `listField.date({ initial })` | DateField | One `YYYY-MM-DD`, or null. A wrong date falls back to the default | `endsOn=2026-12-31` |
 | `listField.manyOf(values)` | MultiSelect | A list of values | `status=active,reported` |
 | `listField.dateRange({ initial })` | PeriodPicker | `{ from, to }` or null | `period=2026-11-01~2026-11-30` |
 
-A field's name is its URL query name. `page`, `size` and `sort` are used by the page and sort, so fields cannot use them. For a Select whose first option is "All", match the default with `oneOf(['all', …], { initial: 'all' })`.
+A field's name is its URL query name. `page`, `size` and `sort` are used by the page and sort, so fields cannot use them. For a Select whose first option is "All", match the default with `oneOf(['all', …], { initial: 'all' })`. When options come from the server and cannot be listed ahead, like assignees or albums, use `value()`. Whether the URL value is in the list is for the screen to judge from the result.
 
 ## When conditions apply
 
@@ -105,6 +107,7 @@ Blocks read with `useScreenParams()` and write by moving to the screen. The audi
 
 - The first load, with no result to show yet, is `loading`. The table shows skeleton rows.
 - While the next page, a new sort or new conditions load, it is `refreshing`. The current rows stay and a thin progress bar runs under the table header. The rows do not turn into skeletons, so the screen does not flash.
+- Charts next to a list work the same way. While reloading, keep passing the previous data and dim it with `refreshing` on `ChartCard` or `Card`. Switching to a skeleton redraws the chart from scratch ([Choosing a chart](./charts.md)).
 - A new request aborts the previous request's `signal`. A late response that was not aborted is discarded too.
 - When the total shrinks and the current page no longer exists, the list moves to the last page.
 - When the first request, or a request for another page or other conditions, fails, the table puts an error block (sentence, request ID, retry) in place of the rows. A `requestId` string on the error object is shown, and `describeError` sets the sentence. The raw server error is not shown.

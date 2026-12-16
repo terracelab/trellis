@@ -426,7 +426,15 @@ export function DataGrid<T extends object>({
         : filtered,
     [filtered, sortCol, currentSort],
   );
-  const groupCol = groupBy ? columns.find((c) => c.key === groupBy) : undefined;
+  // 묶는 열이 columns에 없어도 행 값(row[groupBy])으로 묶는다. 묶음 이름을 열로 또 보이지 않아도 된다(PR-69)
+  const groupCol = useMemo(
+    () =>
+      groupBy
+        ? (columns.find((c) => c.key === groupBy) ??
+          ({ key: groupBy, header: groupBy } as DataGridWebColumn<T>))
+        : undefined,
+    [groupBy, columns],
+  );
   const display = useMemo(
     () =>
       groupCol
@@ -601,9 +609,13 @@ export function DataGrid<T extends object>({
       </>
     );
   };
+  // 금액 방향 색: true는 부호로, 'income' · 'expense'는 열의 뜻으로 고정(PR-69). 0 · 빈 칸은 색이 없다
   const financeOf = (row: T, c: DataGridWebColumn<T>) => {
+    if (!c.finance) return undefined;
     const n = Number(raw(row, c));
-    return c.finance && Number.isFinite(n) && n !== 0 ? (n > 0 ? 'income' : 'expense') : undefined;
+    if (!Number.isFinite(n) || n === 0) return undefined;
+    if (c.finance === 'income' || c.finance === 'expense') return c.finance;
+    return n > 0 ? 'income' : 'expense';
   };
   /**
    * 소계 0을 데이터 행처럼 그린다. render가 0에 빈칸을 돌려주는 열(시산표 차변 · 대변처럼 0을 비우는 열)이면

@@ -1,7 +1,12 @@
 import { SparklineContract, type SparklineProps } from '@terracelab/trellis-contracts';
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { chartColor } from '../_internal/chart/colors.js';
+import { useChartTween } from '../_internal/chart/tween.js';
 import { cx } from '../_internal/cx.js';
+
+/** 프레임 안의 위아래 끝 키(점 키와 겹치지 않게 \u0000으로 시작) */
+const LO = '\u0000lo';
+const HI = '\u0000hi';
 
 /** Catmull-Rom → 베지어 */
 export function smoothPath(points: readonly (readonly [number, number])[]): string {
@@ -26,6 +31,7 @@ export function Sparkline({
   height = 32,
   area = true,
   color = 'series-1',
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -37,12 +43,25 @@ export function Sparkline({
   const values = data.length >= 2 ? data : [data[0] ?? 0, data[0] ?? 0];
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const span = max - min || 1;
+  // 값이 바뀌면(animateChanges) 점마다 이전 값에서 새 값으로 옮기고 위아래 끝도 함께 옮긴다.
+  // 점 수가 바뀌면 옮기지 않고 새 값으로 바로 그린다(D-172)
+  const ref = useRef<SVGSVGElement>(null);
+  const target: Record<string, number> = { [LO]: min, [HI]: max };
+  values.forEach((v, i) => {
+    target[`${i}`] = v;
+  });
+  const { frame } = useChartTween(target, {
+    animate: animateChanges,
+    host: ref,
+    xs: values.map((_, i) => i),
+  });
+  const lo = frame[LO] ?? min;
+  const span = (frame[HI] ?? max) - lo || 1;
   const pts = values.map(
     (v, i) =>
       [
         Math.round((pad + ((width - pad * 2) * i) / (n - 1)) * 10) / 10,
-        Math.round((pad + (height - pad * 2) * (1 - (v - min) / span)) * 10) / 10,
+        Math.round((pad + (height - pad * 2) * (1 - ((frame[`${i}`] ?? v) - lo) / span)) * 10) / 10,
       ] as const,
   );
   const line = smoothPath(pts);
@@ -50,6 +69,7 @@ export function Sparkline({
   const stroke = chartColor(color);
   return (
     <svg
+      ref={ref}
       className={cx('tl-sparkline', className)}
       width={width}
       height={height}

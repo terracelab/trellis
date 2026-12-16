@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { formatCompactWon, funnelSteps } from '@terracelab/trellis-contracts';
 import { ChartCard } from '../ChartCard/ChartCard.js';
 import { FunnelChart } from './FunnelChart.js';
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.js';
 
 const PIPELINE = [
   { label: '문의', value: 480 },
@@ -63,5 +65,39 @@ export function Amount() {
       summary={false}
       ariaLabel="이번 달 견적 금액 12.8억에서 수금 5.2억"
     />
+  );
+}
+
+/** 값 바뀜 전환 — 기간을 바꾸면 같은 단계의 막대가 이전 길이에서 새 길이로 옮겨 간다(animateChanges). 비율 글자는 바로 새 값이다 */
+export function AnimateChanges() {
+  const [period, setPeriod] = useState('this');
+  const [visit, cart, order, paid] =
+    period === 'this' ? [4820, 1260, 512, 468] : [4310, 1380, 430, 371];
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <SegmentedControl
+        label="기간"
+        size="sm"
+        value={period}
+        onChange={setPeriod}
+        options={[
+          { value: 'this', label: '이번 주' },
+          { value: 'last', label: '지난 주' },
+        ]}
+      />
+      <div style={{ width: '100%' }}>
+        <FunnelChart
+          data={[
+            { label: '방문', value: visit! },
+            { label: '장바구니', value: cart! },
+            { label: '주문', value: order! },
+            { label: '결제', value: paid! },
+          ]}
+          unit="명"
+          animateChanges
+          ariaLabel={`${period === 'this' ? '이번 주' : '지난 주'} 방문에서 결제까지 단계별 인원`}
+        />
+      </div>
+    </div>
   );
 }

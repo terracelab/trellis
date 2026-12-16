@@ -2,12 +2,14 @@ import {
   bandScale,
   ComboChartContract,
   foldSeries,
+  frameRows,
   linearScale,
   linePath,
   MAX_CHART_SERIES,
   nearestIndex,
   niceTicks,
   pointScale,
+  rowsFrame,
   stackSeries,
   type ChartPoint,
   type ComboChartProps,
@@ -27,6 +29,7 @@ import {
 } from '../_internal/chart/format.js';
 import { plotBox, type PlotBox } from '../_internal/chart/frame.js';
 import { HoverGuide, useChartHover } from '../_internal/chart/hover.js';
+import { frameKey, useChartTween } from '../_internal/chart/tween.js';
 import { useChartWidth } from '../_internal/chart/useChartWidth.js';
 import { cx, isDev } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
@@ -42,6 +45,11 @@ const MAX_LOWER_BAR = 24;
 const X_GAP = 16;
 /** 위 · 아래 차트 경계의 양쪽 여백. 위 차트 0 눈금 글자와 아래 차트 맨 위 눈금 글자가 겹치지 않는다 */
 const LOWER_GAP = 8;
+/** 프레임 안의 y 끝 키(위 · 아래 차트). 행 키와 겹치지 않게 \u0000으로 시작 */
+const UP_LO = '\u0000up-lo';
+const UP_HI = '\u0000up-hi';
+const LOW_LO = '\u0000low-lo';
+const LOW_HI = '\u0000low-hi';
 
 type Row = Record<string, unknown>;
 
@@ -56,6 +64,7 @@ export function ComboChart<T extends object>({
   xFormat,
   yFormat = formatCompactWon,
   lower,
+  animateChanges = false,
   ariaLabel,
   id,
   testID,
@@ -143,6 +152,33 @@ export function ComboChart<T extends object>({
   const axisW = Math.max(yW, lowerW);
   const lowerH = lower ? (lower.height ?? 84) : 0;
 
+  // 값이 바뀌면(animateChanges) 막대는 같은 x · 같은 계열끼리 옮기고 y 끝도 함께 옮긴다.
+  // 선은 점 수와 x가 같을 때만 옮기고, 다르면 첫 그리기를 다시 한다. 축 · 툴팁은 새 값 그대로다(D-172)
+  const xKey = (r: Row) => String(r[x as string]);
+  const lowerBarKeys = lower ? lower.series.filter((s) => s.type === 'bar').map((s) => s.key) : [];
+  const lowerLineKeys = lower ? lower.series.filter((s) => s.type !== 'bar').map((s) => s.key) : [];
+  const barKeys = [...bars.map((s) => s.key), ...lowerBarKeys];
+  const lineKeys = [...lines.map((s) => s.key), ...lowerLineKeys];
+  const barTween = useChartTween(
+    {
+      ...rowsFrame(rows, xKey, barKeys),
+      [UP_LO]: upperNice.domain[0],
+      [UP_HI]: upperNice.domain[1],
+      [LOW_LO]: lowerNice.domain[0],
+      [LOW_HI]: lowerNice.domain[1],
+    },
+    { animate: animateChanges, host: rootRef },
+  );
+  const lineTween = useChartTween(
+    rowsFrame(rows, (_r, i) => String(i), lineKeys),
+    { animate: animateChanges, host: rootRef, xs: rows.map((r) => r[x as string]) },
+  );
+  const bf = barTween.frame;
+  /** 막대 그림에 쓰는 행(옮기는 중이면 프레임 값) */
+  const barRows = frameRows(rows, xKey, barKeys, bf);
+  const lineAt = (i: number, key: string) =>
+    lineTween.frame[frameKey(i, key)] ?? (rows[i]?.[key] as number);
+
   const upperBox = plotBox(width, height, {
     top: 12,
     right: 12,
@@ -159,6 +195,24 @@ export function ComboChart<T extends object>({
     : pointScale(n, [upperBox.left, upperBox.right]);
   const yUp = linearScale(upperNice.domain, [upperBox.bottom, upperBox.top]);
   const yLow = lowerBox ? linearScale(lowerNice.domain, [lowerBox.bottom, lowerBox.top]) : null;
+  // 막대 · 선은 옮기는 중의 y 끝으로 그린다(첫 프레임에 이전 자리 그대로라 튀지 않는다)
+  const upDomain: [number, number] = [
+    bf[UP_LO] ?? upperNice.domain[0],
+    bf[UP_HI] ?? upperNice.domain[1],
+  ];
+  const lowDomain: [number, number] = [
+    bf[LOW_LO] ?? lowerNice.domain[0],
+    bf[LOW_HI] ?? lowerNice.domain[1],
+  ];
+  const yUpM = linearScale(upDomain, [upperBox.bottom, upperBox.top]);
+  const yLowM = lowerBox ? linearScale(lowDomain, [lowerBox.bottom, lowerBox.top]) : null;
+  const markStack =
+    stack && animateChanges
+      ? stackSeries(
+          barRows,
+          bars.map((s) => s.key),
+        )
+      : stack;
 
   const { hover, layer } = useChartHover(rootRef, (px) => {
     if (px < upperBox.left || px > upperBox.right) return -1;
@@ -167,24 +221,25 @@ export function ComboChart<T extends object>({
 
   // 막대
   const barMarks: ReactNode[] = [];
-  const zeroUp = yUp.map(0);
-  if (stack) {
+  const zeroUp = yUpM.map(0);
+  if (stack && markStack) {
     const w = Math.min(xs.bandwidth, MAX_BAR);
     rows.forEach((_, ri) => {
       // 맨 위(양수) · 맨 아래(음수) 조각만 끝을 둥글린다
       let top = -1;
       let bottom = -1;
       bars.forEach((_s, si) => {
-        const seg = stack.segments[si]![ri];
+        const seg = markStack.segments[si]![ri];
         if (!seg || seg[1] === seg[0]) return;
-        if (seg[0] >= 0 && (top < 0 || seg[1] >= stack.segments[top]![ri]![1])) top = si;
-        if (seg[1] <= 0 && (bottom < 0 || seg[0] <= stack.segments[bottom]![ri]![0])) bottom = si;
+        if (seg[0] >= 0 && (top < 0 || seg[1] >= markStack.segments[top]![ri]![1])) top = si;
+        if (seg[1] <= 0 && (bottom < 0 || seg[0] <= markStack.segments[bottom]![ri]![0]))
+          bottom = si;
       });
       bars.forEach((s, si) => {
-        const seg = stack.segments[si]![ri];
+        const seg = markStack.segments[si]![ri];
         if (!seg) return;
-        const y0 = yUp.map(seg[1]);
-        const y1 = yUp.map(seg[0]);
+        const y0 = yUpM.map(seg[1]);
+        const y1 = yUpM.map(seg[0]);
         const end: BarEnd = si === top ? 'top' : si === bottom ? 'bottom' : 'none';
         const d = barPath(xs.center(ri) - w / 2, y0, w, y1 - y0, end);
         if (d)
@@ -208,10 +263,10 @@ export function ComboChart<T extends object>({
     const group = k * each + (k - 1) * BAR_GAP;
     rows.forEach((r, ri) => {
       bars.forEach((s, si) => {
-        const v = r[s.key];
-        if (!isNum(v)) return;
+        if (!isNum(r[s.key])) return;
+        const v = barRows[ri]![s.key] as number;
         const left = xs.center(ri) - group / 2 + si * (each + BAR_GAP);
-        const yv = yUp.map(v);
+        const yv = yUpM.map(v);
         const d = barPath(
           left,
           Math.min(yv, zeroUp),
@@ -235,11 +290,11 @@ export function ComboChart<T extends object>({
   }
 
   const linePoints = (key: string, y: (v: number) => number): ChartPoint[] =>
-    rows.flatMap((r, i) => (isNum(r[key]) ? [{ x: xs.center(i), y: y(r[key] as number) }] : []));
+    rows.flatMap((r, i) => (isNum(r[key]) ? [{ x: xs.center(i), y: y(lineAt(i, key)) }] : []));
 
   const lowerMarks: ReactNode[] = [];
-  if (lower && lowerBox && yLow) {
-    const zeroLow = yLow.map(Math.min(Math.max(0, lowerNice.domain[0]), lowerNice.domain[1]));
+  if (lower && lowerBox && yLowM) {
+    const zeroLow = yLowM.map(Math.min(Math.max(0, lowDomain[0]), lowDomain[1]));
     const lowerBars = lower.series.filter((s) => s.type === 'bar');
     const k = lowerBars.length;
     const each = k
@@ -251,10 +306,10 @@ export function ComboChart<T extends object>({
       if (s.type === 'bar') {
         const bi = lowerBars.indexOf(s);
         rows.forEach((r, ri) => {
-          const v = r[s.key];
-          if (!isNum(v)) return;
+          if (!isNum(r[s.key])) return;
+          const v = barRows[ri]![s.key] as number;
           const left = xs.center(ri) - group / 2 + bi * (each + BAR_GAP);
-          const yv = yLow.map(v);
+          const yv = yLowM.map(v);
           const d = barPath(
             left,
             Math.min(yv, zeroLow),
@@ -277,10 +332,10 @@ export function ComboChart<T extends object>({
       } else {
         lowerMarks.push(
           <path
-            key={s.key}
+            key={`${s.key}-${lineTween.generation}`}
             className="tl-chart__line tl-combo-chart__line"
             data-series={s.key}
-            d={linePath(linePoints(s.key, yLow.map), 'smooth')}
+            d={linePath(linePoints(s.key, yLowM.map), 'smooth')}
             fill="none"
             stroke={color}
             strokeWidth={2}
@@ -349,7 +404,7 @@ export function ComboChart<T extends object>({
               key={`active-${s.key}`}
               className="tl-combo-chart__active-dot"
               cx={xs.center(hover.index)}
-              cy={y(v)}
+              cy={y(lineAt(hover.index, s.key))}
               r={r}
               fill={color(s, i)}
               stroke={SURFACE}
@@ -386,10 +441,10 @@ export function ComboChart<T extends object>({
         <g className="tl-combo-chart__bars">{barMarks}</g>
         {lines.map((s, i) => (
           <path
-            key={s.key}
+            key={`${s.key}-${lineTween.generation}`}
             className="tl-chart__line tl-combo-chart__line"
             data-series={s.key}
-            d={linePath(linePoints(s.key, yUp.map), 'smooth')}
+            d={linePath(linePoints(s.key, yUpM.map), 'smooth')}
             fill="none"
             stroke={lineColor(s, i)}
             strokeWidth={2}
@@ -397,7 +452,7 @@ export function ComboChart<T extends object>({
             strokeLinejoin="round"
           />
         ))}
-        {activeDots(lines, yUp.map, lineColor, 4)}
+        {activeDots(lines, yUpM.map, lineColor, 4)}
       </svg>
       {lower && lowerBox && yLow && (
         <div className="tl-combo-chart__lower">
@@ -416,7 +471,7 @@ export function ComboChart<T extends object>({
             <XTicks y={lowerBox.bottom + TICK_GAP} gap={X_GAP} labels={xLabels} />
             {hover && <HoverGuide box={lowerBox} x={xs.center(hover.index)} />}
             {lowerMarks}
-            {activeDots(lower.series, yLow.map, lowerColor, 3)}
+            {activeDots(lower.series, yLowM!.map, lowerColor, 3)}
           </svg>
         </div>
       )}

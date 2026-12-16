@@ -72,6 +72,8 @@ function shellUnits(el: Element | null) {
   return {
     min: space40 * 8,
     initial: space40 * 10,
+    /** AppShellAside size="lg"(PR-69) */
+    large: space40 * 13,
     max: space40 * 18,
     mainMin: space40 * 14,
     step: read('--tl-space-16', 16),
@@ -103,6 +105,8 @@ const AsideSlotContext = createContext<{
   resize: AsideResize;
   /** 본문 안 AppShellAside의 열림을 틀에 알린다(사이드바 저절로 접힘) */
   reportOpen: (open: boolean) => void;
+  /** 본문 안 AppShellAside의 처음 폭 단계를 틀에 알린다(PR-69) */
+  reportSize: (size: 'md' | 'lg' | undefined) => void;
 } | null>(null);
 
 /** 제어 · 비제어 열림 */
@@ -179,13 +183,25 @@ export function AppShell({
   const dock = bp >= BREAKPOINTS.indexOf('xl');
 
   // ── 옆 칸 폭(R-41): 제어 · 비제어. 끄는 동안은 미리 보기 폭만 바꾸고 손을 떼면 한 번 알린다
-  const [innerWidth, setInnerWidth] = useState<number | undefined>(defaultAsideWidth);
+  // 폭 순서: 끄는 중 > asideWidth(제어) > 사람이 정한 폭 > 본문 옆 칸의 size(PR-69) > defaultAsideWidth > 400(CSS)
+  const [innerWidth, setInnerWidth] = useState<number | undefined>(undefined);
   const [dragWidth, setDragWidth] = useState<number | undefined>(undefined);
-  const width = dragWidth ?? asideWidth ?? innerWidth;
+  const [asideSize, setAsideSize] = useState<'md' | 'lg' | undefined>(undefined);
   const units = shellUnits(rootRef.current);
+  const sizeWidth =
+    asideSize === 'lg' ? units.large : asideSize === 'md' ? units.initial : undefined;
+  const baseWidth = sizeWidth ?? defaultAsideWidth;
+  const width = dragWidth ?? asideWidth ?? innerWidth ?? baseWidth;
+  // 단계가 다른 옆 칸이 열리면 사람이 정한 폭을 걷고 그 옆 칸의 처음 폭으로 연다
+  const lastSize = useRef(asideSize);
+  useEffect(() => {
+    if (lastSize.current === asideSize) return;
+    lastSize.current = asideSize;
+    if (asideSize !== undefined) setInnerWidth(undefined);
+  }, [asideSize]);
   const resize: AsideResize = {
     width,
-    initial: defaultAsideWidth ?? units.initial,
+    initial: baseWidth ?? units.initial,
     step: units.step,
     preview: setDragWidth,
     commit: (w) => {
@@ -383,7 +399,15 @@ export function AppShell({
         )}
       </header>
       <main className="tl-app-shell__main" id={mainId} tabIndex={-1} aria-busy={busy || undefined}>
-        <AsideSlotContext.Provider value={{ slot, id: asideId, resize, reportOpen: setPortalOpen }}>
+        <AsideSlotContext.Provider
+          value={{
+            slot,
+            id: asideId,
+            resize,
+            reportOpen: setPortalOpen,
+            reportSize: setAsideSize,
+          }}
+        >
           {children}
         </AsideSlotContext.Provider>
       </main>
@@ -462,6 +486,7 @@ export function AppShellAside({
   defaultOpen,
   onOpenChange,
   actions,
+  size,
   children,
   id,
   testID,
@@ -469,6 +494,13 @@ export function AppShellAside({
 }: AppShellAsideWebProps) {
   const ctx = useContext(AsideSlotContext);
   const [shown, setShown] = useOpenState(open, defaultOpen, onOpenChange);
+  // 처음 폭 단계를 틀에 알린다(PR-69). 이 옆 칸이 사라지면 틀의 기본 폭으로
+  const reportSize = ctx?.reportSize;
+  useEffect(() => {
+    if (!reportSize) return;
+    reportSize(size);
+    return () => reportSize(undefined);
+  }, [reportSize, size]);
   // 틀이 사이드바를 저절로 접을지 알 수 있게 열림을 알린다
   const reportOpen = ctx?.reportOpen;
   useEffect(() => {

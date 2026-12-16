@@ -1,4 +1,5 @@
 import { defineContract, type ContractBase } from '../_base.js';
+import { CHART_PROP_META } from '../charts/_shared.js';
 
 /** 링 지름 80 · 120 · 160. 컨트롤 높이가 아니라서 Size(xs~xl)와 따로 둔다 */
 export type RadialMeterSize = 'sm' | 'md' | 'lg';
@@ -13,6 +14,8 @@ export interface RadialMeterProps extends ContractBase {
   /** accent: series-1. 상태 톤은 상태일 때만(아이콘·글자와 함께) */
   tone?: 'accent' | 'success' | 'warning' | 'danger';
   digits?: number;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
 }
 
 export const RadialMeterContract = defineContract<RadialMeterProps>({
@@ -38,6 +41,7 @@ export const RadialMeterContract = defineContract<RadialMeterProps>({
       description: '링 색',
     },
     digits: { type: 'number', default: 0, description: '소수 자릿수' },
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default'],
   a11y: { role: 'meter', keyboard: [], labelling: 'label-prop' },

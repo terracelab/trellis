@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Avatar } from '../Avatar/Avatar.js';
 import { SideNav } from './SideNav.js';
 
 const groups = [
@@ -114,6 +115,36 @@ export function ActiveInCollapsed() {
         revealActive={false}
         sections={groups.map((s) => (s.collapsible ? { ...s, open: false } : s))}
       />
+    </div>
+  );
+}
+
+/** 접힌 사이드바의 아래 영역 — 펼치면 footer(이름 · 역할), 접히면 footerCollapsed(얼굴 하나). footerCollapsed가 없으면 접힌 동안 footer를 숨긴다 */
+export function CollapsedFooter() {
+  const box = {
+    height: 'calc(var(--tl-space-64) * 4)',
+    border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+  };
+  const footer = (
+    <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--tl-space-8)' }}>
+      <Avatar name="한지원" size={24} />
+      운영 한지원
+    </span>
+  );
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)' }}>
+      <div style={{ ...box, width: 'var(--tl-layout-sidebar-width)' }}>
+        <SideNav activeId="members" sections={groups} footer={footer} />
+      </div>
+      <div style={{ ...box, width: 'var(--tl-layout-sidebar-collapsed-width)' }}>
+        <SideNav
+          activeId="members"
+          collapsed
+          sections={groups}
+          footer={footer}
+          footerCollapsed={<Avatar name="한지원" size={24} />}
+        />
+      </div>
     </div>
   );
 }

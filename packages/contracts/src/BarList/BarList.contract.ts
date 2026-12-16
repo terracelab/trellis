@@ -22,6 +22,8 @@ export interface BarListProps extends ContractBase {
   extremes?: boolean;
   /** 막대를 누르면(그 범주 목록으로). 주면 막대가 단추가 되어 Tab · Enter로도 누른다 */
   onBarPress?: (item: Slice) => void;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -53,6 +55,7 @@ export const BarListContract = defineContract<BarListProps>({
       description: '막대를 누를 때. 주면 막대가 단추(Tab · Enter · Space)',
     },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   // onBarPress가 있으면 루트는 group, 막대는 button(Tab · Enter · Space)

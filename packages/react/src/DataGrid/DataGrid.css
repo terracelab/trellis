@@ -261,6 +261,12 @@
   background: var(--tl-color-bg-row-selected);
 }
 
+/* 선택 · 열린 행(bg.rowSelected) 위 보조 글자: 다크에서 fg.tertiary는 회사 색에 따라 4.0 ~ 4.6:1이라 secondary로.
+   칸 안 블록 글자(.tl-block-muted 등)도 같은 변수를 읽는다(PR-68, Drawer · Dialog와 같은 방식) */
+.tl-data-grid__row:is([data-selected], [data-active], [data-flash]) {
+  --tl-color-fg-tertiary: var(--tl-color-fg-secondary);
+}
+
 .tl-data-grid__row:focus-visible {
   outline: var(--tl-border-width-2) solid var(--tl-color-border-focus);
   outline-offset: calc(var(--tl-border-width-2) * -1);

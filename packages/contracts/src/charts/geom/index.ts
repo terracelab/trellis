@@ -12,3 +12,4 @@ export * from './heat.js';
 export * from './cohort.js';
 export * from './treemap.js';
 export * from './sankey.js';
+export * from './tween.js';

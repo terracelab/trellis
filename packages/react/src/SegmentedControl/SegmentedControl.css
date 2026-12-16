@@ -16,6 +16,36 @@
   line-height: var(--tl-type-label-line-height);
 }
 
+/* 넘치면(좁은 폭에 선택지 다섯 + 건수) 이 줄만 가로로 민다. 넘친 쪽 끝을 흐리게 한다(Tabs와 같다, PR-68) */
+.tl-segmented-control[data-overflow] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tl-segmented-control[data-overflow~='end'] {
+  mask-image: linear-gradient(to right, currentcolor calc(100% - var(--tl-space-32)), transparent);
+}
+
+.tl-segmented-control[data-overflow~='start'] {
+  mask-image: linear-gradient(to right, transparent, currentcolor var(--tl-space-32));
+}
+
+.tl-segmented-control[data-overflow='start end'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    currentcolor var(--tl-space-32),
+    currentcolor calc(100% - var(--tl-space-32)),
+    transparent
+  );
+}
+
+/* 스크롤 틀 밖으로 나가는 포커스 링은 잘리므로 칸 안쪽에 그린다 */
+.tl-segmented-control[data-overflow] .tl-segmented-control__segment:focus-visible {
+  outline-offset: calc(var(--tl-border-width-2) * -1);
+}
+
 .tl-segmented-control[data-size='sm'] {
   height: var(--tl-density-control-height-sm);
   font-size: var(--tl-type-caption-font-size);

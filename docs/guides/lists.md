@@ -59,10 +59,12 @@ export function AlbumList() {
 |---|---|---|---|
 | `listField.text()` | Input | 글자. 적용할 때 앞뒤 빈칸을 뺀다 | `q=한씨` |
 | `listField.oneOf(values, { initial })` | Select · SegmentedControl | values 가운데 하나 또는 null | `plan=plus` |
+| `listField.value({ initial, accept })` | Select · CodeSearch(서버에서 오는 선택지) | 빈 값이 아닌 글자 하나 또는 null. `accept`가 있으면 그것이 받는 값만 | `assignee=admin-12` |
+| `listField.date({ initial })` | DateField | `YYYY-MM-DD` 하나 또는 null. 틀린 날짜는 기본값 | `endsOn=2026-12-31` |
 | `listField.manyOf(values)` | MultiSelect | values 목록 | `status=active,reported` |
 | `listField.dateRange({ initial })` | PeriodPicker | `{ from, to }` 또는 null | `period=2026-11-01~2026-11-30` |
 
-칸 이름이 주소 질의 이름입니다. `page` · `size` · `sort`는 쪽 · 정렬이 쓰므로 칸 이름으로 쓸 수 없습니다. "전체"를 첫 선택지로 두는 Select는 `oneOf(['all', …], { initial: 'all' })`로 기본값을 맞춥니다.
+칸 이름이 주소 질의 이름입니다. `page` · `size` · `sort`는 쪽 · 정렬이 쓰므로 칸 이름으로 쓸 수 없습니다. "전체"를 첫 선택지로 두는 Select는 `oneOf(['all', …], { initial: 'all' })`로 기본값을 맞춥니다. 담당자 · 앨범처럼 선택지를 서버에서 받아 미리 정할 수 없으면 `value()`를 씁니다. 주소의 값이 목록에 없는지는 받은 결과로 화면이 판단합니다.
 
 ## 언제 적용하나
 
@@ -105,6 +107,7 @@ const list = useListQuery({
 
 - 보일 결과가 없는 처음은 `loading`입니다. 표가 스켈레톤 행을 보입니다.
 - 다음 쪽 · 새 정렬 · 새 조건을 받는 동안은 `refreshing`입니다. 이전 행을 그대로 두고 표 머리 아래에 얇은 진행 막대만 돕니다. 행이 스켈레톤으로 바뀌지 않아 화면이 깜빡이지 않습니다.
+- 목록 옆 차트도 같습니다. 다시 받는 동안 이전 데이터를 그대로 넘기고 `ChartCard` · `Card`의 `refreshing`으로 흐리게만 둡니다. 스켈레톤으로 바꾸면 차트가 처음부터 다시 그려집니다([차트 고르기](./charts.md)).
 - 새 요청이 시작되면 이전 요청의 `signal`을 끊습니다. 끊기지 않고 늦게 온 응답도 버립니다.
 - 전체 수가 줄어 지금 쪽이 사라지면 마지막 쪽으로 옮깁니다.
 - 첫 요청이나 다른 쪽 · 조건으로 바꾸는 요청이 실패하면 표가 행 대신 오류 블록(문장 · 요청 ID · 다시 시도)을 세웁니다. 오류 객체에 `requestId` 글자가 있으면 그것을 보이고, 문장은 `describeError`로 정합니다. 서버 오류 원문은 보이지 않습니다.

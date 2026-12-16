@@ -76,6 +76,17 @@ describe('build-docs', () => {
     expect(ex!.code).toContain('const DATA = [1, 2];');
   });
 
+  it('parseExamples: entry가 함수면 import 경로마다 고른다(차트 예시의 core 부품, PR-68)', () => {
+    const src = `import { Select } from '../Select/Select.js';\nimport { X } from './X.js';\n\n/** 제목 */\nexport function A() {\n  return <X action={<Select />} />;\n}\n`;
+    const [ex] = parseExamples(src, (from: string) =>
+      from.startsWith('../Select/')
+        ? '@terracelab/trellis-react'
+        : '@terracelab/trellis-react/charts',
+    );
+    expect(ex!.code).toContain("import { Select } from '@terracelab/trellis-react';");
+    expect(ex!.code).toContain("import { X } from '@terracelab/trellis-react/charts';");
+  });
+
   it('parseExamples: type import · 여러 줄 상수 · 상수가 쓰는 상수(R-T38)', () => {
     const src = [
       "import type { Row } from '@terracelab/trellis-contracts';",

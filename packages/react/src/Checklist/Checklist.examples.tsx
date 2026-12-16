@@ -107,3 +107,35 @@ export function Loading() {
     </div>
   );
 }
+
+/** 상태 글자 바꾸기 — 서비스 어휘(할 일 · 진행 중 · 막힘 · 끝남)를 쓰는 화면은 labels로 맞춘다. 표시 아이콘 · 색은 그대로 */
+export function Labels() {
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 6)' }}>
+      <Checklist
+        label="앱 출시 점검"
+        today={TODAY}
+        labels={{ pending: '할 일', doing: '진행 중', blocked: '막힘', done: '끝남' }}
+        items={[
+          { id: 'terms', title: '이용약관 검토', state: 'done', owner: '정민호', meta: '11-04' },
+          {
+            id: 'pay',
+            title: '결제 연결 시험',
+            description: '카드 · 계좌이체 2가지',
+            state: 'doing',
+            owner: '박서연',
+            due: '2026-11-12',
+          },
+          {
+            id: 'push',
+            title: '알림 인증서 등록',
+            description: '인증서 발급을 기다리는 중입니다',
+            state: 'blocked',
+            owner: '한서연',
+          },
+          { id: 'review', title: '스토어 심사 제출', state: 'pending', due: '2026-11-20' },
+        ]}
+      />
+    </div>
+  );
+}

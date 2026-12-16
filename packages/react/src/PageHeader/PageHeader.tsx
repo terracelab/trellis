@@ -1,6 +1,7 @@
-import { PageHeaderContract, type PageHeaderProps } from '@terracelab/trellis-contracts';
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { isAppHref, PageHeaderContract, type PageHeaderProps } from '@terracelab/trellis-contracts';
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';
+import { useNavigate } from '../_internal/navigate.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { useMessages } from '../_internal/locale.js';
 
@@ -24,6 +25,19 @@ export function PageHeader({
   className?: string;
 }) {
   const t = useMessages();
+  // 앱 안 주소는 TrellisProvider navigate로 옮긴다(Link · PersonLabel과 같다, PR-69). 새 탭 · 바깥 주소는 그대로
+  const navigate = useNavigate();
+  const go = (href: string, e: MouseEvent<HTMLAnchorElement>, press?: (href: string) => void) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    if (press) {
+      e.preventDefault();
+      press(href);
+    } else if (navigate && isAppHref(href)) {
+      e.preventDefault();
+      navigate(href);
+    }
+  };
   const hasSiblings = siblings != null && siblings.length > 1;
   const siblingsRef = useRef<HTMLElement>(null);
   const currentHref = siblings?.find((s) => s.current)?.href;
@@ -45,7 +59,13 @@ export function PageHeader({
           <ol>
             {breadcrumbs.map((c, i) => (
               <li key={`${c.label}-${i}`}>
-                {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+                {c.href ? (
+                  <a href={c.href} onClick={(e) => go(c.href!, e)}>
+                    {c.label}
+                  </a>
+                ) : (
+                  <span>{c.label}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -79,11 +99,7 @@ export function PageHeader({
                       key={s.href}
                       href={s.href}
                       className="tl-page-header__sibling tl-focusable"
-                      onClick={(e) => {
-                        if (!onSiblingPress || e.metaKey || e.ctrlKey || e.shiftKey) return;
-                        e.preventDefault();
-                        onSiblingPress(s.href);
-                      }}
+                      onClick={(e) => go(s.href, e, onSiblingPress)}
                     >
                       {s.label}
                     </a>

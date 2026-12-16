@@ -178,3 +178,41 @@ describe('조건 칸', () => {
     expectTypeOf<ListFieldInput<typeof fields, 'q'>>().toEqualTypeOf<string>();
   });
 });
+
+describe('값 목록 없는 하나 고르기(PR-69)', () => {
+  const opts = {
+    fields: {
+      assignee: listField.value(),
+      album: listField.value({ accept: (v) => /^alb_\d+$/.test(v) }),
+      endsOn: listField.date(),
+      owner: listField.value({ initial: 'me' }),
+    },
+  };
+
+  it('빈 값이 아닌 글자를 받아 주소에 그대로 쓴다', () => {
+    const q = readListQuery(opts, 'assignee=admin-12&album=alb_9&endsOn=2026-12-31');
+    expect(q.filters).toEqual({
+      assignee: 'admin-12',
+      album: 'alb_9',
+      endsOn: '2026-12-31',
+      owner: 'me',
+    });
+    expect(listSearchString(writeListQuery(opts, q))).toBe(
+      'assignee=admin-12&album=alb_9&endsOn=2026-12-31',
+    );
+  });
+
+  it('accept가 거른 값 · 틀린 날짜 · 빈 값은 기본값', () => {
+    const q = readListQuery(opts, 'assignee=&album=x1&endsOn=2026-02-30');
+    expect(q.filters).toMatchObject({ assignee: null, album: null, endsOn: null });
+  });
+
+  it('기본값이 있으면 비운 상태를 빈 값으로 남긴다(oneOf와 같다)', () => {
+    const f = opts.fields.owner;
+    expect(f.format('me')).toBeNull();
+    expect(f.format(null)).toBe('');
+    expect(f.parse('')).toBeNull();
+    expect(f.coerce(null)).toBeNull();
+    expect(f.coerce('' as string)).toBe('me');
+  });
+});

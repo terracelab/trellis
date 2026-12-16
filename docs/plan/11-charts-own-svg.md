@@ -76,7 +76,8 @@
 - 코어 함수는 DOM · React를 모른다. 글자 폭처럼 화면에서 재야 하는 값은 인자로 받는다.
 - 색은 `chartColor(slot)`로 `var(--tl-color-chart-*)` 등 토큰 변수만 쓴다. CSS · style 속성에 px 글자를 쓰지 않는다. SVG 좌표는 계산한 숫자다.
 - 클래스는 `tl-<kebab>` 루트와 `__` 요소(`tl-trend-chart__line`), 상태는 `data-*`다. `.recharts-*`를 새로 쓰지 않는다. 시험은 이 클래스와 data 속성으로 찾는다.
-- 첫 그리기(PR-26)는 그대로 둔다. 선 · 면은 왼쪽에서 드러나고, 막대는 0선에서 자란다(가로 막대는 왼쪽에서). 데이터가 바뀌어 다시 그릴 때는 움직이지 않는다. 시간은 `--tl-duration-slower` × 2이고 움직임 줄이기면 0이다.
+- 첫 그리기(PR-26)는 그대로 둔다. 선 · 면은 왼쪽에서 드러나고, 막대는 0선에서 자란다(가로 막대는 왼쪽에서). 띠는 왼쪽에서 드러나고 도넛은 12시에서 시계 방향으로 그린다(PR-82). 시간은 `--tl-duration-slower` × 2이고 움직임 줄이기면 0이다.
+- 데이터가 바뀌어 다시 그릴 때는 기본으로 움직이지 않는다. 차트마다 `animateChanges`를 켜면 이전 값에서 새 값으로 옮긴다(D-172, PR-82). 규칙은 `charts/README.md`의 "움직임"이다.
 - VRT가 달라지면 스냅샷을 갱신하지 않는다. `docs/plan/notes/chart-svg-2026-12/<Name>.md`에 전 · 후 그림(라이트 · 다크 × compact · comfortable, 그림은 같은 폴더 `<Name>/`)을 두고, 달라진 점마다 근거가 된 spec · README 규칙을 적는다. `vrt-update` 라벨은 붙이지 않는다(pipeline.md §3). 세션 끝에 비교 시트를 Artifact 페이지로 보여 준다.
 - 공개 패키지를 바꾸면 changeset을 넣는다. 코어 · 새 차트 · 제거는 minor, 이식은 patch다.
 

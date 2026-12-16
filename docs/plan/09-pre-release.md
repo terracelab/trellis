@@ -443,3 +443,99 @@ Patrick이 서비스 관리자 화면을 만들다 찾은 15줄을 backlog에 �
 의존: 없음
 목표: FilterBar · DataGrid · Pagination을 잇는 훅(조건 ↔ 주소 질의, 페이지 · 정렬 상태, 이전 결과 유지)을 둔다. 데이터 가져오기 라이브러리에 묶이지 않는 모양을 먼저 정한다.
 완료 조건: D-170의 네 가지(적용 시점 · 훅 두 층 · DataGrid refreshing · 기록 규칙)가 코드 · 시험 · 안내서에 있고, 블록 하나가 그 훅으로 주소 상태를 지킨다.
+
+## 서비스 관리자 보강 요청 40줄(2026-12-14 · 15)
+
+Patrick이 서비스 관리자 화면을 만들다 찾은 41줄을 backlog에 옮겼고(`1795b76`), 같은 날 "ㄱㄱ"로 아래 작업으로 옮겼다. AppShell 좁은 폭 사용자 단추는 PR-47 줄과 같은 요청이다. 목록 부품 · JSON 코드 블록 · DataGrid 행 묶음은 이미 있어 작업이 없다. 버그와 작은 props부터 한다. 언어별 글꼴 스택의 값과 글꼴 파일을 패키지에 넣을지는 사람이 정한다(PR-73). 새 모듈 둘은 타일 그림이 있어야 해서 넘긴다(PR-80).
+
+### PR-68 버그 · 좁은 폭 여섯
+상태: ☑ 완료 2026-12-16 — Toast: 펼침 층(Menu · Select · 날짜 · 기간 · 시각 · 코드 찾기 · 표 필터 · Popover의 positioner `[data-open]`)이 열려 있으면 알림 영역 z를 `z.dropdown − 1`(449, 대화 상자보다는 위)로 내린다. 토큰 값은 그대로다. DataGrid 선택 · 열린 · 방금 바뀐 행 안 `fg.tertiary`를 `fg.secondary`로(Drawer · Dialog 선례. 다크에서 회사 색 주황 · 노랑 · 하늘 · 연두 · 보라 기준 4.03 ~ 4.59 → 4.66 ~ 5.30:1). SideNav `footerCollapsed`(접힌 동안 footer 숨김). ChartCard · Card 머리: 제목 칸이 160(`space.64` × 2.5)보다 좁으면 도구 · action을 아래 줄로, 도구 줄 안에서는 줄을 바꾸지 않고 Select가 줄어든다. 같은 일을 하던 home/dashboard franchise · forecast 블록 덮어쓰기를 지웠다. WaterfallChart: 칸을 넘는 caption이 하나라도 있으면 caption 줄을 빼고 툴팁 제목 뒤에 적는다. SegmentedControl: 넘치면 이 줄만 가로로 밀고(넘친 쪽 끝 흐림, Tabs 넘침 훅을 `_internal/overflow-edges`로 옮겨 같이 씀) 고른 칸이 보이게 민다(첫 칸 · 끝 칸은 줄 끝까지). 문서 빌드는 예시의 상대 import를 경로마다 차트 · core로 고른다(ChartCard 예시가 Select를 쓴다). 예시 4(SegmentedControl Narrow · WaterfallChart Narrow · ChartCard NarrowAction · SideNav CollapsedFooter), 시험 pr68 10개 + parseExamples 1개. pnpm lint · typecheck 0, test(react 1023 · contracts 260 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 395 · manifest 316KB), check-blocks 81 통과, 데모 검사 83화면 × 1440 · 390 × 라이트 · 다크 axe 0 · 외부 요청 0 · 콘솔 오류 0. Chromium 확인: 메뉴 열림 동안 알림 z 500 → 449 → 500, 390에서 도구 줄이 제목 아래 · 가로 넘침 0, Waterfall caption 0 · 툴팁 "인건비 · 44%", 접힌 footer는 얼굴만, 다크 선택 행 tertiary #9a9a9a → #a6a6a6, SegmentedControl 344 폭 scroll 379 · 끝 칸 보임 · 화살표로 첫 칸에 가면 0. Storybook axe(SegmentedControl · SideNav · WaterfallChart · ChartCard · DataGrid · Toast · Menu · Tabs 전 스토리 × 라이트 · 다크) 위반 0. VRT 648장 통과(기존 스냅샷 바뀜 0, 새 예시는 대표 스토리가 아니라 VRT 대상이 아니다). 커밋 `4c75276`
+의존: 없음
+목표: sticky ActionBar에서 연 Menu를 Toast가 가리지 않는다. 다크 테마 DataGrid 선택 행 위 흐린 글자가 대비 4.5:1을 넘는다. 사이드바가 접히면 SideNav footer 글자가 한 글자씩 줄바꿈되지 않는다. 좁은 폭에서 ChartCard action이 제목 아래로 내려가고, WaterfallChart 막대 아래 caption이 겹치지 않고, SegmentedControl이 화면 밖으로 넘치지 않는다.
+완료 조건: 컴포넌트 작업 공통 DoD. 항목마다 재현 시험 또는 390 캡처(라이트 · 다크) 넘침 0 · axe 0. 기존 스냅샷이 바뀌면 사람 승인.
+
+### PR-69 작은 props 여덟
+상태: ☑ 완료 2026-12-16 — KpiCard `digits`(number · amount 기본 0, percent 기본 1, 0 ~ 6으로 자름) · `finance`(값 글자를 `finance.income` · `finance.expense`로, 부호가 아니라 뜻으로. 증감 색과 따로). DataGrid 열 `finance`가 `'income'` · `'expense'`도 받는다(0 · 빈 칸은 색 없음, `true`는 이전처럼 부호). `groupBy`는 개발 경고 대신 열이 columns에 없어도 행 값으로 묶게 했다(묶음 이름을 열로 또 보이지 않아도 된다). Checklist `labels`(줄마다 상태 글자 · 진행 요약 막대 이름 · 남은 항목 요약, 없는 상태는 기본 글자). contracts `listField.value({ initial, accept, instant })` · `listField.date()`, 안내서 lists(한 · 영) 표에 더함. PageHeader 경로 · 형제 링크: 앱 안 주소면 TrellisProvider `navigate`(형제는 `onSiblingPress`가 먼저), 새 탭 조합 키 · 가운데 단추 · 바깥 주소는 브라우저에 맡김. AppShellAside `size`('md' 400 · 'lg' 520 = `space.40` × 13): 폭 순서 끄는 중 > `asideWidth` > 손으로 정한 폭 > size > `defaultAsideWidth`, 단계가 다른 옆 칸이 열리면 손으로 정한 폭을 걷고 옆 칸이 사라지면 틀 기본. 예시 4(KpiCard DigitsAndFinance · Checklist Labels · DataGrid GroupedRefunds · AppShell AsideSize), 시험 pr69 11 · list-query 3. pnpm lint · typecheck 0(docs 빌드 경합 한 번 뒤 재실행 통과), test(react 1034 · contracts 263 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 399 · manifest 318KB), 영어판 상태 새 항목 0, check-blocks 81 통과, 금칙어 0, 데모 검사 83화면 × 1440 · 390 × 라이트 · 다크 axe 0 · 외부 요청 0 · 콘솔 오류 0. Chromium 확인: KpiCard 입금 #c7313a · 환불 · 단가 #1f56e2(다크 #f67270 · #5f91ff), 1.17 · 8.4 자리 그대로. GroupedRefunds 묶음 "결제 운영 · 고객 지원", 환불액 4칸 모두 지출 색, 390 카드 가로 넘침 0. Checklist 끝남 · 진행 중 · 막힘 · 할 일, 요약 "진행 중 1 · 막힘 1 · 할 일 1". AsideSize 520 → 메모 400 → End 720 → 회원 상세 520. Storybook axe(KpiCard · Checklist · DataGrid · PageHeader · AppShell 전 스토리 × 라이트 · 다크) 위반 0. VRT 648장 통과(기존 스냅샷 바뀜 0, 새 예시는 VRT 대상 아님). 커밋 `3c275ca`
+의존: 없음
+목표: KpiCard `digits`(소수 자리) · 값 금액 의미 색. DataGrid 금액 열 `finance`에 `income` · `expense` 고정 의미. Checklist 상태 글자 바꾸기(`labels`). PageHeader Crumb이 앱 안 주소면 TrellisProvider navigate를 거친다. AppShellAside 처음 폭. `listField.value()`(값 목록 없는 하나 고르기). DataGrid `groupBy` 열이 없을 때 개발 경고와 문서.
+완료 조건: 컴포넌트 작업 공통 DoD. 항목마다 시험, 새 예시.
+
+### PR-70 KpiCard 한도 막대 · FunnelChart 진행 중 몫
+상태: ⬜ 대기
+의존: 없음
+목표: KpiCard 안에 "이용 중 n / 상한 m" 막대를 보인다. FunnelChart가 아직 진행 중인 몫(체험 중)을 이탈과 다른 모양으로 보인다.
+완료 조건: 컴포넌트 작업 공통 DoD. 표 대체 · 접근성 이름에 두 값이 들어간다.
+
+### PR-71 블록: 오류 화면 · 목록 상세 옆 칸
+상태: ⬜ 대기
+의존: PR-69(AppShellAside 폭)
+목표: platform/errors/*가 서비스 이름 · 브랜드를 플랫폼 값이나 prop으로 받고, forbidden이 필요한 권한 이름 · 설명을 받는다. ListDetail 블록(crm/support/tickets, groupware/board/notices)에 넓은 화면에서 상세를 AppShellAside에 붙이는 변형을 둔다(좁은 화면은 지금처럼 상세 화면).
+완료 조건: check-blocks 통과, 데모 검사(1440 · 834 높이 · 390 × 라이트 · 다크) axe 0, 사이트 블록 그림이 바뀌면 다시 찍기.
+
+### PR-72 새 부품 넷: 초 단위 남은 시간 · 읽기 전용 줄 목록 · 켜면 열리는 설정 묶음 · CodeSearch 서버 검색
+상태: ⬜ 대기
+의존: 없음
+목표: 곧 끝나는 주소의 남은 시간을 초 단위로 세고 끝나면 상태가 바뀌는 배지. 카드 안 "이름 · 상태 배지 · 설명 한두 줄" 읽기 전용 목록. Switch로 켜면 아래 입력이 열리는 설정 묶음. CodeSearch `onSearch`(비동기 결과 · 불러오는 중 · 늦은 응답 버림). 이름은 기존 부품을 넓힐지 새로 둘지 작업 시작 때 정하고 결정 기록에 적는다.
+완료 조건: 컴포넌트 작업 공통 DoD. 타이머 · 비동기 검색 시험.
+
+### PR-73 다국어 기초: 내용 언어 · 줄바꿈 · 글꼴 · 안내서
+상태: ⬜ 대기
+의존: 없음
+목표: MessageThreadItem · RichText · FileViewer(text) · NotificationItem · DescriptionList 항목에 `lang`. keep-all을 쓰는 여섯 곳(DescriptionList · MaskedValue · Paper · EmptyState · HrRecord · LineItemsEditor)이 `:lang(ja)` · `:lang(zh-Hant)` 안에서 `word-break: normal` · `line-break: strict`로 돈다. 언어별 글꼴 스택 토큰과 `:lang()` 규칙(값과 글꼴 파일 동봉 여부는 사람 결정). `guides/i18n.md`(화면 언어와 내용 언어, 언어 이름 표기, 기준 언어 대체 표시, 국기 그림 쓰지 않기 외).
+완료 조건: 컴포넌트 작업 공통 DoD. 일본어 · 번체 중국어 긴 글 VRT, 안내서 한 · 영.
+
+### PR-74 서식 함수: 통화 · 언어 · 나라 · 시간대 · 국제 가림
+상태: ⬜ 대기
+의존: 없음
+목표: `CurrencyCode`에 TWD · VND, 그 밖의 ISO 4217은 Intl 일반 경로, 현지 금액 + 원화 환산 서식. `formatLocaleName` · `formatCountryName` · `formatCurrencyName`. `formatDateTime(value, { timeZone })`, 운영자 시각 + 현지 시각 서식, 시간대 이름, DueBadge · formatRelativeTime 기준 시간대. 나라 번호를 남기는 국제 번호 가림, 나라별 이름 가림 규칙, MaskedInput 나라 번호.
+완료 조건: contracts 함수 시험(나라 · 통화 · 시간대마다), 쓰는 컴포넌트 예시, 문서.
+
+### PR-75 언어마다 쓰는 폼 · Tabs 상태 자리
+상태: ⬜ 대기
+의존: PR-73
+목표: 언어 탭과 탭 상태(작성함 · 안 씀 · 기준 언어를 고친 뒤 안 고침), 기준 언어 참고 · 복사, 자소 단위 글자 수와 한도, 탭 안 오류 표시와 ErrorSummary 이동, 칸 `lang` 자동, 언어 하나면 탭 없음, 값은 언어 코드 → 값. Tabs 항목에 상태(점 · 짧은 글자) 자리. Textarea 글자 수를 자소 단위로 센다.
+완료 조건: 컴포넌트 작업 공통 DoD. 오류 요약 → 탭 열기 → 포커스 시험.
+
+### PR-76 알림 미리보기
+상태: ⬜ 대기
+의존: PR-73
+목표: 받는 사람 언어로 푸시 · 알림 센터 글을 미리 보인다(제목 · 본문 · 보낸 곳 · lang), 언어 탭, iOS · Android 잠금 화면에서 잘리는 줄 수, 번역이 없는 언어는 기준 언어로 간다는 표시.
+완료 조건: 컴포넌트 작업 공통 DoD.
+
+### PR-77 문서 비교
+상태: ⬜ 대기
+의존: PR-73
+목표: 두 판을 좌우(좁으면 위아래)로 놓고 제목 · 문단 단위로 줄을 맞춰 더해짐 · 빠짐 · 바뀜을 색과 글자로 보인다. 칸마다 lang, 한쪽에만 있는 조항 건수, 달라진 곳으로 건너뛰기.
+완료 조건: 컴포넌트 작업 공통 DoD. 줄 맞춤 계산 시험(contracts).
+
+### PR-78 crontab 입력
+상태: ⬜ 대기
+의존: 없음
+목표: 분 · 시 · 일 · 월 · 요일 다섯 칸, 도움말, 검증, 사람 말 풀이("매주 월요일 9시"), 다음 실행 시각.
+완료 조건: 컴포넌트 작업 공통 DoD. 풀이 · 검증 · 다음 실행 계산 시험(contracts).
+
+### PR-79 출시 국가 블록
+상태: ⬜ 대기
+의존: PR-73 · PR-74
+목표: 나라 · 언어를 단계로 여는 목록 블록(여는 순서 Stepper, 시장 카드)과 상세 블록(준비 항목 Checklist, 번역 현황, 가격 · 마진, 문화 묶음, 로그인 · 문자 · 푸시 수단, 법 · 규제 기한, 보관 리전).
+완료 조건: check-blocks 통과, 데모 검사 axe 0, 블록 그림.
+
+### PR-80 신고 · 안전, 미디어 처리 모듈
+상태: ⛔ 막힘(새 모듈은 묶음과 타일 그림이 있어야 한다)
+의존: 없음
+목표: modules.json에 신고 · 안전, 미디어 처리 모듈을 더해 NotificationCard `module`에 맞는 아이콘을 준다.
+완료 조건: tokens · icons 시험, 타일 그림, 문서 모듈 수, Figma 모듈 표.
+넘김: (1) 두 모듈을 만들지, (2) 어느 묶음에 둘지(그룹웨어 · 플랫폼 · 새 묶음), (3) 타일 그림 둘. 추천: 서비스가 쓸 일이 분명하면 둘 다 만들고 타일은 `prompt.md`로 받는다. 그림이 오기 전에는 생성형 폴백(D-36)으로 먼저 더할 수도 있다.
+
+### PR-81 Select 선택지가 바뀔 때 값 지움
+상태: ☑ 완료 2026-12-16 — Base UI 1.9.0 SelectPositioner `onMapChange`가 목록이 바뀐 커밋 안에서 직전 값으로 목록을 찾아 reason 'none'으로 null이나 처음 값을 보내던 것을 껍데기에서 버린다(D-171). S.Root의 처음 · 끝 자식(`CommitStart` · `CommitEnd`, `_internal/select-change.ts`)의 layout effect로 커밋 동안을 표시하고 그 사이에 온 reason 'none'만 버린다. 닫힌 단추 typeahead · 자동 완성은 그대로다. options에 없는 value는 Base UI에 null(여러 개는 있는 값만)을 넘겨 날 값 글자 대신 placeholder, 폼에는 빈 값. 비제어형도 같다. MultiSelect도 재현되어(같은 배열 onChange 두 번, 서버 선택지를 다시 불러오면 값을 걸러 냄) 같은 규칙. 네이티브는 Select 구현이 없어 증상 없음(D-101). Base UI: npm 최신 1.9.0, main은 같은 렌더 갈래를 고쳤지만 미출시이고 값이 목록에서 빠지면 여전히 초기화한다. 의존성은 올리지 않았다. spec 한 · 영. 시험 pr81 16개(고치기 전 코드에서 10개 실패, 나머지 6개는 원래 되던 것을 지키는 시험). 처음에 쓴 "키 누름 동안만 켜지는 표시"는 jsdom에서 통과했지만 실제 Chromium에서 typeahead를 막아(캡처 · 버블 리스너 사이 마이크로태스크) 커밋 창 방식으로 바꿨다. pnpm lint · typecheck 0, test(react 1050 · contracts 263 · tokens 433 · icons 53) 통과, `pnpm build:docs`(컴포넌트 128 · 예시 399 · manifest 318KB), check-blocks 81 통과, 금칙어 0, 데모 검사 83화면 × 1440 · 390 × 라이트 · 다크 axe 0 · 외부 요청 0 · 콘솔 오류 0. Chromium 1440 고치기 전 → 뒤(onChange 기록 · 화면 글자): 마우스로 7일 `["2026-12-20", null]` 조건 없음 → `["2026-12-20"]` 7일 안에 끝남. 닫힌 단추 '7' 같음. 처음 7일 → 주소로 연말 → 3일 `["2026-12-16", "2026-12-20"]` 7일 → `["2026-12-16"]` 3일. MultiSelect 붙은 선택지 풀기 `[["new"], ["new"]]` → `[["new"]]`. 담당자 목록에서 지금 값이 빠짐 `[null]` → `[]` 담당자 없음. 선택지가 안 바뀌는 typeahead '3'은 둘 다 `["2027-01-12"]`. Storybook axe(Select · MultiSelect 전 스토리 × 라이트 · 다크) 위반 0. VRT 648장 통과(기존 스냅샷 바뀜 0). 커밋 `267eb91`
+의존: 없음
+목표: 제어형 Select에서 값과 options가 한 렌더에서 함께 바뀌어도 onChange가 새 값으로 한 번만 온다. options가 바뀌어도 Select · MultiSelect가 value를 스스로 바꾸지 않고, options에 없는 값은 placeholder로 보인다. 닫힌 단추 typeahead는 그대로 고른다.
+완료 조건: 컴포넌트 작업 공통 DoD. 재현 · 상관없는 선택지 빠짐 · 지금 값 빠짐 · typeahead 시험(Select · MultiSelect, `test/pr81.test.tsx`), spec 한 · 영, 결정 기록. 데모 검사 · Storybook axe 0, VRT 기존 스냅샷 바뀜 0.
+
+### PR-82 차트 값 바뀜 전환 · 띠 · 도넛 첫 그리기
+상태: ☑ 완료 2026-12-16 — `e904105` contracts `charts/geom/tween.ts`(키 맞추기 · 새 키는 0에서 · 없어진 키는 0으로 · 옮기는 중 바뀌면 지금 값에서 · cubic-bezier · `mergeKeys`, 시험 13). `1d2fa43` 차트 10종 `animateChanges`(기본 false, requestAnimationFrame 훅 `_internal/chart/tween.ts`, 시간 · 곡선은 차트 루트의 `--tl-duration-slower` · `--tl-easing-standard`), SegmentedBar · Donut 첫 그리기, Card `refreshing`, spec 한 · 영 · charts README "움직임" · 차트 · 목록 · 움직임 안내 한 · 영, 예시 13, 시험 pr82 19. 축 눈금은 바로 새 값이고 그림은 y 끝을 같이 옮긴다(사람 확인 필요, D-172 (4)). 없어진 막대는 축 차트에서 바로 빠지고 띠 · 도넛 조각만 0으로 줄어든다(사람 확인 필요, D-172 (6)). 검사: lint · typecheck · test(react 1069 · contracts 276) · `pnpm build` · build:docs(예시 412, manifest 322KB) · check-blocks 81 · check:i18n(건드린 컴포넌트 손볼 것 0) · 데모 332회 axe 0 · 콘솔 오류 0 · Storybook axe(차트 10 · Card · ChartCard · BulletBar 53 스토리, 라이트 · 다크) 0 · VRT 648 바뀜 0. Chromium 1440(Playwright clock)에서 기간을 바꾼 뒤 0 · 150 · 300ms: BarList 막대 162 → 61.2 → 48.7px(끝 48.6), SegmentedBar 칸 358 · 119 · 119 → 203 · 16 · 377 → 179 · 0 · 417px(끝 179 · 419), Donut 첫 조각 88.5 → 244.2 → 268.4°(끝 268.5), RadialMeter 호 72 → 258.8 → 287.9°(끝 288). 움직임 줄이기(기기 · Provider)와 prop 끔은 0ms에 끝 값. 큰 눈금 변화(80 → 500)에서 y 끝을 옮기지 않으면 첫 프레임이 162 → 13px로 튄다.
+의존: PR-81
+목표: 차트 10종(TrendChart · ComboChart · BarList · WaterfallChart · Histogram · FunnelChart · SegmentedBar · Donut · RadialMeter · Sparkline)에 `animateChanges`(기본 false)를 두어, 켜면 기간을 바꿀 때 값이 이전 값에서 새 값으로 `duration.slower` 동안 옮겨 간다. 기본은 지금처럼 움직이지 않는다. 움직임 줄이기면 바로 새 값이다. 축 · 툴팁 · 표 · ariaLabel은 처음부터 새 값이다. SegmentedBar는 왼쪽에서 드러나고 Donut은 12시에서 시계 방향으로 그리는 첫 그리기를 더한다. 다시 받는 동안 이전 데이터를 두는 법을 안내하고 Card에 `refreshing`을 더한다(D-172).
+완료 조건: 컴포넌트 작업 공통 DoD. contracts 보간 시험 · React 시험(가짜 시계로 끔 · 켬 · 두 가지 움직임 줄이기 · 옮기는 중 내림 · 툴팁과 표, `test/pr82.test.tsx`), spec 한 · 영, 결정 기록, 안내(차트 · 목록 · 움직임, 한 · 영). `pnpm build` · build:docs · check-blocks · 데모 검사 · 건드린 차트와 Card의 Storybook axe(라이트 · 다크) 0. VRT 기존 스냅샷 바뀜 0(바뀌면 사람 승인). Chromium에서 기간을 바꾼 뒤 0 · 150 · 300ms 막대 높이 · 칸 너비 · 호 각도, 움직임 줄이기면 0ms에 새 값.
+넘김: (1) 히트맵 · 코호트 · 트리맵 · 생키 · 지역 타일 · 산점도는 옮기지 않는다(칸 · 띠 배치가 값마다 달라 짝 맞추기를 따로 정해야 한다). (2) BulletBar의 늘 켜진 너비 전환을 animateChanges에 맞추기(spec에 지금 동작을 적었다).

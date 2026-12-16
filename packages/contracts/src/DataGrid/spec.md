@@ -10,7 +10,7 @@ selectable · summary · height auto · fill(남은 높이까지만 자라고 �
 ## States
 default · hover · focus(행, 편집 칸이 있는 표는 칸) · loading(스켈레톤 6행. 이전 행을 둔 채 받는 중이면 `refreshing`: 머리 아래 진행 막대). 오류는 상태가 아니라 `error` prop이 행 대신 오류 블록을 세운다.
 ## 동작
-onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 한국어 순). 행 안의 버튼 · 링크 · 체크박스를 누르면 onRowPress는 부르지 않는다. 표는 고정 폭 열의 합 + 자동 열마다 160만큼 최소 폭을 가져, 좁은 화면에서 자동 열이 사라지지 않고 가로로 스크롤된다. 금액 열에 finance를 켜면 양수 빨강 · 음수 파랑. 폭이 `breakpoint.sm`보다 좁으면 행마다 카드가 된다(mobile=cards). 열 자리는 `column.mobile`이 정하고, 없으면 첫 글자 열이 title, 첫 금액 열(없으면 첫 숫자 열)이 trailing, 남은 열은 순서대로 세 개까지 meta, 그 뒤는 숨는다. 카드에서는 정렬 머리가 없어 지금 정렬(기본 정렬)을 따른다. 열끼리 비교해야 하는 표(재고 매트릭스 · 시산표)는 mobile=scroll로 표를 그대로 두고 가로로 민다. 빈 값은 정렬 방향과 관계없이 맨 뒤에 선다.
+onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 한국어 순). 행 안의 버튼 · 링크 · 체크박스를 누르면 onRowPress는 부르지 않는다. 표는 고정 폭 열의 합 + 자동 열마다 160만큼 최소 폭을 가져, 좁은 화면에서 자동 열이 사라지지 않고 가로로 스크롤된다. 금액 열에 finance를 켜면 양수 빨강 · 음수 파랑. `finance: 'income'` · `'expense'`는 부호와 상관없이 열의 뜻으로 색을 고정한다(원가 · 문자 단가처럼 양수지만 나가는 돈은 expense, PR-69). 0 · 빈 칸은 색이 없다. 폭이 `breakpoint.sm`보다 좁으면 행마다 카드가 된다(mobile=cards). 열 자리는 `column.mobile`이 정하고, 없으면 첫 글자 열이 title, 첫 금액 열(없으면 첫 숫자 열)이 trailing, 남은 열은 순서대로 세 개까지 meta, 그 뒤는 숨는다. 카드에서는 정렬 머리가 없어 지금 정렬(기본 정렬)을 따른다. 열끼리 비교해야 하는 표(재고 매트릭스 · 시산표)는 mobile=scroll로 표를 그대로 두고 가로로 민다. 빈 값은 정렬 방향과 관계없이 맨 뒤에 선다.
 
 **칸 편집.** `column.editable`이고 `onCellChange`가 있으면 칸이 값이 보이는 단추가 된다. 누르거나 Enter로 입력 칸을 열고, Enter 저장 · Esc 취소 · 칸을 떠나면 저장한다(틀린 값이면 원래대로). 편집기는 `column.editor`, 없으면 서식에서 고른다: amount · currency → 금액(쉼표 · 원을 빼고 숫자), 숫자 서식 → 숫자, date → 날짜(숫자만 쳐도 YYYY-MM-DD, 없는 날은 막는다), `options`가 있으면 고르기(고르자마자 저장), 나머지 글자. 숫자 · 날짜를 비우면 null. `validate(value, row)`가 글자를 돌려주면 저장하지 않고 그 글자를 칸 아래에 보인다. 표는 값을 바꾸지 않는다. 부모가 onCellChange에서 행을 바꿔 다시 넘긴다. Esc는 편집만 취소하고 표를 감싼 Drawer · Dialog는 닫지 않는다. 품목을 더하고 빼는 입력 표는 LineItemsEditor.
 
@@ -18,7 +18,7 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 
 **열 설정.** `columnSettings`를 켜면 머리 끝에 단추가 생기고, 열마다 보이기 체크와 위로 · 아래로 단추, 처음 상태로가 있다. 순서는 숨긴 열까지 센다. `column.hidden`은 처음에 숨김, `hideable: false`는 끌 수 없다(행 이름 열). 마지막 남은 열도 끌 수 없다. `storageKey`가 있으면 이 기기(localStorage `trellis.dataGrid.<key>`)에 저장하고 마운트 뒤에 읽는다. 저장 뒤 열이 바뀌면 없어진 열은 버리고 새 열은 뒤에 붙인다. 서버에 저장하려면 `columnState` · `onColumnStateChange`. 좁은 화면 카드는 보이는 열로 자리를 정한다.
 
-**묶음 소계.** `groupBy` 열 값으로 묶는다. 묶음 순서는 정렬된 행에서 처음 나온 순서이고, 머리에 이름(`groupLabel` 또는 그 열 서식) · 건수 · total: 'sum' 열의 소계가 선다. 머리 글자는 첫 소계 열 앞까지 칸을 합쳐 쓴다. 머리를 누르면 접힌다. 묶음 안 행은 첫 칸을 펼침 단추만큼 들인다. 소계 0은 그 열의 데이터 행이 0을 그리는 대로 그린다. `render`가 0을 빈칸으로 돌려주는 열(시산표 차변 · 대변)은 소계도 빈칸이고 서식만 있는 열은 "0"이다. 머리 단추의 높이는 `density.control-height-xs`라 touch 밀도(휴대폰)에서 44가 된다. groupBy와 childrenKey는 함께 쓰지 않는다.
+**묶음 소계.** `groupBy` 열 값으로 묶는다. 그 key의 열이 columns에 없어도 행 값(`row[groupBy]`)으로 묶는다(PR-69). 묶음 이름을 열로 또 보이지 않으려고 숨은 열을 둘 필요가 없다. 열이 없으면 머리 글자는 `groupLabel` 또는 값 그대로다. 묶음 순서는 정렬된 행에서 처음 나온 순서이고, 머리에 이름(`groupLabel` 또는 그 열 서식) · 건수 · total: 'sum' 열의 소계가 선다. 머리 글자는 첫 소계 열 앞까지 칸을 합쳐 쓴다. 머리를 누르면 접힌다. 묶음 안 행은 첫 칸을 펼침 단추만큼 들인다. 소계 0은 그 열의 데이터 행이 0을 그리는 대로 그린다. `render`가 0을 빈칸으로 돌려주는 열(시산표 차변 · 대변)은 소계도 빈칸이고 서식만 있는 열은 "0"이다. 머리 단추의 높이는 `density.control-height-xs`라 touch 밀도(휴대폰)에서 44가 된다. groupBy와 childrenKey는 함께 쓰지 않는다.
 
 **트리 행.** `childrenKey` 열에 든 자식 배열로 단계를 그린다. 정렬은 형제끼리, 필터는 맞는 행의 조상을 남긴다. 합계는 잎 행만 더한다(부모가 자식 합을 들고 있어도 두 번 세지 않는다). 처음 펼침은 `defaultExpanded`(key 목록 · 'all'). 전체 선택은 보이는 단계와 관계없이 걸러진 모든 행.
 
@@ -53,6 +53,8 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 **좁은 폭 열 숨김(PR-30).** `column.priority: 'low'`인 열은 폭 1024~1279(breakpoint.lg 이상 xl 미만)에서 숨는다(태블릿 가로 · 작은 노트북). 열 설정의 보이기와는 따로이고, 그 열에 걸린 열 필터는 숨어도 그대로 걸린다. 1280 이상과 좁은 화면 카드에는 영향이 없다.
 ## 접근성
 `<table>` + `<caption>`(숨김), 스크롤 상자는 `role="region"` + 표 이름 + `tabIndex=0`(키보드로 가로 스크롤), 정렬 열은 `aria-sort`, 선택은 체크박스 이름 "<행 이름> 선택", 행 열기는 Enter. 카드는 `<ul>` 목록이고 카드가 Tab · Enter로 열리며, 전체 선택은 목록 위 체크박스. 편집 칸 단추의 이름은 보이는 값 + ", <열> 수정"(음성 입력이 보이는 값으로 누를 수 있다), 입력 칸 이름은 열 이름, 틀린 값은 `aria-invalid` + `aria-describedby`로 이유(`role="alert"`). 필터 · 열 설정 · 펼침 단추는 이름이 있는 단추이고 상태를 이름(필터 적용됨) · `aria-expanded`로 알린다. 열을 옮긴 뒤 포커스는 같은 열의 단추에 남는다. 묶음 소계 칸은 숨은 "소계"를 앞에 읽는다. PR-30: 편집 칸이 있는 표는 `<table role="grid">` + 칸 `role="gridcell"` + `aria-rowcount` · `aria-colcount` · 행 `aria-rowindex` · 칸 `aria-colindex`이고 roving tabindex(지금 칸만 0)다. 화면 낭독기가 표 안에서 방향키를 표에 넘긴다. 열 묶음 머리는 `scope="colgroup"` + colSpan. 오류 블록은 `role="alert"`라 나타날 때 읽힌다. 저장 전 칸은 점(색) 말고 숨은 글자로도 알린다. 칸 포커스 링은 `border.focus` 2px 안쪽.
+
+선택 · 열린 · 방금 바뀐 행(`bg.row-selected`) 안에서는 보조 글자(`fg.tertiary`)를 `fg.secondary`로 올린다(PR-68). 다크에서 행 바탕이 회사 색 16%라 회사 색이 밝으면 흐린 글자가 4.5:1에 못 미친다. 칸 안 블록 글자(`.tl-block-muted` 같은)도 같은 변수를 읽어 함께 올라간다.
 ## 밀도
 행 `density.row-height`(32 · 40 · 48), 칸 좌우 `space.12`, 글자 `density.body-font-size`. 표 최소 폭은 열 폭의 합이고 auto 열은 160으로 센다. `autoMinWidth`(PR-61)를 주면 auto 열을 그 단계 폭(xs 64 ~ xl 256)으로 세어, 카드 안 좁은 표에서 이름 열이 뭉개지는 대신 가로로 스크롤한다. 카드는 밀도와 관계없이 안쪽 `space.12` `space.16`.
 ## 플랫폼 차이
@@ -60,6 +62,6 @@ onSortChange가 없으면 표가 직접 정렬한다(숫자는 값, 글자는 �
 ## 금지 사항
 숫자 왼쪽 정렬 · 금액에 원 단위 문자열을 직접 붙이기(format 사용) · 행마다 다른 높이 · 휴대폰에서 열 많은 표를 가로 스크롤로 두기(비교용 매트릭스만 scroll) · 서버 페이지 목록에 열 필터(받은 행만 거른다. FilterBar 사용) · 편집 칸마다 따로 저장 단추 · 묶음과 트리 함께 쓰기 · 저장 전 칸을 왼쪽 띠 · 칸 바탕으로 표시(D-57) · 표에 한 글자 단축키 · 오류를 빈 표 + Toast로만 알리기(error 사용) → 리뷰.
 ## 스토리
-Ledger · Selectable · Empty · Loading · Fill · Cards(좁은 화면) · Editable(키보드 칸 이동 · 저장 전 칸 · 행 찾아가기) · FiltersAndColumns · Grouped · Tree · ThousandRows · ErrorAndNoResult · ColumnGroups · CopyValues(칸 복사) · AutoMinWidth(카드 안 좁은 표) · Refreshing(받는 중, PR-67).
+Ledger · Selectable · Empty · Loading · Fill · Cards(좁은 화면) · Editable(키보드 칸 이동 · 저장 전 칸 · 행 찾아가기) · FiltersAndColumns · Grouped · Tree · ThousandRows · ErrorAndNoResult · ColumnGroups · CopyValues(칸 복사) · AutoMinWidth(카드 안 좁은 표) · Refreshing(받는 중, PR-67) · GroupedRefunds(열 없이 묶기 · 지출 색 고정, PR-69).
 ## 참고
 components.md §10 ListDetail, 트랙 E PE-07(ledger 프리셋). PR-26(행동 칸 · 링크 열 · 세로선 · 머리 단위 · 결과 열 · 두 줄 칸). PR-30(오류 · 빈 상태 kind · 키보드 칸 이동 · 열 묶음 · 저장 전 칸 · 행 찾아가기 · priority, notes/component-parity-2026-11.md §5 25~29). PR-67(refreshing, useListQuery). WAI-ARIA APG Data Grid(구조만).

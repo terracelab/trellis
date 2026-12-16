@@ -25,6 +25,8 @@ export interface ComboChartProps<T extends object = Record<string, unknown>> ext
   yFormat?: ValueFormatter;
   /** 단위가 다른 보조 지표는 이중 축 대신 아래 작은 차트로 */
   lower?: ComboChartLower;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다. 기본 false(D-172) */
+  animateChanges?: boolean;
   ariaLabel: string;
 }
 
@@ -53,6 +55,7 @@ export const ComboChartContract = defineContract<ComboChartProps>({
     yFormat: { type: '(v: number) => string', description: 'y 라벨 서식' },
     lower: { type: 'ComboChartLower', description: '아래 보조 차트(다른 단위). 이중 축의 대체' },
     ariaLabel: CHART_PROP_META.ariaLabel,
+    animateChanges: CHART_PROP_META.animateChanges,
   },
   states: ['default', 'hover'],
   a11y: { role: 'img', keyboard: [], labelling: 'aria-label' },
