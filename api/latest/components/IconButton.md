@@ -18,7 +18,7 @@ import { IconButton } from '@terracelab/trellis-react';
 
 | 이름 | 타입 | 기본값 | 필수 | 설명 |
 | --- | --- | --- | --- | --- |
-| `icon` | `IconName` |  | 필수 | 아이콘 |
+| `icon` | `IconName \| ReactElement` |  | 필수 | 아이콘(이름 또는 앱이 가진 SVG) |
 | `label` | `string` |  | 필수 | 접근성 이름 · 툴팁 |
 | `variant` | `'ghost' \| 'secondary' \| 'primary'` | `"ghost"` |  | 역할 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `"md"` |  | 정사각 크기 |
@@ -40,7 +40,7 @@ default · hover · active · focus · disabled.
 
 ## 동작
 
-label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다.
+label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다. `icon`은 Trellis 아이콘 이름을 받고, Trellis 아이콘에 없는 앱의 글리프는 이름 대신 SVG 요소를 준다(Icon의 `svg`와 같다, PR-87). 칸 크기는 같다.
 
 ## 접근성
 

@@ -1,0 +1,1 @@
+import{Fn as e,Ln as t,Mn as n}from"./Button-DCtAQfXH.js";function r(r){return r==null?e:r.type.startsWith(`key`)?n:r.type.startsWith(`mouse`)||r.type.startsWith(`pointer`)?t:e}export{r as t};

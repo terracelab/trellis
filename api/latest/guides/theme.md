@@ -11,7 +11,7 @@
 | 회사 색 그대로의 강조: 진행 막대 · 로고 · 선택 점(`brand.accent`) | 결재 5색, 모듈 색, 차트 색, 아바타 색 |
 | 링크 · 브랜드 글자(`fg.link`) | 종이 서식 색 |
 | 포커스 링 · 포커스 강조 · 선택 테두리 · 탭 밑줄 · 진행 단계(`border.focus · focusStrong · selected`) | 글꼴 · 간격 · 반경 · 글자 크기 · 컨트롤 높이 |
-| 사이드바 전부(`bg.nav`, `nav.*`): 회사 색상의 저채도 짙은 톤 | |
+| 사이드바 전부(`bg.nav`, `nav.*`): 회사 색상의 저채도 짙은 톤. `nav: 'light'`를 고르면 화면 면과 같은 밝은 톤 | |
 | (회색 톤을 고르면) 바탕 · 면 · 글자 · 테두리의 회색 | |
 
 회색 톤(기본 · 중립 · 따뜻한)은 명도를 그대로 두고 색기만 바꾼다. 그래서 글자 대비가 기본 테마와 거의 같다.
@@ -23,6 +23,7 @@
 - 링크 · 브랜드 글자는 면 · 회색 바탕 · 옅은 칸 · 팝업 · 선택 바탕 · 선택 행 위에서 4.5:1, 포커스 링 · 선택 테두리는 면 · 바탕 위에서 3:1, 포커스 강조는 4.5:1이다.
 - 다크는 밝은 단계에서 다시 고른다. 주 버튼은 라이트와 같다. 고대비는 글자 7:1 · 선 4.5:1이다.
 - 사이드바는 회사 색상에 채도를 아주 낮춘 짙은 톤이다. 명도가 기본 코코아 톤 `#3A3330`과 같아서 주황을 넣어도 눈으로 구분되지 않는다.
+- `nav: 'light'`를 주면 사이드바가 화면 면을 따른다. 라이트는 흰 면에 회색 글자이고 지금 화면 항목은 회사 색의 옅은 면이다. 다크는 화면 면과 같은 짙은 회색이다. 글자 · 흐린 글자 4.5:1, 포커스 링 3:1(사이드바 면 · 가리킴 · 지금 화면 위)을 짙은 사이드바와 같은 방식으로 검사한다.
 - 옮긴 단계마다 이유를 `notes`에 남긴다(`theme.notes`).
 
 ## 런타임: 새로 고침 없이 바꾸기
@@ -44,6 +45,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 ```
 
 - `theme`에 문자열(`'light' | 'dark'`)을 주면 예전처럼 `<html data-theme>`만 바꾼다.
+- 밝은 사이드바는 `theme={{ brand: company.color, nav: 'light' }}`다. 서버에서 CSS를 만들 때는 `createTheme({ brand, nav: 'light' })`다.
 - 기본 테마(`#FE5C2B` · 기본 회색 · 흰 글자 우선)와 같거나 형식이 틀린 색(입력 중인 글자)이면 아무것도 덮지 않는다.
 - 안쪽 Provider는 저절로 범위 지정이다. 범위 안 테마는 바깥 회사 테마보다 우선한다.
 - 같은 입력이면 빌드한 theme.css와 같은 값이다(Node · 브라우저 결과가 같다, `pnpm --filter @terracelab/demo check:theme`).
@@ -55,6 +57,7 @@ pnpm ds:theme --list                                  # 컬러칩 목록
 pnpm ds:theme --preset forest                         # 컬러칩 그대로
 pnpm ds:theme --brand "#0B7A5C" --neutral warm        # 직접 고르기
 pnpm ds:theme --brand "#FE5C2B" --button-text input   # 주 버튼 = 입력 색 그대로
+pnpm ds:theme --brand "#0B7A5C" --nav light           # 밝은 사이드바
 pnpm ds:theme --brand "#0B7A5C" --verbose             # 대비 검사 전부 출력
 pnpm ds:theme --refresh                               # 첫 줄의 고른 값으로 지금 생성기로 다시
 ```

@@ -38,6 +38,7 @@ npx @terracelab/trellis-skill add dashboard  # 대시보드 시작 화면을 src
 
 - React 19, react-dom 19(peer). 차트는 자체 SVG로 그려서 차트 라이브러리를 따로 설치하지 않습니다.
 - 번들러: Vite · Next.js · Astro 등 ESM을 이해하는 도구. 패키지는 ESM만 냅니다.
+- Next.js App Router에서는 서버 컴포넌트가 컴포넌트를 그대로 import합니다. 두는 곳은 [CSS · 테마 · 밀도](setup.md)의 Next.js App Router 절에 있습니다.
 - 모든 `@terracelab/trellis-*`는 **같은 버전**을 설치합니다. 섞으면 토큰과 컴포넌트가 어긋납니다.
 
 ## 확인

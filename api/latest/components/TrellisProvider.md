@@ -19,7 +19,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 | 이름 | 타입 | 기본값 | 필수 | 설명 |
 | --- | --- | --- | --- | --- |
 | `locale` | `'ko' \| 'en'` | `"ko"` |  | 컴포넌트 문구 언어 |
-| `theme` | `'light' \| 'dark' \| { mode?, brand?, neutral?, buttonText? }` |  |  | html data-theme, 또는 회사 테마(회사 메인 색 하나 → 회사 색 토큰 21개 × 4모드) |
+| `theme` | `'light' \| 'dark' \| { mode?, brand?, neutral?, buttonText?, nav? }` |  |  | html data-theme, 또는 회사 테마(회사 메인 색 하나 → 회사 색 토큰 21개 × 4모드) |
 | `scope` | `boolean` | `false` |  | 이 안에만 테마 · 밀도를 입힌다(미리보기 · 회사 설정 화면) |
 | `fontScale` | `'100' \| '112' \| '125'` | `"100"` |  | 글자 크기(data-font-scale) |
 | `contrast` | `'normal' \| 'high'` | `"normal"` |  | 고대비(data-contrast) |
@@ -35,7 +35,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 
 ## Variants
 
-locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText }`).
+locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText, nav }`). `nav: 'light'`는 사이드바를 화면 면과 같은 밝은 톤으로 바꾼다(기본은 회사 색상의 짙은 톤).
 
 ## States
 

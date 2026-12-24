@@ -1,4 +1,4 @@
-# Trellis 1.6.0 — 테라스랩 디자인 시스템
+# Trellis 1.7.0 — 테라스랩 디자인 시스템
 
 > 테라스랩의 디자인 시스템. 테라스랩의 업무 제품과 테라스원 맞춤 구축이 함께 쓴다. 토큰(--tl-*) · React 컴포넌트 · 차트 · 모듈 타일. 이 문서는 설치된 패키지 버전과 같다. 최신판: https://trellis.terracelab.co.kr/llms.txt
 
@@ -13,9 +13,10 @@
 - 밀도 기본 compact. 키보드로 모든 조작, 포커스 링 유지, 텍스트 대비 4.5:1 이상
 
 ## 설치
-- 패키지: @terracelab/trellis-tokens, @terracelab/trellis-icons, @terracelab/trellis-contracts, @terracelab/trellis-react, @terracelab/trellis-native, @terracelab/trellis-tailwind — 전부 같은 버전
+- 패키지: @terracelab/trellis-tokens, @terracelab/trellis-icons, @terracelab/trellis-contracts, @terracelab/trellis-react, @terracelab/trellis-skill — 전부 같은 버전
 - CSS 순서: @terracelab/trellis-tokens/fonts.css → @terracelab/trellis-tokens/tokens.css → @terracelab/trellis-react/styles.css
-- <html data-theme="light|dark" data-density="compact|comfortable">
+- <html data-theme="light|dark" data-density="compact|comfortable|touch">
+- Tailwind v4 테마: @terracelab/trellis-tokens/tailwind(간격 숫자는 px)
 
 ## 문서
 - [manifest.json](manifest.json): 컴포넌트 · props · 상태 · 토큰 · 모듈(기계 읽기)
@@ -39,7 +40,7 @@
 - [토큰 표](tokens.md) · [변경 이력](CHANGELOG.md) · [전부 한 파일](llms-full.txt)
 - [자주 묻는 질문](https://trellis.terracelab.co.kr/faq/): 무엇이고 어떻게 쓰는지 짧은 답
 - 컴포넌트 문서는 components/<이름>.md(예: [Button](components/Button.md))
-- 기본: ActionBar · AddressInput · AgentReplay · AmountBreakdown · AmountInput · ApprovalLine · ApprovalLineEditor · AppShell · Attachment · Avatar · AvatarGroup · Badge · Banner · Button · Card · ChangeDiff · Checkbox · CheckboxGroup · Checklist · Citation · CodeSearch · CommandPalette · Composer · ContextMenu · DashboardGrid · DataGrid · DateField · DeadlineStrip · Delta · DescriptionList · Dialog · Divider · Drawer · DueBadge · EmptyState · ErrorSummary · Field · FileUpload · FileViewer · FilterBar · FolderTree · FormSection · HrRecord · Icon · IconButton · Input · IssueList · KanbanBoard · KpiCard · LeaveBalance · LineItemsEditor · Link · MaskedInput · MaskedValue · Menu · MessageThread · ModuleIcon · MonthCalendar · MultiSelect · NotificationCard · NotificationItem · NotificationList · OrgChart · PageHeader · Pagination · Paper · Payslip · PeriodPicker · PermissionMatrix · PersonLabel · Popover · ProfileHeader · Progress · ProposalCard · QuantityInput · RadioGroup · ReasonDialog · RichText · RunSteps · ScanField · SectionHeader · SegmentedControl · Select · SelectableCard · SelectableList · SideNav · Skeleton · Spinner · StatusDot · Stepper · SuggestionChips · Switch · Tabs · Tag · TagInput · TeamSchedule · Textarea · TimeClock · TimeField · Timeline · Toast · Toolbar · Tooltip · TrellisProvider · WorkHoursMeter · WorkTimeline
+- 기본: ActionBar · AddressInput · AgentReplay · AmountBreakdown · AmountInput · ApprovalLine · ApprovalLineEditor · AppShell · Attachment · Avatar · AvatarGroup · Badge · Banner · Button · Card · ChangeDiff · Checkbox · CheckboxGroup · Checklist · Citation · CodeSearch · ColorField · CommandPalette · Composer · ContextMenu · CopyButton · DashboardGrid · DataGrid · DateField · DeadlineStrip · Delta · DescriptionList · Dialog · Divider · Drawer · DueBadge · EmptyState · ErrorSummary · Field · FileUpload · FileViewer · FilterBar · FolderTree · FormSection · HrRecord · Icon · IconButton · Input · IssueList · KanbanBoard · KpiCard · LeaveBalance · LineItemsEditor · Link · MaskedInput · MaskedValue · Menu · MessageThread · ModuleIcon · MonthCalendar · MultiSelect · NotificationCard · NotificationItem · NotificationList · OrgChart · PageHeader · Pagination · Paper · Payslip · PeriodPicker · PermissionMatrix · PersonLabel · Popover · ProfileHeader · Progress · ProposalCard · QrCode · QuantityInput · RadioGroup · ReasonDialog · RichText · RunSteps · ScanField · SectionHeader · SegmentedControl · Select · SelectableCard · SelectableList · SideNav · Skeleton · Spinner · StatusDot · Stepper · SuggestionChips · Switch · Tabs · Tag · TagInput · TeamSchedule · Textarea · TimeClock · TimeField · Timeline · Toast · Toolbar · Tooltip · TrellisProvider · WorkHoursMeter · WorkTimeline
 - 차트: BarList · BulletBar · CalendarHeatmap · ChartCard · CohortChart · ComboChart · DataBar · Donut · FunnelChart · HeatCell · Histogram · Legend · MatrixHeatmap · RadialMeter · RegionTileMap · SankeyChart · ScatterChart · SegmentedBar · Sparkline · Treemap · TrendChart · WaterfallChart
 
 
@@ -60,7 +61,7 @@ Trellis는 덩굴을 받치는 격자 틀입니다. 제품은 각자 자라고 �
 | `@terracelab/trellis-tokens` | CSS 변수 `--tl-*` · TS 객체 · React Native 테마 · Tailwind v4 테마 · Pretendard Variable 폰트 | 사용 가능 |
 | `@terracelab/trellis-icons` | UI 아이콘, 모듈 타일 일러스트 45종(모듈 45 전부, 스프라이트 · SVG · manifest) | 사용 가능 |
 | `@terracelab/trellis-contracts` | 컴포넌트 props 타입 · 상태 어휘 · 숫자 서식(`formatAmount` 등) | 사용 가능 |
-| `@terracelab/trellis-react` | 웹 React 컴포넌트 128종: 기본 106종, 차트 22종(`/charts`). 컴포넌트마다 문서와 예시가 있고 전체 목록은 동봉 문서의 `manifest.json`에 있습니다 | 사용 가능 |
+| `@terracelab/trellis-react` | 웹 React 컴포넌트 131종: 기본 109종, 차트 22종(`/charts`). 컴포넌트마다 문서와 예시가 있고 전체 목록은 동봉 문서의 `manifest.json`에 있습니다 | 사용 가능 |
 | `@terracelab/trellis-blocks` | 화면 블록(복사형 소스, `pnpm ds:add`)과 플랫폼 기본 기능 타입 · 화면 배치 도우미. 데모 앱이 이것으로 조립된다 | 사용 가능(git 하위 모듈) |
 | `@terracelab/trellis-skill` | 서비스 저장소용 에이전트 스킬과 점검 도구(install · doctor · docs · add). `npx @terracelab/trellis-skill`로 부릅니다 | 사용 가능 |
 | `@terracelab/trellis-native` | Expo 컴포넌트(같은 props) | 1.0 뒤 |
@@ -124,6 +125,7 @@ npx @terracelab/trellis-skill add dashboard  # 대시보드 시작 화면을 src
 
 - React 19, react-dom 19(peer). 차트는 자체 SVG로 그려서 차트 라이브러리를 따로 설치하지 않습니다.
 - 번들러: Vite · Next.js · Astro 등 ESM을 이해하는 도구. 패키지는 ESM만 냅니다.
+- Next.js App Router에서는 서버 컴포넌트가 컴포넌트를 그대로 import합니다. 두는 곳은 [CSS · 테마 · 밀도](setup.md)의 Next.js App Router 절에 있습니다.
 - 모든 `@terracelab/trellis-*`는 **같은 버전**을 설치합니다. 섞으면 토큰과 컴포넌트가 어긋납니다.
 
 ## 확인
@@ -172,6 +174,45 @@ body {
 
 새로 만든 앱이면 틀이 넣어 둔 기본 CSS(글꼴 · 색 · 가운데 정렬)를 지웁니다. `npx @terracelab/trellis-skill doctor`가 CSS import 순서와 글꼴을 확인합니다.
 
+## 쓰는 컴포넌트의 CSS만 싣기
+
+`styles.css`는 모든 컴포넌트의 CSS를 담습니다(줄여서 약 430KB, gzip 약 52KB). 쓰는 컴포넌트가 적은 서비스는 `styles.css` 줄을 컴포넌트별 CSS 줄로 바꿉니다.
+
+```ts
+import '@terracelab/trellis-tokens/fonts.css';
+import '@terracelab/trellis-tokens/tokens.css';
+import '@terracelab/trellis-react/css/Button.css';
+import '@terracelab/trellis-react/css/Dialog.css';
+import '@terracelab/trellis-react/css/Field.css';
+import '@terracelab/trellis-react/css/Input.css';
+import '@terracelab/trellis-react/css/TrellisProvider.css';
+```
+
+- 파일 이름은 컴포넌트 이름입니다. 앱 코드가 `@terracelab/trellis-react`에서 가져오는 컴포넌트마다 한 줄을 둡니다. 훅은 그 훅이 속한 컴포넌트의 줄을 둡니다(`useToast`는 `Toast.css`).
+- 각 파일은 그 컴포넌트가 안에서 그리는 컴포넌트의 CSS와 공통 CSS(포커스 링 · 그림자 · 스크롤바)를 함께 불러옵니다. `Dialog.css`에는 닫기 단추와 아이콘의 CSS가 들어 있습니다. 컴포넌트 줄끼리는 순서를 맞추지 않아도 됩니다.
+- 줄이 빠진 컴포넌트는 스타일 없이 보입니다. `npx @terracelab/trellis-skill doctor`가 빠진 컴포넌트와 더할 줄을 알려 줍니다. 복사해 넣은 화면 블록이 쓰는 컴포넌트도 같이 봅니다.
+- 컴포넌트 11종을 쓰는 Next.js 16 시험 앱에서 전체 CSS는 477KB에서 73KB가 됐습니다(글꼴 · 토큰 CSS 포함). Next.js는 여러 줄에 겹치는 CSS를 한 번만 싣습니다.
+- Vite는 공통 CSS를 줄마다 다시 싣습니다(11줄에 12KB, gzip으로는 0.2KB). CSS 줄 전부를 CSS 파일 하나에 `@import`로 옮기면 Vite도 한 번만 싣습니다.
+- 쓰는 컴포넌트가 많은 서비스는 `styles.css` 한 줄을 그대로 씁니다.
+
+## 글꼴을 나눠 받기
+
+`fonts.css`는 Pretendard Variable 한 파일(2.0MB)을 가리킵니다. 첫 화면에서 글꼴을 덜 받으려면 `fonts.css` 줄을 `fonts-subset.css`로 바꿉니다.
+
+```ts
+import '@terracelab/trellis-tokens/fonts-subset.css';
+import '@terracelab/trellis-tokens/tokens.css';
+```
+
+- 글꼴을 글자 범위로 나눈 조각 98개가 패키지에 들어 있습니다. 브라우저는 화면에 나온 글자가 든 조각만 받습니다. 바깥 요청은 없습니다.
+- 데모 앱 화면 83개에서 화면마다 208~496KB를 받았습니다(중앙값 334KB, 통파일은 2,009KB). 컴포넌트 11종을 쓰는 Next.js 16 시험 앱의 첫 화면은 183KB였습니다.
+- 조각은 Pretendard가 배포한 파일 그대로입니다(한글 조각 92개 · 라틴 조각 6개). 글꼴 이름과 굵기 범위가 `fonts.css`와 같아서 다른 CSS는 고치지 않습니다.
+- 글자 윤곽 · 폭 · 줄 높이는 `fonts.css`와 같습니다. 숫자 · 기본 라틴 글자 · 음수 기호(−)는 한 조각에서 나와 숫자 옆 기호의 높이도 같습니다. 데모 앱 화면 83개에서 글 14,605개의 위치와 크기가 모두 같았습니다.
+- 화면의 픽셀은 조금 다를 수 있습니다. 2배 화면에서는 문구 4,368줄 가운데 4,353줄이 픽셀까지 같았습니다. 1배 화면에서 20px보다 작은 한글은 획 가장자리의 짙기가 다릅니다(macOS의 Chromium에서 확인했습니다). 화면 캡처를 견주는 시험이 있으면 스냅샷을 다시 받습니다.
+- 통파일의 14,336자 가운데 13,289자가 조각에 있습니다. 한글 11,172자, 기본 라틴 글자, 악센트가 붙은 라틴 글자, 키릴 · 그리스 글자, 업무 화면 기호가 들어 있습니다. 남는 1,047자(발음 기호, 결합 부호, `⌘` · `↵` · `✓` 같은 일부 기호)는 시스템 글꼴로 그립니다.
+- 남는 글자까지 Pretendard로 그리려면 `fonts.css`를 `fonts-subset.css` 앞에 함께 둡니다. 그 글자가 화면에 나올 때만 통파일을 받습니다. 순서가 반대면 늘 통파일을 받습니다.
+- 파일을 기기에 함께 싣는 설치형 앱은 `fonts.css`를 그대로 씁니다.
+
 ## 테마와 밀도는 html 속성 두 개
 
 ```html
@@ -217,6 +258,61 @@ tokens.color.bg.surface; // 'var(--tl-color-bg-surface)'
 
 React Native는 해석된 값을 씁니다: `import { themes, density } from '@terracelab/trellis-tokens/native'`.
 
+## Next.js App Router
+
+컴포넌트 파일은 `'use client'`로 시작합니다. 서버 컴포넌트에서 그대로 import해 그릴 수 있습니다.
+
+```tsx
+// app/layout.tsx (서버 컴포넌트)
+import '@terracelab/trellis-tokens/fonts.css';
+import '@terracelab/trellis-tokens/tokens.css';
+import '@terracelab/trellis-react/styles.css';
+import './globals.css'; // 앱 CSS는 세 줄 뒤
+import { Providers } from './providers';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" data-theme="light" data-density="compact">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+```tsx
+// app/providers.tsx
+'use client';
+import { useRouter } from 'next/navigation';
+import { TrellisProvider } from '@terracelab/trellis-react';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return <TrellisProvider navigate={(href) => router.push(href)}>{children}</TrellisProvider>;
+}
+```
+
+- CSS 세 줄은 `app/layout.tsx`에 두고 앱 CSS를 그 뒤에 둡니다.
+- TrellisProvider는 `'use client'` 파일 하나에 두고 `navigate`에 `router.push`를 잇습니다. `href`를 받는 컴포넌트(Link · Button · SideNav 항목 · AppShell 탭 · PageHeader · PersonLabel · NotificationItem)가 앱 안 주소로 갈 때 문서를 다시 불러오지 않습니다. 메뉴와 버튼의 이동은 `onNavigate` · `onPress`에서 `router.push`를 부르지 않고 `href`로 줍니다. 새 탭으로 열기와 바깥 주소는 브라우저가 처리합니다.
+- `data-theme` · `data-density`는 `<html>`에 직접 적습니다. TrellisProvider의 `theme` · `density`는 브라우저에서 화면이 뜬 뒤에 걸려서 서버가 그린 첫 화면에는 없습니다.
+- 회사 색도 첫 화면부터 보이려면 서버에서 CSS를 만들어 `<head>`에 넣습니다. `<style>`은 CSS 파일 링크 뒤에 놓여 `tokens.css`를 덮습니다.
+
+```tsx
+// app/layout.tsx
+import { createTheme, themeCss } from '@terracelab/trellis-tokens/theme';
+
+const companyCss = themeCss(createTheme({ brand: '#0B7A5C' }));
+
+// <html> 안, <body> 앞
+<head>
+  <style dangerouslySetInnerHTML={{ __html: companyCss }} />
+</head>
+```
+
+- 서버 컴포넌트에서는 글자 · 숫자 · JSX처럼 넘길 수 있는 값만 props로 줍니다. 함수 props(`onPress` · `onChange` · DataGrid 열의 `render`)를 주는 파일과 훅(`useBreakpoint` 등)을 부르는 파일에는 `'use client'`를 둡니다.
+- 서버 파일에서 서식 함수(`formatAmount` 등)는 `@terracelab/trellis-contracts`에서 가져옵니다.
+
 ## Tailwind v4
 
 ```css
@@ -226,6 +322,30 @@ React Native는 해석된 값을 씁니다: `import { themes, density } from '@t
 ```
 
 semantic 색 · 간격 · 반경 · 글자 · 그림자가 Tailwind 테마로 들어옵니다. `bg-bg-surface text-fg-primary p-16 rounded-md`처럼 씁니다. Tailwind 기본 팔레트(`bg-blue-500` 등)는 쓰지 않습니다.
+
+간격 숫자는 px입니다. `p-16`은 16px이고 `--tl-space-16`을 가리킵니다. 간격 단계(0 · 2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 28 · 32 · 40 · 48 · 64)에 없는 숫자도 px입니다(`p-3`은 3px). Tailwind 기본 눈금(`p-4` = 16px)과 다르니 단계에 있는 숫자를 씁니다.
+
+이미 Tailwind 기본 간격으로 만든 앱은 간격을 빼고 받습니다. 기존 숫자 클래스의 값은 그대로 두고 색 · 글자 · 반경만 Trellis가 됩니다.
+
+```css
+@import 'tailwindcss';
+@import '@terracelab/trellis-tokens/tokens.css';
+@import '@terracelab/trellis-tokens/tailwind/color';
+@import '@terracelab/trellis-tokens/tailwind/type';
+@import '@terracelab/trellis-tokens/tailwind/radius';
+```
+
+| 갈래 | 들어오는 것 |
+| --- | --- |
+| `tailwind/color` | semantic 색 `bg-bg-surface` · `text-fg-primary` · `border-border-default` |
+| `tailwind/spacing` | 간격 `p-16` · `gap-8`. 숫자가 px가 됩니다 |
+| `tailwind/radius` | 반경 `rounded-md` |
+| `tailwind/shadow` | 그림자 `shadow-md` |
+| `tailwind/motion` | 가속 곡선 `ease-standard` |
+| `tailwind/type` | 글꼴 `font-sans` · 글자 `text-body` · `text-h2` |
+| `tailwind/breakpoint` | 화면 폭 단계 `sm` ~ `2xl`(Tailwind 기본과 같은 값) |
+
+이 앱에서 Trellis 간격을 쓸 때는 변수를 적습니다: `p-(--tl-space-16)`.
 
 ## Django
 
@@ -375,7 +495,7 @@ node scripts/collect-requests.mjs ~/dev/Projects/my-service ~/dev/Projects/other
 | 회사 색 그대로의 강조: 진행 막대 · 로고 · 선택 점(`brand.accent`) | 결재 5색, 모듈 색, 차트 색, 아바타 색 |
 | 링크 · 브랜드 글자(`fg.link`) | 종이 서식 색 |
 | 포커스 링 · 포커스 강조 · 선택 테두리 · 탭 밑줄 · 진행 단계(`border.focus · focusStrong · selected`) | 글꼴 · 간격 · 반경 · 글자 크기 · 컨트롤 높이 |
-| 사이드바 전부(`bg.nav`, `nav.*`): 회사 색상의 저채도 짙은 톤 | |
+| 사이드바 전부(`bg.nav`, `nav.*`): 회사 색상의 저채도 짙은 톤. `nav: 'light'`를 고르면 화면 면과 같은 밝은 톤 | |
 | (회색 톤을 고르면) 바탕 · 면 · 글자 · 테두리의 회색 | |
 
 회색 톤(기본 · 중립 · 따뜻한)은 명도를 그대로 두고 색기만 바꾼다. 그래서 글자 대비가 기본 테마와 거의 같다.
@@ -387,6 +507,7 @@ node scripts/collect-requests.mjs ~/dev/Projects/my-service ~/dev/Projects/other
 - 링크 · 브랜드 글자는 면 · 회색 바탕 · 옅은 칸 · 팝업 · 선택 바탕 · 선택 행 위에서 4.5:1, 포커스 링 · 선택 테두리는 면 · 바탕 위에서 3:1, 포커스 강조는 4.5:1이다.
 - 다크는 밝은 단계에서 다시 고른다. 주 버튼은 라이트와 같다. 고대비는 글자 7:1 · 선 4.5:1이다.
 - 사이드바는 회사 색상에 채도를 아주 낮춘 짙은 톤이다. 명도가 기본 코코아 톤 `#3A3330`과 같아서 주황을 넣어도 눈으로 구분되지 않는다.
+- `nav: 'light'`를 주면 사이드바가 화면 면을 따른다. 라이트는 흰 면에 회색 글자이고 지금 화면 항목은 회사 색의 옅은 면이다. 다크는 화면 면과 같은 짙은 회색이다. 글자 · 흐린 글자 4.5:1, 포커스 링 3:1(사이드바 면 · 가리킴 · 지금 화면 위)을 짙은 사이드바와 같은 방식으로 검사한다.
 - 옮긴 단계마다 이유를 `notes`에 남긴다(`theme.notes`).
 
 ## 런타임: 새로 고침 없이 바꾸기
@@ -408,6 +529,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 ```
 
 - `theme`에 문자열(`'light' | 'dark'`)을 주면 예전처럼 `<html data-theme>`만 바꾼다.
+- 밝은 사이드바는 `theme={{ brand: company.color, nav: 'light' }}`다. 서버에서 CSS를 만들 때는 `createTheme({ brand, nav: 'light' })`다.
 - 기본 테마(`#FE5C2B` · 기본 회색 · 흰 글자 우선)와 같거나 형식이 틀린 색(입력 중인 글자)이면 아무것도 덮지 않는다.
 - 안쪽 Provider는 저절로 범위 지정이다. 범위 안 테마는 바깥 회사 테마보다 우선한다.
 - 같은 입력이면 빌드한 theme.css와 같은 값이다(Node · 브라우저 결과가 같다, `pnpm --filter @terracelab/demo check:theme`).
@@ -419,6 +541,7 @@ pnpm ds:theme --list                                  # 컬러칩 목록
 pnpm ds:theme --preset forest                         # 컬러칩 그대로
 pnpm ds:theme --brand "#0B7A5C" --neutral warm        # 직접 고르기
 pnpm ds:theme --brand "#FE5C2B" --button-text input   # 주 버튼 = 입력 색 그대로
+pnpm ds:theme --brand "#0B7A5C" --nav light           # 밝은 사이드바
 pnpm ds:theme --brand "#0B7A5C" --verbose             # 대비 검사 전부 출력
 pnpm ds:theme --refresh                               # 첫 줄의 고른 값으로 지금 생성기로 다시
 ```
@@ -1043,7 +1166,7 @@ import { moduleTileSprite, moduleTileByModule } from '@terracelab/trellis-icons/
 | --- | --- | --- |
 | 1 | [PageHeader](../components/PageHeader.md) | 화면 이름 · 기준일 · 단위. 배치 편집과 엑셀 다운로드는 `actions` |
 | 2 | [FilterBar](../components/FilterBar.md) · [PeriodPicker](../components/PeriodPicker.md) | 조회 조건과 기간. 비교가 필요하면 PeriodPicker `compare` |
-| 3 | [KpiCard](../components/KpiCard.md) 줄 | 숫자 4개 안팎. 증감은 `delta`, 비교 대상은 `delta.label` |
+| 3 | [KpiCard](../components/KpiCard.md) 줄 | 숫자 4개 안팎. 증감은 `delta`, 비교 대상은 `delta.label`. 최근 흐름은 `trend`(값 옆 작은 추이선) |
 | 4 | [DashboardGrid](../components/DashboardGrid.md) + [ChartCard](../components/ChartCard.md) | 차트 위젯. 위젯마다 `span`(12열 중 칸 수) |
 | 5 | [DataGrid](../components/DataGrid.md) + 내보내기 | 행동할 목록. 표 칸에 DataBar · HeatCell을 얹는다 |
 
@@ -2706,7 +2829,7 @@ default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 
 ## 동작
 
-사이드바가 있으면 brand는 넓은 화면에서 사이드바 맨 위, 1024 미만에서는 바 왼쪽에 보인다. 1024 미만에서 사이드바는 메뉴 버튼으로 여는 덮개(brand 포함, 화면 높이)가 되고, 바깥을 누르거나 Escape로 닫힌다. tabs를 주면 `breakpoint.sm` 미만에서 아래 탭바가 보이고(4개까지 + 전체) 바의 메뉴 버튼은 숨는다. 탭을 누르면 onTabPress(id), 전체를 누르면 사이드바 덮개. busy가 켜지면 진행 줄은 `duration.normal` 뒤에 나타나(짧은 로딩은 깜빡이지 않는다) `duration.pulse` 주기로 왼쪽에서 오른쪽으로 지난다. 움직임 줄이기에서는 가만히 선 줄. 라우터의 화면 불러오기 상태(React Router `useNavigation().state !== 'idle'`)를 그대로 넘긴다(PR-26).
+사이드바가 있으면 brand는 넓은 화면에서 사이드바 맨 위, 1024 미만에서는 바 왼쪽에 보인다. 1024 미만에서 사이드바는 메뉴 버튼으로 여는 덮개(brand 포함, 화면 높이)가 되고, 바깥을 누르거나 Escape로 닫힌다. tabs를 주면 `breakpoint.sm` 미만에서 아래 탭바가 보이고(4개까지 + 전체) 바의 메뉴 버튼은 숨는다. 탭을 누르면 onTabPress(id), 전체를 누르면 사이드바 덮개. 탭에 `href`가 있으면 링크로 그리고, onTabPress를 부른 뒤 앱 안 주소면 TrellisProvider `navigate`로 옮긴다(새 탭으로 여는 누름 · 바깥 주소는 브라우저에 맡긴다. Link와 같다, PR-84). busy가 켜지면 진행 줄은 `duration.normal` 뒤에 나타나(짧은 로딩은 깜빡이지 않는다) `duration.pulse` 주기로 왼쪽에서 오른쪽으로 지난다. 움직임 줄이기에서는 가만히 선 줄. 라우터의 화면 불러오기 상태(React Router `useNavigation().state !== 'idle'`)를 그대로 넘긴다(PR-26).
 
 휴대폰 폭의 바(R-T12): `breakpoint.sm` 미만에서 userName이 있으면 user 칸은 아바타 단추 하나(`density.control-height-sm`, 아바타 32)로 준다. 단추는 userMenu가 있으면 그 메뉴를(좁은 화면이라 아래 시트, 제목 = 이름), 없으면 user 칸 내용을 아래 시트로 연다. user도 userMenu도 없으면 아바타만 보인다. 바 간격은 `space.8`, 동작 사이는 `space.4`로 줄고 brand가 먼저 줄어들어 잘린다. 동작 · 사용자 단추는 줄지 않는다. 그래서 344 폭에서 brand + 아이콘 단추 둘 + 메뉴 단추 + 사용자 단추가 바 안에 들어간다. userName 없이 user만 주면 휴대폰 폭에서도 user를 그대로 그린다. 앱이 폭에 따라 직접 바꿔야 하면 `useBreakpoint()`(`@terracelab/trellis-react`)가 지금 폭 단계(`base` · `sm` · `md` · `lg` · `xl` · `2xl`, base = sm 미만)를 돌려준다. 토큰 `breakpoint.*`를 읽고 폭이 바뀌면 다시 그린다. 서버 렌더는 `xl`로 본다.
 
@@ -4370,7 +4493,7 @@ import { Button } from '@terracelab/trellis-react';
 
 ## 용도
 
-동작을 실행한다. 화면에서 primary는 하나다(저장 · 발행 · 결재 요청). 이동은 링크로.
+동작을 실행한다. 화면에서 primary는 하나다(저장 · 발행 · 결재 요청). 이동은 링크로. 이동이지만 버튼으로 보여야 하는 자리(목록 위 "새로 만들기" · 사이드바의 주 동작)는 `href`를 준다.
 
 ## 해부(Anatomy)
 
@@ -4383,14 +4506,16 @@ primary는 `brand.default` 바탕 + `brand.onBrand` 글자, secondary는 `bg.sur
 | --- | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `"secondary"` |  | 역할 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `"md"` |  | 높이(밀도 토큰) |
-| `icon` | `IconName` |  |  | 앞 아이콘 |
-| `iconEnd` | `IconName` |  |  | 뒤 아이콘 |
+| `icon` | `IconName \| ReactElement` |  |  | 앞 아이콘(이름 또는 앱이 가진 SVG) |
+| `iconEnd` | `IconName \| ReactElement` |  |  | 뒤 아이콘(이름 또는 앱이 가진 SVG) |
 | `loading` | `boolean` | `false` |  | 진행 중(누를 수 없고 스피너) |
 | `disabled` | `boolean` | `false` |  | 비활성 |
 | `disabledReason` | `string` |  |  | 비활성 이유(disabled와 함께. 포커스 유지 · 툴팁 · aria-describedby) |
 | `fullWidth` | `boolean` | `false` |  | 부모 폭 전체 |
 | `type` | `'button' \| 'submit' \| 'reset'` | `"button"` |  | 폼 동작 |
-| `onPress` | `() => void` |  |  | 눌렀을 때 |
+| `href` | `string` |  |  | 주소. 있으면 버튼 모양 링크(앱 안 주소는 TrellisProvider navigate, 바깥은 새 탭) |
+| `external` | `boolean` |  |  | 새 탭으로 여는 바깥 주소(href와 함께. 없으면 http(s) 주소를 바깥으로 본다) |
+| `onPress` | `() => void` |  |  | 눌렀을 때(href가 있으면 이동 전에) |
 | `children` | `ReactNode` |  |  | 라벨 |
 
 ## Variants
@@ -4407,11 +4532,15 @@ default · hover(`brand.hover` · `bg.canvas`) · active(`brand.active` · `bg.s
 
 loading이면 누를 수 없고 `aria-busy`. 라벨 폭은 그대로 둬 버튼이 줄어들지 않는다. loading · disabled인 submit 단추는 폼을 보내지 않는다.
 
+아이콘(PR-87): `icon` · `iconEnd`는 Trellis 아이콘 이름을 받는다. Trellis 아이콘에 없는 앱의 로고 · 제품 글리프는 이름 대신 SVG 요소를 준다(Icon의 `svg`와 같다. `viewBox`가 있어야 한다). 크기(16) · 간격은 같고, loading이면 앞 아이콘 자리에 스피너가 온다.
+
+버튼 모양 링크(href): `href`를 주면 같은 모양의 `<a>`로 그린다. 앱 안 주소는 TrellisProvider `navigate`로 옮기고(문서를 다시 불러오지 않는다), 새 탭으로 여는 누름(Ctrl · Cmd · Shift · Alt · 가운데 단추)은 브라우저에 맡긴다. 바깥 주소(http(s)로 시작하거나 `external`)는 새 탭으로 연다. `onPress`는 이동 전에 부르고 이동은 그대로 일어난다. disabled · loading이면 주소를 떼어 이동하지 않는다. `type`은 쓰지 않는다.
+
 비활성 이유(disabledReason): disabled와 함께 주면 같은 비활성 모양으로 그리되 포커스가 닿는다. 가리키거나 키보드로 포커스하면 이유가 Trellis Tooltip으로 뜬다. 눌러도 onPress를 부르지 않는다. 권한 없음 · 마감 지남처럼 사용자가 화면만 보고는 모르는 이유에 쓴다. disabled 없이 주면 무시한다.
 
 ## 접근성
 
-`<button type>`. 아이콘만 있는 버튼은 IconButton. Enter · Space. disabledReason이 있으면 native `disabled` 대신 `aria-disabled="true"`라 Tab 순서에 남고, 이유는 숨은 글자(`hidden`)를 `aria-describedby`로 이어 이름 뒤 설명으로 읽힌다. 툴팁은 같은 글자를 보이는 것뿐이다.
+`<button type>`. 아이콘은 장식이라 이름에 들어가지 않는다(앱이 가진 SVG도 같다). 아이콘만 있는 버튼은 IconButton. Enter · Space. `href`가 있으면 `<a>`라 역할이 link이고 Enter로 연다. 새 탭으로 여는 링크는 이름 끝에 숨은 글자 "새 창에서 열림"이 붙는다. 누를 수 없는 링크는 `aria-disabled="true"`이고 주소가 없다. disabledReason이 있으면 native `disabled` 대신 `aria-disabled="true"`라 Tab 순서에 남고, 이유는 숨은 글자(`hidden`)를 `aria-describedby`로 이어 이름 뒤 설명으로 읽힌다. 툴팁은 같은 글자를 보이는 것뿐이다.
 
 ## 밀도
 
@@ -4419,11 +4548,11 @@ xs · sm · md · lg · xl = `density.control-height-*`(compact · comfortable 2
 
 ## 플랫폼 차이
 
-네이티브는 Pressable, hover 없음.
+네이티브는 Pressable, hover 없음. `href`는 앱 안 주소면 navigate(라우터 주입), 바깥 주소면 `Linking.openURL`(Link와 같다).
 
 ## 금지 사항
 
-한 화면에 primary 두 개 · 확인 대화상자의 "예 / 확인"(결과를 말하는 라벨로) · 링크 대신 버튼으로 이동 · 권한 · 마감 때문에 막힌 동작을 이유 없이 비활성으로 두기(disabledReason) → 리뷰.
+한 화면에 primary 두 개 · 확인 대화상자의 "예 / 확인"(결과를 말하는 라벨로) · 링크 대신 버튼으로 이동(`onPress`에서 라우터를 부르지 않는다. `href`를 준다) · 문장 안 링크에 `href` 버튼(Link를 쓴다) · 권한 · 마감 때문에 막힌 동작을 이유 없이 비활성으로 두기(disabledReason) → 리뷰.
 
 ## 예시
 
@@ -4492,6 +4621,57 @@ function DisabledReason() {
       </Button>
       <Button disabled disabledReason="11월 마감이 끝나 수정할 수 없습니다" icon="pencil">
         전표 수정
+      </Button>
+    </div>
+  );
+}
+```
+
+### 버튼 모양 링크
+
+목록 위 "새로 만들기"처럼 이동이지만 버튼으로 보여야 하는 자리. 앱 안 주소는 TrellisProvider navigate로, 바깥 주소는 새 탭으로 연다
+
+```tsx
+import { Button } from '@terracelab/trellis-react';
+
+function AsLink() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-8)', flexWrap: 'wrap' }}>
+      <Button variant="primary" icon="plus" href="#new">
+        링크 만들기
+      </Button>
+      <Button href="https://example.com/docs" iconEnd="external-link">
+        문서 보기
+      </Button>
+      <Button href="#import" disabled disabledReason="가져오기 권한이 없습니다">
+        가져오기
+      </Button>
+    </div>
+  );
+}
+```
+
+### 앱이 가진 SVG 아이콘
+
+Trellis 아이콘에 없는 로고는 icon에 SVG 요소를 넣는다. 크기와 간격은 이름으로 넣은 아이콘과 같다
+
+```tsx
+import { Button } from '@terracelab/trellis-react';
+
+const APP_MARK = (
+  <svg viewBox="0 0 24 24">
+    <rect x="2" y="2" width="14" height="14" rx="4" fill="var(--tl-color-brand-default)" />
+    <rect x="8" y="8" width="14" height="14" rx="4" fill="var(--tl-color-chart-series-2)" />
+  </svg>
+);
+
+function AppIcon() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-8)', flexWrap: 'wrap' }}>
+      <Button icon={APP_MARK}>회사 계정으로 로그인</Button>
+      <Button icon="log-in">아이디로 로그인</Button>
+      <Button size="lg" variant="ghost" iconEnd={APP_MARK}>
+        앱에서 열기
       </Button>
     </div>
   );
@@ -6325,6 +6505,210 @@ function Hires() {
 
 ---
 
+# ColorField
+
+> `@terracelab/trellis-react` · CSS `.tl-color-field` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { ColorField } from '@terracelab/trellis-react';
+```
+
+## 용도
+
+색 하나(회사 색 · QR 색 · 라벨 색)를 넣을 때 쓴다. 미리 정한 색에서 고르거나, 견본을 눌러 브라우저의 색 고르는 창을 열거나, 값을 `#RRGGBB`로 직접 친다. 정해진 몇 가지 가운데 하나만 고르는 자리(상태 색 · 톤)는 SegmentedControl · Select를 쓴다. 고른 색으로 화면 전체 색을 바꾸는 것은 TrellisProvider `theme.brand`가 한다.
+
+## 해부(Anatomy)
+
+root(`tl-color-field`, 칸과 미리 정한 색을 세로로 놓는다, 사이 `space.8`) · box(Input과 같은 칸: `bg.surface`, `border.strong` 1px, `radius.md`, 높이 `density.control-height-*`) · swatch(지금 색 견본, `radius.xs`, 한 변 xs · sm `space.16` / md `space.20` / lg · xl `space.24`. 그 위에 브라우저 색 입력이 겹쳐 있어 누르면 색 고르는 창이 열린다. 색이 없으면 빗금 한 줄) · control(값 글자 칸, `font.family.mono`, 자리 글자는 예시 값) · presets(미리 정한 색 줄, 견본은 원 `space.24`, 사이 `space.8`, 넘치면 줄 바꿈) · 오류 글자(Field 오류 칸 또는 칸 아래).
+
+견본과 미리 정한 색에는 `fg.primary` 16%의 안쪽 테두리가 있다. 흰색이나 바탕과 같은 색도 자리가 보인다.
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `value` | `string \| null` |  |  | 색 값 #RRGGBB(제어) |
+| `defaultValue` | `string \| null` |  |  | 처음 값(비제어) |
+| `onChange` | `(value: string \| null) => void` |  |  | 색이 바뀔 때. #RRGGBB(대문자) 또는 null |
+| `presets` | `ColorPreset[]` |  |  | 미리 정한 색 `{ value, label }`. 칸 아래 견본 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `"md"` |  | 높이 |
+| `disabled` | `boolean` | `false` |  | 비활성 |
+| `readOnly` | `boolean` | `false` |  | 읽기 전용 |
+| `invalid` | `boolean` | `false` |  | 오류(Field error면 자동) |
+| `required` | `boolean` | `false` |  | 필수 |
+| `name` | `string` |  |  | 폼 이름 |
+| `label` | `string` |  |  | Field 밖 접근성 이름 |
+
+## Variants
+
+size 5(xs 26 · sm 30 · md 36 · lg 42 · xl 48). `presets`가 있으면 칸 아래에 견본 줄이 붙는다.
+
+## States
+
+지원 상태: `default` · `hover` · `focus` · `disabled` · `error`
+
+default · hover(테두리 `border.hover`) · focus(글자 칸: 테두리 · 1px 링 `border.focus`. 견본 · 미리 정한 색: 2px 포커스 링) · disabled(면 `bg.sunken`, 테두리 없음, 견본 흐리게) · error(테두리 `status.danger.default`, `aria-invalid`. 읽을 수 없는 값은 컴포넌트가 스스로 찾는다). active · loading은 해당 없음. 읽기 전용(`readOnly`)은 값을 읽고 복사할 수 있다. 견본은 눌리지 않고 미리 정한 색은 그리지 않는다.
+
+## 동작
+
+여섯 자리를 다 치면 바로 값이 된다. 그 밖의 글자는 칸을 떠날 때(Enter · Tab · 바깥 누름) 읽는다(contracts `parseHexColor`). `#` 없는 값 · 소문자 · 세 자리(`F60` → `#FF6600`)를 받고, 읽은 값은 `#RRGGBB` 대문자로 고쳐 보인다. 읽을 수 없으면 "색 값은 #FE5C2B처럼 넣으세요"를 보이고 값은 그대로 둔다. 비우면 null. 붙여 넣은 글자의 공백은 지운다.
+
+견본을 누르면 브라우저의 색 고르는 창이 열리고, 창에서 색을 움직이는 동안 `onChange`가 이어서 온다. 미리 정한 색을 누르면 그 값이 되고 치던 글자는 버린다.
+
+| 키 | 동작 |
+| --- | --- |
+| Enter | 친 값을 읽는다 |
+| Space · Enter(견본) | 색 고르는 창을 연다 |
+| ← · → · ↑ · ↓(미리 정한 색) | 앞 · 다음 색으로 옮기고 그 색을 고른다. 끝에서 처음으로 돈다 |
+| Home · End(미리 정한 색) | 첫 · 끝 색 |
+| Tab | 견본 → 글자 칸 → 미리 정한 색(한 번) → 다음 칸 |
+
+value를 주면 컨트롤드, defaultValue는 언컨트롤드다. 바깥에서 value가 바뀌면 칸 글자도 바뀐다. `name`을 주면 숨은 입력에 지금 값(`#RRGGBB` 또는 빈 글자)이 들어간다.
+
+## 접근성
+
+글자 칸은 Field 라벨(또는 `label`)이 이름이다. 견본의 이름은 "{라벨} 고르기"(라벨이 없으면 "색 고르기"). 미리 정한 색은 `role="radiogroup"`(이름 "미리 정한 색") 안의 `role="radio"`이고, 이름은 `presets[].label`, 고른 색은 `aria-checked`와 바깥 고리로 알린다(색만으로 알리지 않는다). 탭 순서에는 고른 색(없으면 첫 색) 하나만 든다. 오류 글자는 Field 오류 칸이나 칸 아래 `role="alert"`로 읽힌다. 색 이름을 모르는 사람도 고를 수 있게 `presets[].label`에는 값이 아니라 이름(주황 · 남색)을 적는다.
+
+## 밀도
+
+칸 높이 `density.control-height-*`(touch 44 · 48 · 56), 입력 글자 `density.input-font-size`(touch 16). 손가락 입력(touch 밀도 · 휴대폰 폭 · 굵은 포인터)에서 미리 정한 색은 `space.32`, 사이 `space.12`(견본 중심 사이 44).
+
+## 플랫폼 차이
+
+웹은 브라우저의 색 고르는 창을 쓴다(모양은 브라우저 · OS마다 다르다). 네이티브에는 그 창이 없어 견본은 지금 색만 보이고, 값은 글자와 미리 정한 색으로 넣는다. props는 같다.
+
+## 금지 사항
+
+`<input type="color">`를 블록이 직접 쓰기 → ColorField · 색 값을 Input 글자 그대로 저장하기(형식 검사 없음) · 미리 정한 색의 `label`에 값(`#FE5C2B`)을 적기 · 고른 색을 대비 검사 없이 글자색으로 쓰기(본문 글자는 4.5:1) → 리뷰.
+
+## 예시
+
+### 회사 색
+
+미리 정한 색에서 고르거나 견본을 눌러 색 고르는 창을 연다. 칸에 값을 직접 쳐도 된다
+
+```tsx
+import { DEFAULT_BRAND, THEME_PRESETS } from '@terracelab/trellis-tokens/theme';
+import { useState } from 'react';
+import { Field, ColorField } from '@terracelab/trellis-react';
+
+const BRAND_COLORS = THEME_PRESETS.map((p) => ({ value: p.brand, label: p.label }));
+
+function CompanyColor() {
+  const [color, setColor] = useState<string | null>(DEFAULT_BRAND);
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 5)' }}>
+      <Field label="회사 색" help="단추와 강조 색에 쓰입니다">
+        <ColorField value={color} onChange={setColor} presets={BRAND_COLORS} />
+      </Field>
+    </div>
+  );
+}
+```
+
+### QR 색
+
+고른 색이 바로 QR 코드에 들어간다. 값은 #RRGGBB 글자라 그대로 저장하고 넘긴다
+
+```tsx
+import { THEME_PRESETS } from '@terracelab/trellis-tokens/theme';
+import { useState } from 'react';
+import { Field, QrCode, ColorField } from '@terracelab/trellis-react';
+
+const DARK_COLORS = THEME_PRESETS.filter((p) =>
+  ['indigo', 'ocean', 'forest', 'ink', 'clay'].includes(p.id),
+).map((p) => ({ value: p.brand, label: p.label }));
+
+function QrColor() {
+  const [color, setColor] = useState<string | null>(DARK_COLORS[3]?.value ?? null);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 'var(--tl-space-24)',
+        alignItems: 'start',
+      }}
+    >
+      <div
+        style={{
+          flex: '1 1 calc(var(--tl-space-64) * 3)',
+          maxWidth: 'calc(var(--tl-space-64) * 5)',
+        }}
+      >
+        <Field label="QR 색">
+          <ColorField value={color} onChange={setColor} presets={DARK_COLORS} />
+        </Field>
+      </div>
+      <QrCode
+        value="https://example.com/s/winter-sale"
+        label="겨울 세일 링크 QR 코드"
+        size={120}
+        foreground={color ?? undefined}
+      />
+    </div>
+  );
+}
+```
+
+### 글자 입력 · 오류
+
+소문자나 # 없는 값도 읽는다. 읽을 수 없는 값은 칸 아래에 오류가 보이고 값은 그대로다
+
+```tsx
+import { useState } from 'react';
+import { Field, ColorField } from '@terracelab/trellis-react';
+
+function Typed() {
+  const [color, setColor] = useState<string | null>(null);
+  return (
+    <div style={{ maxWidth: 'calc(var(--tl-space-64) * 5)' }}>
+      <Field label="강조 색" help={color ? `지금 값 ${color}` : '아직 고르지 않았습니다'}>
+        <ColorField value={color} onChange={setColor} />
+      </Field>
+    </div>
+  );
+}
+```
+
+### 읽기 전용 · 비활성
+
+읽기 전용은 값을 읽고 복사할 수 있고, 비활성은 초점을 받지 않는다
+
+```tsx
+import { DEFAULT_BRAND, THEME_PRESETS } from '@terracelab/trellis-tokens/theme';
+import { Field, ColorField } from '@terracelab/trellis-react';
+
+const BRAND_COLORS = THEME_PRESETS.map((p) => ({ value: p.brand, label: p.label }));
+
+function Locked() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gap: 'var(--tl-space-12)',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(calc(var(--tl-space-64) * 3), 1fr))',
+        maxWidth: 'calc(var(--tl-space-64) * 10)',
+      }}
+    >
+      <Field label="회사 색" help="관리자만 바꿀 수 있습니다">
+        <ColorField defaultValue={DEFAULT_BRAND} readOnly />
+      </Field>
+      <Field label="보조 색">
+        <ColorField
+          defaultValue={BRAND_COLORS[4]?.value}
+          presets={BRAND_COLORS.slice(0, 5)}
+          disabled
+        />
+      </Field>
+    </div>
+  );
+}
+```
+
+
+---
+
 # ComboChart
 
 > `@terracelab/trellis-react/charts` · CSS `.tl-combo-chart` · 안정 · 웹 · 네이티브(같은 props)
@@ -7513,6 +7897,172 @@ function FileRows() {
         {last || '행에서 우클릭하세요'}
       </p>
     </div>
+  );
+}
+```
+
+
+---
+
+# CopyButton
+
+> `@terracelab/trellis-react` · CSS `.tl-copy-button` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { CopyButton } from '@terracelab/trellis-react';
+```
+
+## 용도
+
+값 하나를 클립보드에 복사하는 단추. 단축 링크 · 계좌번호 · 문서 번호 · API 키처럼 다른 곳에 붙여 넣는 값 옆에 둔다. 설명 목록의 값은 DescriptionList `copyable`, 가린 값의 원문은 MaskedValue `copyable`을 쓴다(둘 다 이 단추를 그린다). 표 칸의 값 복사는 DataGrid 열의 `copyable`이다.
+
+## 해부(Anatomy)
+
+아이콘만(기본): IconButton(copy 아이콘, 복사한 뒤 2초 동안 check) + 툴팁. 글자와 함께(`showLabel`): Button(copy 아이콘 + "{label} 복사"). 둘 다 뒤에 숨은 알림 글자(`role="status"`)가 있다. 따로 가진 색 · 크기는 없다(Button · IconButton 그대로).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `value` | `string` |  | 필수 | 복사할 글자 |
+| `label` | `string` |  | 필수 | 무엇을 복사하는지. 이름 · 툴팁이 "{label} 복사" |
+| `showLabel` | `boolean` | `false` |  | 아이콘 옆에 "{label} 복사" 글자를 보인다 |
+| `variant` | `'ghost' \| 'secondary' \| 'primary'` | `"ghost"` |  | 역할 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `"md"` |  | 크기(Button · IconButton과 같다) |
+| `disabled` | `boolean` | `false` |  | 비활성 |
+| `onCopy` | `(value: string) => void` |  |  | 복사한 뒤 |
+| `onError` | `(error: unknown) => void` |  |  | 복사하지 못했을 때 |
+
+## Variants
+
+variant 3(ghost · secondary · primary) × size 5(xs · sm · md · lg · xl) × showLabel 유무. 값 옆 · 표 칸에는 ghost의 xs · sm, 화면의 주 동작이면 `showLabel`과 primary.
+
+## States
+
+지원 상태: `default` · `hover` · `active` · `focus` · `disabled`
+
+default · hover · active · focus · disabled. 복사한 직후(2초)는 상태가 아니라 결과 알림이다(`data-copied`).
+
+## 동작
+
+누르면 `value`를 클립보드에 쓴다. `value`는 보이는 값과 달라도 된다(쉼표를 뗀 금액 · 전체 주소).
+
+복사했으면 아이콘이 check로 바뀌고 툴팁에 "복사했습니다"가 2초(`COPY_FEEDBACK_MS`) 동안 뜬 뒤 원래대로 돌아간다. `onCopy(value)`를 부른다. 2초 안에 다시 누르면 다시 복사하고 시간을 새로 잰다.
+
+복사하지 못했으면(권한 거부 · 클립보드를 쓸 수 없는 환경) 아이콘은 그대로 두고 툴팁에 "복사하지 못했습니다. 값을 직접 선택해 복사하세요"를 2초 동안 띄운다. `onError(error)`를 부른다. 앱이 Toast를 따로 띄우지 않아도 사용자는 실패를 안다.
+
+클립보드 API는 보안 컨텍스트(https · localhost)에서만 동작한다. http로 여는 사내망 화면에서는 숨긴 입력 칸을 선택해 복사하는 방법으로 대신한다. 둘 다 안 되면 실패로 알린다.
+
+아이콘만일 때는 가리키거나 키보드로 포커스하면 툴팁에 이름("{label} 복사")이 뜬다. 글자가 보이는 단추는 이름을 툴팁으로 다시 띄우지 않고 결과만 띄운다.
+
+## 접근성
+
+`<button>`. 이름은 "{label} 복사"다(아이콘만이면 `aria-label`, `showLabel`이면 보이는 글자). 한 화면에 복사 단추가 여럿이어도 이름으로 구별된다. 결과는 단추 뒤의 `role="status"` 글자로 읽힌다(복사했습니다 · 복사하지 못했습니다). 결과를 색이나 아이콘만으로 알리지 않는다. Enter · Space.
+
+## 밀도
+
+크기는 Button · IconButton과 같다(`density.control-height-*`). 표 칸 · 설명 목록 값 옆은 sm, 좁은 표는 xs.
+
+## 플랫폼 차이
+
+네이티브는 expo-clipboard로 쓰고, 결과는 툴팁 대신 단추 옆 글자와 접근성 알림(`AccessibilityInfo.announceForAccessibility`)으로 알린다.
+
+## 금지 사항
+
+`label` 없이 "복사"만 이름으로 두기(여럿일 때 구별되지 않는다. 타입 오류) · 가린 값(주민등록번호 · 계좌번호)을 원문 보기 없이 복사하게 두기(MaskedValue `copyable`을 쓴다) · 복사 결과를 Toast로 한 번 더 알리기(단추가 이미 알린다) → 리뷰.
+
+## 예시
+
+### 값 옆
+
+복사할 값 바로 뒤에 아이콘만 둔다. 복사하면 2초 동안 아이콘이 체크로 바뀐다
+
+```tsx
+import { CopyButton } from '@terracelab/trellis-react';
+
+function InRow() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-8)' }}>
+      {[
+        { label: '단축 링크', value: 'https://example.com/s/winter-sale' },
+        { label: '원본 주소', value: 'https://example.com/shop/events/2026-winter?ref=mail' },
+      ].map((row) => (
+        <div
+          key={row.label}
+          style={{ display: 'flex', alignItems: 'center', gap: 'var(--tl-space-4)', minWidth: 0 }}
+        >
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {row.value}
+          </span>
+          <CopyButton size="sm" label={row.label} value={row.value} />
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+### 글자와 함께
+
+복사가 화면의 주 동작이면 아이콘 옆에 글자를 보인다
+
+```tsx
+import { CopyButton } from '@terracelab/trellis-react';
+
+function WithLabel() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-8)', flexWrap: 'wrap' }}>
+      <CopyButton
+        showLabel
+        variant="primary"
+        label="단축 링크"
+        value="https://example.com/s/winter-sale"
+      />
+      <CopyButton showLabel variant="secondary" label="계좌번호" value="110123456789" />
+      <CopyButton showLabel label="문서 번호" value="DOC-2026-1224-018" />
+    </div>
+  );
+}
+```
+
+### 크기
+
+값 옆은 sm, 좁은 표는 xs
+
+```tsx
+import { CopyButton } from '@terracelab/trellis-react';
+
+function Sizes() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-8)', alignItems: 'center' }}>
+      <CopyButton size="xs" label="문서 번호" value="DOC-2026-1224-018" />
+      <CopyButton size="sm" label="문서 번호" value="DOC-2026-1224-018" />
+      <CopyButton size="md" label="문서 번호" value="DOC-2026-1224-018" />
+      <CopyButton size="lg" variant="secondary" label="문서 번호" value="DOC-2026-1224-018" />
+      <CopyButton size="md" label="문서 번호" value="DOC-2026-1224-018" disabled />
+    </div>
+  );
+}
+```
+
+### 실패
+
+클립보드를 쓸 수 없으면 단추가 툴팁과 스크린리더 알림으로 알린다. onError로 기록을 남길 수 있다
+
+```tsx
+import { CopyButton } from '@terracelab/trellis-react';
+
+function Failure() {
+  return (
+    <CopyButton
+      showLabel
+      variant="secondary"
+      label="API 키"
+      value="key-example-0000"
+      onError={() => {
+        // 여기서 실패를 기록한다. 사용자에게는 단추가 이미 알렸다
+      }}
+    />
   );
 }
 ```
@@ -9721,7 +10271,7 @@ import { DescriptionList } from '@terracelab/trellis-react';
 
 ## 해부(Anatomy)
 
-list(`<dl>`, 격자 columns열) · item(`<div>`) · label(`<dt>`, `type.label` `fg.tertiary`) · value(`<dd>`, `density.body-font-size` `fg.primary`) · copy(IconButton sm, copy → check).
+list(`<dl>`, 격자 columns열) · item(`<div>`) · label(`<dt>`, `type.label` `fg.tertiary`) · value(`<dd>`, `density.body-font-size` `fg.primary`) · copy(CopyButton sm, copy → check).
 
 ## Props
 
@@ -9743,7 +10293,7 @@ default · hover · focus(복사 버튼).
 
 ## 동작
 
-span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼을 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀐다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다. 값 안 Link(variant 없음)는 본문 색에 옅은 밑줄(`border.strong`)이 늘 있고 가리키면 밑줄이 진해진다(PR-61, D-168). 값 칸은 링크와 보통 값이 섞여 색이 없으면 누를 수 있는지 모르기 때문이다.
+span은 columns를 넘지 않게 줄인다. copyable 항목의 복사 버튼은 CopyButton(sm)이다(PR-88). 누르면 copyText(없으면 글자 · 숫자 값)를 클립보드에 쓰고, 아이콘이 2초 동안 check로 바뀌며 툴팁에 "복사했습니다"가 뜬다. 복사하지 못하면 툴팁과 알림 글자로 알린다. 값이 없으면 "–"를 보인다. 좁은 화면(640 미만)에서는 1열이 된다. 값 안 Link(variant 없음)는 본문 색에 옅은 밑줄(`border.strong`)이 늘 있고 가리키면 밑줄이 진해진다(PR-61, D-168). 값 칸은 링크와 보통 값이 섞여 색이 없으면 누를 수 있는지 모르기 때문이다.
 
 ## 접근성
 
@@ -13013,17 +13563,18 @@ import { Icon } from '@terracelab/trellis-react';
 
 ## 용도
 
-버튼 · 메뉴 · 상태 옆의 라인 아이콘. 모듈 앱 아이콘(타일)은 ModuleIcon을 쓴다.
+버튼 · 메뉴 · 상태 옆의 라인 아이콘. 모듈 앱 아이콘(타일)은 ModuleIcon을 쓴다. Trellis 아이콘에 없는 앱의 로고 · 제품 글리프는 `svg`로 넣는다.
 
 ## 해부(Anatomy)
 
-svg(24 viewBox, stroke `currentColor` 1.5, 채움 없음). 색은 글자 색을 따른다.
+svg(24 viewBox, stroke `currentColor` 1.5, 채움 없음). 색은 글자 색을 따른다. 앱이 가진 SVG는 같은 크기의 칸(span, `data-custom`) 안에 그 그림을 넣는다.
 
 ## Props
 
 | 이름 | 타입 | 기본값 | 필수 | 설명 |
 | --- | --- | --- | --- | --- |
-| `name` | `IconName` |  | 필수 | 아이콘 이름(Lucide) |
+| `name` | `IconName` |  |  | 아이콘 이름(Lucide). name과 svg 가운데 하나 |
+| `svg` | `ReactElement` |  |  | 앱이 가진 SVG 요소(로고 · 제품 글리프). name 대신 준다 |
 | `size` | `16 \| 20 \| 24` | `16` |  | 크기 |
 | `label` | `string` |  |  | 뜻이 있는 아이콘의 접근성 이름. 없으면 장식 |
 
@@ -13041,9 +13592,11 @@ default.
 
 이름은 `@terracelab/trellis-icons`의 `ICON_NAMES`(Lucide에서 생성)만. 없는 이름은 타입 오류.
 
+앱이 가진 SVG(PR-87): `svg`에 SVG 요소를 주면 `name` 대신 그 그림을 같은 칸(16 · 20 · 24)에 그린다. 그림에는 `viewBox`가 있어야 칸에 맞게 줄어든다. 색은 그림이 정한다. `currentColor`로 그린 글리프는 글자 색을 따르고, 제 색을 가진 로고는 그대로 나온다. `name`과 `svg`는 하나만 준다(둘 다 주거나 둘 다 빼면 타입 오류). Button의 `icon` · `iconEnd`와 IconButton의 `icon`도 이름 대신 같은 요소를 받는다. 그 밖의 컴포넌트(SideNav · Menu · Tag 등)의 `icon`은 이름만 받는다.
+
 ## 접근성
 
-label이 없으면 `aria-hidden`. 아이콘만 있는 버튼은 IconButton의 label이 이름이 된다.
+label이 없으면 `aria-hidden`. 아이콘만 있는 버튼은 IconButton의 label이 이름이 된다. 앱이 가진 SVG도 같다. label이 있으면 칸이 `role="img"`이고 그림 안의 `title`은 읽히지 않는다.
 
 ## 밀도
 
@@ -13051,11 +13604,11 @@ label이 없으면 `aria-hidden`. 아이콘만 있는 버튼은 IconButton의 la
 
 ## 플랫폼 차이
 
-네이티브는 react-native-svg로 같은 데이터를 그린다.
+네이티브는 react-native-svg로 같은 데이터를 그린다. `svg`는 react-native-svg 요소를 받는다.
 
 ## 금지 사항
 
-Lucide를 직접 import(어댑터 1곳 원칙) · 아이콘에 상태 색 칠하기(상태는 Badge · StatusDot).
+Lucide를 직접 import(어댑터 1곳 원칙) · 아이콘에 상태 색 칠하기(상태는 Badge · StatusDot) · Trellis 아이콘에 같은 뜻의 그림이 있는데 `svg`로 다시 그리기(화면마다 아이콘이 달라진다).
 
 ## 예시
 
@@ -13072,6 +13625,47 @@ function Sizes() {
       <Icon name="receipt" size={16} />
       <Icon name="receipt" size={20} />
       <Icon name="receipt" size={24} label="세금계산서" />
+    </div>
+  );
+}
+```
+
+### 앱이 가진 SVG
+
+Trellis 아이콘에 없는 로고 · 제품 글리프는 svg로 넣는다. 같은 칸(16 · 20 · 24)에 맞춰진다
+
+```tsx
+import { Icon } from '@terracelab/trellis-react';
+
+const DEEP_LINK_GLYPH = (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="8" y="3" width="11" height="18" rx="2" />
+    <path d="M2 12h10" />
+    <path d="m9 9 3 3-3 3" />
+  </svg>
+);
+
+const APP_MARK = (
+  <svg viewBox="0 0 24 24">
+    <rect x="2" y="2" width="14" height="14" rx="4" fill="var(--tl-color-brand-default)" />
+    <rect x="8" y="8" width="14" height="14" rx="4" fill="var(--tl-color-chart-series-2)" />
+  </svg>
+);
+
+function AppSvg() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)', alignItems: 'center' }}>
+      <Icon svg={DEEP_LINK_GLYPH} size={16} />
+      <Icon svg={DEEP_LINK_GLYPH} size={20} />
+      <Icon svg={DEEP_LINK_GLYPH} size={24} label="앱으로 여는 링크" />
+      <Icon svg={APP_MARK} size={24} label="서비스 로고" />
     </div>
   );
 }
@@ -13100,7 +13694,7 @@ import { IconButton } from '@terracelab/trellis-react';
 
 | 이름 | 타입 | 기본값 | 필수 | 설명 |
 | --- | --- | --- | --- | --- |
-| `icon` | `IconName` |  | 필수 | 아이콘 |
+| `icon` | `IconName \| ReactElement` |  | 필수 | 아이콘(이름 또는 앱이 가진 SVG) |
 | `label` | `string` |  | 필수 | 접근성 이름 · 툴팁 |
 | `variant` | `'ghost' \| 'secondary' \| 'primary'` | `"ghost"` |  | 역할 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `"md"` |  | 정사각 크기 |
@@ -13122,7 +13716,7 @@ default · hover · active · focus · disabled.
 
 ## 동작
 
-label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다.
+label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다. `icon`은 Trellis 아이콘 이름을 받고, Trellis 아이콘에 없는 앱의 글리프는 이름 대신 SVG 요소를 준다(Icon의 `svg`와 같다, PR-87). 칸 크기는 같다.
 
 ## 접근성
 
@@ -13722,11 +14316,11 @@ import { KpiCard } from '@terracelab/trellis-react';
 
 ## 용도
 
-지표 숫자 하나와 비교 증감을 카드로 보여 줄 때 쓴다(당일 시재 · 당월 매출 · 결재 대기). 추이 선이 필요하면 ChartCard + Sparkline, 목록은 Card.
+지표 숫자 하나와 비교 증감을 카드로 보여 줄 때 쓴다(당일 시재 · 당월 매출 · 결재 대기). 최근 흐름을 값 옆에 작은 선으로 보이려면 `trend`를 준다. 값을 하나씩 읽어야 하는 추이는 ChartCard + TrendChart, 목록은 Card.
 
 ## 해부(Anatomy)
 
-root(`bg.surface`, `border.divider`, `radius.lg`, 안쪽 `density.card-padding`, sm은 `space.8` × `space.12`) · head(icon `fg.tertiary` 16 · label `type.label` `fg.secondary`, sm은 `type.caption` · chevron) · value(`type.amount-lg`, sm은 `type.amount`, lg는 `type.display`, tabular) · unit(`type.label` `fg.tertiary`) · delta(Delta size sm: 비교 대상 `fg.tertiary` + 증감 값 + 방향 아이콘) · error(circle-alert `status.danger.default` + "불러오지 못함" `fg.secondary` + 다시 시도 ghost sm 단추) · masked(가림 글자 `fg.tertiary` + lock 아이콘과 이유 한 줄 `type.caption` `fg.tertiary`) · caption(`type.caption` `fg.tertiary`).
+root(`bg.surface`, `border.divider`, `radius.lg`, 안쪽 `density.card-padding`, sm은 `space.8` × `space.12`) · head(icon `fg.tertiary` 16 · label `type.label` `fg.secondary`, sm은 `type.caption` · chevron) · value(`type.amount-lg`, sm은 `type.amount`, lg는 `type.display`, tabular) · unit(`type.label` `fg.tertiary`) · delta(Delta size sm: 비교 대상 `fg.tertiary` + 증감 값 + 방향 아이콘) · trend(Sparkline. 값 · 증감 오른쪽 아래. sm 72 × 24, md 96 × 32, lg 112 × 40) · error(circle-alert `status.danger.default` + "불러오지 못함" `fg.secondary` + 다시 시도 ghost sm 단추) · masked(가림 글자 `fg.tertiary` + lock 아이콘과 이유 한 줄 `type.caption` `fg.tertiary`) · caption(`type.caption` `fg.tertiary`).
 
 ## Props
 
@@ -13740,6 +14334,7 @@ root(`bg.surface`, `border.divider`, `radius.lg`, 안쪽 `density.card-padding`,
 | `digits` | `number` |  |  | 소수 자리 수(number · amount 기본 0, percent 기본 1) |
 | `finance` | `'income' \| 'expense'` |  |  | 값 글자의 돈 방향 색(수입 빨강 · 지출 파랑, 부호와 상관없이) |
 | `delta` | `{ value: number; label: string; format?: 'percent' \| 'point' \| 'amount' \| 'number'; polarity?: 'finance' \| 'up-good' \| 'up-bad' }` |  |  | 비교 증감(Delta, 기본 percent · finance) |
+| `trend` | `{ data: number[]; label?: string; color?: ChartColor; area?: boolean; animateChanges?: boolean }` |  |  | 값 옆 추이선(Sparkline). 축 · 값 없는 모양 |
 | `caption` | `string` |  |  | 기준 · 기간 |
 | `icon` | `IconName` |  |  | 라벨 앞 아이콘 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `"md"` |  | 값 글자 크기(amount · amount-lg · display) |
@@ -13751,7 +14346,7 @@ root(`bg.surface`, `border.divider`, `radius.lg`, 안쪽 `density.card-padding`,
 
 ## Variants
 
-size sm · md · lg × format 5(number · amount · percent · currency · compactWon) × delta polarity 3. sm은 서랍 머리 · 상세 위에 작은 지표 몇 개를 나란히 둘 때 쓴다. onPress가 있으면 버튼.
+size sm · md · lg × format 5(number · amount · percent · currency · compactWon) × delta polarity 3. sm은 서랍 머리 · 상세 위에 작은 지표 몇 개를 나란히 둘 때 쓴다. onPress가 있으면 버튼. trend 유무.
 
 ## States
 
@@ -13765,13 +14360,15 @@ default · hover(`border.strong`, `bg.canvas`) · active(`bg.sunken`) · focus(�
 
 소수 자리(PR-69): `digits`로 정한다(number · amount 기본 0, percent 기본 1, 0 ~ 6). 실패율 1.17%처럼 반올림하면 뜻이 바뀌는 값에 준다. 돈 방향 색(PR-69): `finance="income"`이면 값 글자가 `finance.income`(빨강), `"expense"`면 `finance.expense`(파랑)다. 부호와 상관없이 값의 뜻으로 고정한다(원가 합 · 문자 단가처럼 양수지만 나가는 돈). 라벨이 뜻을 말해야 한다(색만으로 알리지 않는다). 증감(delta) 색과는 따로다.
 
+추이선(PR-87): `trend`에 시간 순서 값(옛 값 → 지금 값, 2개 이상)을 주면 값 · 증감 오른쪽 아래에 Sparkline을 그린다. 카드 높이는 그대로다. 값이 한 줄에 들어가지 않는 폭이면 추이선이 아래 줄로 내려간다(값 글자를 먼저 쪼개지 않는다). 크기는 카드 size가 정한다(`KPI_TREND_SIZE`: sm 72 × 24, md 96 × 32, lg 112 × 40). 선 색은 `trend.color`(ChartColor, 기본 series-1), 면은 `trend.area`(기본 true), 값이 바뀔 때 옮기기는 `trend.animateChanges`(기본 false, D-172)다. 축 · 값 · 범례가 없는 모양이라 값을 읽는 데 쓰지 않는다. loading · error · masked일 때는 그리지 않는다(가린 값은 모양으로도 짐작하게 하지 않는다). 카드 하나에 추이선은 하나다.
+
 ## 접근성
 
-onPress가 있으면 카드 전체가 `<button>`이고 접근성 이름은 라벨 · 값 · 증감 글자 순서다. 없으면 `role="group"` + `aria-labelledby`(라벨). 방향은 색만이 아니라 부호(+ · −)와 아이콘으로도 보인다. 다시 시도 단추 이름은 "{라벨} 다시 시도"(영어 "Try again to load {라벨}")라 카드가 여럿이어도 구별된다. 이름 안에 단추에 보이는 글자("다시 시도" · "Try again")가 그대로 들어 있다(WCAG 2.5.3). 가림 글자는 꾸밈이고 숨은 글자 "가린 값"이 읽힌다. 포커스 링은 항상 보인다.
+onPress가 있으면 카드 전체가 `<button>`이고 접근성 이름은 라벨 · 값 · 증감 글자 순서다. 없으면 `role="group"` + `aria-labelledby`(라벨). 방향은 색만이 아니라 부호(+ · −)와 아이콘으로도 보인다. 다시 시도 단추 이름은 "{라벨} 다시 시도"(영어 "Try again to load {라벨}")라 카드가 여럿이어도 구별된다. 이름 안에 단추에 보이는 글자("다시 시도" · "Try again")가 그대로 들어 있다(WCAG 2.5.3). 가림 글자는 꾸밈이고 숨은 글자 "가린 값"이 읽힌다. 추이선은 `role="img"`이고 이름은 "{지표 이름} 추이. {첫 값}에서 {끝 값}"이다(값은 카드의 서식 · 단위를 따른다). 기간을 말해야 하면 `trend.label`로 문장을 준다("최근 7일 클릭. 1,204건에서 1,820건"). 누르는 카드에서는 이 글이 버튼 이름 끝에 붙는다. 포커스 링은 항상 보인다.
 
 ## 밀도
 
-안쪽 여백 `density.card-padding`(12 · 16). 값 글자 크기는 밀도와 무관하다. 휴대폰(`breakpoint.sm` 미만)은 세로로 쌓지 않고 두 열이다: 왼쪽 이름 · 설명, 오른쪽 값 · 증감, 화살표는 오른쪽 가운데. lg 크기도 `type.amount-lg`로 내린다(D-61).
+안쪽 여백 `density.card-padding`(12 · 16). 값 글자 크기는 밀도와 무관하다. 휴대폰(`breakpoint.sm` 미만)은 세로로 쌓지 않고 두 열이다: 왼쪽 이름 · 설명, 오른쪽 값 · 증감, 화살표는 오른쪽 가운데. lg 크기도 `type.amount-lg`로 내린다(D-61). 추이선은 이름과 값 사이 가운데 열에 두어 카드 높이를 지킨다.
 
 ## 플랫폼 차이
 
@@ -13779,7 +14376,7 @@ onPress가 있으면 카드 전체가 `<button>`이고 접근성 이름은 라�
 
 ## 금지 사항
 
-카드 안에 스파크라인 · 차트 넣기(ChartCard) · 증감에 서양식 색(증가 초록 · 감소 빨강) · 문자열 템플릿으로 쉼표 찍기 → 리뷰.
+`trend` 말고 다른 차트를 카드 안에 넣기(ChartCard) · 값과 상관없는 장식용 추이선 · 값을 읽어야 하는 추이를 `trend`로만 보이기(ChartCard의 `table`) · 증감에 서양식 색(증가 초록 · 감소 빨강) · 문자열 템플릿으로 쉼표 찍기 → 리뷰.
 
 ## 예시
 
@@ -14002,6 +14599,64 @@ function DigitsAndFinance() {
         delta={{ value: -0.3, label: '전주 대비', format: 'point', polarity: 'up-bad' }}
       />
       <KpiCard label="건당 문자 단가" value={8.4} unit="원" digits={1} finance="expense" />
+    </div>
+  );
+}
+```
+
+### 추이선
+
+값 옆에 최근 흐름을 작은 선으로 보인다. 축과 값이 없는 모양이라 이름에 첫 값과 끝 값이 들어간다
+
+```tsx
+import { KpiCard } from '@terracelab/trellis-react';
+
+function WithTrend() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(min(100%, calc(var(--tl-space-64) * 4)), 1fr))',
+        gap: 'var(--tl-space-12)',
+      }}
+    >
+      <KpiCard
+        label="오늘 클릭"
+        icon="chart-line"
+        value={1820}
+        unit="건"
+        delta={{ value: 8.2, label: '전일 대비', polarity: 'up-good' }}
+        trend={{
+          data: [1204, 1310, 1275, 1422, 1390, 1688, 1820],
+          label: '최근 7일 클릭. 1,204건에서 1,820건',
+        }}
+        caption="12월 24일 14:00 기준"
+      />
+      <KpiCard
+        label="당월 매출"
+        value={1284000000}
+        format="compactWon"
+        delta={{ value: 12.4, label: '전월 대비' }}
+        trend={{ data: [820, 910, 880, 1010, 1120, 1190, 1284].map((n) => n * 1000000) }}
+        caption="12월 1일~24일 누계"
+      />
+      <KpiCard
+        label="발송 실패율"
+        value={1.17}
+        format="percent"
+        digits={2}
+        delta={{ value: -0.3, label: '전주 대비', format: 'point', polarity: 'up-bad' }}
+        trend={{ data: [1.62, 1.55, 1.49, 1.51, 1.38, 1.24, 1.17], color: 'series-3', area: false }}
+      />
+      <KpiCard
+        size="sm"
+        label="새 링크"
+        value={42}
+        unit="개"
+        trend={{ data: [18, 24, 21, 30, 36, 33, 42] }}
+        onPress={() => {}}
+      />
     </div>
   );
 }
@@ -15436,7 +16091,7 @@ import { MaskedValue } from '@terracelab/trellis-react';
 
 ## 해부(Anatomy)
 
-root(`span`, 글줄 안에 놓인다) · text(가린 글자 · 원문, tabular, `fg.primary`) · toggle(IconButton ghost sm: eye "보기" · eye-off "다시 가리기") · timer(timer 아이콘 + "58초 뒤 가림", `type.caption` `fg.tertiary`) · copy(IconButton copy, 원문이 보일 때만) · lock(자물쇠 아이콘 `fg.tertiary` + 이유 `type.caption` `fg.tertiary`. 이유는 좁은 칸 · 큰 글자에서 줄을 바꾸고 아이콘은 첫 줄에 남는다. compact는 자물쇠 하나만 두고 이유는 Tooltip) · ReasonDialog(사유 입력) · 숨은 알림 영역(`aria-live`).
+root(`span`, 글줄 안에 놓인다) · text(가린 글자 · 원문, tabular, `fg.primary`) · toggle(IconButton ghost sm: eye "보기" · eye-off "다시 가리기") · timer(timer 아이콘 + "58초 뒤 가림", `type.caption` `fg.tertiary`) · copy(CopyButton, 원문이 보일 때만) · lock(자물쇠 아이콘 `fg.tertiary` + 이유 `type.caption` `fg.tertiary`. 이유는 좁은 칸 · 큰 글자에서 줄을 바꾸고 아이콘은 첫 줄에 남는다. compact는 자물쇠 하나만 두고 이유는 Tooltip) · ReasonDialog(사유 입력) · 숨은 알림 영역(`aria-live`).
 
 ## Props
 
@@ -15469,7 +16124,7 @@ default · focus(보기 · 복사 단추의 포커스 링) · disabled(canReveal
 
 ## 접근성
 
-보기 단추 이름 "{label} 보기", 다시 가리기 "{label} 다시 가리기", 복사 "{label} 복사". 원문을 보이면 숨은 알림 영역이 "원문을 보입니다. 60초 뒤 다시 가립니다"를, 다시 가리면 "다시 가렸습니다"를 읽는다(`aria-live="polite"`). 1초마다 바뀌는 남은 시간 글자는 알림 영역 밖이라 계속 읽히지 않는다. 가린 글자 ●는 읽히는 그대로다. 잠김 이유는 화면 글자로 보인다. compact 잠김은 자물쇠가 Tab으로 닿는 `role="img"`이고 이유가 접근성 이름이다. 포커스 · 마우스를 올리면 같은 이유가 Tooltip으로 보인다.
+보기 단추 이름 "{label} 보기", 다시 가리기 "{label} 다시 가리기", 복사 "{label} 복사". 복사 단추는 CopyButton(sm)이고 복사 결과(복사했습니다 · 복사하지 못했습니다)는 그 단추의 `role="status"` 글자와 툴팁으로 알린다(PR-88). 원문을 보이면 숨은 알림 영역이 "원문을 보입니다. 60초 뒤 다시 가립니다"를, 다시 가리면 "다시 가렸습니다"를 읽는다(`aria-live="polite"`). 1초마다 바뀌는 남은 시간 글자는 알림 영역 밖이라 계속 읽히지 않는다. 가린 글자 ●는 읽히는 그대로다. 잠김 이유는 화면 글자로 보인다. compact 잠김은 자물쇠가 Tab으로 닿는 `role="img"`이고 이유가 접근성 이름이다. 포커스 · 마우스를 올리면 같은 이유가 Tooltip으로 보인다.
 
 ## 밀도
 
@@ -20727,6 +21382,239 @@ function WithSources() {
 
 ---
 
+# QrCode
+
+> `@terracelab/trellis-react` · CSS `.tl-qr-code` · 안정 · 웹 · 네이티브(같은 props)
+
+```ts
+import { QrCode } from '@terracelab/trellis-react';
+```
+
+## 용도
+
+글자(주소 · 번호)를 QR 코드로 그려 보여 준다. 단축 링크 · 초대 주소 · 출입 번호처럼 휴대폰 카메라로 읽게 할 값에 쓴다. 스캐너로 읽은 값을 받는 입력은 ScanField다.
+
+## 해부(Anatomy)
+
+svg(`role="img"`, 정사각) · 바탕(rect, `paper.bg`) · 칸(path 하나, `paper.fg`) · 조용한 테두리(바탕색 4칸) · 가운데 표시(선택. 한 변의 약 24%를 비우고 그 안에 앱 로고). 만들 수 없는 값이면 같은 크기의 자리(점선 `border.strong`, qr-code 아이콘, 이유 한 줄 `type.caption`).
+
+## Props
+
+| 이름 | 타입 | 기본값 | 필수 | 설명 |
+| --- | --- | --- | --- | --- |
+| `value` | `string` |  | 필수 | QR에 담을 글자 |
+| `label` | `string` |  | 필수 | 접근성 이름(무엇의 QR인지) |
+| `size` | `number` | `160` |  | 한 변 길이(조용한 테두리 포함) |
+| `level` | `'L' \| 'M' \| 'Q' \| 'H'` |  |  | 오류 복원 수준. 기본 M, mark가 있으면 H |
+| `foreground` | `string` |  |  | 어두운 칸 색(CSS 색 글자). 기본 paper.fg |
+| `background` | `string` |  |  | 바탕 색(CSS 색 글자). 기본 paper.bg |
+| `quietZone` | `number` | `4` |  | 조용한 테두리 칸 수 |
+| `mark` | `ReactElement` |  |  | 가운데 표시(앱 로고 SVG 요소) |
+
+## Variants
+
+level 4(L · M · Q · H) × mark 유무. size는 숫자다.
+
+## States
+
+지원 상태: `default` · `error`
+
+default · error(값이 비었거나 너무 길어 만들 수 없다. `data-state="error"`).
+
+## 동작
+
+`value`를 QR 코드 행렬로 만들어 그린다. 인코딩은 contracts의 `encodeQr`(ISO/IEC 18004, 버전 1~40)가 하고 바깥 라이브러리를 쓰지 않는다. 숫자만 있으면 숫자 모드, 대문자 · 숫자 · 기호 9종(`space $ % * + - . / :`)이면 영숫자 모드, 그 밖은 바이트 모드(UTF-8)로 담고, 수준에 맞는 가장 작은 버전과 벌점이 가장 낮은 가림 무늬를 고른다. 같은 값과 수준은 늘 같은 그림이다.
+
+오류 복원 수준(`level`)은 가려지거나 더러워져도 읽히는 정도다: L 약 7%, M 15%, Q 25%, H 30%. 높을수록 칸이 촘촘해진다. 기본은 M이고 `mark`가 있으면 H다. 화면에는 M, 인쇄물 · 스티커에는 Q나 H를 쓴다.
+
+색: 기본은 `paper.fg` 칸에 `paper.bg` 바탕이다. paper 토큰은 테마와 무관해 다크 테마에서도 밝은 바탕에 어두운 칸으로 그린다(밝은 칸에 어두운 바탕은 읽지 못하는 판독기가 있다). `foreground` · `background`는 사용자가 고른 QR 색처럼 데이터로 받은 값을 넘기는 자리다. 어두운 칸이 바탕보다 어두워야 하고 대비가 4.5:1에 못 미치면 읽히지 않을 수 있다.
+
+조용한 테두리(`quietZone`)는 코드 둘레의 빈 칸이다. 기본 4칸이 규격 최소다. `size`는 이 테두리를 포함한 한 변 길이다. 바깥에 같은 색 여백이 이미 있을 때만 줄인다.
+
+가운데 표시(`mark`): 앱 로고 SVG 요소(Icon의 `svg`와 같다. `viewBox`가 있어야 한다)를 주면 한가운데 칸(한 변의 약 24%, 홀수 칸)을 비우고 반 칸 여백을 두어 그린다. 가린 칸은 오류 복원으로 읽으므로 수준 Q · H에서만 쓴다.
+
+만들 수 없는 값: `value`가 비었으면 "QR 코드로 만들 값이 없습니다", 버전 40에도 들어가지 않으면 "값이 너무 길어 QR 코드로 만들 수 없습니다"를 같은 크기의 자리에 적는다. 담을 수 있는 길이는 `qrCapacity(level)`로 잰다(바이트 모드 M 2,331바이트, 한글 한 글자는 3바이트).
+
+내려받기: `downloadQrCode(svg, { name, format, pixels })`가 화면에 그린 코드를 PNG(기본, 한 변 1024픽셀) 또는 SVG 파일로 내려받는다. `ref`로 받은 svg를 넘긴다. 색과 가운데 표시가 보이는 그대로 들어가고 토큰 색은 계산된 값으로 굳힌다. 서버에서 그림을 만들 때는 `encodeQr`와 `qrPath`로 SVG를 직접 만든다.
+
+## 접근성
+
+`role="img"`이고 이름은 `label`이다. 무엇의 QR인지 말한다("겨울 세일 링크 QR 코드"). QR 코드는 카메라가 없으면 쓸 수 없으므로 같은 값을 글자로도 보인다(주소 글자와 CopyButton). 만들 수 없는 값의 자리는 이름 뒤에 이유가 붙는다.
+
+## 밀도
+
+크기는 밀도와 무관하다. 화면에서 읽히려면 한 변 96 이상, 칸 하나가 2픽셀보다 작아지지 않게 한다(버전 10이면 65칸이라 한 변 130 이상).
+
+## 플랫폼 차이
+
+네이티브는 react-native-svg로 같은 행렬을 그린다. 내려받기 대신 공유 시트로 그림을 내보낸다.
+
+## 금지 사항
+
+QR 코드만 보이고 같은 값을 글자로 두지 않기 · 밝은 칸에 어두운 바탕(반전) · 수준 L · M에서 가운데 표시 · 조용한 테두리 0에 둘레가 다른 색 · 긴 글을 담아 칸이 2픽셀보다 작아지는 크기 → 리뷰.
+
+## 예시
+
+### 기본
+
+주소를 QR 코드로 그린다. 다크 테마에서도 밝은 바탕에 어두운 칸이다
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+function Basic() {
+  return <QrCode value="https://example.com/s/winter-sale" label="겨울 세일 링크 QR 코드" />;
+}
+```
+
+### 크기
+
+한 변 길이를 숫자로 준다. 목록 행에는 작게, 인쇄 미리보기에는 크게
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+function Sizes() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)', alignItems: 'flex-end' }}>
+      <QrCode size={96} value="https://example.com/s/winter-sale" label="겨울 세일 링크 QR 코드" />
+      <QrCode size={128} value="https://example.com/s/winter-sale" label="겨울 세일 링크 QR 코드" />
+      <QrCode size={200} value="https://example.com/s/winter-sale" label="겨울 세일 링크 QR 코드" />
+    </div>
+  );
+}
+```
+
+### 오류 복원 수준
+
+높을수록 가려지거나 더러워져도 읽히고 칸이 촘촘해진다. 화면에는 M, 인쇄물 · 스티커에는 Q나 H
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+function Levels() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)', flexWrap: 'wrap' }}>
+      {(['L', 'M', 'Q', 'H'] as const).map((level) => (
+        <figure key={level} style={{ margin: 0, display: 'grid', gap: 'var(--tl-space-4)' }}>
+          <QrCode
+            size={128}
+            level={level}
+            value="https://example.com/s/winter-sale?utm_source=poster"
+            label={`겨울 세일 링크 QR 코드(수준 ${level})`}
+          />
+          <figcaption>수준 {level}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+```
+
+### 가운데 표시
+
+앱 로고를 가운데에 둔다. 가린 칸은 오류 복원으로 읽으므로 수준이 H로 올라간다
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+const APP_MARK = (
+  <svg viewBox="0 0 24 24">
+    <rect x="2" y="2" width="14" height="14" rx="4" fill="var(--tl-color-brand-default)" />
+    <rect x="8" y="8" width="14" height="14" rx="4" fill="var(--tl-color-chart-series-2)" />
+  </svg>
+);
+
+function WithMark() {
+  return (
+    <QrCode
+      size={200}
+      value="https://example.com/s/winter-sale"
+      label="겨울 세일 링크 QR 코드"
+      mark={APP_MARK}
+    />
+  );
+}
+```
+
+### 색
+
+사용자가 고른 색을 그대로 넘긴다. 어두운 칸이 바탕보다 충분히 어두워야 읽힌다
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+function Colors() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)' }}>
+      <QrCode
+        value="https://example.com/s/winter-sale"
+        label="겨울 세일 링크 QR 코드"
+        foreground="var(--tl-color-chart-series-1)"
+      />
+      <QrCode
+        value="https://example.com/s/winter-sale"
+        label="겨울 세일 링크 QR 코드"
+        foreground="var(--tl-paper-fg)"
+        background="var(--tl-paper-fill)"
+      />
+    </div>
+  );
+}
+```
+
+### 내려받기
+
+화면에 그린 코드를 PNG · SVG 파일로 내려받는다. 색과 가운데 표시가 보이는 그대로 들어간다
+
+```tsx
+import { useRef } from 'react';
+import { Button, downloadQrCode, QrCode } from '@terracelab/trellis-react';
+
+function Download() {
+  const ref = useRef<SVGSVGElement>(null);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--tl-space-12)', justifyItems: 'start' }}>
+      <QrCode ref={ref} value="https://example.com/s/winter-sale" label="겨울 세일 링크 QR 코드" />
+      <div style={{ display: 'flex', gap: 'var(--tl-space-8)' }}>
+        <Button
+          icon="download"
+          onPress={() => void downloadQrCode(ref.current, { name: '겨울 세일 QR' })}
+        >
+          PNG 내려받기
+        </Button>
+        <Button
+          variant="ghost"
+          onPress={() => void downloadQrCode(ref.current, { name: '겨울 세일 QR', format: 'svg' })}
+        >
+          SVG 내려받기
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### 만들 수 없는 값
+
+값이 비었거나 너무 길면 같은 크기의 자리에 이유를 적는다
+
+```tsx
+import { QrCode } from '@terracelab/trellis-react';
+
+function Invalid() {
+  return (
+    <div style={{ display: 'flex', gap: 'var(--tl-space-16)' }}>
+      <QrCode value="" label="새 링크 QR 코드" />
+      <QrCode value={'가'.repeat(1200)} label="긴 안내문 QR 코드" />
+    </div>
+  );
+}
+```
+
+
+---
+
 # QuantityInput
 
 > `@terracelab/trellis-react` · CSS `.tl-quantity-input` · 안정 · 웹 · 네이티브(같은 props)
@@ -23514,6 +24402,8 @@ default · hover(`bg.sunken`) · active(선택) · focus.
 
 선택된 항목의 묶음과 부모는 펼친 채로 시작한다. href가 있으면 링크, 없으면 버튼.
 
+링크 항목(PR-84): 누르면 `onNavigate(id)`를 부르고, 앱 안 주소면 TrellisProvider `navigate`로 옮긴다(문서를 다시 불러오지 않는다. Link와 같은 규칙). 새 탭으로 여는 누름(Ctrl · Cmd · Shift · Alt · 가운데 단추)과 바깥 주소는 브라우저에 맡긴다. TrellisProvider에 `navigate`가 없으면 보통 링크다. `href`를 주면 이동은 SideNav가 하므로 `onNavigate`에서 라우터를 또 부르지 않는다.
+
 묶음 열림(R-42): 비제어는 `defaultOpen`(없으면 접는 묶음은 닫힘)으로 시작하되, 지금 화면(activeId)이 든 묶음은 `revealActive`(기본 true)면 defaultOpen이 false여도 연다. 그래서 앱이 기억한 열림을 넘겨도 지금 묶음을 따로 챙기지 않아도 된다. 제어는 묶음마다 `open`을 주고, 머리를 누르면 SideNav는 `onSectionOpenChange(id, 열림)`만 부른다. 비제어에서도 같은 콜백을 불러 앱이 기억할 수 있다.
 
 지금 화면 드러내기(R-42): activeId가 접힌 묶음 · 하위 메뉴 안으로 바뀌면(본문 링크 · 탭 · 도우미 등 사이드바 밖에서 옮겨 와도) 그 묶음을 연다. 제어 묶음은 `onSectionOpenChange(id, true)`로 알리고 앱이 open을 바꾼다. 제어 묶음이 처음부터 닫힌 채 지금 화면을 품고 있어도 첫 그리기에서 한 번 알린다. 다시 그리지 않으므로 스크롤 위치 · 하위 메뉴 열림이 그대로다. 사람이 지금 묶음을 닫으면 activeId가 바뀔 때까지 닫힌 채 둔다. `revealActive={false}`로 끈다.
@@ -23770,6 +24660,41 @@ function CollapsedFooter() {
         />
       </div>
     </div>
+  );
+}
+```
+
+### 링크 항목
+
+href가 있는 항목은 링크다. 앱 안 주소는 TrellisProvider navigate로 옮겨 문서를 다시 불러오지 않고, 새 탭으로도 열 수 있다
+
+```tsx
+import { useState } from 'react';
+import { TrellisProvider, SideNav } from '@terracelab/trellis-react';
+
+const linkItems = [
+  { id: 'links', label: '링크', icon: 'link' as const, href: '/links' },
+  { id: 'qr', label: 'QR 코드', icon: 'qr-code' as const, href: '/qr' },
+  { id: 'stats', label: '통계', icon: 'chart-bar' as const, href: '/stats' },
+];
+
+function Links() {
+  const [path, setPath] = useState('/links');
+  return (
+    <TrellisProvider navigate={setPath}>
+      <div
+        style={{
+          height: 'calc(var(--tl-space-64) * 3)',
+          width: 'var(--tl-layout-sidebar-width)',
+          border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        }}
+      >
+        <SideNav
+          activeId={linkItems.find((i) => i.href === path)?.id}
+          sections={[{ id: 'console', items: linkItems }]}
+        />
+      </div>
+    </TrellisProvider>
   );
 }
 ```
@@ -26549,7 +27474,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 | 이름 | 타입 | 기본값 | 필수 | 설명 |
 | --- | --- | --- | --- | --- |
 | `locale` | `'ko' \| 'en'` | `"ko"` |  | 컴포넌트 문구 언어 |
-| `theme` | `'light' \| 'dark' \| { mode?, brand?, neutral?, buttonText? }` |  |  | html data-theme, 또는 회사 테마(회사 메인 색 하나 → 회사 색 토큰 21개 × 4모드) |
+| `theme` | `'light' \| 'dark' \| { mode?, brand?, neutral?, buttonText?, nav? }` |  |  | html data-theme, 또는 회사 테마(회사 메인 색 하나 → 회사 색 토큰 21개 × 4모드) |
 | `scope` | `boolean` | `false` |  | 이 안에만 테마 · 밀도를 입힌다(미리보기 · 회사 설정 화면) |
 | `fontScale` | `'100' \| '112' \| '125'` | `"100"` |  | 글자 크기(data-font-scale) |
 | `contrast` | `'normal' \| 'high'` | `"normal"` |  | 고대비(data-contrast) |
@@ -26565,7 +27490,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 
 ## Variants
 
-locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText }`).
+locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText, nav }`). `nav: 'light'`는 사이드바를 화면 면과 같은 밝은 톤으로 바꾼다(기본은 회사 색상의 짙은 톤).
 
 ## States
 

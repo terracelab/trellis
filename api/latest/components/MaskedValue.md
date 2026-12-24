@@ -12,7 +12,7 @@ import { MaskedValue } from '@terracelab/trellis-react';
 
 ## 해부(Anatomy)
 
-root(`span`, 글줄 안에 놓인다) · text(가린 글자 · 원문, tabular, `fg.primary`) · toggle(IconButton ghost sm: eye "보기" · eye-off "다시 가리기") · timer(timer 아이콘 + "58초 뒤 가림", `type.caption` `fg.tertiary`) · copy(IconButton copy, 원문이 보일 때만) · lock(자물쇠 아이콘 `fg.tertiary` + 이유 `type.caption` `fg.tertiary`. 이유는 좁은 칸 · 큰 글자에서 줄을 바꾸고 아이콘은 첫 줄에 남는다. compact는 자물쇠 하나만 두고 이유는 Tooltip) · ReasonDialog(사유 입력) · 숨은 알림 영역(`aria-live`).
+root(`span`, 글줄 안에 놓인다) · text(가린 글자 · 원문, tabular, `fg.primary`) · toggle(IconButton ghost sm: eye "보기" · eye-off "다시 가리기") · timer(timer 아이콘 + "58초 뒤 가림", `type.caption` `fg.tertiary`) · copy(CopyButton, 원문이 보일 때만) · lock(자물쇠 아이콘 `fg.tertiary` + 이유 `type.caption` `fg.tertiary`. 이유는 좁은 칸 · 큰 글자에서 줄을 바꾸고 아이콘은 첫 줄에 남는다. compact는 자물쇠 하나만 두고 이유는 Tooltip) · ReasonDialog(사유 입력) · 숨은 알림 영역(`aria-live`).
 
 ## Props
 
@@ -45,7 +45,7 @@ default · focus(보기 · 복사 단추의 포커스 링) · disabled(canReveal
 
 ## 접근성
 
-보기 단추 이름 "{label} 보기", 다시 가리기 "{label} 다시 가리기", 복사 "{label} 복사". 원문을 보이면 숨은 알림 영역이 "원문을 보입니다. 60초 뒤 다시 가립니다"를, 다시 가리면 "다시 가렸습니다"를 읽는다(`aria-live="polite"`). 1초마다 바뀌는 남은 시간 글자는 알림 영역 밖이라 계속 읽히지 않는다. 가린 글자 ●는 읽히는 그대로다. 잠김 이유는 화면 글자로 보인다. compact 잠김은 자물쇠가 Tab으로 닿는 `role="img"`이고 이유가 접근성 이름이다. 포커스 · 마우스를 올리면 같은 이유가 Tooltip으로 보인다.
+보기 단추 이름 "{label} 보기", 다시 가리기 "{label} 다시 가리기", 복사 "{label} 복사". 복사 단추는 CopyButton(sm)이고 복사 결과(복사했습니다 · 복사하지 못했습니다)는 그 단추의 `role="status"` 글자와 툴팁으로 알린다(PR-88). 원문을 보이면 숨은 알림 영역이 "원문을 보입니다. 60초 뒤 다시 가립니다"를, 다시 가리면 "다시 가렸습니다"를 읽는다(`aria-live="polite"`). 1초마다 바뀌는 남은 시간 글자는 알림 영역 밖이라 계속 읽히지 않는다. 가린 글자 ●는 읽히는 그대로다. 잠김 이유는 화면 글자로 보인다. compact 잠김은 자물쇠가 Tab으로 닿는 `role="img"`이고 이유가 접근성 이름이다. 포커스 · 마우스를 올리면 같은 이유가 Tooltip으로 보인다.
 
 ## 밀도
 

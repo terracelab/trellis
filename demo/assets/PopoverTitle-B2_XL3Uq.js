@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{$n as t,Yn as n,qi as r}from"./Button-DCtAQfXH.js";import{s as i}from"./PopoverPopup-CiOSwpan.js";var a=e(r(),1).forwardRef(function(e,r){let{render:a,className:o,style:s,...c}=e,l=i(),u=n(c.id);return l.useSyncedValueWithCleanup(`titleElementId`,u),t(`h2`,e,{ref:r,props:[{id:u},c]})});export{a as t};
