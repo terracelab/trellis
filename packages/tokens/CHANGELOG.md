@@ -1,5 +1,31 @@
 # @terracelab/trellis-tokens
 
+## 1.7.0
+
+### Minor Changes
+
+- 글자 범위로 나눈 글꼴 CSS를 더했다: 화면에 나온 글자가 든 조각만 받는다(PR-93).
+
+  - `import '@terracelab/trellis-tokens/fonts-subset.css'`. `fonts.css` 줄 대신 둔다. 글꼴 이름 · 굵기 범위 · `font-display`는 `fonts.css`와 같다. `fonts.css`는 그대로다.
+  - 조각 98개(3.1MB)가 패키지에 들어 있다. Pretendard Variable 1.3.9의 dynamic subset 92개와 Pretendard Std Variable 1.3.9의 dynamic subset 6개이고 파일은 원본 그대로다. 패키지 tarball은 2.1MB에서 5.3MB가 된다.
+  - 데모 앱 화면 83개에서 화면마다 208~496KB를 받았다(통파일 2,009KB).
+  - 숫자 · 기본 라틴 글자 · 음수 기호(−)는 한 조각에서 나온다. 글자 윤곽 · 폭 · 줄 높이는 `fonts.css`와 같다.
+  - 화면의 픽셀은 조금 다를 수 있다. 1배 화면에서 20px보다 작은 한글은 획 가장자리의 짙기가 다르다(macOS의 Chromium에서 확인). 화면 캡처를 견주는 시험이 있으면 스냅샷을 다시 받는다.
+  - 통파일 14,336자 가운데 13,289자가 조각에 있다. 남는 1,047자(발음 기호 · 결합 부호 · `⌘` · `↵` 같은 일부 기호)는 시스템 글꼴로 그린다. `fonts.css`를 `fonts-subset.css` 앞에 함께 두면 그 글자가 나올 때만 통파일을 받는다.
+  - skill `doctor`: 글꼴 줄로 `fonts-subset.css`를 받는다. 둘을 함께 실었는데 `fonts.css`가 뒤에 있으면 실패로 알린다.
+- 회사 테마가 밝은 사이드바를 고를 수 있다(PR-92).
+
+  - `createTheme({ brand, nav: 'light' })` · `<TrellisProvider theme={{ brand, nav: 'light' }}>` · `gen-theme --nav light`. 기본은 `'dark'`(회사 색상의 저채도 짙은 톤)이고 결과는 전과 같다.
+  - `'light'`는 사이드바 변수 9개(`bg.nav` · `nav.*`)만 바꾼다. 라이트 테마는 흰 면에 회색 글자이고 지금 화면 항목은 회사 색의 옅은 면이다. 다크 테마는 화면 면과 같은 짙은 회색이다. 고대비 두 모드도 함께 낸다.
+  - 대비 검사는 짙은 사이드바와 같은 목록에 "지금 화면이 면과 구분됨"을 더했다. theme.css 첫 줄의 고른 값에 `nav`가 남아 `--refresh`와 doctor가 같은 값으로 다시 만든다.
+  - skill 안내(두 방식의 SKILL.md)에 `nav` 입력을 적었다.
+  - 색 값은 D-176에 적었다.
+- Tailwind v4 테마의 간격 숫자가 모두 px다(PR-85, D-173).
+
+  - `@terracelab/trellis-tokens/tailwind`가 기본 배수 `--spacing: 1px`를 함께 정의한다. 1.6.0까지는 간격 단계에 있는 숫자만 px이고 나머지는 Tailwind 기본 배수(0.25rem)로 계산되어 `p-4`는 4px, `p-3`은 12px, `h-10`은 10px, `h-11`은 44px였다. 이제 `p-3`은 3px, `h-11`은 11px다.
+  - 이 테마를 쓰면서 단계에 없는 숫자를 0.25rem 배수로 쓰던 곳(`h-11` = 44px 등)은 값이 바뀐다. 단계에 있는 숫자(`h-48`)나 `h-[44px]`로 고친다.
+  - 테마를 갈래로 나눈 파일을 더했다: `@terracelab/trellis-tokens/tailwind/color` · `spacing` · `radius` · `shadow` · `motion` · `type` · `breakpoint`. 이미 Tailwind 기본 간격으로 만든 앱은 `spacing`을 빼고 import해 기존 숫자 클래스 값을 그대로 둔다.
+
 ## 1.6.0
 
 No changes in this release.

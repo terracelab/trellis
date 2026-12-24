@@ -1,3 +1,4 @@
+'use client';
 import { AvatarContract, avatarTone, type AvatarProps } from '@terracelab/trellis-contracts';
 import { Avatar as A } from '../_headless/display-extra.js';
 import { cx } from '../_internal/cx.js';

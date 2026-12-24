@@ -181,3 +181,54 @@ export function DigitsAndFinance() {
     </div>
   );
 }
+
+/** 추이선 — 값 옆에 최근 흐름을 작은 선으로 보인다. 축과 값이 없는 모양이라 이름에 첫 값과 끝 값이 들어간다 */
+export function WithTrend() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns:
+          'repeat(auto-fit, minmax(min(100%, calc(var(--tl-space-64) * 4)), 1fr))',
+        gap: 'var(--tl-space-12)',
+      }}
+    >
+      <KpiCard
+        label="오늘 클릭"
+        icon="chart-line"
+        value={1820}
+        unit="건"
+        delta={{ value: 8.2, label: '전일 대비', polarity: 'up-good' }}
+        trend={{
+          data: [1204, 1310, 1275, 1422, 1390, 1688, 1820],
+          label: '최근 7일 클릭. 1,204건에서 1,820건',
+        }}
+        caption="12월 24일 14:00 기준"
+      />
+      <KpiCard
+        label="당월 매출"
+        value={1284000000}
+        format="compactWon"
+        delta={{ value: 12.4, label: '전월 대비' }}
+        trend={{ data: [820, 910, 880, 1010, 1120, 1190, 1284].map((n) => n * 1000000) }}
+        caption="12월 1일~24일 누계"
+      />
+      <KpiCard
+        label="발송 실패율"
+        value={1.17}
+        format="percent"
+        digits={2}
+        delta={{ value: -0.3, label: '전주 대비', format: 'point', polarity: 'up-bad' }}
+        trend={{ data: [1.62, 1.55, 1.49, 1.51, 1.38, 1.24, 1.17], color: 'series-3', area: false }}
+      />
+      <KpiCard
+        size="sm"
+        label="새 링크"
+        value={42}
+        unit="개"
+        trend={{ data: [18, 24, 21, 30, 36, 33, 42] }}
+        onPress={() => {}}
+      />
+    </div>
+  );
+}

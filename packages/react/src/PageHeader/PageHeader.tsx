@@ -1,3 +1,4 @@
+'use client';
 import { isAppHref, PageHeaderContract, type PageHeaderProps } from '@terracelab/trellis-contracts';
 import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

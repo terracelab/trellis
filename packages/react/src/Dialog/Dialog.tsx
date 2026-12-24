@@ -1,3 +1,4 @@
+'use client';
 import { DialogContract, type DialogProps } from '@terracelab/trellis-contracts';
 import type { ReactElement, ReactNode } from 'react';
 import { Dialog as D } from '../_headless/index.js';

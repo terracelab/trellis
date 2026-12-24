@@ -1,3 +1,4 @@
+'use client';
 import { FormSectionContract, type FormSectionProps } from '@terracelab/trellis-contracts';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

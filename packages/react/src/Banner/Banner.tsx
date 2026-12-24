@@ -1,3 +1,4 @@
+'use client';
 import { BannerContract, type BannerProps } from '@terracelab/trellis-contracts';
 import type { IconName } from '@terracelab/trellis-icons';
 import type { CSSProperties, ReactNode } from 'react';

@@ -1,3 +1,4 @@
+'use client';
 // 열 설정: 보이기 · 숨기기, 순서(위로 · 아래로), 처음 상태로. 끌어 옮기기 대신 단추라 키보드 · 터치가 같다.
 import type { DataGridColumnState } from '@terracelab/trellis-contracts';
 import { useLayoutEffect, useRef, useState } from 'react';

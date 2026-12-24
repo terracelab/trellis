@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   THEME_ALLOWED,
   cssOrderProblems,
+  missingCssEntries,
   scanOffToken,
   scanOnClick,
   themeStaleness,
@@ -202,5 +203,100 @@ describe('cssOrderProblems', () => {
   });
   it('빠진 import를 알린다', () => {
     expect(cssOrderProblems("import '@terracelab/trellis-react/styles.css';").length).toBe(2);
+  });
+  it('글꼴은 fonts-subset.css로 실어도 된다', () => {
+    expect(cssOrderProblems(good.replace('fonts.css', 'fonts-subset.css'))).toEqual([]);
+    const late = good
+      .replace("import '@terracelab/trellis-tokens/fonts.css';\n", '')
+      .replace(
+        "tokens.css';",
+        "tokens.css';\nimport '@terracelab/trellis-tokens/fonts-subset.css';",
+      );
+    expect(cssOrderProblems(late)).toContain('fonts.css가 tokens.css보다 먼저여야 한다');
+  });
+  it('둘을 함께 실으면 fonts.css가 먼저여야 한다', () => {
+    const subset = "import '@terracelab/trellis-tokens/fonts-subset.css';";
+    const full = "import '@terracelab/trellis-tokens/fonts.css';";
+    expect(cssOrderProblems(good.replace(full, `${full}\n${subset}`))).toEqual([]);
+    expect(cssOrderProblems(good.replace(full, `${subset}\n${full}`))).toEqual([
+      'fonts.css를 fonts-subset.css와 함께 실을 때는 fonts.css가 먼저여야 한다',
+    ]);
+  });
+});
+
+describe('컴포넌트별 CSS(css/<Name>.css)', () => {
+  const head = [
+    "import '@terracelab/trellis-tokens/fonts.css';",
+    "import '@terracelab/trellis-tokens/tokens.css';",
+  ];
+  const index = {
+    components: {
+      Button: ['Button/Button.css', 'Icon/Icon.css', '_internal/focus.css'],
+      Dialog: [
+        'Dialog/Dialog.css',
+        'Icon/Icon.css',
+        'IconButton/IconButton.css',
+        '_internal/focus.css',
+      ],
+      IconButton: ['Icon/Icon.css', 'IconButton/IconButton.css', '_internal/focus.css'],
+      Toast: ['Icon/Icon.css', 'Toast/Toast.css', '_internal/focus.css'],
+    },
+    exports: {
+      Button: 'Button',
+      Dialog: 'Dialog',
+      DialogClose: 'Dialog',
+      IconButton: 'IconButton',
+      useToast: 'Toast',
+    },
+  };
+
+  it('styles.css 대신 컴포넌트별 CSS를 실어도 순서 검사를 통과한다', () => {
+    const entry = [...head, "import '@terracelab/trellis-react/css/Button.css';"].join('\n');
+    expect(cssOrderProblems(entry)).toEqual([]);
+  });
+
+  it('컴포넌트별 CSS가 tokens.css보다 앞이면 실패한다', () => {
+    const entry = ["import '@terracelab/trellis-react/css/Button.css';", ...head].join('\n');
+    expect(cssOrderProblems(entry)).toContain('tokens.css가 styles.css보다 먼저여야 한다');
+  });
+
+  it('쓰는 컴포넌트의 CSS가 빠졌으면 알린다. 훅(useToast)도 그 컴포넌트로 센다', () => {
+    const found = missingCssEntries(
+      [
+        "import '@terracelab/trellis-react/css/Button.css';",
+        "import { Button, Dialog, type ButtonWebProps } from '@terracelab/trellis-react';",
+        "import {\n  useToast,\n} from '@terracelab/trellis-react/core';",
+      ],
+      index,
+    );
+    expect(found.entries).toEqual(['Button']);
+    expect(found.missing).toEqual(['Dialog', 'Toast']);
+    expect(found.unknown).toEqual([]);
+    expect(found.wildcard).toBe(false);
+  });
+
+  it('다른 진입점이 같은 CSS를 다 실었으면 빠진 것이 아니다(Dialog가 IconButton을 싣는다)', () => {
+    const found = missingCssEntries(
+      [
+        "@import '@terracelab/trellis-react/css/Dialog.css';",
+        "import { Dialog, IconButton as Close } from '@terracelab/trellis-react';",
+      ],
+      index,
+    );
+    expect(found.missing).toEqual([]);
+  });
+
+  it('없는 진입점 이름 · import * as · 타입만 가져오는 줄', () => {
+    const found = missingCssEntries(
+      [
+        "import '@terracelab/trellis-react/css/Buton.css';",
+        "import * as T from '@terracelab/trellis-react';",
+        "import type { Dialog } from '@terracelab/trellis-react';",
+      ],
+      index,
+    );
+    expect(found.unknown).toEqual(['Buton']);
+    expect(found.wildcard).toBe(true);
+    expect(found.missing).toEqual([]);
   });
 });

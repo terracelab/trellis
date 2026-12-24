@@ -1,3 +1,4 @@
+'use client';
 // 차트 폭 측정(D-162). 부모 폭을 ResizeObserver로 잰다. 서버 렌더와 첫 그리기는 폭 480이다.
 // 높이는 호출자가 height로 고정하므로 폭이 바뀌어도 레이아웃이 뛰지 않는다.
 import { useEffect, useRef, useState, type RefObject } from 'react';

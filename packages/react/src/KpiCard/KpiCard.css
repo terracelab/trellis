@@ -119,8 +119,40 @@ button.tl-kpi-card {
 }
 
 /* 증감 줄은 Delta(size sm). 카드 안에서는 한 줄을 다 쓴다 */
-.tl-kpi-card__delta {
+/* .tl-delta와 같은 속성(display)을 정한다. 파일 순서에 기대지 않게 특정도를 올린다(PR-91) */
+.tl-kpi-card .tl-kpi-card__delta {
   display: flex;
+}
+
+/*
+ * 추이선(PR-87): 값 · 증감 오른쪽 아래에 둔다(카드 높이는 그대로).
+ * 값이 한 줄에 안 들어가는 폭이면 추이선이 아래 줄로 내려간다(값 글자를 먼저 쪼개지 않는다)
+ */
+.tl-kpi-card__figure {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--tl-space-4) var(--tl-space-12);
+  min-width: 0;
+}
+
+.tl-kpi-card__figure-main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--tl-space-4);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tl-kpi-card[data-size='sm'] .tl-kpi-card__figure-main {
+  gap: var(--tl-space-2);
+}
+
+.tl-kpi-card__trend {
+  flex: none;
+  max-width: 100%;
 }
 
 /* 가린 값: 자리 글자는 흐리게, 아래 이유 한 줄 */
@@ -246,6 +278,27 @@ button.tl-kpi-card {
 
   .tl-kpi-card__caption {
     grid-area: caption;
+  }
+
+  /*
+   * 추이선은 첫 줄에서 이름과 값 사이 열에 둔다(카드 높이는 그대로). 묶음 상자는 풀어 값 · 증감이 제 칸으로 간다.
+   * 설명 줄은 추이선 아래까지 써서 좁아지지 않는다
+   */
+  .tl-kpi-card[data-trend] {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'head trend value'
+      'caption caption delta';
+  }
+
+  .tl-kpi-card__figure,
+  .tl-kpi-card__figure-main {
+    display: contents;
+  }
+
+  .tl-kpi-card__trend {
+    grid-area: trend;
+    align-self: center;
   }
 
   .tl-kpi-card__chevron {

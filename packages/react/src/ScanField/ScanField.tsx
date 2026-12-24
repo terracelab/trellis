@@ -1,3 +1,4 @@
+'use client';
 import { ScanFieldContract, type ScanFieldProps } from '@terracelab/trellis-contracts';
 import { useEffect, useId, useRef, useState } from 'react';
 import { cx } from '../_internal/cx.js';

@@ -12,7 +12,7 @@ description: 테라스랩 Trellis 디자인 시스템으로 화면 · 컴포넌�
 1. `pnpm ds:doctor`를 돌린다. CSS 순서 · 빌드 여부 · 토큰 밖 값을 본다. 실패가 있으면 먼저 고친다.
 2. `trellis/packages/react/dist/docs/llms.txt`를 읽는다. 작업에 필요한 `components/<Name>.md` · `guides/*.md`만 더 연다. 없으면 `pnpm ds:build`부터.
 3. 비슷한 화면이 블록에 있는지 본다: `pnpm ds:add --list`. 있으면 복사해서 시작한다(`references/blocks.md`).
-4. 회사 색이 정해져 있고 `apps/web/src/theme.css` 첫 줄에 `trellis-theme`가 없으면 회사 테마부터 만든다: `pnpm ds:theme --brand "#RRGGBB"`(회색 톤은 `--neutral cool|neutral|warm`). `--tl-color-brand-*`를 직접 덮지 않는다. 생성기가 겹침 경고(`!`)를 내면 `guides/theme.md`의 "겹침 경고를 받았을 때" 세 가지 중 하나를 고른다.
+4. 회사 색이 정해져 있고 `apps/web/src/theme.css` 첫 줄에 `trellis-theme`가 없으면 회사 테마부터 만든다: `pnpm ds:theme --brand "#RRGGBB"`(회색 톤은 `--neutral cool|neutral|warm`, 밝은 사이드바는 `--nav light`). `--tl-color-brand-*`를 직접 덮지 않는다. 생성기가 겹침 경고(`!`)를 내면 `guides/theme.md`의 "겹침 경고를 받았을 때" 세 가지 중 하나를 고른다.
    - 그대로 쓴다. 상태 · 금액은 글자 · 아이콘 · 부호와 함께 보인다. 고른 이유를 보고에 적는다.
    - 생성기가 낸 대안 색(`대안 색:`)으로 다시 만든다. 회사 색을 바꾸는 일이라 사람에게 묻는다.
    - `또는 --button-text input`이 나오면 그 옵션을 붙여 다시 만든다(주 버튼 바탕 = 입력 색).

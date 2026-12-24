@@ -1,3 +1,4 @@
+'use client';
 import {
   CalendarHeatmapContract,
   type CalendarHeatmapProps,

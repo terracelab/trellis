@@ -1,3 +1,4 @@
+'use client';
 import { RadioGroupContract, type RadioGroupProps } from '@terracelab/trellis-contracts';
 import { useId } from 'react';
 import { Radio, RadioGroup as RG } from '../_headless/index.js';

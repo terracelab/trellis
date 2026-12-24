@@ -1,3 +1,4 @@
+'use client';
 // locale 컨텍스트(D-65). TrellisProvider가 없으면 ko.
 import {
   formatMessage,

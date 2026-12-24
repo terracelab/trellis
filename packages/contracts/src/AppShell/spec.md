@@ -12,7 +12,7 @@ fill viewport · contained, 사이드바 접힘(접기 단추 있음 · 없음, 
 ## States
 default · loading(busy: 바 아래 진행 줄, 본문 `aria-busy`).
 ## 동작
-사이드바가 있으면 brand는 넓은 화면에서 사이드바 맨 위, 1024 미만에서는 바 왼쪽에 보인다. 1024 미만에서 사이드바는 메뉴 버튼으로 여는 덮개(brand 포함, 화면 높이)가 되고, 바깥을 누르거나 Escape로 닫힌다. tabs를 주면 `breakpoint.sm` 미만에서 아래 탭바가 보이고(4개까지 + 전체) 바의 메뉴 버튼은 숨는다. 탭을 누르면 onTabPress(id), 전체를 누르면 사이드바 덮개. busy가 켜지면 진행 줄은 `duration.normal` 뒤에 나타나(짧은 로딩은 깜빡이지 않는다) `duration.pulse` 주기로 왼쪽에서 오른쪽으로 지난다. 움직임 줄이기에서는 가만히 선 줄. 라우터의 화면 불러오기 상태(React Router `useNavigation().state !== 'idle'`)를 그대로 넘긴다(PR-26).
+사이드바가 있으면 brand는 넓은 화면에서 사이드바 맨 위, 1024 미만에서는 바 왼쪽에 보인다. 1024 미만에서 사이드바는 메뉴 버튼으로 여는 덮개(brand 포함, 화면 높이)가 되고, 바깥을 누르거나 Escape로 닫힌다. tabs를 주면 `breakpoint.sm` 미만에서 아래 탭바가 보이고(4개까지 + 전체) 바의 메뉴 버튼은 숨는다. 탭을 누르면 onTabPress(id), 전체를 누르면 사이드바 덮개. 탭에 `href`가 있으면 링크로 그리고, onTabPress를 부른 뒤 앱 안 주소면 TrellisProvider `navigate`로 옮긴다(새 탭으로 여는 누름 · 바깥 주소는 브라우저에 맡긴다. Link와 같다, PR-84). busy가 켜지면 진행 줄은 `duration.normal` 뒤에 나타나(짧은 로딩은 깜빡이지 않는다) `duration.pulse` 주기로 왼쪽에서 오른쪽으로 지난다. 움직임 줄이기에서는 가만히 선 줄. 라우터의 화면 불러오기 상태(React Router `useNavigation().state !== 'idle'`)를 그대로 넘긴다(PR-26).
 
 휴대폰 폭의 바(R-T12): `breakpoint.sm` 미만에서 userName이 있으면 user 칸은 아바타 단추 하나(`density.control-height-sm`, 아바타 32)로 준다. 단추는 userMenu가 있으면 그 메뉴를(좁은 화면이라 아래 시트, 제목 = 이름), 없으면 user 칸 내용을 아래 시트로 연다. user도 userMenu도 없으면 아바타만 보인다. 바 간격은 `space.8`, 동작 사이는 `space.4`로 줄고 brand가 먼저 줄어들어 잘린다. 동작 · 사용자 단추는 줄지 않는다. 그래서 344 폭에서 brand + 아이콘 단추 둘 + 메뉴 단추 + 사용자 단추가 바 안에 들어간다. userName 없이 user만 주면 휴대폰 폭에서도 user를 그대로 그린다. 앱이 폭에 따라 직접 바꿔야 하면 `useBreakpoint()`(`@terracelab/trellis-react`)가 지금 폭 단계(`base` · `sm` · `md` · `lg` · `xl` · `2xl`, base = sm 미만)를 돌려준다. 토큰 `breakpoint.*`를 읽고 폭이 바뀌면 다시 그린다. 서버 렌더는 `xl`로 본다.
 

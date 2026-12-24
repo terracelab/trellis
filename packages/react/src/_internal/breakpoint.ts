@@ -1,3 +1,4 @@
+'use client';
 // 지금 화면 폭이 든 토큰 단계(breakpoint.sm · md · lg · xl · 2xl). CSS 변수는 @media에 못 쓰므로
 // JS에서 폭으로 모양을 바꿔야 할 때(AppShell user 칸 · 블록) 이 훅 하나로 읽는다(R-T12 · R-T13).
 import { primitives } from '@terracelab/trellis-tokens';

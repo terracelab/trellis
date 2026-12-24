@@ -22,6 +22,8 @@ describe('src/styles.css', () => {
     const expected = cssFiles(SRC)
       .filter((f) => f !== join(SRC, 'styles.css'))
       .map((f) => relative(SRC, f).split('\\').join('/'))
+      // css/는 컴포넌트별 진입점(생성물)이다. 컴포넌트 CSS가 아니다
+      .filter((f) => !f.startsWith('css/'))
       .sort();
     const imported = [
       ...readFileSync(join(SRC, 'styles.css'), 'utf8').matchAll(/@import '\.\/(.+?)';/g),

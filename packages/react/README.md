@@ -1,6 +1,6 @@
 # @terracelab/trellis-react
 
-React components for Trellis, TerraceLab's design system for Korean business software (accounting, electronic approval, purchasing, HR). 128 components with bundled docs for coding agents.
+React components for Trellis, TerraceLab's design system for Korean business software (accounting, electronic approval, purchasing, HR). 131 components with bundled docs for coding agents.
 
 Trellis(트렐리스)의 웹 React 컴포넌트입니다. 기본 컴포넌트 106종, 차트 22종이 들어 있습니다. 표 · 결재선 · 금액 입력 · 달력처럼 한국 업무 화면에 쓰는 부품을 같은 토큰으로 그립니다.
 
@@ -21,6 +21,8 @@ import '@terracelab/trellis-tokens/fonts.css'; // Pretendard Variable(패키지�
 import '@terracelab/trellis-tokens/tokens.css'; // --tl-* 변수 · 라이트/다크 · 밀도
 import '@terracelab/trellis-react/styles.css'; // 컴포넌트 CSS
 ```
+
+쓰는 컴포넌트가 적으면 `styles.css` 줄 대신 컴포넌트별 CSS를 싣습니다(`@terracelab/trellis-react/css/Button.css`). 각 파일은 그 컴포넌트가 안에서 그리는 컴포넌트의 CSS를 함께 불러옵니다.
 
 ```html
 <html lang="ko" data-theme="light" data-density="compact">

@@ -15,6 +15,7 @@ examples:
   ControlledSections: Controlled sections — The app decides and remembers which sections are open with open and onSectionOpenChange. When the current screen moves into a collapsed section, SideNav reports it with onSectionOpenChange(id, true).
   ActiveInCollapsed: Current screen in a collapsed section — The section header turns to the current-screen color and weight, and screen readers read `지금 화면 있음` (current page inside).
   CollapsedFooter: Bottom area of a collapsed sidebar — Expanded, it shows footer (name and role). Collapsed, it shows footerCollapsed (one face). Without footerCollapsed the footer is hidden while collapsed.
+  Links: Link items — An item with href is a link. In-app addresses go through TrellisProvider navigate without reloading the document, and the item can still open in a new tab.
 ---
 # SideNav
 ## Purpose
@@ -29,6 +30,8 @@ collapsed (icons only, the label goes in title), collapsible sections. The foote
 default · hover (`bg.sunken`) · active (selected) · focus.
 ## Behavior
 The section and parent of the selected item start expanded. An item with href is a link. Without href, it is a button.
+
+Link items (PR-84): pressing one calls `onNavigate(id)`, and an in-app address then goes through TrellisProvider `navigate`, so the document does not reload (the same rule as Link). Presses that open a new tab (Ctrl, Cmd, Shift, Alt, middle button) and outside addresses are left to the browser. Without `navigate` on TrellisProvider it is a plain link. With `href` the SideNav does the move, so do not call the router again in `onNavigate`.
 
 Section open state (R-42): uncontrolled sections start from `defaultOpen` (collapsible sections are closed without it), but the section holding the current screen (activeId) opens even when defaultOpen is false, as long as `revealActive` is on (the default). So an app passing its remembered state does not have to handle the current section separately. For controlled sections, give each section `open`. Pressing a header then only calls `onSectionOpenChange(id, open)`. Uncontrolled sections call the same callback so the app can remember them.
 
@@ -50,6 +53,6 @@ Not available on native (tab bar + full menu screen instead).
 ## Avoid
 Coloring each item (color is only for group dots and danger counts, D-40).
 ## Stories
-Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter.
+Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter · Links.
 ## References
 D-40 · R-42 (section open control, revealing and marking the current screen, D-131) · R-37 (sidebar scrollbar).

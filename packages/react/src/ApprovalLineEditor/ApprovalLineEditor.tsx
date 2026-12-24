@@ -1,3 +1,4 @@
+'use client';
 import {
   APPROVAL_EDIT_ROLES,
   ApprovalLineEditorContract,

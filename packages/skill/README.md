@@ -25,6 +25,8 @@ npx @terracelab/trellis-skill docs KpiCard   # 설치된 Trellis 버전의 문�
 | `add [<시작 화면>] [--to <폴더>] [--force]` | 시작 화면을 서비스 소스로 복사합니다. 이름 없이 부르면 목록입니다 |
 
 - 앱이 저장소 루트가 아니면 `install --app <앱 폴더>`를 한 번 줍니다. 다음 명령이 그대로 씁니다.
+- `styles.css` 대신 컴포넌트별 CSS(`@terracelab/trellis-react/css/Button.css`)를 싣는 앱이면 `doctor`가 CSS가 빠진 컴포넌트와 더할 줄을 알려 줍니다.
+- 글꼴 줄은 `fonts.css`나 `fonts-subset.css`(글자 범위로 나눈 조각) 가운데 하나면 됩니다. 둘을 함께 실으면 `fonts.css`가 먼저여야 합니다.
 - `doctor`는 Trellis를 쓰는 파일의 토큰 밖 값만 실패로 셉니다. 그 밖 파일의 값은 경고로 건수만 알리고, `--strict`면 전부 실패로 셉니다.
 - `devDependencies`에 Trellis와 같은 버전으로 넣어 두면 `npx`가 그 버전을 씁니다.
 - Trellis를 git 하위 모듈로 넣은 서비스에서도 같은 도구가 돕니다. 그때는 시작 템플릿의 `pnpm ds:doctor` · `pnpm ds:skill`로 부릅니다.

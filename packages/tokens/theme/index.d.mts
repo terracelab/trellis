@@ -1,6 +1,8 @@
 export type NeutralTone = 'cool' | 'neutral' | 'warm';
 /** 주 버튼 글자 규칙(D-97 정한 것 1). white = A(흰 글자 우선, 바탕을 진하게) · input = B(입력 색 바탕) */
 export type ButtonTextRule = 'white' | 'input';
+/** 사이드바 톤(D-176). dark = 회사 색상의 저채도 짙은 톤(기본) · light = 화면 면을 따른다(라이트는 흰색, 다크는 짙은 회색) */
+export type NavTone = 'dark' | 'light';
 export type ThemeModeKey = 'light' | 'dark' | 'hcLight' | 'hcDark';
 export type Step = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
 export type Scale = Record<Step, string>;
@@ -10,6 +12,8 @@ export interface ThemeInput {
   brand?: string;
   neutral?: NeutralTone;
   buttonText?: ButtonTextRule;
+  /** 사이드바 톤. 기본 'dark' */
+  nav?: NavTone;
 }
 
 export interface ThemeCheck {
@@ -43,6 +47,7 @@ export interface Theme {
   input: string;
   tone: NeutralTone;
   buttonText: ButtonTextRule;
+  nav: NavTone;
   brand: Scale;
   /** 사이드바 톤(회사 색상 · 저채도) */
   shell: Record<string, string>;
@@ -119,6 +124,7 @@ export function deltaE(a: string, b: string): number;
 export function composite(fg: string, bg: string): string;
 export function cssVarOf(path: string): string;
 export const NEUTRAL_TONES: readonly { id: NeutralTone; label: string; description: string }[];
+export const NAV_TONES: readonly { id: NavTone; label: string; description: string }[];
 export const THEME_PRESETS: readonly ThemePreset[];
 export const THEME_VARS: readonly string[];
 export const BASE_BRAND: Scale;
@@ -126,4 +132,4 @@ export const BASE_NEUTRAL: Scale;
 export const BASE_GRAPHITE: Scale;
 export function readThemeChoice(
   css: string | null | undefined,
-): { brand: string; neutral: NeutralTone; buttonText?: ButtonTextRule } | null;
+): { brand: string; neutral: NeutralTone; buttonText?: ButtonTextRule; nav?: NavTone } | null;

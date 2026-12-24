@@ -11,7 +11,7 @@ Build a company theme from one main color. The engine (`@terracelab/trellis-toke
 | The company color as is, for non-text accents: progress bar · logo · selection dot (`brand.accent`) | 5 approval colors, module colors, chart colors, avatar colors |
 | Links · brand-colored text (`fg.link`) | Paper (print form) colors |
 | Focus ring · strong focus · selected border · tab underline · current step (`border.focus · focusStrong · selected`) | Font · spacing · radius · type size · control height |
-| The whole sidebar (`bg.nav`, `nav.*`): a dark, low-chroma tone of the company hue | |
+| The whole sidebar (`bg.nav`, `nav.*`): a dark, low-chroma tone of the company hue. With `nav: 'light'`, the same light tone as the screen surface | |
 | (When you pick a gray tone) the grays of background · surface · text · border | |
 
 The gray tone (default · neutral · warm) keeps lightness as it is and changes only the tint. So text contrast stays almost the same as in the default theme.
@@ -23,6 +23,7 @@ The gray tone (default · neutral · warm) keeps lightness as it is and changes 
 - Links and brand text: 4.5:1 on surface, gray canvas, sunken cells, popups, selected background and selected rows. Focus ring and selected border: 3:1 on surface and canvas. Strong focus: 4.5:1.
 - Dark mode picks again from lighter steps. The primary button stays the same as in light mode. High contrast uses 7:1 for text and 4.5:1 for lines.
 - The sidebar is a dark tone of the company hue with very low chroma. Its lightness follows the food-ERP cocoa steps, so orange gives a color you cannot tell apart from `#3A3330`.
+- With `nav: 'light'`, the sidebar follows the screen surface. In light mode it is a white surface with gray text, and the current item sits on a light tint of the company color. In dark mode it is the same dark gray as the screen surface. Text and muted text are checked at 4.5:1 and the focus ring at 3:1 (on the sidebar surface, hover and current item), the same way as the dark sidebar.
 - Each moved step leaves a reason in `theme.notes`.
 
 ## At runtime: change without a reload
@@ -44,6 +45,7 @@ import { TrellisProvider } from '@terracelab/trellis-react';
 ```
 
 - A string `theme` (`'light' | 'dark'`) only sets `<html data-theme>`, as before.
+- For a light sidebar, pass `theme={{ brand: company.color, nav: 'light' }}`. When you build the CSS on the server, use `createTheme({ brand, nav: 'light' })`.
 - If the input matches the default theme (`#FE5C2B` · default gray · white text first) or is not a valid color yet (still typing), nothing is overridden.
 - An inner provider is scoped automatically. A scoped theme wins over the outer company theme.
 - The same input gives the same values as the built theme.css (Node and the browser agree; `pnpm --filter @terracelab/demo check:theme`).
@@ -55,6 +57,7 @@ pnpm ds:theme --list                                  # list of color chips
 pnpm ds:theme --preset forest                         # use a color chip as it is
 pnpm ds:theme --brand "#0B7A5C" --neutral warm        # pick your own
 pnpm ds:theme --brand "#FE5C2B" --button-text input   # primary button = the input color as is
+pnpm ds:theme --brand "#0B7A5C" --nav light           # light sidebar
 pnpm ds:theme --brand "#0B7A5C" --verbose             # print every contrast check
 pnpm ds:theme --refresh                               # rerun the current generator with the choice in the first line
 ```

@@ -1,6 +1,6 @@
 ---
 props:
-  icon: Icon
+  icon: Icon. A Trellis icon name or an SVG element the app owns
   label: Accessible name and tooltip
   variant: Role
   size: Square size
@@ -24,7 +24,7 @@ Generated from the contract.
 ## States
 default · hover · active · focus · disabled.
 ## Behavior
-label becomes `aria-label` and shows in a Trellis Tooltip on pointer hover and keyboard focus. The browser `title` attribute is not used (it does not appear for keyboard users and looks different in every browser). When an outer Tooltip wraps it, only that Tooltip appears (for different text or placement). When there is a count, the number follows the name (`알림 6`, notifications 6). The name must use the same words as what is visible so that voice commands can press it too.
+label becomes `aria-label` and shows in a Trellis Tooltip on pointer hover and keyboard focus. The browser `title` attribute is not used (it does not appear for keyboard users and looks different in every browser). When an outer Tooltip wraps it, only that Tooltip appears (for different text or placement). When there is a count, the number follows the name (`알림 6`, notifications 6). The name must use the same words as what is visible so that voice commands can press it too. `icon` takes a Trellis icon name. For an app's own glyph that Trellis icons do not have, give an SVG element in place of the name (the same as `svg` on Icon, PR-87). The box size stays the same.
 ## Accessibility
 The icon is decorative, and label gives the name. The tooltip text is the same as the name. When pressed is set, it sets `aria-pressed`. A natively disabled button shows no tooltip.
 ## Density

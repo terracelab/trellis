@@ -1,3 +1,4 @@
+'use client';
 import { SelectContract, type SelectProps } from '@terracelab/trellis-contracts';
 import { useId, useRef, useState } from 'react';
 import { Select as S } from '../_headless/index.js';

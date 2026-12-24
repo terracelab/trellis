@@ -1,3 +1,4 @@
+'use client';
 import {
   formatCount,
   PRESENCE_TONES,

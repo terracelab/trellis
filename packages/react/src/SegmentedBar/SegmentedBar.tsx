@@ -1,3 +1,4 @@
+'use client';
 import { SegmentedBarContract, type SegmentedBarProps } from '@terracelab/trellis-contracts';
 import { useRef } from 'react';
 import { chartColor, slotAt } from '../_internal/chart/colors.js';

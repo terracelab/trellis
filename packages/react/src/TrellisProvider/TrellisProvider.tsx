@@ -1,3 +1,4 @@
+'use client';
 import {
   TrellisProviderContract,
   type TrellisProviderProps,
@@ -55,7 +56,8 @@ function isDefaultTheme(t: TrellisThemeInput): boolean {
   return (
     (!t.brand || t.brand.toUpperCase() === DEFAULT_BRAND) &&
     (t.neutral ?? 'cool') === 'cool' &&
-    (t.buttonText ?? 'white') === 'white'
+    (t.buttonText ?? 'white') === 'white' &&
+    (t.nav ?? 'dark') === 'dark'
   );
 }
 
@@ -67,17 +69,18 @@ function useCompanyTheme(theme: TrellisThemeInput | undefined, scope: string | u
   const brand = theme?.brand;
   const neutral = theme?.neutral;
   const buttonText = theme?.buttonText;
+  const nav = theme?.nav;
   const hasTheme = theme !== undefined;
   const css = useMemo(() => {
-    if (!hasTheme || isDefaultTheme({ brand, neutral, buttonText })) return null;
+    if (!hasTheme || isDefaultTheme({ brand, neutral, buttonText, nav })) return null;
     try {
-      return themeCss(createTheme({ brand, neutral, buttonText }), { scope });
+      return themeCss(createTheme({ brand, neutral, buttonText, nav }), { scope });
     } catch {
       // 형식이 틀린 색(입력 중인 글자)은 지금 테마를 그대로 둔다
       return null;
     }
     // theme 객체 자체가 아니라 값이 바뀔 때만 다시 계산한다
-  }, [brand, neutral, buttonText, scope, hasTheme]);
+  }, [brand, neutral, buttonText, nav, scope, hasTheme]);
   useInsertionEffect(() => {
     if (!css) return;
     const el = document.createElement('style');

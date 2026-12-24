@@ -1,3 +1,4 @@
+'use client';
 import { isExternalHref, LinkContract, type LinkProps } from '@terracelab/trellis-contracts';
 import type { ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

@@ -69,7 +69,8 @@
 }
 
 /* 바깥 링크 표시: 글자 끝 작은 아이콘(꾸밈. 숨은 글자가 "새 창에서 열림"을 읽는다) */
-.tl-link__icon {
+/* .tl-icon과 같은 속성(vertical-align)을 정한다. 파일 순서에 기대지 않게 특정도를 올린다(PR-91) */
+.tl-link .tl-link__icon {
   display: inline-block;
   margin-inline-start: var(--tl-space-2);
   vertical-align: text-bottom;

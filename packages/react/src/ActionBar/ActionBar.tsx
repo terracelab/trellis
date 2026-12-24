@@ -1,3 +1,4 @@
+'use client';
 import { ActionBarContract, type ActionBarProps } from '@terracelab/trellis-contracts';
 import { Children, isValidElement, type ReactNode } from 'react';
 import { useBottomInset } from '../_internal/bottom-inset.js';

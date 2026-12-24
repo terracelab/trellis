@@ -1,3 +1,4 @@
+'use client';
 // 날짜 칸을 글자로 받는다(DateField · PeriodPicker). 표시와 값은 늘 'YYYY-MM-DD'(content.md §4).
 // 브라우저 날짜 입력은 기기 언어 형식(11/05/2026 · 2026. 11. 05.)으로 보여서 쓰지 않는다.
 import { useState, type ChangeEvent } from 'react';

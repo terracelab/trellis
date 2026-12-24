@@ -23,6 +23,7 @@ packages/react/src/
                                  examples = 문서·사이트 예시의 원본(타입 검사, 빌드 제외, D-46)
   patterns/<PatternName>/        §10
   styles.css                     모든 컴포넌트 CSS @import 집합
+  css/<Name>.css                 컴포넌트별 CSS 진입점(생성물, PR-91). 그 컴포넌트와 안에서 그리는 컴포넌트의 CSS만
   index.ts
 
 packages/native/src/

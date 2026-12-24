@@ -12,6 +12,8 @@ default · hover(`bg.sunken`) · active(선택) · focus.
 ## 동작
 선택된 항목의 묶음과 부모는 펼친 채로 시작한다. href가 있으면 링크, 없으면 버튼.
 
+링크 항목(PR-84): 누르면 `onNavigate(id)`를 부르고, 앱 안 주소면 TrellisProvider `navigate`로 옮긴다(문서를 다시 불러오지 않는다. Link와 같은 규칙). 새 탭으로 여는 누름(Ctrl · Cmd · Shift · Alt · 가운데 단추)과 바깥 주소는 브라우저에 맡긴다. TrellisProvider에 `navigate`가 없으면 보통 링크다. `href`를 주면 이동은 SideNav가 하므로 `onNavigate`에서 라우터를 또 부르지 않는다.
+
 묶음 열림(R-42): 비제어는 `defaultOpen`(없으면 접는 묶음은 닫힘)으로 시작하되, 지금 화면(activeId)이 든 묶음은 `revealActive`(기본 true)면 defaultOpen이 false여도 연다. 그래서 앱이 기억한 열림을 넘겨도 지금 묶음을 따로 챙기지 않아도 된다. 제어는 묶음마다 `open`을 주고, 머리를 누르면 SideNav는 `onSectionOpenChange(id, 열림)`만 부른다. 비제어에서도 같은 콜백을 불러 앱이 기억할 수 있다.
 
 지금 화면 드러내기(R-42): activeId가 접힌 묶음 · 하위 메뉴 안으로 바뀌면(본문 링크 · 탭 · 도우미 등 사이드바 밖에서 옮겨 와도) 그 묶음을 연다. 제어 묶음은 `onSectionOpenChange(id, true)`로 알리고 앱이 open을 바꾼다. 제어 묶음이 처음부터 닫힌 채 지금 화면을 품고 있어도 첫 그리기에서 한 번 알린다. 다시 그리지 않으므로 스크롤 위치 · 하위 메뉴 열림이 그대로다. 사람이 지금 묶음을 닫으면 activeId가 바뀔 때까지 닫힌 채 둔다. `revealActive={false}`로 끈다.
@@ -32,6 +34,6 @@ collapsed를 주지 않으면 AppShell 사이드바 접힘을 따른다(R-41). A
 ## 금지 사항
 색을 항목마다 칠하기(색은 그룹 점 · danger 카운트뿐, D-40).
 ## 스토리
-Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter.
+Trade · ControlledSections · ActiveInCollapsed · CollapsedFooter · Links.
 ## 참고
 D-40 · R-42(묶음 열림 제어 · 드러내기 · 지금 위치 표시, D-131) · R-37(사이드바 스크롤바).

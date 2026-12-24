@@ -1,6 +1,6 @@
 {
   "name": "@terracelab/trellis-tokens",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "디자인 토큰 원본(DTCG JSON)과 CSS·TS·RN·Tailwind·Figma 빌드 산출물",
   "type": "module",
   "license": "Apache-2.0",
@@ -46,7 +46,9 @@
     },
     "./tokens.css": "./dist/css/tokens.css",
     "./fonts.css": "./dist/css/fonts.css",
+    "./fonts-subset.css": "./dist/css/fonts-subset.css",
     "./tailwind": "./dist/tailwind/theme.css",
+    "./tailwind/*": "./dist/tailwind/*.css",
     "./figma": "./dist/figma/variables.json",
     "./flat": "./dist/json/flat.json",
     "./modules": "./dist/json/modules.json",
@@ -74,6 +76,7 @@
     "ajv": "8.20.0",
     "culori": "4.0.2",
     "style-dictionary": "5.7.1",
+    "tailwindcss": "4.3.5",
     "typescript": "~6.0.3",
     "zod": "4.6.7"
   }

@@ -8,6 +8,22 @@
  * :where로 우선도 0: 컴포넌트가 따로 정한 크기(.tl-x .tl-icon { width: 75% } 등)가 늘 이긴다.
  * width · height 속성은 CSS가 없을 때를 위해 남긴다. 기본 토큰 값은 속성과 같아 화면은 그대로다
  */
+/*
+ * 앱이 가진 SVG(PR-87): 같은 칸(16 · 20 · 24)에 넣고 그림을 칸에 맞춘다(viewBox 비율 유지).
+ * 색은 그림이 정한다. currentColor로 그린 그림은 글자 색을 따르고, 제 색을 가진 로고는 그대로 나온다
+ */
+.tl-icon[data-custom] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-icon[data-custom] > :where(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 :where(.tl-icon[data-size='16']) {
   width: var(--tl-size-icon-16);
   height: var(--tl-size-icon-16);

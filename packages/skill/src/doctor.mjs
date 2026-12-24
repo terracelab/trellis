@@ -4,8 +4,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
+  FONTS_IMPORT,
+  STYLES_IMPORT,
   cssImports,
   cssOrderProblems,
+  missingCssEntries,
   scanOffToken,
   themeStaleness,
   themeViolations,
@@ -151,7 +154,17 @@ export async function doctor({ cwd, app, trellis: T, skillVersion, entry, strict
     const where = Object.fromEntries(
       CSS_IMPORTS.map(([key, spec]) => [
         key,
-        pool.filter(([, t]) => t.includes(spec)).map(([f]) => f),
+        // 컴포넌트 CSS는 styles.css 대신 컴포넌트별 진입점(css/<Name>.css)으로,
+        // 글꼴은 fonts.css 대신 fonts-subset.css로 실어도 된다
+        pool
+          .filter(([, t]) =>
+            key === 'styles'
+              ? STYLES_IMPORT.test(t)
+              : key === 'fonts'
+                ? FONTS_IMPORT.test(t)
+                : t.includes(spec),
+          )
+          .map(([f]) => f),
       ]),
     );
     const missing = CSS_IMPORTS.filter(([key]) => where[key].length === 0);
@@ -170,6 +183,38 @@ export async function doctor({ cwd, app, trellis: T, skillVersion, entry, strict
       warn(
         `CSS import가 여러 파일에 나뉘어 있어 순서를 확인하지 못했다(${CSS_IMPORTS.map(([key]) => rel(where[key][0])).join(' · ')}). 한 파일에 fonts → tokens → styles 순서로 모은다`,
       );
+  }
+
+  // 컴포넌트별 CSS(css/<Name>.css)를 쓰는 앱: 쓰는 컴포넌트마다 CSS가 실렸는지 본다.
+  // styles.css를 같이 불러오면 전부 실린 것이라 보지 않는다
+  const cssIndexFile = T.react ? join(T.react.dir, 'dist', 'css', 'index.json') : null;
+  const all = [...texts.values()];
+  if (
+    cssIndexFile &&
+    existsSync(cssIndexFile) &&
+    all.some((t) => /trellis-react\/css\/[A-Za-z0-9]+\.css/.test(t)) &&
+    !all.some((t) => t.includes('trellis-react/styles.css'))
+  ) {
+    const found = missingCssEntries(all, JSON.parse(read(cssIndexFile)));
+    if (found.unknown.length)
+      bad(
+        `없는 컴포넌트 CSS: ${found.unknown.map((n) => `css/${n}.css`).join(' · ')}. 파일 이름은 컴포넌트 이름과 같다`,
+      );
+    if (found.missing.length) {
+      // 컴포넌트 CSS 줄이 있는 파일. CSS 파일이면 @import로 적는다
+      const holder = [...texts].find(([, t]) => /trellis-react\/css\/[A-Za-z0-9]+\.css/.test(t))[0];
+      const line = holder.endsWith('.css') ? '@import' : 'import';
+      bad(
+        `CSS가 빠진 컴포넌트: ${found.missing.join(' · ')}. ${rel(holder)}의 다른 컴포넌트 CSS 옆에 아래를 더한다`,
+      );
+      found.missing.forEach((n) => console.log(`    ${line} '${PKG.react}/css/${n}.css';`));
+    }
+    if (found.wildcard)
+      warn(
+        `Trellis를 \`import * as\`로 가져오는 파일이 있어 쓰는 컴포넌트를 다 알 수 없다. 이름으로 가져오거나 styles.css를 쓴다`,
+      );
+    if (!found.unknown.length && !found.missing.length)
+      ok(`컴포넌트별 CSS ${found.entries.length}개가 쓰는 컴포넌트를 모두 싣는다`);
   }
 
   // 글꼴(npm): 컴포넌트 CSS는 font-family를 정하지 않는다. 앱이 걸지 않으면 브라우저 기본 글꼴로 보인다

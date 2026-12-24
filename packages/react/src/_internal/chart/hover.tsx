@@ -1,3 +1,4 @@
+'use client';
 // 호버 레이어(D-162). 차트 SVG가 포인터 이벤트를 받아 pick(x, y)으로 행(또는 점)을 고른다.
 // 마우스 · 펜은 따라가고 벗어나면 닫힌다. 터치는 누른 행에 고정되고 차트 바깥을 누르면 닫힌다.
 import { useEffect, useState, type PointerEvent, type RefObject } from 'react';

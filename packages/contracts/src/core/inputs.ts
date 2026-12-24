@@ -17,3 +17,4 @@ export * from '../SelectableCard/SelectableCard.contract.js';
 export * from '../CheckboxGroup/CheckboxGroup.contract.js';
 export * from '../AddressInput/AddressInput.contract.js';
 export * from '../Composer/Composer.contract.js';
+export * from '../ColorField/ColorField.contract.js';

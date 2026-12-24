@@ -4,6 +4,7 @@ export * from '../Icon/Icon.contract.js';
 export * from '../Spinner/Spinner.contract.js';
 export * from '../Button/Button.contract.js';
 export * from '../IconButton/IconButton.contract.js';
+export * from '../CopyButton/CopyButton.contract.js';
 export * from '../Badge/Badge.contract.js';
 export * from '../Card/Card.contract.js';
 export * from '../Input/Input.contract.js';

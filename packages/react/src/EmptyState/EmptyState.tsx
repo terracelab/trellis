@@ -1,3 +1,4 @@
+'use client';
 import {
   EMPTY_STATE_ICONS,
   EmptyStateContract,

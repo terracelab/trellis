@@ -1,3 +1,4 @@
+'use client';
 // 편집 칸이 있는 표의 키보드 칸 이동(PR-30). role="grid" + roving tabindex.
 // 표 안에서 Tab 정류장은 하나(지금 칸)이고, 방향키 · Home · End · PageUp · PageDown으로 옮긴다.
 // Enter · F2는 편집 칸을 열고, Tab · Shift+Tab은 다음 · 이전 편집 칸으로 간다(없으면 표 밖으로).

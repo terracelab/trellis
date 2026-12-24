@@ -25,6 +25,7 @@
 @import './Citation/Citation.css';
 @import './CodeSearch/CodeSearch.css';
 @import './CohortChart/CohortChart.css';
+@import './ColorField/ColorField.css';
 @import './CommandPalette/CommandPalette.css';
 @import './Composer/Composer.css';
 @import './ContextMenu/ContextMenu.css';
@@ -84,6 +85,7 @@
 @import './ProfileHeader/ProfileHeader.css';
 @import './Progress/Progress.css';
 @import './ProposalCard/ProposalCard.css';
+@import './QrCode/QrCode.css';
 @import './QuantityInput/QuantityInput.css';
 @import './RadialMeter/RadialMeter.css';
 @import './RadioGroup/RadioGroup.css';

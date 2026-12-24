@@ -97,6 +97,22 @@ const Component = z.object({
   examples: z.array(z.object({ name: z.string(), title: z.string(), description: z.string() })),
   doc: z.string(),
 });
+/**
+ * 루트(<html>이나 범위 요소)에 거는 속성과 받는 값(PR-86). tokens.css · 컴포넌트 CSS에 그 선택자가 있어야 한다
+ * (docs.test가 본다). 기본값(font-scale 100 · contrast normal 등)은 속성을 걸지 않는 것이라 적지 않는다
+ */
+export const HTML_ATTRIBUTES = {
+  'data-theme': ['light', 'dark'],
+  'data-density': ['compact', 'comfortable', 'touch'],
+  'data-font-scale': ['112', '125'],
+  'data-contrast': ['high'],
+  'data-focus': ['strong'],
+  'data-links': ['underline'],
+  'data-chart': ['cvd'],
+  'data-motion': ['reduce'],
+  'data-content-width': ['1280', '1440', '1600', 'full'],
+};
+
 export const ManifestSchema = z.object({
   schemaVersion: z.literal(1),
   name: z.literal('Trellis'),
@@ -475,7 +491,8 @@ ${m.rules.map((r) => `- ${r}`).join('\n')}
     .filter((p) => p.startsWith('@'))
     .join(', ')} — 전부 같은 버전
 - CSS 순서: ${m.install.css.join(' → ')}
-- <html data-theme="light|dark" data-density="compact|comfortable">
+- <html data-theme="${m.install.htmlAttributes['data-theme'].join('|')}" data-density="${m.install.htmlAttributes['data-density'].join('|')}">
+- Tailwind v4 테마: ${m.install.tailwind}(간격 숫자는 px)
 
 ## 문서
 - [manifest.json](manifest.json): 컴포넌트 · props · 상태 · 토큰 · 모듈(기계 읽기)
@@ -491,13 +508,21 @@ ${m.guides.map((g) => `- [${g.title}](${g.doc})`).join('\n')}
 export async function buildDocs({ outDir = DEFAULT_OUT, verifyNode = true } = {}) {
   const version = JSON.parse(read(P('packages/react/package.json'))).version;
   const [major, minor] = version.split('.');
-  const pkgs = Object.fromEntries(
-    ['tokens', 'icons', 'contracts', 'react', 'native', 'tailwind']
-      .map((p) => P('packages', p, 'package.json'))
-      .filter(existsSync)
-      .map((f) => JSON.parse(read(f)))
-      .map((j) => [j.name, j.version]),
-  );
+  // npm에 내는 패키지만 적는다(PR-86). private(native · tailwind 자리 표시 등)를 적으면 설치가 404로 끝난다.
+  // 순서는 의존 방향, 그 밖은 이름순
+  const order = ['tokens', 'icons', 'contracts', 'react'];
+  const dirs = readdirSync(P('packages'), { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name);
+  const published = [
+    ...order.filter((d) => dirs.includes(d)),
+    ...dirs.filter((d) => !order.includes(d)).sort(),
+  ]
+    .map((p) => P('packages', p, 'package.json'))
+    .filter(existsSync)
+    .map((f) => JSON.parse(read(f)))
+    .filter((j) => !j.private && j.name.startsWith('@terracelab/trellis-'));
+  const pkgs = Object.fromEntries(published.map((j) => [j.name, j.version]));
   const contracts = await loadContracts();
   const chartsIndex = read(P('packages/react/src/charts/index.ts'));
   const components = contracts
@@ -569,18 +594,16 @@ export async function buildDocs({ outDir = DEFAULT_OUT, verifyNode = true } = {}
     rules: CONSUMER_RULES,
     principles: loadPrinciples(),
     install: {
-      status: 'workspace',
+      // react 패키지를 npm에 내면 registry, 저장소 안에서만 쓰면 workspace
+      status: pkgs['@terracelab/trellis-react'] ? 'registry' : 'workspace',
       npm: ['pnpm add @terracelab/trellis-tokens @terracelab/trellis-react'],
       css: [
         '@terracelab/trellis-tokens/fonts.css',
         '@terracelab/trellis-tokens/tokens.css',
         '@terracelab/trellis-react/styles.css',
       ],
-      htmlAttributes: {
-        'data-theme': ['light', 'dark'],
-        'data-density': ['compact', 'comfortable'],
-      },
-      provider: null,
+      htmlAttributes: HTML_ATTRIBUTES,
+      provider: 'TrellisProvider',
       tailwind: '@terracelab/trellis-tokens/tailwind',
     },
     tokens: loadTokens(),

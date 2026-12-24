@@ -1,3 +1,4 @@
+'use client';
 import { DividerContract, type DividerProps } from '@terracelab/trellis-contracts';
 import { cx } from '../_internal/cx.js';
 

@@ -207,7 +207,7 @@ packages/skill/
 | 순서 | npm | 하위 모듈 |
 |---|---|---|
 | 1 | react · tokens 설치, `@terracelab/trellis-*` 버전 일치, React 19, 동봉 문서. 없으면 서비스의 패키지 관리자 명령을 알려 준다 | Trellis 빌드 산출물 |
-| 2 | CSS import 순서(fonts → tokens → styles). 진입 파일 후보(Vite · Next.js · React Router)와 소스 전체에서 찾고 CSS의 `@import`도 본다 | `src/main.tsx`의 순서(theme · blocks 포함) |
+| 2 | CSS import 순서(fonts → tokens → styles). 진입 파일 후보(Vite · Next.js · React Router)와 소스 전체에서 찾고 CSS의 `@import`도 본다. `styles.css` 대신 컴포넌트별 CSS(`css/<Name>.css`)를 싣는 앱은 소스가 가져오는 컴포넌트마다 CSS가 실렸는지 보고(`dist/css/index.json`) 빠진 줄을 알려 준다(PR-91). 글꼴 줄은 `fonts.css`나 `fonts-subset.css`이고, 둘을 함께 실으면 `fonts.css`가 먼저여야 한다(PR-93) | `src/main.tsx`의 순서(theme · blocks 포함). 컴포넌트별 CSS · 글꼴 검사는 같다 |
 | 3 | 글꼴. 컴포넌트 CSS는 font-family를 정하지 않으므로 앱 CSS가 `--tl-font-family-sans`를 걸어야 한다 | 없음(시작 템플릿이 건다) |
 | 4 | 토큰 밖 값. Trellis를 쓰는 파일만 실패로 세고 나머지는 경고로 건수만 낸다. `--strict`면 전부 실패 | 토큰 밖 값(전부 실패). 복사한 블록에서 원본과 같은 줄은 경고 |
 | 5 | `src/theme.css`가 있으면 테마 범위 | 테마 범위와 생성기 결과 비교 |

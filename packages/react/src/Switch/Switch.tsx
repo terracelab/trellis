@@ -1,3 +1,4 @@
+'use client';
 import { SwitchContract, type SwitchProps } from '@terracelab/trellis-contracts';
 import { useId, type ReactNode } from 'react';
 import { Switch as S } from '../_headless/index.js';

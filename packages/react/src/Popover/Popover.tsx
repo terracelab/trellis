@@ -1,3 +1,4 @@
+'use client';
 import { PopoverContract, type PopoverProps } from '@terracelab/trellis-contracts';
 import {
   cloneElement,

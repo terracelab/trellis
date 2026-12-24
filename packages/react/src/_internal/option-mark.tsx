@@ -1,3 +1,4 @@
+'use client';
 // 선택지 앞 표시(Select · MultiSelect의 팝업 · 시트 · 닫힌 칸). 색은 토큰 이름에서만 온다.
 // 모양은 Select.css(.tl-select__mark) — MultiSelect도 Select의 CSS를 함께 쓴다.
 import {

@@ -1,3 +1,4 @@
+'use client';
 // react-hook-form 어댑터(PR-09). Trellis 입력은 모두 value · onChange(value)라 bind() 하나로 잇는다.
 // zod는 의존성이 아니다: safeParseAsync가 있는 스키마면 무엇이든 schema로 받는다(zod 3 · 4).
 import { useCallback, useId, useRef, type BaseSyntheticEvent } from 'react';

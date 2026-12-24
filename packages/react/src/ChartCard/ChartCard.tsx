@@ -1,3 +1,4 @@
+'use client';
 import { ChartCardContract, type ChartCardProps } from '@terracelab/trellis-contracts';
 import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

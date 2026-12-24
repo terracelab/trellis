@@ -1,3 +1,4 @@
+'use client';
 // 근무 · 휴가 컴포넌트가 함께 쓰는 시간 · 일수 글자(TimeClock · WorkHoursMeter · LeaveBalance · TeamSchedule · Payslip).
 import { parseDate, weekdayName, type Locale } from '@terracelab/trellis-contracts';
 import { useMemo } from 'react';

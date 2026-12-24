@@ -1,3 +1,4 @@
+'use client';
 import { CardContract, type CardProps, type StatusTone } from '@terracelab/trellis-contracts';
 import type { IconName } from '@terracelab/trellis-icons';
 import {

@@ -1,0 +1,56 @@
+/* 생성물 — 수정 금지. pnpm --filter @terracelab/trellis-tokens build */
+/* theme.css의 한 갈래. 사용: @import "@terracelab/trellis-tokens/tailwind/type"; */
+@theme inline {
+  /* font.family.* → --font-* */
+  --font-sans: var(--tl-font-family-sans);
+  --font-mono: var(--tl-font-family-mono);
+  /* type.*.fontSize → --text-* (+ line-height·font-weight·letter-spacing) */
+  --text-display: var(--tl-type-display-font-size);
+  --text-display--line-height: var(--tl-type-display-line-height);
+  --text-display--font-weight: var(--tl-type-display-font-weight);
+  --text-display--letter-spacing: var(--tl-type-display-letter-spacing);
+  --text-h1: var(--tl-type-h1-font-size);
+  --text-h1--line-height: var(--tl-type-h1-line-height);
+  --text-h1--font-weight: var(--tl-type-h1-font-weight);
+  --text-h1--letter-spacing: var(--tl-type-h1-letter-spacing);
+  --text-h2: var(--tl-type-h2-font-size);
+  --text-h2--line-height: var(--tl-type-h2-line-height);
+  --text-h2--font-weight: var(--tl-type-h2-font-weight);
+  --text-h2--letter-spacing: var(--tl-type-h2-letter-spacing);
+  --text-h3: var(--tl-type-h3-font-size);
+  --text-h3--line-height: var(--tl-type-h3-line-height);
+  --text-h3--font-weight: var(--tl-type-h3-font-weight);
+  --text-h3--letter-spacing: var(--tl-type-h3-letter-spacing);
+  --text-h4: var(--tl-type-h4-font-size);
+  --text-h4--line-height: var(--tl-type-h4-line-height);
+  --text-h4--font-weight: var(--tl-type-h4-font-weight);
+  --text-h4--letter-spacing: var(--tl-type-h4-letter-spacing);
+  --text-body: var(--tl-type-body-font-size);
+  --text-body--line-height: var(--tl-type-body-line-height);
+  --text-body--font-weight: var(--tl-type-body-font-weight);
+  --text-body--letter-spacing: var(--tl-type-body-letter-spacing);
+  --text-label: var(--tl-type-label-font-size);
+  --text-label--line-height: var(--tl-type-label-line-height);
+  --text-label--font-weight: var(--tl-type-label-font-weight);
+  --text-label--letter-spacing: var(--tl-type-label-letter-spacing);
+  --text-caption: var(--tl-type-caption-font-size);
+  --text-caption--line-height: var(--tl-type-caption-line-height);
+  --text-caption--font-weight: var(--tl-type-caption-font-weight);
+  --text-caption--letter-spacing: var(--tl-type-caption-letter-spacing);
+  --text-micro: var(--tl-type-micro-font-size);
+  --text-micro--line-height: var(--tl-type-micro-line-height);
+  --text-micro--font-weight: var(--tl-type-micro-font-weight);
+  --text-micro--letter-spacing: var(--tl-type-micro-letter-spacing);
+  --text-mono: var(--tl-type-mono-font-size);
+  --text-mono--line-height: var(--tl-type-mono-line-height);
+  --text-mono--font-weight: var(--tl-type-mono-font-weight);
+  --text-mono--letter-spacing: var(--tl-type-mono-letter-spacing);
+  --text-amount: var(--tl-type-amount-font-size);
+  --text-amount--line-height: var(--tl-type-amount-line-height);
+  --text-amount--font-weight: var(--tl-type-amount-font-weight);
+  --text-amount--letter-spacing: var(--tl-type-amount-letter-spacing);
+  --text-amount-lg: var(--tl-type-amount-lg-font-size);
+  --text-amount-lg--line-height: var(--tl-type-amount-lg-line-height);
+  --text-amount-lg--font-weight: var(--tl-type-amount-lg-font-weight);
+  --text-amount-lg--letter-spacing: var(--tl-type-amount-lg-letter-spacing);
+}

@@ -39,6 +39,9 @@ tokens:build ─▶ icons:build ─▶ contracts:build ─▶ react:build ─┬
 - 스냅샷 위치: `apps/storybook/vrt/__snapshots__/<Name>/<story>-<theme>-<density>.png`. Git에 커밋(LFS 미사용, 단일 PNG ≤ 300KB).
 - 갱신: `pnpm vrt:update`는 PR에 `vrt-update` 라벨이 있고 사람이 diff 이미지를 승인했을 때만. 에이전트는 라벨을 스스로 붙이지 않는다.
 - 플레이크 정책: 애니메이션은 `prefers-reduced-motion` 강제, 폰트는 번들 woff2, 날짜·난수는 mock 고정. 2회 재시도 후에도 다르면 실패.
+- CSS 파일 순서(PR-91): 컴포넌트 CSS는 파일 순서에 기대지 않는다. 앱이 컴포넌트별 진입점(`css/<Name>.css`)을 여럿 실으면 순서가 `styles.css`와 달라지기 때문이다. 다른 컴포넌트에 넘긴 클래스(`<Icon className="tl-link__icon">`)로 그 컴포넌트의 뿌리 규칙과 같은 속성을 정할 때는 선택자에 자기 뿌리 클래스를 더해 특정도를 올린다(`.tl-link .tl-link__icon`). 그런 CSS를 고친 PR은 아래 둘을 돌린다.
+  - `pnpm --filter @terracelab/storybook check:css-entries`: 스토리마다 예시가 쓰는 컴포넌트의 진입점만 싣고(이름 순 · 역순, 겹치는 파일 그대로) 모든 요소의 계산된 스타일이 보통 빌드와 같은지 본다. 로컬 Chromium을 쓴다.
+  - `pnpm --filter @terracelab/storybook vrt:css-order`: `styles.css`의 순서를 뒤집은 빌드로 같은 스냅샷을 비교한다. 끝난 뒤 `storybook:build`로 보통 빌드를 다시 만든다.
 
 ## 4. 릴리즈
 

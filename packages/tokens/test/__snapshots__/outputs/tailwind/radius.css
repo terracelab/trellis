@@ -1,0 +1,11 @@
+/* 생성물 — 수정 금지. pnpm --filter @terracelab/trellis-tokens build */
+/* theme.css의 한 갈래. 사용: @import "@terracelab/trellis-tokens/tailwind/radius"; */
+@theme inline {
+  /* radius.* → --radius-* */
+  --radius-xs: var(--tl-radius-xs);
+  --radius-sm: var(--tl-radius-sm);
+  --radius-md: var(--tl-radius-md);
+  --radius-lg: var(--tl-radius-lg);
+  --radius-xl: var(--tl-radius-xl);
+  --radius-full: var(--tl-radius-full);
+}

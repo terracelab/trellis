@@ -30,7 +30,7 @@ import { Dashboard } from './dashboard/Dashboard';
 
 | 요청 | 부품 | 메모 |
 |---|---|---|
-| 지금 숫자(매출 · 건수 · 잔액) | `KpiCard` | 한 줄에 4개 안팎. 증감은 `delta`에 비교 대상을 함께. 소수 자리가 필요한 값은 서식을 입힌 글자를 `value`로 넘긴다 |
+| 지금 숫자(매출 · 건수 · 잔액) | `KpiCard` | 한 줄에 4개 안팎. 증감은 `delta`에 비교 대상을 함께. 최근 흐름은 `trend={{ data }}`로 값 옆에 작은 추이선을 둔다(카드 안에 다른 차트를 넣지 않는다). 소수 자리가 필요한 값은 서식을 입힌 글자를 `value`로 넘긴다 |
 | 시간에 따른 추이 | `TrendChart` | 비교 기간은 `dashed` + `compare` 색 |
 | 앞으로의 예측 | `TrendChart` `forecast` | 같은 색 점선과 범위 음영 |
 | 양과 비율을 같이(매출과 이익률) | `ComboChart` `lower` | 축을 둘로 나누지 않는다 |

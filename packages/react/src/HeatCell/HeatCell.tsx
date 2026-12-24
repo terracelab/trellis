@@ -1,3 +1,4 @@
+'use client';
 import { HeatCellContract, type HeatCellProps } from '@terracelab/trellis-contracts';
 import { num } from '../_internal/chart/format.js';
 import { cx } from '../_internal/cx.js';

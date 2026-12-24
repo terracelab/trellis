@@ -1,0 +1,228 @@
+.tl-color-field {
+  --tl-color-field-swatch: var(--tl-space-20);
+
+  display: inline-grid;
+  gap: var(--tl-space-8);
+  width: 100%;
+  min-width: 0;
+}
+
+.tl-color-field[data-size='xs'],
+.tl-color-field[data-size='sm'] {
+  --tl-color-field-swatch: var(--tl-space-16);
+}
+
+.tl-color-field[data-size='lg'],
+.tl-color-field[data-size='xl'] {
+  --tl-color-field-swatch: var(--tl-space-24);
+}
+
+/* 칸: Input과 같은 상자 */
+.tl-color-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--tl-space-8);
+  min-width: 0;
+  height: var(--tl-density-control-height-md);
+  padding: 0 var(--tl-space-8);
+  border: var(--tl-border-width-1) solid var(--tl-color-border-strong);
+  border-radius: var(--tl-radius-md);
+  background: var(--tl-color-bg-surface);
+  color: var(--tl-color-fg-primary);
+  transition: border-color var(--tl-duration-fast) var(--tl-easing-standard);
+}
+
+.tl-color-field[data-size='xs'] .tl-color-field__box {
+  gap: var(--tl-space-6);
+  height: var(--tl-density-control-height-xs);
+  padding: 0 var(--tl-space-6);
+  border-radius: var(--tl-radius-sm);
+}
+
+.tl-color-field[data-size='sm'] .tl-color-field__box {
+  height: var(--tl-density-control-height-sm);
+}
+
+.tl-color-field[data-size='lg'] .tl-color-field__box {
+  height: var(--tl-density-control-height-lg);
+}
+
+.tl-color-field[data-size='xl'] .tl-color-field__box {
+  height: var(--tl-density-control-height-xl);
+}
+
+.tl-color-field__box:hover {
+  border-color: var(--tl-color-border-hover);
+}
+
+/* 글자 칸에 초점이 있을 때만 칸 링. 견본 · 미리 정한 색은 저마다 링을 가진다 */
+.tl-color-field__box:has(.tl-color-field__control:focus) {
+  border-color: var(--tl-color-border-focus);
+  outline: var(--tl-border-width-1) solid var(--tl-color-border-focus);
+}
+
+.tl-color-field[data-state='error'] .tl-color-field__box {
+  border-color: var(--tl-color-status-danger-default);
+}
+
+.tl-color-field[data-state='error'] .tl-color-field__box:has(.tl-color-field__control:focus) {
+  outline-color: var(--tl-color-status-danger-default);
+}
+
+.tl-color-field[data-state='disabled'] .tl-color-field__box,
+.tl-color-field[data-readonly] .tl-color-field__box {
+  background: var(--tl-color-bg-sunken);
+  border-color: transparent;
+}
+
+/* 견본: 보이는 것은 chip, 누르는 것은 그 위에 겹친 브라우저 색 입력 */
+.tl-color-field__swatch {
+  position: relative;
+  flex: none;
+  width: var(--tl-color-field-swatch);
+  height: var(--tl-color-field-swatch);
+}
+
+.tl-color-field__picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tl-color-field__picker:disabled {
+  cursor: not-allowed;
+}
+
+/* 흰색 · 바탕과 같은 색도 자리가 보이게 옅은 안쪽 테두리를 둔다 */
+.tl-color-field__chip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--tl-radius-xs);
+  box-shadow: inset 0 0 0 var(--tl-border-width-1)
+    color-mix(in srgb, var(--tl-color-fg-primary) 16%, transparent);
+  pointer-events: none;
+}
+
+/* 색 없음: 빗금 한 줄 */
+.tl-color-field__swatch[data-empty] .tl-color-field__chip {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - var(--tl-border-width-1)),
+    var(--tl-color-border-strong) calc(50% - var(--tl-border-width-1)),
+    var(--tl-color-border-strong) calc(50% + var(--tl-border-width-1)),
+    transparent calc(50% + var(--tl-border-width-1))
+  );
+}
+
+/* 읽기 전용은 값을 읽는 자리라 견본을 흐리게 하지 않는다 */
+.tl-color-field[data-readonly] .tl-color-field__picker {
+  cursor: default;
+}
+
+.tl-color-field:not([data-readonly]) .tl-color-field__picker:disabled + .tl-color-field__chip {
+  opacity: 0.5;
+}
+
+.tl-color-field__picker:focus-visible + .tl-color-field__chip {
+  outline: var(--tl-border-width-2) solid var(--tl-color-border-focus);
+  outline-offset: var(--tl-border-width-2);
+}
+
+.tl-color-field__control {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--tl-font-family-mono);
+  font-size: var(--tl-density-input-font-size);
+  font-weight: var(--tl-type-mono-font-weight);
+  letter-spacing: var(--tl-type-mono-letter-spacing);
+  font-variant-numeric: var(--tl-font-numeric);
+}
+
+/* 큰 칸은 본문 크기(14) 이상, touch 16은 그대로 */
+.tl-color-field[data-size='lg'] .tl-color-field__control,
+.tl-color-field[data-size='xl'] .tl-color-field__control {
+  font-size: max(var(--tl-density-input-font-size), var(--tl-type-body-font-size));
+}
+
+.tl-color-field__control::placeholder {
+  color: var(--tl-color-fg-tertiary);
+}
+
+.tl-color-field__control:disabled {
+  color: var(--tl-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+/* 미리 정한 색 */
+.tl-color-field__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tl-space-8);
+}
+
+.tl-color-field__preset {
+  flex: none;
+  width: var(--tl-space-24);
+  height: var(--tl-space-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--tl-radius-full);
+  box-shadow: inset 0 0 0 var(--tl-border-width-1)
+    color-mix(in srgb, var(--tl-color-fg-primary) 16%, transparent);
+  cursor: pointer;
+}
+
+/* 고른 색: 바탕색 틈을 두고 바깥 고리. 색이 아니라 모양으로 알린다 */
+.tl-color-field__preset[aria-checked='true'] {
+  box-shadow:
+    inset 0 0 0 var(--tl-border-width-1)
+      color-mix(in srgb, var(--tl-color-fg-primary) 16%, transparent),
+    0 0 0 var(--tl-border-width-2) var(--tl-color-bg-surface),
+    0 0 0 calc(var(--tl-border-width-2) * 2) var(--tl-color-fg-primary);
+}
+
+/* 고른 색에 초점이 오면 포커스 링을 고리 바깥에 둔다(고른 것과 초점만 있는 것이 달라 보이게) */
+.tl-color-field__preset[aria-checked='true']:focus-visible {
+  outline-offset: calc(var(--tl-border-width-2) * 3);
+}
+
+.tl-color-field__preset:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* 손가락 입력(touch 밀도 · 휴대폰 폭 · 굵은 포인터): 견본을 키우고 사이를 넓혀 견본 중심 사이가 44가 되게 한다 */
+[data-density='touch'] .tl-color-field__presets {
+  gap: var(--tl-space-12);
+}
+
+[data-density='touch'] .tl-color-field__preset {
+  width: var(--tl-space-32);
+  height: var(--tl-space-32);
+}
+
+@media (pointer: coarse), (max-width: 639px) {
+  .tl-color-field__presets {
+    gap: var(--tl-space-12);
+  }
+
+  .tl-color-field__preset {
+    width: var(--tl-space-32);
+    height: var(--tl-space-32);
+  }
+}

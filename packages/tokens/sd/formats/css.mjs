@@ -139,3 +139,24 @@ export function fontsCss(b) {
 }
 `;
 }
+
+/**
+ * dist/css/fonts-subset.css — 글자 범위(unicode-range)로 나눈 조각 글꼴(D-177).
+ * 브라우저는 화면에 나온 글자가 든 조각만 받는다. 조각 파일과 범위 표는 fonts/subset/에 있고
+ * (scripts/vendor-font-subset.mjs), 글꼴 이름 · 굵기 범위 · font-display는 fonts.css와 같다.
+ */
+export function fontsSubsetCss(b, faces) {
+  const family = b.native.primitive.find((t) => t.path.join('.') === 'font.family.sans').$value;
+  const rules = faces.map(
+    (face) => `@font-face {
+  font-family: ${JSON.stringify(family)};
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/subset/${face.file}") format("woff2");
+  unicode-range: ${face.unicodeRange};
+}
+`,
+  );
+  return `/* ${HEADER} */\n${rules.join('')}`;
+}

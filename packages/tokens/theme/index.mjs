@@ -216,6 +216,16 @@ export const NEUTRAL_TONES = [
   { id: 'warm', label: '따뜻한', description: '누런 기가 조금 도는 회색' },
 ];
 
+/** 사이드바 톤(D-176). dark = 회사 색상의 저채도 짙은 톤(기본, D-97), light = 화면 면을 따른다 */
+export const NAV_TONES = [
+  { id: 'dark', label: '짙은', description: '회사 색상의 저채도 짙은 톤' },
+  {
+    id: 'light',
+    label: '밝은',
+    description: '화면 면과 같은 톤. 라이트는 흰색, 다크는 짙은 회색',
+  },
+];
+
 /** 회색 톤: 명도(L)는 그대로 두고 색상만 바꿔 대비가 유지된다. 라이트 회색(neutral) · 다크 회색(graphite) 둘 다 */
 function toneOf(base, tone) {
   const out = {};
@@ -391,19 +401,23 @@ const minContrast = (fg, bgs) => Math.min(...bgs.map((bg) => contrast(fg, bg)));
 
 /**
  * 테마를 만든다.
- * @param {{ brand?: string, neutral?: 'cool'|'neutral'|'warm', buttonText?: 'white'|'input' }} input
+ * @param {{ brand?: string, neutral?: 'cool'|'neutral'|'warm', buttonText?: 'white'|'input', nav?: 'dark'|'light' }} input
  *   buttonText 'white'(기본, D-97 정한 것 1 A): 흰 글자가 4.5를 넘을 때까지 주 버튼 바탕을 같은 색상에서 진하게 옮긴다.
  *   'input'(B): 바탕은 입력 색 그대로, 글자는 흰색 · 짙은 색 중 대비를 넘는 쪽.
+ *   nav 'dark'(기본): 사이드바는 회사 색상의 저채도 짙은 톤. 'light'(D-176): 화면 면을 따른다.
  */
 export function createTheme({
   brand = DEFAULT_BRAND,
   neutral: tone = 'cool',
   buttonText = 'white',
+  nav: navTone = 'dark',
 } = {}) {
   if (!NEUTRAL_TONES.some((t) => t.id === tone))
     throw new Error(`회색 톤은 cool · neutral · warm: ${tone}`);
   if (buttonText !== 'white' && buttonText !== 'input')
     throw new Error(`주 버튼 글자 규칙은 white · input: ${buttonText}`);
+  if (!NAV_TONES.some((t) => t.id === navTone))
+    throw new Error(`사이드바 톤은 dark · light: ${navTone}`);
   const input = normalizeHex(brand);
   const { scale: b, moved, anchored } = brandScale(input);
   const shell = shellScale(input);
@@ -589,12 +603,54 @@ export function createTheme({
     moveNote('선택 테두리 · 탭 밑줄', lineStart, selected, uiMin, lineBgs);
     set('border.selected', `brand.${selected.step}`);
 
-    // 사이드바(D-97 정한 것 2)
-    const navBg = dark ? 'shell.925' : 'shell.800';
+    // 사이드바(D-97 정한 것 2). 'light'는 화면 면을 따른다(D-176)
+    const navBg =
+      navTone === 'light'
+        ? dark
+          ? 'graphite.900'
+          : 'base.white'
+        : dark
+          ? 'shell.925'
+          : 'shell.800';
     set('bg.nav', navBg);
-    set('nav.sub', dark ? 'shell.950' : 'shell.850');
-    set('nav.fgActive', 'base.white');
-    if (hc) {
+    if (navTone === 'light') {
+      set('nav.sub', dark ? 'graphite.950' : 'neutral.50');
+      if (dark) {
+        set('nav.fg', hc ? 'base.white' : 'graphite.100');
+        set('nav.fgMuted', hc ? 'graphite.100' : 'graphite.200');
+        set('nav.fgActive', 'base.white');
+        set('nav.hover', hc ? 'graphite.700' : 'graphite.800');
+        // 고대비 지금 화면 = 주 버튼 색(흰 글자일 때). 짙은 사이드바의 고대비 규칙과 같다
+        const hcSelected = B.on === 'base.white' ? `brand.${B.step}` : 'graphite.500';
+        set('nav.selected', hc ? hcSelected : 'graphite.700');
+        set('nav.border', hc ? 'graphite.300' : 'graphite.600');
+      } else {
+        set('nav.fg', hc ? 'neutral.900' : 'neutral.700');
+        set('nav.fgMuted', hc ? 'neutral.700' : 'neutral.500');
+        set('nav.fgActive', hc ? 'neutral.950' : 'neutral.900');
+        set('nav.hover', hc ? 'neutral.200' : 'neutral.100');
+        set('nav.border', hc ? 'neutral.500' : 'neutral.200');
+        // 지금 화면: 옅은 강조 면(brand.tint, 고대비는 한 단계 위)에서 시작해 사이드바 면 · 가리킴 면과 구분되는 단계
+        const tintAt = STEPS.indexOf(Number(r['brand.tint'].split('.')[1]));
+        const start = STEPS[Math.min(tintAt + (hc ? 1 : 0), STEPS.indexOf(300))];
+        const hover = hexOfRef(r['nav.hover']);
+        const sel = walk(b, start, 1, (x) => deltaE(x, WHITE) >= 3 && deltaE(x, hover) >= 2);
+        set('nav.selected', `brand.${sel.step}`);
+      }
+      if (hc && dark) set('nav.focus', 'base.white');
+      else {
+        const navBgs = [navBg, r['nav.hover'], r['nav.selected']].map(hexOfRef);
+        const start = Number(r[hc ? 'border.focusStrong' : 'border.focus'].split('.')[1]);
+        const nf = walk(b, start, dark ? -1 : 1, (x) => minContrast(x, navBgs) >= uiMin);
+        if (nf.moved)
+          reasons.push(
+            `${tag}: 밝은 사이드바 포커스 링 ${start} 단계가 가리킴 · 선택 면 위 ${uiMin}:1 미달 → ${nf.step} 단계`,
+          );
+        set('nav.focus', `brand.${nf.step}`);
+      }
+    } else if (hc) {
+      set('nav.sub', dark ? 'shell.950' : 'shell.850');
+      set('nav.fgActive', 'base.white');
       set('nav.fg', 'base.white');
       set('nav.fgMuted', 'shell.100');
       set('nav.hover', dark ? 'shell.800' : 'shell.700');
@@ -603,6 +659,8 @@ export function createTheme({
       set('nav.border', 'shell.600');
       set('nav.focus', 'base.white');
     } else {
+      set('nav.sub', dark ? 'shell.950' : 'shell.850');
+      set('nav.fgActive', 'base.white');
       set('nav.fg', 'shell.100');
       set('nav.fgMuted', 'shell.300');
       set('nav.hover', dark ? 'shell.900' : 'shell.750');
@@ -662,6 +720,16 @@ export function createTheme({
     add(mode, '사이드바 포커스 링', H('nav.focus'), nb, uiMin);
     add(mode, '사이드바 포커스 링 / 선택', H('nav.focus'), H('nav.selected'), uiMin);
     add(mode, '사이드바 포커스 링 / 가리킴', H('nav.focus'), H('nav.hover'), uiMin);
+    if (navTone === 'light')
+      checks.push({
+        mode,
+        name: '사이드바 지금 화면이 면과 구분됨(ΔEOK)',
+        fg: H('nav.selected'),
+        bg: nb,
+        ratio: deltaE(H('nav.selected'), nb),
+        min: 2,
+        pass: deltaE(H('nav.selected'), nb) >= 2,
+      });
     for (const [name, bg] of [
       ['면', f.surface],
       ['바탕', f.canvas],
@@ -703,11 +771,12 @@ export function createTheme({
 
   const warnings = overlapWarnings({ input, refs, value, buttonText });
   const suggestions =
-    buttonText === 'white' ? inputRuleSuggestion(input, tone, vars, warnings) : [];
+    buttonText === 'white' ? inputRuleSuggestion(input, tone, navTone, vars, warnings) : [];
   return {
     input,
     tone,
     buttonText,
+    nav: navTone,
     brand: b,
     shell,
     alpha,
@@ -731,12 +800,12 @@ export function createTheme({
  * 아주 밝은 회사 색(노랑 · 하늘 · 연두): 흰 글자 규칙(A)이 주 버튼과 강조를 둘 다 어둡게 옮겼고,
  * 입력 색 바탕(B)이 대비 검사를 모두 넘고 겹침 경고를 늘리지 않으면 B를 제안한다. 값은 바꾸지 않는다.
  */
-function inputRuleSuggestion(input, tone, vars, warnings) {
+function inputRuleSuggestion(input, tone, nav, vars, warnings) {
   const button = vars.light['--tl-color-brand-default'];
   const accent = vars.light['--tl-color-brand-accent'];
   const far = Math.min(deltaE(button, input), deltaE(accent, input));
   if (far < FAR_FROM_INPUT_DE) return [];
-  const b = createTheme({ brand: input, neutral: tone, buttonText: 'input' });
+  const b = createTheme({ brand: input, neutral: tone, buttonText: 'input', nav });
   const before = new Set(warnings.map((w) => w.id));
   if (!b.ok || b.warnings.some((w) => !before.has(w.id))) return [];
   const inputButton = b.light['--tl-color-brand-default'];
@@ -878,6 +947,7 @@ export function themeCss(theme, { header = '', scope } = {}) {
     neutral: theme.tone,
     input: theme.input,
     ...(theme.buttonText !== 'white' ? { buttonText: theme.buttonText } : {}),
+    ...(theme.nav === 'light' ? { nav: theme.nav } : {}),
   });
   const sel = scope ? scopedSelectors(scope) : MODE_SELECTORS;
   const block = (mode) =>
@@ -920,6 +990,7 @@ export function readThemeChoice(css) {
       brand: v.input ?? v.brand,
       neutral: v.neutral,
       ...(v.buttonText ? { buttonText: v.buttonText } : {}),
+      ...(v.nav ? { nav: v.nav } : {}),
     };
   } catch {
     return null;

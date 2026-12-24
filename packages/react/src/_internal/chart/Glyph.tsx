@@ -1,3 +1,4 @@
+'use client';
 // 차트 상태 글리프 3종(Lucide 모양: check · triangle-alert · circle-alert). P1-02의 <Icon>이 생기면 그것으로 바꾼다.
 import type { SVGProps } from 'react';
 

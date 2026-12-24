@@ -1,3 +1,4 @@
+'use client';
 // 토스트 표시 시간 앱 설정(WCAG 2.2.1 시간 조절). 기본 · 길게 · 직접 닫기 셋이다.
 // TrellisProvider가 이 컨텍스트를 채우고(toastDuration), ToastProvider가 읽어 show()의 시간 계산에 쓴다.
 import { createContext } from 'react';

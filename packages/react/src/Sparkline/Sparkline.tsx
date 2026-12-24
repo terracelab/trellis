@@ -1,3 +1,4 @@
+'use client';
 import { SparklineContract, type SparklineProps } from '@terracelab/trellis-contracts';
 import { useId, useRef } from 'react';
 import { chartColor } from '../_internal/chart/colors.js';

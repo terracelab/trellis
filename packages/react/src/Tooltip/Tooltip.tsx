@@ -1,3 +1,4 @@
+'use client';
 import { TooltipContract, type TooltipProps } from '@terracelab/trellis-contracts';
 import { createContext, type ReactElement, type ReactNode } from 'react';
 import { Tooltip as T } from '../_headless/index.js';
@@ -17,7 +18,16 @@ const DEFAULT_DELAY = 400;
  */
 export const TooltipTriggerContext = createContext(false);
 
-export function Tooltip({
+export function Tooltip(props: TooltipWebProps) {
+  return <ControlledTooltip {...props} />;
+}
+Tooltip.displayName = TooltipContract.name;
+
+/**
+ * 열림을 바깥에서 잡을 수 있는 툴팁. open이 없으면 Tooltip과 같다.
+ * 패키지 안에서만 쓴다(CopyButton이 복사 결과를 잠깐 띄운다). 패키지 밖으로 내보내지 않는다
+ */
+export function ControlledTooltip({
   content,
   children,
   side = 'top',
@@ -25,9 +35,14 @@ export function Tooltip({
   id,
   testID,
   className,
-}: TooltipWebProps) {
+  open,
+  onOpenChange,
+}: TooltipWebProps & { open?: boolean; onOpenChange?: (open: boolean) => void }) {
   return (
-    <T.Root>
+    <T.Root
+      {...(open === undefined ? {} : { open })}
+      {...(onOpenChange ? { onOpenChange: (next: boolean) => onOpenChange(next) } : {})}
+    >
       <TooltipTriggerContext.Provider value>
         <T.Trigger render={children} delay={delay} />
       </TooltipTriggerContext.Provider>
@@ -41,7 +56,6 @@ export function Tooltip({
     </T.Root>
   );
 }
-Tooltip.displayName = TooltipContract.name;
 
 /** 붙어 있는 툴팁 묶음. 하나가 열린 뒤 옆 툴팁은 지연 없이 열린다 */
 export function TooltipProvider({

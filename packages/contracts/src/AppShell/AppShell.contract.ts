@@ -7,6 +7,8 @@ export interface AppShellTab {
   id: string;
   label: string;
   icon: IconName;
+  /** 주소. 있으면 링크로 그린다. 앱 안 주소는 TrellisProvider navigate로 옮긴다(Link와 같다) */
+  href?: string;
   count?: number;
   /** 지연 · 오류만 danger(D-35) */
   countTone?: 'neutral' | 'danger';

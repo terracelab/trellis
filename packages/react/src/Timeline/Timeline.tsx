@@ -1,3 +1,4 @@
+'use client';
 import { TimelineContract, type TimelineProps } from '@terracelab/trellis-contracts';
 import type { CSSProperties } from 'react';
 import { cx } from '../_internal/cx.js';

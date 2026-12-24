@@ -10,7 +10,7 @@ Place five things from top to bottom. Users read the numbers, look at the trend 
 | --- | --- | --- |
 | 1 | [PageHeader](../components/PageHeader.md) | Screen name, reference date and unit. Layout editing and the download button go in `actions` |
 | 2 | [FilterBar](../components/FilterBar.md) · [PeriodPicker](../components/PeriodPicker.md) | Query conditions and the period. Use PeriodPicker `compare` when a comparison is needed |
-| 3 | A row of [KpiCard](../components/KpiCard.md) | About four numbers. The change goes in `delta` and the comparison target in `delta.label` |
+| 3 | A row of [KpiCard](../components/KpiCard.md) | About four numbers. The change goes in `delta` and the comparison target in `delta.label`. The recent movement goes in `trend` (a small line next to the value) |
 | 4 | [DashboardGrid](../components/DashboardGrid.md) + [ChartCard](../components/ChartCard.md) | Chart widgets. Each widget sets `span` (columns out of 12) |
 | 5 | [DataGrid](../components/DataGrid.md) + export | The list people act on. Put DataBar and HeatCell in table cells |
 

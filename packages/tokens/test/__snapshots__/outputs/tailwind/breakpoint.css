@@ -1,0 +1,10 @@
+/* 생성물 — 수정 금지. pnpm --filter @terracelab/trellis-tokens build */
+/* theme.css의 한 갈래. 사용: @import "@terracelab/trellis-tokens/tailwind/breakpoint"; */
+/* 미디어 쿼리는 var()를 못 쓰므로 breakpoint만 값으로 둔다 */
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}

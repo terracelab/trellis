@@ -1,3 +1,4 @@
+'use client';
 import {
   DEFAULT_PERIOD_PRESETS,
   dueDays,

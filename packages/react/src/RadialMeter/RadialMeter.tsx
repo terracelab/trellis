@@ -1,3 +1,4 @@
+'use client';
 import { RadialMeterContract, type RadialMeterProps } from '@terracelab/trellis-contracts';
 import { useRef } from 'react';
 import { chartColor } from '../_internal/chart/colors.js';

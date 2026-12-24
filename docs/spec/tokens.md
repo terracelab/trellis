@@ -118,7 +118,7 @@ packages/tokens/
 
 Primitive 500 기준값: brand = 회사 색(기본 #FE5C2B, 테마 엔진 생성물, D-98) · blue #2F6BFF(PR-28 전 brand 단계 그대로, 지출 · 정보 · 차트 첫 계열 · 모듈 erp · 아바타 1) · neutral #646B78(식자재 ERP 회색 앵커 50~950) · graphite #4A4A4E(식자재 ERP 다크 무채색 앵커) · red #E5484D · green #1F9D55 · amber #F5A524 · violet #7C5CFF · teal #1BA3A3. 사이드바 톤 shell(회사 색상 · 저채도, L은 식자재 ERP 코코아 단계)도 엔진 생성물이다.
 
-"회사 색" 열이 "회사 색"인 토큰은 `packages/tokens/theme`(createTheme)이 회사 메인 색 하나로 다시 계산한다(D-97). 값은 손으로 적지 않는다. `pnpm --filter @terracelab/trellis-tokens gen:theme`이 기본 테마 = createTheme('#FE5C2B')의 결과를 alias로 쓰고 `test/default-theme.test.ts`가 대조한다(D-98). 고대비(`data-contrast="high"`)는 `semantic/color.hc-{light,dark}.json`이 회사 색 토큰 21개 · 글자 · 선 · 상태 · 금융 · 결재 글자 · 차트 격자를 덮고, 색각 친화 차트(`data-chart="cvd"`)는 `semantic/chart.cvd-{light,dark}.json`이 차트 계열 5색 · 비교색을 덮는다. 글자 크기 112 · 125(`data-font-scale`)는 tokens.css가 `type.*` · 밀도 본문 글자를 곱해 낸다(20~24px 제목은 절반, 28px 이상은 그대로).
+"회사 색" 열이 "회사 색"인 토큰은 `packages/tokens/theme`(createTheme)이 회사 메인 색 하나로 다시 계산한다(D-97). 값은 손으로 적지 않는다. `pnpm --filter @terracelab/trellis-tokens gen:theme`이 기본 테마 = createTheme('#FE5C2B')의 결과를 alias로 쓰고 `test/default-theme.test.ts`가 대조한다(D-98). 테마 입력 `nav: 'light'`는 사이드바 토큰 9개(`bg.nav` · `nav.*`)만 화면 면을 따르는 값(라이트는 흰 면, 다크는 graphite)으로 다시 계산한다(D-176, 값은 사람 확인 대기). 기본 테마(tokens.css)는 짙은 사이드바 그대로다. 고대비(`data-contrast="high"`)는 `semantic/color.hc-{light,dark}.json`이 회사 색 토큰 21개 · 글자 · 선 · 상태 · 금융 · 결재 글자 · 차트 격자를 덮고, 색각 친화 차트(`data-chart="cvd"`)는 `semantic/chart.cvd-{light,dark}.json`이 차트 계열 5색 · 비교색을 덮는다. 글자 크기 112 · 125(`data-font-scale`)는 tokens.css가 `type.*` · 밀도 본문 글자를 곱해 낸다(20~24px 제목은 절반, 28px 이상은 그대로).
 
 ## 3. 타이포그래피 토큰
 
@@ -149,9 +149,10 @@ Primitive 500 기준값: brand = 회사 색(기본 #FE5C2B, 테마 엔진 생성
 |---|---|---|---|
 | CSS 변수 | `dist/css/tokens.css` | §5 구조 | react, django, preview, tailwind |
 | 폰트 | `dist/css/fonts.css` + `dist/fonts/*.woff2` | `@font-face` Pretendard Variable, `font-display: swap` | 모든 웹 |
+| 폰트(조각) | `dist/css/fonts-subset.css` + `fonts/subset/*.woff2`(98개) · `fonts/subset/faces.json` | 글자 범위(`unicode-range`)로 나눈 `@font-face` 98개. 글꼴 이름 · 굵기 범위 · `font-display`는 `fonts.css`와 같다. 조각은 Pretendard가 배포한 파일 그대로이고 범위 표는 생성물이다(`scripts/vendor-font-subset.mjs`, D-177). 통파일 14,336자 가운데 13,289자 | 글꼴을 덜 받으려는 웹 |
 | TS(웹) | `dist/web/index.{js,d.ts}` | `tokens` = CSS 변수 참조 문자열 중첩 객체(`tokens.color.bg.surface === 'var(--tl-color-bg-surface)'`), `primitives` = raw 값, `tokenNames: readonly string[]` | react |
 | TS(네이티브) | `dist/native/index.{js,d.ts}` | `themes.light/dark`(semantic 해석값), `density.compact/comfortable/touch`, `primitives`, `typography`(RN 형식: 숫자 unitless, fontWeight 문자열, shadow → RN shadow* + elevation) | native |
-| Tailwind preset | `dist/tailwind/theme.css` | `@theme inline { --color-bg-surface: var(--tl-color-bg-surface); --spacing-4: var(--tl-space-4); … }` | 소비 앱(`@terracelab/trellis-tailwind`가 재배포) |
+| Tailwind preset | `dist/tailwind/theme.css` + 갈래 `color` · `spacing` · `radius` · `shadow` · `motion` · `type` · `breakpoint`(`.css`) | `@theme inline { --color-bg-surface: var(--tl-color-bg-surface); --spacing: 1px; --spacing-4: var(--tl-space-4); … }`. 숫자 간격은 px다(기본 배수도 1px, D-173). 갈래 파일을 모두 얹으면 theme.css와 같다 | 소비 앱(`@terracelab/trellis-tokens/tailwind` · `/tailwind/<갈래>`) |
 | Figma | `dist/figma/variables.json` | §6 스키마 | `/ds-figma-sync` 스킬 |
 | flat | `dist/json/flat.json` | `{"--tl-color-bg-surface":{"light":"#FFFFFF","dark":"#111827"},…}` | 린트(허용 값 목록), 드리프트 스캔 |
 | 문서 | `dist/docs/tokens.md` | 이름·값·대비율 표 | Storybook 문서 페이지 |

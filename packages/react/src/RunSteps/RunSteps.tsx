@@ -1,3 +1,4 @@
+'use client';
 import {
   AGENT_RUN_STATES,
   formatAmount,

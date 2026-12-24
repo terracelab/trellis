@@ -1,9 +1,36 @@
 // Storybook 설정. 스토리는 scripts/gen-stories.mjs가 generated/에 만든다(손으로 쓰지 않는다).
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
 const REACT_SRC = fileURLToPath(new URL('../../../packages/react/src/', import.meta.url));
+const GENERATED = fileURLToPath(new URL('../generated/', import.meta.url));
+
+/**
+ * 컴포넌트 CSS를 싣는 방법을 바꿔 보는 검사용 빌드(PR-91). 보통 빌드는 styles.css를 그대로 싣는다.
+ * - TRELLIS_CSS_ORDER=reverse: styles.css의 @import를 거꾸로 싣는다. 이 빌드가 같은 스냅샷을 통과하면
+ *   컴포넌트 CSS는 파일 순서에 기대지 않는다(pnpm vrt:css-order).
+ * - TRELLIS_CSS_ORDER=slot: 컴포넌트 CSS 자리에 표시 규칙 하나만 둔다. scripts/check-css-entries.mjs가
+ *   그 자리에 컴포넌트별 진입점(css/<Name>.css)의 CSS를 넣고 보통 빌드와 견준다.
+ */
+const CSS_SLOT = '.tl-css-entries-slot';
+function stylesEntry(): string {
+  const entry = `${REACT_SRC}styles.css`;
+  const mode = process.env.TRELLIS_CSS_ORDER;
+  if (mode !== 'reverse' && mode !== 'slot') return entry;
+  mkdirSync(GENERATED, { recursive: true });
+  const out = `${GENERATED}styles.${mode}.css`;
+  if (mode === 'slot') {
+    writeFileSync(out, `${CSS_SLOT} {\n  --tl-css-entries-slot: 1;\n}\n`);
+    return out;
+  }
+  const imports = [...readFileSync(entry, 'utf8').matchAll(/@import '\.\/(.+?)';/g)].map(
+    (m) => `@import '${REACT_SRC}${m[1]}';`,
+  );
+  writeFileSync(out, `${imports.reverse().join('\n')}\n`);
+  return out;
+}
 
 const config: StorybookConfig = {
   framework: { name: '@storybook/react-vite', options: {} },
@@ -28,7 +55,7 @@ const config: StorybookConfig = {
           },
           {
             find: /^@terracelab\/trellis-react\/styles\.css$/,
-            replacement: `${REACT_SRC}styles.css`,
+            replacement: stylesEntry(),
           },
         ],
         dedupe: ['react', 'react-dom'],

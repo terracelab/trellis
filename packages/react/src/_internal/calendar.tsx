@@ -1,3 +1,4 @@
+'use client';
 // 달력 격자(D-11: react-day-picker + 자체 스타일). 값은 'YYYY-MM-DD' 문자열로만 주고받는다.
 import { formatDate, weekdayName } from '@terracelab/trellis-contracts';
 import { useEffect, useRef, useState } from 'react';

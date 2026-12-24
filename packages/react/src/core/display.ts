@@ -4,6 +4,8 @@ export { ModuleIcon, moduleInfo } from '../ModuleIcon/ModuleIcon.js';
 export { StatusDot } from '../StatusDot/StatusDot.js';
 export { DueBadge, dueHourState, dueState, type DueState } from '../DueBadge/DueBadge.js';
 export { KpiCard, kpiDeltaText, kpiValue } from '../KpiCard/KpiCard.js';
+export { QrCode, type QrCodeWebProps } from '../QrCode/QrCode.js';
+export { downloadQrCode, serializeQrCode, type QrDownloadOptions } from '../QrCode/download.js';
 export { NotificationCard } from '../NotificationCard/NotificationCard.js';
 export { EmptyState } from '../EmptyState/EmptyState.js';
 export { Skeleton } from '../Skeleton/Skeleton.js';

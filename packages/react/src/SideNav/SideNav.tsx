@@ -1,3 +1,4 @@
+'use client';
 import {
   formatCount,
   SideNavContract,
@@ -7,6 +8,7 @@ import {
 } from '@terracelab/trellis-contracts';
 import { useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';
+import { useLinkClick } from '../_internal/navigate.js';
 import { ShellSidebarCollapsedContext } from '../_internal/shell-context.js';
 import { Icon } from '../Icon/Icon.js';
 import { useMessages } from '../_internal/locale.js';
@@ -46,6 +48,8 @@ function Item({
   const hasChildren = !!item.children?.length;
   const listId = useId();
   const shown = hasChildren && open && !collapsed;
+  // 앱 안 주소는 TrellisProvider navigate로 옮긴다(Link와 같다, PR-84). 새 탭 · 바깥 주소는 브라우저에 맡긴다
+  const onLinkClick = useLinkClick(item.href, { onPress: () => onNavigate?.(item.id) });
   // 지금 화면이 접힌 하위 메뉴 안으로 바뀌면 연다
   useOnActiveEnter(
     activeId,
@@ -90,7 +94,7 @@ function Item({
           {body}
         </button>
       ) : item.href ? (
-        <a {...common} href={item.href} onClick={() => onNavigate?.(item.id)}>
+        <a {...common} href={item.href} onClick={onLinkClick}>
           {body}
         </a>
       ) : (

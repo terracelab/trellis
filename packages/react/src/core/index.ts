@@ -5,10 +5,11 @@ export {
 } from '../TrellisProvider/TrellisProvider.js';
 export { useLocale, useMessages, type Translate } from '../_internal/locale.js';
 export { BREAKPOINTS, useBreakpoint, type Breakpoint } from '../_internal/breakpoint.js';
-export { Icon } from '../Icon/Icon.js';
+export { Icon, type IconSourceWeb, type IconWebProps } from '../Icon/Icon.js';
 export { Spinner } from '../Spinner/Spinner.js';
 export { Button, type ButtonWebProps } from '../Button/Button.js';
 export { IconButton, type IconButtonWebProps } from '../IconButton/IconButton.js';
+export { CopyButton, type CopyButtonWebProps } from '../CopyButton/CopyButton.js';
 export { Badge } from '../Badge/Badge.js';
 export { Card, type CardWebProps } from '../Card/Card.js';
 export { Input, type InputWebProps } from '../Input/Input.js';

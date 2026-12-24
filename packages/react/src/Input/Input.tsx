@@ -1,3 +1,4 @@
+'use client';
 import { InputContract, type InputProps } from '@terracelab/trellis-contracts';
 import { useState, type InputHTMLAttributes, type Ref } from 'react';
 import { cx } from '../_internal/cx.js';

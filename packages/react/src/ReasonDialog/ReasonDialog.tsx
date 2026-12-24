@@ -1,3 +1,4 @@
+'use client';
 import { ReasonDialogContract, type ReasonDialogProps } from '@terracelab/trellis-contracts';
 import {
   useEffect,

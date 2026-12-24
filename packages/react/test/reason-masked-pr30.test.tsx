@@ -233,7 +233,8 @@ describe('MaskedValue', () => {
       fireEvent.click(screen.getByRole('button', { name: '주민등록번호 복사' }));
     });
     expect(writeText).toHaveBeenCalledWith('920415-2345678');
-    expect(screen.getByTestId('m').querySelector('[aria-live="polite"]')).toHaveTextContent(
+    // 복사 결과는 CopyButton의 알림 글자로 읽힌다(PR-88)
+    expect(screen.getByTestId('m').querySelector('[role="status"]')).toHaveTextContent(
       '복사했습니다',
     );
     fireEvent.click(toggle);

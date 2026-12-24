@@ -1,3 +1,4 @@
+'use client';
 import {
   IssueListContract,
   type IssueItem,

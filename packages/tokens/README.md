@@ -32,9 +32,11 @@ import '@terracelab/trellis-tokens/tokens.css'; // --tl-* 변수
 | --- | --- |
 | `@terracelab/trellis-tokens` | TypeScript 객체 `tokens` · `tokenNames` |
 | `@terracelab/trellis-tokens/tokens.css` | CSS 변수 |
-| `@terracelab/trellis-tokens/fonts.css` | 글꼴 선언 |
+| `@terracelab/trellis-tokens/fonts.css` | 글꼴 선언. Pretendard Variable 한 파일(2.0MB) |
+| `@terracelab/trellis-tokens/fonts-subset.css` | 글자 범위로 나눈 글꼴 선언. 화면에 나온 글자가 든 조각만 받습니다 |
 | `@terracelab/trellis-tokens/theme` | 회사 색 하나로 테마를 계산하는 `createTheme` |
-| `@terracelab/trellis-tokens/tailwind` | Tailwind v4 테마 CSS |
+| `@terracelab/trellis-tokens/tailwind` | Tailwind v4 테마 CSS. 간격 숫자는 px입니다 |
+| `@terracelab/trellis-tokens/tailwind/color` · `spacing` · `radius` · `shadow` · `motion` · `type` · `breakpoint` | 테마를 갈래로 나눈 CSS. 간격을 빼고 받을 때 씁니다 |
 | `@terracelab/trellis-tokens/native` | React Native용 객체 |
 | `@terracelab/trellis-tokens/figma` | Figma 변수 JSON |
 

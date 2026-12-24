@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 
 /** 화면 좌표의 사각형(getBoundingClientRect 모양) */

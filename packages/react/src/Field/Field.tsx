@@ -1,3 +1,4 @@
+'use client';
 import { FieldContract, type FieldProps } from '@terracelab/trellis-contracts';
 import { useCallback, useId, useState, type ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

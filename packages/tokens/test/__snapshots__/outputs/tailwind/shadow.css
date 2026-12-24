@@ -1,0 +1,8 @@
+/* 생성물 — 수정 금지. pnpm --filter @terracelab/trellis-tokens build */
+/* theme.css의 한 갈래. 사용: @import "@terracelab/trellis-tokens/tailwind/shadow"; */
+@theme inline {
+  /* shadow.* → --shadow-* */
+  --shadow-sm: var(--tl-shadow-sm);
+  --shadow-md: var(--tl-shadow-md);
+  --shadow-lg: var(--tl-shadow-lg);
+}

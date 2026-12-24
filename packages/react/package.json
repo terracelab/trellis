@@ -1,6 +1,6 @@
 {
   "name": "@terracelab/trellis-react",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "웹 React 컴포넌트",
   "type": "module",
   "license": "Apache-2.0",
@@ -53,6 +53,11 @@
       "@terracelab/source": "./src/styles.css",
       "default": "./dist/styles.css"
     },
+    "./css/*.css": {
+      "@terracelab/source": "./src/css/*.css",
+      "default": "./dist/css/*.css"
+    },
+    "./css/index.json": "./dist/css/index.json",
     "./package.json": "./package.json",
     "./docs/*": "./dist/docs/*"
   },

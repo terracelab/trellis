@@ -10,7 +10,7 @@ variant 3 × size 5(xs · sm · md · lg · xl), count 유무.
 ## States
 default · hover · active · focus · disabled.
 ## 동작
-label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다.
+label은 `aria-label`이 되고, 가리킬 때와 키보드 포커스에 Trellis Tooltip으로 보인다. 브라우저 `title`은 쓰지 않는다(키보드로는 뜨지 않고 모양이 제각각이다). 바깥에서 Tooltip으로 감싸면 그 Tooltip 하나만 뜬다(다른 글자 · 위치가 필요할 때). count가 있으면 이름 뒤에 숫자를 붙인다("알림 6"). 보이는 숫자와 같은 낱말이어야 음성 명령으로도 누를 수 있다. `icon`은 Trellis 아이콘 이름을 받고, Trellis 아이콘에 없는 앱의 글리프는 이름 대신 SVG 요소를 준다(Icon의 `svg`와 같다, PR-87). 칸 크기는 같다.
 ## 접근성
 아이콘은 장식, 이름은 label. 툴팁 글자는 이름과 같다. pressed가 있으면 `aria-pressed`. native disabled면 툴팁이 뜨지 않는다.
 ## 밀도

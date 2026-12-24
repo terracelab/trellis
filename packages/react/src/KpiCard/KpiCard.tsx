@@ -1,9 +1,11 @@
+'use client';
 import {
   formatAmount,
   formatCompactWon,
   formatCurrency,
   formatDelta,
   formatPercent,
+  KPI_TREND_SIZE,
   KpiCardContract,
   RRN_MASK_CHAR,
   type CurrencyCode,
@@ -18,6 +20,7 @@ import { Button } from '../Button/Button.js';
 import { Delta } from '../Delta/Delta.js';
 import { Icon } from '../Icon/Icon.js';
 import { Skeleton } from '../Skeleton/Skeleton.js';
+import { Sparkline } from '../Sparkline/Sparkline.js';
 import { useLocale, useMessages } from '../_internal/locale.js';
 
 type Format = NonNullable<KpiCardProps['format']>;
@@ -71,6 +74,7 @@ export function KpiCard({
   digits,
   finance,
   delta,
+  trend,
   caption,
   icon,
   size = 'md',
@@ -89,6 +93,41 @@ export function KpiCard({
   const shown = kpiValue(value, format, unit, currency, locale, digits);
   const failed = Boolean(error) && !loading;
   const hidden = Boolean(masked) && !loading && !failed;
+
+  const figure = (
+    <>
+      <span className="tl-kpi-card__value">
+        <span className="tl-kpi-card__number" data-finance={finance}>
+          {shown.text}
+        </span>
+        {shown.unit && <span className="tl-kpi-card__unit">{shown.unit}</span>}
+      </span>
+      {delta && (
+        <Delta
+          className="tl-kpi-card__delta"
+          size="sm"
+          value={delta.value}
+          label={delta.label}
+          format={delta.format ?? 'percent'}
+          polarity={delta.polarity ?? 'finance'}
+          {...(shown.unit && delta.format === 'number' ? { unit: shown.unit } : {})}
+        />
+      )}
+    </>
+  );
+  // 추이선(PR-87)의 이름: 축 · 값이 없는 모양이라 첫 값과 끝 값을 글로 준다(Sparkline 규칙)
+  const trendPoint = (v: number) => {
+    const p = kpiValue(v, format, unit, currency, locale, digits);
+    return `${p.text}${p.unit ?? ''}`;
+  };
+  const trendLabel =
+    trend &&
+    (trend.label ??
+      t('kpiCard.trend', {
+        label,
+        from: trendPoint(trend.data[0] ?? 0),
+        to: trendPoint(trend.data[trend.data.length - 1] ?? 0),
+      }));
 
   const valueBlock = loading ? (
     <span className="tl-kpi-card__placeholder">
@@ -137,27 +176,25 @@ export function KpiCard({
         {typeof masked === 'string' ? masked : t('kpiCard.masked')}
       </span>
     </>
+  ) : trend ? (
+    // 값 · 증감 오른쪽에 추이선. 카드가 좁으면 추이선이 아래 줄로 내려간다
+    <span className="tl-kpi-card__figure">
+      <span className="tl-kpi-card__figure-main">{figure}</span>
+      <Sparkline
+        className="tl-kpi-card__trend"
+        data={trend.data}
+        width={KPI_TREND_SIZE[size].width}
+        height={KPI_TREND_SIZE[size].height}
+        area={trend.area ?? true}
+        color={trend.color ?? 'series-1'}
+        animateChanges={trend.animateChanges ?? false}
+        ariaLabel={trendLabel as string}
+      />
+    </span>
   ) : (
-    <>
-      <span className="tl-kpi-card__value">
-        <span className="tl-kpi-card__number" data-finance={finance}>
-          {shown.text}
-        </span>
-        {shown.unit && <span className="tl-kpi-card__unit">{shown.unit}</span>}
-      </span>
-      {delta && (
-        <Delta
-          className="tl-kpi-card__delta"
-          size="sm"
-          value={delta.value}
-          label={delta.label}
-          format={delta.format ?? 'percent'}
-          polarity={delta.polarity ?? 'finance'}
-          {...(shown.unit && delta.format === 'number' ? { unit: shown.unit } : {})}
-        />
-      )}
-    </>
+    figure
   );
+  const drawn = Boolean(trend) && !loading && !failed && !hidden;
 
   const body = (
     <>
@@ -179,6 +216,7 @@ export function KpiCard({
     'data-size': size,
     'data-state': loading ? 'loading' : failed ? 'error' : undefined,
     'data-masked': hidden || undefined,
+    'data-trend': drawn || undefined,
     'aria-busy': loading || undefined,
   };
 

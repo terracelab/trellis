@@ -1,3 +1,4 @@
+'use client';
 // Field ↔ 입력 부품 연결. Field가 id · 설명 id · 오류 · 필수 · 비활성을 내려 주고, 입력 부품은 useFieldControl로 받는다.
 // Field 밖에서도 입력 부품은 혼자 동작한다(값은 props가 이긴다).
 import { createContext, useContext, useEffect, useId } from 'react';

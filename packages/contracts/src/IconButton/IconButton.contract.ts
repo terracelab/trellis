@@ -1,8 +1,9 @@
-import type { IconName } from '@terracelab/trellis-icons';
 import { defineContract, SIZES, type ContractBase, type Size } from '../_base.js';
+import type { IconSource } from '../Icon/Icon.contract.js';
 
 export interface IconButtonProps extends ContractBase {
-  icon: IconName;
+  /** Trellis 아이콘 이름 또는 앱이 가진 SVG 요소(PR-87) */
+  icon: IconSource;
   /** 접근성 이름이자 툴팁. 동사 어간(알림 · 설정 · 닫기) */
   label: string;
   variant?: 'ghost' | 'secondary' | 'primary';
@@ -21,7 +22,11 @@ export const IconButtonContract = defineContract<IconButtonProps>({
   props: {
     id: { type: 'string', description: 'DOM id' },
     testID: { type: 'string', description: '테스트 식별자' },
-    icon: { type: 'IconName', required: true, description: '아이콘' },
+    icon: {
+      type: 'IconName | ReactElement',
+      required: true,
+      description: '아이콘(이름 또는 앱이 가진 SVG)',
+    },
     label: { type: 'string', required: true, description: '접근성 이름 · 툴팁' },
     variant: {
       type: "'ghost' | 'secondary' | 'primary'",

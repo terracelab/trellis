@@ -1,3 +1,4 @@
+'use client';
 import { SuggestionChipsContract, type SuggestionChipsProps } from '@terracelab/trellis-contracts';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';

@@ -13,6 +13,8 @@
   font-size: var(--tl-type-label-font-size);
   line-height: var(--tl-type-label-line-height);
   font-weight: var(--tl-font-weight-600);
+  /* 버튼 모양 링크(href)에 밑줄이 없게 */
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;

@@ -1,3 +1,4 @@
+'use client';
 // 칸 편집. 평소에는 값이 보이는 단추이고, 누르거나 Enter를 치면 입력 칸이 된다.
 // Enter 저장 · Esc 취소 · 칸을 떠나면 저장(값이 틀리면 원래대로). 틀린 값은 칸 아래에 이유를 보인다.
 import { formatAmount, type DataGridEditor } from '@terracelab/trellis-contracts';

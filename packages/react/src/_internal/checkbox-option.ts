@@ -1,3 +1,4 @@
+'use client';
 // CheckboxGroup 선택지 하나가 안의 Checkbox에 넘기는 것. Checkbox의 공개 props는 그대로 두고 묶음 안에서만 쓴다.
 // 혼자 쓰는 Checkbox로 바로 저장하는 설정은 Switch다(Checkbox 금지 사항). 바로 저장은 선택지 묶음에만 있다.
 import { createContext, useContext } from 'react';

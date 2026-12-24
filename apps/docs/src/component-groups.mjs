@@ -66,15 +66,15 @@ export const COMPONENT_GROUPS = [
       ko: '동작을 실행하는 단추와 동작 묶음입니다. 단추 · 아이콘 단추 · 더 보기 메뉴 · 도구 줄 · 폼 아래 저장 줄이 있습니다.',
       en: 'Buttons and groups of actions: buttons, icon buttons, overflow menus, toolbars and the save bar under a form.',
     },
-    names: ['ActionBar', 'Button', 'ContextMenu', 'IconButton', 'Menu', 'Toolbar'],
+    names: ['ActionBar', 'Button', 'ContextMenu', 'CopyButton', 'IconButton', 'Menu', 'Toolbar'],
   },
   {
     id: 'inputs',
     ko: '입력',
     en: 'Inputs',
     intro: {
-      ko: '값 하나를 받는 기본 입력입니다. 글자 · 선택 · 켜고 끄기 · 날짜와 시각 · 파일을 받습니다. 라벨과 오류는 Field로 붙입니다.',
-      en: 'Basic inputs that take one value: text, choices, toggles, dates and times, and files. Labels and errors come from Field.',
+      ko: '값 하나를 받는 기본 입력입니다. 글자 · 선택 · 켜고 끄기 · 날짜와 시각 · 색 · 파일을 받습니다. 라벨과 오류는 Field로 붙입니다.',
+      en: 'Basic inputs that take one value: text, choices, toggles, dates and times, colors and files. Labels and errors come from Field.',
     },
     guide: {
       slug: 'forms',
@@ -85,6 +85,7 @@ export const COMPONENT_GROUPS = [
     names: [
       'Checkbox',
       'CheckboxGroup',
+      'ColorField',
       'DateField',
       'FileUpload',
       'Input',
@@ -158,8 +159,8 @@ export const COMPONENT_GROUPS = [
     en: 'Display',
     fill: ['KpiCard'],
     intro: {
-      ko: '상태와 값을 짧게 보여 줍니다. 상태 배지 · 상태 점 · 태그 · 기한 · 증감 · 지표 카드 · 아이콘 · 가린 개인정보 · 금액 계산 줄이 있습니다.',
-      en: 'Show status and values briefly: status badges and dots, tags, due dates, deltas, KPI cards, icons, masked personal data and amount breakdowns.',
+      ko: '상태와 값을 짧게 보여 줍니다. 상태 배지 · 상태 점 · 태그 · 기한 · 증감 · 지표 카드 · 아이콘 · QR 코드 · 가린 개인정보 · 금액 계산 줄이 있습니다.',
+      en: 'Show status and values briefly: status badges and dots, tags, due dates, deltas, KPI cards, icons, QR codes, masked personal data and amount breakdowns.',
     },
     names: [
       'AmountBreakdown',
@@ -170,6 +171,7 @@ export const COMPONENT_GROUPS = [
       'KpiCard',
       'MaskedValue',
       'ModuleIcon',
+      'QrCode',
       'StatusDot',
       'Tag',
     ],

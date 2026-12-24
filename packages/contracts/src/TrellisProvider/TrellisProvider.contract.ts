@@ -11,6 +11,8 @@ export interface TrellisThemeInput {
   neutral?: 'cool' | 'neutral' | 'warm';
   /** 주 버튼 글자 규칙(D-97 정한 것 1). white = 흰 글자 우선(기본) · input = 입력 색 바탕 */
   buttonText?: 'white' | 'input';
+  /** 사이드바 톤(D-176). dark = 회사 색상의 저채도 짙은 톤(기본) · light = 화면 면을 따른다(라이트는 흰색, 다크는 짙은 회색) */
+  nav?: 'dark' | 'light';
 }
 
 export interface TrellisProviderProps extends ContractBase {
@@ -58,7 +60,7 @@ export const TrellisProviderContract = defineContract<TrellisProviderProps>({
       description: '컴포넌트 문구 언어',
     },
     theme: {
-      type: "'light' | 'dark' | { mode?, brand?, neutral?, buttonText? }",
+      type: "'light' | 'dark' | { mode?, brand?, neutral?, buttonText?, nav? }",
       description: 'html data-theme, 또는 회사 테마(회사 메인 색 하나 → 회사 색 토큰 21개 × 4모드)',
     },
     scope: {

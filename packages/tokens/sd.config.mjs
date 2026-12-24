@@ -7,7 +7,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import StyleDictionary from 'style-dictionary';
-import { tokensCss, fontsCss } from './sd/formats/css.mjs';
+import { tokensCss, fontsCss, fontsSubsetCss } from './sd/formats/css.mjs';
 import { docs } from './sd/formats/docs.mjs';
 import { figma } from './sd/formats/figma.mjs';
 import { flat } from './sd/formats/flat.mjs';
@@ -19,6 +19,8 @@ import { registerNativeTransforms } from './sd/transforms/native.mjs';
 
 const PKG = dirname(fileURLToPath(import.meta.url));
 const SRC = join(PKG, 'src');
+/** 조각 글꼴의 파일 · 글자 범위 표(생성물, scripts/vendor-font-subset.mjs) */
+const FONT_SUBSET = JSON.parse(readFileSync(join(PKG, 'fonts/subset/faces.json'), 'utf8'));
 
 registerNameTransform(StyleDictionary);
 registerNativeTransforms(StyleDictionary);
@@ -161,9 +163,10 @@ export async function build({ outDir = join(PKG, 'dist') } = {}) {
   const files = {
     'css/tokens.css': tokensCss(b),
     'css/fonts.css': fontsCss(b),
+    'css/fonts-subset.css': fontsSubsetCss(b, FONT_SUBSET.faces),
     ...web(b),
     ...native(b),
-    'tailwind/theme.css': tailwind(b),
+    ...tailwind(b),
     'figma/variables.json': figma(b),
     'json/flat.json': flat(b),
     'json/modules.json': readFileSync(join(SRC, 'modules.json'), 'utf8'),

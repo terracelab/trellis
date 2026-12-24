@@ -1,3 +1,4 @@
+'use client';
 import { TagContract, type TagProps } from '@terracelab/trellis-contracts';
 import type { ReactNode } from 'react';
 import { Avatar } from '../Avatar/Avatar.js';

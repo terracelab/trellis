@@ -6,7 +6,7 @@
 ## Props
 contract 표.
 ## Variants
-locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText }`).
+locale ko · en. theme: 모드 문자열(`'light' | 'dark'`) 또는 회사 테마 객체(`{ mode, brand, neutral, buttonText, nav }`). `nav: 'light'`는 사이드바를 화면 면과 같은 밝은 톤으로 바꾼다(기본은 회사 색상의 짙은 톤).
 ## States
 default. 나머지는 해당 없음.
 ## 동작

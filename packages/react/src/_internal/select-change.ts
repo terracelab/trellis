@@ -1,3 +1,4 @@
+'use client';
 // Base UI Select가 스스로 고친 값을 가린다(PR-81 · D-171).
 // Base UI 1.9는 reason 'none'으로 값을 세 곳에서 바꾼다.
 //   1. 항목 목록이 바뀐 뒤 자동 초기화(SelectPositioner onMapChange). 직전 값이 목록에 없으면 처음 값이나 null,

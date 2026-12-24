@@ -1,3 +1,4 @@
+'use client';
 import { LegendContract, type LegendProps } from '@terracelab/trellis-contracts';
 import { chartColor } from '../_internal/chart/colors.js';
 import { cx } from '../_internal/cx.js';

@@ -1,3 +1,4 @@
+'use client';
 import { DrawerContract, type DrawerProps } from '@terracelab/trellis-contracts';
 import {
   createContext,

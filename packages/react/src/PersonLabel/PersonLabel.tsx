@@ -1,3 +1,4 @@
+'use client';
 import {
   PersonLabelContract,
   PRESENCE_TONES,

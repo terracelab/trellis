@@ -38,6 +38,7 @@ To copy screen blocks or to fix Trellis in place while you build a service, add 
 
 - React 19 and react-dom 19 (peer). Charts draw their own SVG, so no chart library is installed.
 - Bundler: a tool that understands ESM, such as Vite, Next.js or Astro. The packages ship ESM only.
+- In the Next.js App Router, server components import the components as they are. The Next.js App Router section of [CSS, themes and density](setup.md) shows where each piece goes.
 - Install **the same version** of every `@terracelab/trellis-*` package. If you mix versions, tokens and components fall out of step.
 
 ## Check

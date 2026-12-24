@@ -1,3 +1,4 @@
+'use client';
 // 값이 바뀔 때 이전 값에서 새 값으로 옮긴다(animateChanges, PR-82 · D-172).
 // 보간(키 맞추기 · 0에서 시작 · 옮기는 중 다시 바뀌면 지금 값에서 출발)은 contracts charts/geom/tween.ts가 하고,
 // 여기는 프레임 시계(requestAnimationFrame)만 돈다. 경로(d)나 SVG 속성을 CSS로 전환하지 않고

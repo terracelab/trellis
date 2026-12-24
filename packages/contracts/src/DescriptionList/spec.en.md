@@ -12,7 +12,7 @@ examples:
 ## Purpose
 Use it to show the attributes of one record as label and value pairs on a detail screen or in a drawer. Typical attributes are business partner, business registration number and payment terms. Use FormSection with Field for input, and a table to compare several records.
 ## Anatomy
-list (`<dl>`, grid of `columns` columns) · item (`<div>`) · label (`<dt>`, `type.label` `fg.tertiary`) · value (`<dd>`, `density.body-font-size` `fg.primary`) · copy (IconButton sm, copy → check).
+list (`<dl>`, grid of `columns` columns) · item (`<div>`) · label (`<dt>`, `type.label` `fg.tertiary`) · value (`<dd>`, `density.body-font-size` `fg.primary`) · copy (CopyButton sm, copy → check).
 ## Props
 Generated from the contract.
 ## Variants
@@ -20,7 +20,7 @@ columns 1 · 2 · 3 × layout horizontal (label column 120 in compact, 140 in co
 ## States
 default · hover · focus (copy button).
 ## Behavior
-span is reduced so it never exceeds columns. Pressing the copy button of a copyable item writes copyText to the clipboard. Without copyText, it writes the value when the value is text or a number. The icon then changes to check for 2 seconds. An empty value shows `–`. On narrow screens (under 640), the list becomes 1 column. A Link in a value (no variant) uses the body text color with a light underline (`border.strong`) that is always there, and the underline darkens on hover (PR-61, D-168). Values mix links and plain text, so without color a link would not look pressable.
+span is reduced so it never exceeds columns. The copy button of a copyable item is a CopyButton (sm, PR-88). Pressing it writes copyText to the clipboard. Without copyText, it writes the value when the value is text or a number. The icon then changes to check for 2 seconds and the tooltip shows `복사했습니다` (copied). When copying fails, the tooltip and the status text say so. An empty value shows `–`. On narrow screens (under 640), the list becomes 1 column. A Link in a value (no variant) uses the body text color with a light underline (`border.strong`) that is always there, and the underline darkens on hover (PR-61, D-168). Values mix links and plain text, so without color a link would not look pressable.
 ## Accessibility
 Uses `<dl>` · `<dt>` · `<dd>` pairs. The copy button's name is `<라벨> 복사` (copy <label>). After copying, screen readers read the hidden status text `복사했습니다` (copied). Tab reaches the copy button, and Enter or Space presses it.
 ## Density

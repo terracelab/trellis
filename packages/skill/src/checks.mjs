@@ -148,12 +148,60 @@ export function themeViolations(css) {
     .filter((v) => !THEME_ALLOWED.includes(v));
 }
 
+/** 글꼴 CSS를 불러오는 줄: fonts.css(통파일) 또는 fonts-subset.css(글자 범위로 나눈 조각) */
+export const FONTS_IMPORT = /trellis-tokens\/fonts(?:-subset)?\.css/;
+/** 컴포넌트 CSS를 불러오는 줄: styles.css 또는 컴포넌트별 진입점 */
+export const STYLES_IMPORT = /trellis-react\/(?:styles\.css|css\/[A-Za-z0-9]+\.css)/;
+const ENTRY_IMPORT = /trellis-react\/css\/([A-Za-z0-9]+)\.css/g;
+
+/**
+ * 컴포넌트별 CSS(css/<Name>.css)를 쓰는 앱에서 CSS가 빠진 컴포넌트.
+ * 앱이 Trellis에서 import한 이름마다 그 컴포넌트에 필요한 CSS 파일이 불러온 진입점들에 다 들어 있는지 본다.
+ * @param {Iterable<string>} texts  앱 소스(JS · CSS) 글
+ * @param {{ components: Record<string, string[]>, exports: Record<string, string> }} index  react dist/css/index.json
+ * @returns {{ entries: string[], missing: string[], unknown: string[], wildcard: boolean }}
+ *   entries = 불러온 진입점, missing = CSS가 빠진 컴포넌트, unknown = 없는 진입점 이름,
+ *   wildcard = `import * as`라 쓰는 컴포넌트를 알 수 없음
+ */
+export function missingCssEntries(texts, index) {
+  const entries = new Set();
+  const used = new Set();
+  let wildcard = false;
+  for (const text of texts) {
+    for (const m of text.matchAll(ENTRY_IMPORT)) entries.add(m[1]);
+    for (const m of text.matchAll(
+      /import\s+(type\s+)?([^'";]*?)\s+from\s*['"]@terracelab\/trellis-react(?:\/(?:core|charts|form))?['"]/g,
+    )) {
+      if (m[1]) continue;
+      if (/\*\s+as\s/.test(m[2])) wildcard = true;
+      const named = /\{([^}]*)\}/.exec(m[2]);
+      for (const part of named ? named[1].split(',') : []) {
+        const item = part.trim();
+        if (!item || /^type\s/.test(item)) continue;
+        const owner = index.exports[item.split(/\s+as\s+/)[0]];
+        if (owner) used.add(owner);
+      }
+    }
+  }
+  const have = new Set([...entries].flatMap((name) => index.components[name] ?? []));
+  return {
+    entries: [...entries].sort(),
+    missing: [...used].filter((name) => index.components[name].some((f) => !have.has(f))).sort(),
+    unknown: [...entries].filter((name) => !index.components[name]).sort(),
+    wildcard,
+  };
+}
+
 /** 진입 파일의 CSS import 순서. JS의 import 줄과 CSS의 @import 줄을 같은 방식으로 본다 */
 export function cssOrderProblems(entry) {
   const at = (needle) => entry.indexOf(needle);
-  const fonts = at('trellis-tokens/fonts.css');
+  // 글꼴: fonts.css나 fonts-subset.css 가운데 첫 줄
+  const fonts = entry.search(FONTS_IMPORT);
+  const fullFont = at('trellis-tokens/fonts.css');
+  const subsetFont = at('trellis-tokens/fonts-subset.css');
   const tokens = at('trellis-tokens/tokens.css');
-  const styles = at('trellis-react/styles.css');
+  // 컴포넌트 CSS: styles.css 하나 또는 컴포넌트별 진입점(css/<Name>.css) 가운데 첫 줄
+  const styles = entry.search(STYLES_IMPORT);
   const theme = entry.search(/import ['"][^'"]*theme\.css['"]/);
   const ui = at('trellis-blocks/ui.css');
   const out = [];
@@ -162,6 +210,9 @@ export function cssOrderProblems(entry) {
   if (styles < 0) out.push('@terracelab/trellis-react/styles.css import가 없다');
   if (fonts >= 0 && tokens >= 0 && fonts > tokens)
     out.push('fonts.css가 tokens.css보다 먼저여야 한다');
+  // 둘을 함께 실을 때 통파일이 뒤에 있으면 모든 글자를 통파일로 그려 조각을 받지 않는다
+  if (fullFont >= 0 && subsetFont >= 0 && fullFont > subsetFont)
+    out.push('fonts.css를 fonts-subset.css와 함께 실을 때는 fonts.css가 먼저여야 한다');
   if (tokens >= 0 && styles >= 0 && tokens > styles)
     out.push('tokens.css가 styles.css보다 먼저여야 한다');
   if (theme >= 0 && tokens >= 0 && theme < tokens)

@@ -1,3 +1,4 @@
+'use client';
 // 축 · 격자(D-162). 격자는 chart.grid 가로선만, 축 글자는 chart.axis + type.caption + 고정폭 숫자(charts.css).
 // 축선 · 눈금선은 그리지 않는다.
 import type { PlotBox } from './frame.js';

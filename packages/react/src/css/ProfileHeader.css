@@ -1,0 +1,10 @@
+/* 생성물 — scripts/build-css.mjs. ProfileHeader에 필요한 CSS(안에서 그리는 컴포넌트 포함). 순서는 styles.css와 같다 */
+@import '../Avatar/Avatar.css';
+@import '../Badge/Badge.css';
+@import '../Icon/Icon.css';
+@import '../ProfileHeader/ProfileHeader.css';
+@import '../StatusDot/StatusDot.css';
+@import '../_internal/a11y-modes.css';
+@import '../_internal/elevation.css';
+@import '../_internal/focus.css';
+@import '../_internal/scrollbar.css';

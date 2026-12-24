@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { build } from '../sd.config.mjs';
 
 const EXPECTED = [
+  'css/fonts-subset.css',
   'css/fonts.css',
   'css/tokens.css',
   'docs/tokens.md',
@@ -15,7 +16,14 @@ const EXPECTED = [
   'json/modules.json',
   'native/index.d.ts',
   'native/index.js',
+  'tailwind/breakpoint.css',
+  'tailwind/color.css',
+  'tailwind/motion.css',
+  'tailwind/radius.css',
+  'tailwind/shadow.css',
+  'tailwind/spacing.css',
   'tailwind/theme.css',
+  'tailwind/type.css',
   'web/index.d.ts',
   'web/index.js',
 ];
@@ -30,7 +38,7 @@ beforeAll(async () => {
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 describe('outputs', () => {
-  it('tokens.md §4의 산출물 8종(+ 모듈 레지스트리)', () => {
+  it('tokens.md §4의 산출물 8종(+ 모듈 레지스트리 · Tailwind 갈래 7)', () => {
     expect(written).toEqual(EXPECTED);
   });
 

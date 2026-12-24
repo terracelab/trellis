@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar } from '../Avatar/Avatar.js';
+import { TrellisProvider } from '../TrellisProvider/TrellisProvider.js';
 import { SideNav } from './SideNav.js';
 
 const groups = [
@@ -146,5 +147,32 @@ export function CollapsedFooter() {
         />
       </div>
     </div>
+  );
+}
+
+const linkItems = [
+  { id: 'links', label: '링크', icon: 'link' as const, href: '/links' },
+  { id: 'qr', label: 'QR 코드', icon: 'qr-code' as const, href: '/qr' },
+  { id: 'stats', label: '통계', icon: 'chart-bar' as const, href: '/stats' },
+];
+
+/** 링크 항목 — href가 있는 항목은 링크다. 앱 안 주소는 TrellisProvider navigate로 옮겨 문서를 다시 불러오지 않고, 새 탭으로도 열 수 있다 */
+export function Links() {
+  const [path, setPath] = useState('/links');
+  return (
+    <TrellisProvider navigate={setPath}>
+      <div
+        style={{
+          height: 'calc(var(--tl-space-64) * 3)',
+          width: 'var(--tl-layout-sidebar-width)',
+          border: 'var(--tl-border-width-1) solid var(--tl-color-border-divider)',
+        }}
+      >
+        <SideNav
+          activeId={linkItems.find((i) => i.href === path)?.id}
+          sections={[{ id: 'console', items: linkItems }]}
+        />
+      </div>
+    </TrellisProvider>
   );
 }

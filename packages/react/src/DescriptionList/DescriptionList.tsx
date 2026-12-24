@@ -1,17 +1,14 @@
+'use client';
 import {
   DescriptionListContract,
   type DescriptionItem,
   type DescriptionListProps,
 } from '@terracelab/trellis-contracts';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';
-import { IconButton } from '../IconButton/IconButton.js';
-import { useMessages } from '../_internal/locale.js';
+import { CopyButton } from '../CopyButton/CopyButton.js';
 
 export type DescriptionItemWeb = Omit<DescriptionItem, 'value'> & { value: ReactNode };
-
-/** 복사 버튼이 체크로 바뀌어 있는 시간(ms) */
-const COPIED_MS = 2000;
 
 function copySource(item: DescriptionItemWeb): string {
   if (item.copyText != null) return item.copyText;
@@ -29,27 +26,6 @@ export function DescriptionList({
   items: readonly DescriptionItemWeb[];
   className?: string;
 }) {
-  const t = useMessages();
-  const [copied, setCopied] = useState<number | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
-
-  const copy = async (index: number, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      return; // 권한이 없으면 표시를 바꾸지 않는다
-    }
-    setCopied(index);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), COPIED_MS);
-  };
-
   return (
     <dl
       className={cx('tl-description-list', className)}
@@ -67,20 +43,14 @@ export function DescriptionList({
             <dt className="tl-description-list__label">{item.label}</dt>
             <dd className="tl-description-list__value">
               <span className="tl-description-list__text">{empty ? '–' : item.value}</span>
+              {/* 복사 · 결과 알림은 CopyButton이 맡는다(PR-88) */}
               {item.copyable && text && (
-                <>
-                  <IconButton
-                    className="tl-description-list__copy"
-                    icon={copied === i ? 'check' : 'copy'}
-                    label={t('common.copy', { label: item.label })}
-                    size="sm"
-                    onPress={() => void copy(i, text)}
-                  />
-                  {/* 라이브 영역은 처음부터 있어야 바뀐 글자가 읽힌다 */}
-                  <span className="tl-sr-only" role="status">
-                    {copied === i ? t('common.copied') : ''}
-                  </span>
-                </>
+                <CopyButton
+                  className="tl-description-list__copy"
+                  size="sm"
+                  label={item.label}
+                  value={text}
+                />
               )}
             </dd>
           </div>

@@ -1,3 +1,4 @@
+'use client';
 import { ModuleIconContract, type ModuleIconProps } from '@terracelab/trellis-contracts';
 import type { IconName } from '@terracelab/trellis-icons';
 import { moduleTileByModule, moduleTiles } from '@terracelab/trellis-icons/module-tiles';

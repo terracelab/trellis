@@ -1,3 +1,4 @@
+'use client';
 import { SkeletonContract, type SkeletonProps } from '@terracelab/trellis-contracts';
 import type { CSSProperties, ReactNode } from 'react';
 import { cx } from '../_internal/cx.js';

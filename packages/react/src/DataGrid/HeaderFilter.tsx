@@ -1,3 +1,4 @@
+'use client';
 // 머리 칸 필터. text = 포함하는 글자, values = 행에 나온 값 고르기. 받은 행 안에서만 거른다(서버 검색은 FilterBar).
 import { formatAmount, type DataGridFilterValue } from '@terracelab/trellis-contracts';
 import { useId, useMemo, useState } from 'react';

@@ -1,3 +1,4 @@
+'use client';
 import { CheckboxContract, type CheckboxProps } from '@terracelab/trellis-contracts';
 import { useId, type ReactNode } from 'react';
 import { Checkbox as C } from '../_headless/index.js';

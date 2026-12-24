@@ -271,6 +271,57 @@ describe('CLI(npm 방식)', () => {
     put('src/app.css', APP_CSS);
   });
 
+  it('doctor: 컴포넌트별 CSS를 쓰면 쓰는 컴포넌트의 CSS가 빠졌는지 본다', () => {
+    put(
+      'node_modules/@terracelab/trellis-react/dist/css/index.json',
+      readFileSync(join(REPO, 'packages', 'react', 'dist', 'css', 'index.json'), 'utf8'),
+    );
+    put(
+      'src/main.tsx',
+      MAIN.replace(
+        "import '@terracelab/trellis-react/styles.css';",
+        "import '@terracelab/trellis-react/css/Button.css';",
+      ),
+    );
+    put(
+      'src/App.tsx',
+      "import { Button, Dialog, useToast } from '@terracelab/trellis-react';\nexport const App = () => <Button>저장</Button>;\nexport { Dialog, useToast };\n",
+    );
+    const r = cli('doctor');
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('✓ CSS import 순서(fonts → tokens → styles, src/main.tsx)');
+    expect(r.out).toContain('✗ CSS가 빠진 컴포넌트: Dialog · Toast');
+    expect(r.out).toContain("import '@terracelab/trellis-react/css/Dialog.css';");
+    put(
+      'src/main.tsx',
+      MAIN.replace(
+        "import '@terracelab/trellis-react/styles.css';",
+        ['Button', 'Dialog', 'Toast']
+          .map((n) => `import '@terracelab/trellis-react/css/${n}.css';`)
+          .join('\n'),
+      ),
+    );
+    const fixed = cli('doctor');
+    expect(fixed.out).toContain('✓ 컴포넌트별 CSS 3개가 쓰는 컴포넌트를 모두 싣는다');
+    expect(fixed.code).toBe(0);
+    // CSS 파일 하나에 @import로 모은 앱: 같은 검사를 하고 @import 줄로 알린다
+    put('src/main.tsx', "import './app.css';\nimport { App } from './App';\n");
+    put(
+      'src/app.css',
+      `@import '@terracelab/trellis-tokens/fonts.css';\n@import '@terracelab/trellis-tokens/tokens.css';\n@import '@terracelab/trellis-react/css/Button.css';\n${APP_CSS}`,
+    );
+    const inCss = cli('doctor');
+    expect(inCss.code).toBe(1);
+    expect(inCss.out).toContain('✓ CSS import 순서(fonts → tokens → styles, src/app.css)');
+    expect(inCss.out).toContain(
+      '✗ CSS가 빠진 컴포넌트: Dialog · Toast. src/app.css의 다른 컴포넌트 CSS 옆에 아래를 더한다',
+    );
+    expect(inCss.out).toContain("    @import '@terracelab/trellis-react/css/Toast.css';");
+    put('src/main.tsx', MAIN);
+    put('src/app.css', APP_CSS);
+    put('src/App.tsx', SCREEN);
+  });
+
   it('doctor: 패키지 버전이 다르거나 React가 18이면 실패한다', () => {
     fakeInstall(V, '0.9.0');
     put('node_modules/react/package.json', JSON.stringify({ name: 'react', version: '18.3.1' }));

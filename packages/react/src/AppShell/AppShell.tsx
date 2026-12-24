@@ -1,3 +1,4 @@
+'use client';
 import {
   AppShellContract,
   formatCount,
@@ -21,6 +22,7 @@ import { createPortal } from 'react-dom';
 import { useBottomInset } from '../_internal/bottom-inset.js';
 import { BREAKPOINTS, useBreakpoint } from '../_internal/breakpoint.js';
 import { cx } from '../_internal/cx.js';
+import { linkClick, useNavigate } from '../_internal/navigate.js';
 import { Sheet } from '../_internal/sheet.js';
 import { Avatar } from '../Avatar/Avatar.js';
 import { Icon } from '../Icon/Icon.js';
@@ -251,6 +253,8 @@ export function AppShell({
   };
   // 휴대폰 아래 탭바 위로 토스트를 올린다(PR-19). 넓은 화면에서는 탭바가 숨어 높이 0이라 빠진다
   const tabsRef = useBottomInset<HTMLElement>(true);
+  // 탭 링크의 앱 안 이동(PR-84)
+  const navigate = useNavigate();
   const [innerOpen, setInnerOpen] = useState(false);
   const open = mobileNavOpen ?? innerOpen;
   const setOpen = (v: boolean) => {
@@ -432,14 +436,12 @@ export function AppShell({
         <nav className="tl-app-shell__tabs" aria-label={tr('appShell.tabs')} ref={tabsRef}>
           {tabs.slice(0, 4).map((t) => {
             const active = t.id === activeTabId;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                className="tl-app-shell__tab tl-focusable"
-                aria-current={active ? 'page' : undefined}
-                onClick={() => onTabPress?.(t.id)}
-              >
+            const common = {
+              className: 'tl-app-shell__tab tl-focusable',
+              'aria-current': active ? ('page' as const) : undefined,
+            };
+            const body = (
+              <>
                 <span className="tl-app-shell__tab-icon">
                   <Icon name={t.icon} size={24} />
                   {t.count ? (
@@ -453,6 +455,23 @@ export function AppShell({
                   ) : null}
                 </span>
                 <span className="tl-app-shell__tab-label">{t.label}</span>
+              </>
+            );
+            // 주소가 있으면 링크다(PR-84). 앱 안 주소는 TrellisProvider navigate로, 새 탭 · 바깥 주소는 브라우저에 맡긴다
+            return t.href ? (
+              <a
+                key={t.id}
+                {...common}
+                href={t.href}
+                onClick={(e) =>
+                  linkClick(navigate, t.href, e, { onPress: () => onTabPress?.(t.id) })
+                }
+              >
+                {body}
+              </a>
+            ) : (
+              <button key={t.id} type="button" {...common} onClick={() => onTabPress?.(t.id)}>
+                {body}
               </button>
             );
           })}

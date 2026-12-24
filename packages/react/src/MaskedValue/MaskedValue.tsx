@@ -1,7 +1,9 @@
+'use client';
 import { MaskedValueContract, type MaskedValueProps } from '@terracelab/trellis-contracts';
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../_internal/cx.js';
 import { useMessages } from '../_internal/locale.js';
+import { CopyButton } from '../CopyButton/CopyButton.js';
 import { Icon } from '../Icon/Icon.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { ReasonDialog } from '../ReasonDialog/ReasonDialog.js';
@@ -98,16 +100,6 @@ export function MaskedValue({
     setAnnouncement(t('maskedValue.revealed', { seconds }));
   };
 
-  const copy = async () => {
-    if (original === null) return;
-    try {
-      await navigator.clipboard.writeText(original);
-    } catch {
-      return; // 권한이 없으면 알리지 않는다
-    }
-    if (alive.current) setAnnouncement(t('common.copied'));
-  };
-
   return (
     <span
       className={cx('tl-masked-value', className)}
@@ -147,14 +139,8 @@ export function MaskedValue({
               })}
             </span>
           )}
-          {revealed && copyable && (
-            <IconButton
-              icon="copy"
-              size="sm"
-              label={t('common.copy', { label })}
-              onPress={() => void copy()}
-            />
-          )}
+          {/* 복사 · 결과 알림은 CopyButton이 맡는다(PR-88) */}
+          {revealed && copyable && <CopyButton size="sm" label={label} value={original} />}
           {/* 보기 · 다시 가리기는 같은 단추라 포커스가 그 자리에 남는다 */}
           <IconButton
             className="tl-masked-value__toggle"

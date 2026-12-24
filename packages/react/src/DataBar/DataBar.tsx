@@ -1,3 +1,4 @@
+'use client';
 import { DataBarContract, type DataBarProps } from '@terracelab/trellis-contracts';
 import { chartColor } from '../_internal/chart/colors.js';
 import { Glyph } from '../_internal/chart/Glyph.js';

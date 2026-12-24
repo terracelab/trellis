@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 1 | [PageHeader](../components/PageHeader.md) | 화면 이름 · 기준일 · 단위. 배치 편집과 엑셀 다운로드는 `actions` |
 | 2 | [FilterBar](../components/FilterBar.md) · [PeriodPicker](../components/PeriodPicker.md) | 조회 조건과 기간. 비교가 필요하면 PeriodPicker `compare` |
-| 3 | [KpiCard](../components/KpiCard.md) 줄 | 숫자 4개 안팎. 증감은 `delta`, 비교 대상은 `delta.label` |
+| 3 | [KpiCard](../components/KpiCard.md) 줄 | 숫자 4개 안팎. 증감은 `delta`, 비교 대상은 `delta.label`. 최근 흐름은 `trend`(값 옆 작은 추이선) |
 | 4 | [DashboardGrid](../components/DashboardGrid.md) + [ChartCard](../components/ChartCard.md) | 차트 위젯. 위젯마다 `span`(12열 중 칸 수) |
 | 5 | [DataGrid](../components/DataGrid.md) + 내보내기 | 행동할 목록. 표 칸에 DataBar · HeatCell을 얹는다 |
 

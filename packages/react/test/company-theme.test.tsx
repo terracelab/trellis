@@ -40,6 +40,15 @@ describe('TrellisProvider 회사 테마', () => {
     expect(styles()).toHaveLength(0);
   });
 
+  it('nav light: 회사 색이 기본이어도 사이드바 변수를 덮는다(D-176)', () => {
+    const { rerender } = render(<TrellisProvider theme={{ nav: 'light' }}>내용</TrellisProvider>);
+    expect(styles()).toHaveLength(1);
+    expect(styles()[0]!.textContent).toBe(themeCss(createTheme({ nav: 'light' })));
+    expect(styles()[0]!.textContent).toContain('--tl-color-bg-nav: #FFFFFF;');
+    rerender(<TrellisProvider theme={{ nav: 'dark' }}>내용</TrellisProvider>);
+    expect(styles()).toHaveLength(0);
+  });
+
   it('모드 문자열은 예전처럼 html data-theme만 바꾼다', () => {
     render(<TrellisProvider theme="dark">내용</TrellisProvider>);
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');

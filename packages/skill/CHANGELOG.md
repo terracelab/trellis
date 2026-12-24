@@ -1,5 +1,36 @@
 # @terracelab/trellis-skill
 
+## 1.7.0
+
+### Minor Changes
+
+- 컴포넌트별 CSS 진입점을 더했다: 쓰는 컴포넌트의 CSS만 싣는다(PR-91).
+
+  - `import '@terracelab/trellis-react/css/Button.css'`. 파일 이름은 컴포넌트 이름이다. 각 파일은 그 컴포넌트가 안에서 그리는 컴포넌트의 CSS와 공통 CSS(포커스 링 · 그림자 · 스크롤바)를 함께 불러온다. 컴포넌트 줄끼리는 순서를 맞추지 않아도 된다. `styles.css`는 그대로다.
+  - `@terracelab/trellis-react/css/index.json`: 컴포넌트별 CSS 파일 목록(`components`)과 패키지 export 이름 → 컴포넌트(`exports`).
+  - 크기(줄임 · gzip): 전체 427KB · 52KB, Button 하나 7KB · 1.7KB, 컴포넌트 17종 98KB · 13.7KB.
+  - 컴포넌트 CSS가 파일 순서에 기대던 세 곳을 고쳤다(FilterBar 칩 안 Select 폭, Link 아이콘 세로 맞춤, ProfileHeader 사진 크기). `styles.css`로 싣는 화면은 그대로다.
+  - skill `doctor`: 컴포넌트별 CSS를 싣는 앱에서 소스가 가져오는 컴포넌트의 CSS가 빠졌으면 실패로 알리고 더할 줄을 낸다. 없는 파일 이름도 알린다.
+- 글자 범위로 나눈 글꼴 CSS를 더했다: 화면에 나온 글자가 든 조각만 받는다(PR-93).
+
+  - `import '@terracelab/trellis-tokens/fonts-subset.css'`. `fonts.css` 줄 대신 둔다. 글꼴 이름 · 굵기 범위 · `font-display`는 `fonts.css`와 같다. `fonts.css`는 그대로다.
+  - 조각 98개(3.1MB)가 패키지에 들어 있다. Pretendard Variable 1.3.9의 dynamic subset 92개와 Pretendard Std Variable 1.3.9의 dynamic subset 6개이고 파일은 원본 그대로다. 패키지 tarball은 2.1MB에서 5.3MB가 된다.
+  - 데모 앱 화면 83개에서 화면마다 208~496KB를 받았다(통파일 2,009KB).
+  - 숫자 · 기본 라틴 글자 · 음수 기호(−)는 한 조각에서 나온다. 글자 윤곽 · 폭 · 줄 높이는 `fonts.css`와 같다.
+  - 화면의 픽셀은 조금 다를 수 있다. 1배 화면에서 20px보다 작은 한글은 획 가장자리의 짙기가 다르다(macOS의 Chromium에서 확인). 화면 캡처를 견주는 시험이 있으면 스냅샷을 다시 받는다.
+  - 통파일 14,336자 가운데 13,289자가 조각에 있다. 남는 1,047자(발음 기호 · 결합 부호 · `⌘` · `↵` 같은 일부 기호)는 시스템 글꼴로 그린다. `fonts.css`를 `fonts-subset.css` 앞에 함께 두면 그 글자가 나올 때만 통파일을 받는다.
+  - skill `doctor`: 글꼴 줄로 `fonts-subset.css`를 받는다. 둘을 함께 실었는데 `fonts.css`가 뒤에 있으면 실패로 알린다.
+
+### Patch Changes
+
+- 회사 테마가 밝은 사이드바를 고를 수 있다(PR-92).
+
+  - `createTheme({ brand, nav: 'light' })` · `<TrellisProvider theme={{ brand, nav: 'light' }}>` · `gen-theme --nav light`. 기본은 `'dark'`(회사 색상의 저채도 짙은 톤)이고 결과는 전과 같다.
+  - `'light'`는 사이드바 변수 9개(`bg.nav` · `nav.*`)만 바꾼다. 라이트 테마는 흰 면에 회색 글자이고 지금 화면 항목은 회사 색의 옅은 면이다. 다크 테마는 화면 면과 같은 짙은 회색이다. 고대비 두 모드도 함께 낸다.
+  - 대비 검사는 짙은 사이드바와 같은 목록에 "지금 화면이 면과 구분됨"을 더했다. theme.css 첫 줄의 고른 값에 `nav`가 남아 `--refresh`와 doctor가 같은 값으로 다시 만든다.
+  - skill 안내(두 방식의 SKILL.md)에 `nav` 입력을 적었다.
+  - 색 값은 D-176에 적었다.
+
 ## 1.6.0
 
 No changes in this release.

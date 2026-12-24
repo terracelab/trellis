@@ -26,7 +26,7 @@ No wrapping element. It only passes down the locale context. When scoped (`scope
 ## Props
 Generated from the contract.
 ## Variants
-locale ko · en. theme: a mode string (`'light' | 'dark'`) or a company theme object (`{ mode, brand, neutral, buttonText }`).
+locale ko · en. theme: a mode string (`'light' | 'dark'`) or a company theme object (`{ mode, brand, neutral, buttonText, nav }`). `nav: 'light'` switches the sidebar to the same light tone as the screen surface (the default is a dark tone of the company hue).
 ## States
 default. The others do not apply.
 ## Behavior

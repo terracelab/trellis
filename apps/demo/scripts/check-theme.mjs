@@ -1,5 +1,5 @@
 // 회사 테마 엔진(D-98)이 같은 입력에 Node와 브라우저에서 같은 값을 내는지 본다.
-// 검증 색 10개 + 극단 20색 × 회색 톤 3 + 주 버튼 규칙 2 → JSON을 그대로 대조한다.
+// 검증 색 10개 + 극단 20색 × 회색 톤 3 × 주 버튼 규칙 2 × 사이드바 톤 2 → JSON을 그대로 대조한다.
 //   node scripts/check-theme.mjs   (Chromium, 설치돼 있으면 WebKit · Firefox도)
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -43,7 +43,9 @@ const COLORS = [
 ];
 const INPUTS = COLORS.flatMap((brand) =>
   ['cool', 'neutral', 'warm'].flatMap((neutral) =>
-    ['white', 'input'].map((buttonText) => ({ brand, neutral, buttonText })),
+    ['white', 'input'].flatMap((buttonText) =>
+      ['dark', 'light'].map((nav) => ({ brand, neutral, buttonText, nav })),
+    ),
   ),
 );
 const strip = (t) => ({ ...t, warnings: t.warnings.map((w) => ({ ...w })) });

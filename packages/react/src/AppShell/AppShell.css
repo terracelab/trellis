@@ -502,6 +502,8 @@
     background: transparent;
     color: var(--tl-color-fg-secondary);
     font: inherit;
+    /* 링크로 그린 탭(href)도 단추와 같은 모양 */
+    text-decoration: none;
     cursor: pointer;
   }
 

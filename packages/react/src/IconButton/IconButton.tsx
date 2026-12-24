@@ -1,3 +1,4 @@
+'use client';
 import {
   formatCount,
   IconButtonContract,
@@ -5,11 +6,13 @@ import {
 } from '@terracelab/trellis-contracts';
 import { useContext, type ButtonHTMLAttributes, type Ref } from 'react';
 import { cx } from '../_internal/cx.js';
-import { Icon } from '../Icon/Icon.js';
+import { renderIcon, type IconSourceWeb } from '../Icon/Icon.js';
 import { Tooltip, TooltipTriggerContext } from '../Tooltip/Tooltip.js';
 
-export type IconButtonWebProps = IconButtonProps &
+export type IconButtonWebProps = Omit<IconButtonProps, 'icon'> &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof IconButtonProps | 'children'> & {
+    /** Trellis 아이콘 이름 또는 앱이 가진 SVG 요소(PR-87) */
+    icon: IconSourceWeb;
     className?: string;
     ref?: Ref<HTMLButtonElement>;
   };
@@ -53,7 +56,7 @@ export function IconButton({
         onPress?.();
       }}
     >
-      <Icon name={icon} size={ICON_SIZE[size]} />
+      {renderIcon(icon, { size: ICON_SIZE[size] })}
       {shown && (
         <span className="tl-icon-button__count" data-tone={countTone} aria-hidden>
           {formatCount(count)}

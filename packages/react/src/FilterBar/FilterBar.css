@@ -71,10 +71,10 @@
   white-space: nowrap;
 }
 
+/* 최소 폭은 정하지 않는다: Select가 자기 최소 폭(data-width='auto')을 지킨다. CSS 파일 순서에 기대지 않게(PR-91) */
 .tl-filter-bar__chip > .tl-select,
 .tl-filter-bar__chip > .tl-period-picker {
   width: auto;
-  min-width: 0;
   height: 100%;
   padding: 0 var(--tl-space-8) 0 var(--tl-space-8);
   border: 0;

@@ -1,3 +1,4 @@
+'use client';
 // 차트 툴팁(D-162). 내용은 제목 · 계열 줄 · 합계 줄이다. 모양은 charts.css.
 // 위치는 포인터 옆이고, 차트 상자를 넘으면 반대쪽으로 뒤집는다. hover와 터치에서 같은 내용이다.
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';

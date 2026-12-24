@@ -1,6 +1,7 @@
 import type { IconName } from '@terracelab/trellis-icons';
 import { defineContract, type ContractBase } from '../_base.js';
 import type { CurrencyCode, DeltaFormat } from '../_shared/format.js';
+import type { ChartColor } from '../charts/_shared.js';
 import type { DeltaPolarity } from '../Delta/Delta.contract.js';
 
 /** 비교 증감. 카드 안에서 Delta 컴포넌트로 그린다. 색은 방향만 말한다(content.md §4) */
@@ -13,6 +14,30 @@ export interface KpiDelta {
   /** finance = 증가 finance.income(빨강) · 감소 finance.expense(파랑). up-good · up-bad = 상태 아이콘 + 중립 글자 */
   polarity?: DeltaPolarity;
 }
+
+/**
+ * 값 옆의 작은 추이선(PR-87). 카드 안에서 Sparkline으로 그린다. 축 · 값 · 범례가 없는 모양이다.
+ * 값을 하나씩 읽어야 하면 ChartCard(table)를 쓴다
+ */
+export interface KpiTrend {
+  /** 시간 순서 값(옛 값 → 지금 값). 2개 이상 */
+  data: readonly number[];
+  /** 추이선의 접근성 이름(최근 7일 클릭. 1,204건에서 1,820건). 없으면 "{지표 이름} 추이. {첫 값}에서 {끝 값}" */
+  label?: string;
+  /** 선 색. 기본 series-1 */
+  color?: ChartColor;
+  /** 선 아래 옅은 면. 기본 true */
+  area?: boolean;
+  /** 값이 바뀌면 이전 값에서 새 값으로 옮긴다(D-172). 기본 false */
+  animateChanges?: boolean;
+}
+
+/** 추이선 크기(카드 size별). 웹 · 네이티브가 같은 값을 쓴다 */
+export const KPI_TREND_SIZE = {
+  sm: { width: 72, height: 24 },
+  md: { width: 96, height: 32 },
+  lg: { width: 112, height: 40 },
+} as const;
 
 export interface KpiCardProps extends ContractBase {
   /** 지표 이름(명사): 당월 매출 · 결재 대기 · 미수금 */
@@ -34,6 +59,8 @@ export interface KpiCardProps extends ContractBase {
    */
   finance?: 'income' | 'expense';
   delta?: KpiDelta;
+  /** 값 옆 추이선. loading · error · masked일 때는 그리지 않는다 */
+  trend?: KpiTrend;
   /** 기준 · 기간(11월 1일~8일 누계) */
   caption?: string;
   /** 라벨 앞 작은 아이콘 */
@@ -82,6 +109,10 @@ export const KpiCardContract = defineContract<KpiCardProps>({
     delta: {
       type: "{ value: number; label: string; format?: 'percent' | 'point' | 'amount' | 'number'; polarity?: 'finance' | 'up-good' | 'up-bad' }",
       description: '비교 증감(Delta, 기본 percent · finance)',
+    },
+    trend: {
+      type: '{ data: number[]; label?: string; color?: ChartColor; area?: boolean; animateChanges?: boolean }',
+      description: '값 옆 추이선(Sparkline). 축 · 값 없는 모양',
     },
     caption: { type: 'string', description: '기준 · 기간' },
     icon: { type: 'IconName', description: '라벨 앞 아이콘' },

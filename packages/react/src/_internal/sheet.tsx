@@ -1,3 +1,4 @@
+'use client';
 // 좁은 화면(breakpoint.sm 미만)에서 고르는 창(Select · MultiSelect · DateField · PeriodPicker · FilterBar)을
 // 화면 아래 시트로 연다. 넓은 화면은 지금처럼 트리거 옆 팝업이다. props는 같고 모양만 바뀐다.
 import { primitives } from '@terracelab/trellis-tokens';

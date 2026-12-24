@@ -1,5 +1,78 @@
 # @terracelab/trellis-react
 
+## 1.7.0
+
+### Minor Changes
+
+- ColorField를 더했다: 색 하나를 넣는 입력(PR-90).
+
+  - `<ColorField value={color} onChange={setColor} presets={[{ value, label }]} />`. 값은 `#RRGGBB` 대문자 글자이고 비었으면 null이다. 투명도는 받지 않는다.
+  - 견본을 누르면 브라우저의 색 고르는 창이 열린다. 칸에는 값을 직접 친다. 여섯 자리를 다 치면 바로 값이 되고, `#` 없는 값 · 소문자 · 세 자리(`F60` → `#FF6600`)는 칸을 떠날 때 읽는다. 읽을 수 없으면 칸 아래(또는 Field 오류 칸)에 오류를 보이고 값은 그대로 둔다.
+  - `presets`를 주면 칸 아래에 미리 정한 색 견본이 놓인다(`role="radiogroup"`, 화살표로 옮기며 고른다. `label`이 접근성 이름과 툴팁이 된다).
+  - Field 규칙을 따른다: `size`(xs~xl) · `disabled` · `readOnly` · `invalid` · `required` · `name`(숨은 입력) · `label`(Field 밖 이름).
+  - contracts에 `parseHexColor(text)`(읽을 수 없으면 null) · `isFullHexColor(text)`를 더했다. 저장 전 검사에 같이 쓴다.
+  - 메시지 키 `colorField.pick` · `colorField.pickPlain` · `colorField.presets` · `colorField.invalid`를 더했다.
+- CopyButton을 더했다: 값 하나를 클립보드에 복사하고 결과를 알리는 단추(PR-88).
+
+  - `<CopyButton label="단축 링크" value={url} />`은 아이콘만 그리고 이름이 "단축 링크 복사"다. `showLabel`이면 같은 글자를 아이콘 옆에 보인다. variant(ghost · secondary · primary)와 size는 Button · IconButton과 같다.
+  - 복사하면 아이콘이 2초 동안 체크로 바뀌고 툴팁과 `role="status"` 글자로 "복사했습니다"를 알린다. `onCopy(value)`를 부른다.
+  - 복사하지 못하면 "복사하지 못했습니다. 값을 직접 선택해 복사하세요"를 같은 자리에 알리고 `onError(error)`를 부른다. 메시지 키 `common.copyFailed`를 더했다.
+  - 클립보드 API가 없는 환경(http로 여는 사내망)에서는 숨긴 입력 칸을 선택해 복사한다.
+  - DescriptionList `copyable`과 MaskedValue `copyable`이 이 단추를 그린다. 두 곳 모두 복사한 뒤 툴팁이 뜨고, 실패를 알린다(전에는 실패해도 아무 표시가 없었다). MaskedValue의 "복사했습니다" 알림은 값의 `aria-live` 영역에서 복사 단추 옆 `role="status"` 글자로 옮겼다.
+- 컴포넌트별 CSS 진입점을 더했다: 쓰는 컴포넌트의 CSS만 싣는다(PR-91).
+
+  - `import '@terracelab/trellis-react/css/Button.css'`. 파일 이름은 컴포넌트 이름이다. 각 파일은 그 컴포넌트가 안에서 그리는 컴포넌트의 CSS와 공통 CSS(포커스 링 · 그림자 · 스크롤바)를 함께 불러온다. 컴포넌트 줄끼리는 순서를 맞추지 않아도 된다. `styles.css`는 그대로다.
+  - `@terracelab/trellis-react/css/index.json`: 컴포넌트별 CSS 파일 목록(`components`)과 패키지 export 이름 → 컴포넌트(`exports`).
+  - 크기(줄임 · gzip): 전체 427KB · 52KB, Button 하나 7KB · 1.7KB, 컴포넌트 17종 98KB · 13.7KB.
+  - 컴포넌트 CSS가 파일 순서에 기대던 세 곳을 고쳤다(FilterBar 칩 안 Select 폭, Link 아이콘 세로 맞춤, ProfileHeader 사진 크기). `styles.css`로 싣는 화면은 그대로다.
+  - skill `doctor`: 컴포넌트별 CSS를 싣는 앱에서 소스가 가져오는 컴포넌트의 CSS가 빠졌으면 실패로 알리고 더할 줄을 낸다. 없는 파일 이름도 알린다.
+- `href`는 TrellisProvider `navigate`를 거친다: SideNav 항목 · AppShell 탭 · Button(PR-84).
+
+  - SideNav 항목의 `href`가 앱 안 주소면 `onNavigate(id)`를 부른 뒤 TrellisProvider `navigate`로 옮긴다. 1.6.0까지는 `<a>`만 그려서 라우터가 있는 앱도 메뉴를 누를 때마다 문서를 다시 불러왔다. 새 탭으로 여는 누름(Ctrl · Cmd · Shift · Alt · 가운데 단추)과 바깥 주소는 브라우저에 맡긴다.
+  - `href`를 주고 `onNavigate`에서도 라우터를 부르던 앱은 이동이 두 번 일어난다. `onNavigate`에서 라우터 호출을 뺀다.
+  - AppShell `tabs` 항목에 `href`를 더했다. 있으면 탭을 링크로 그리고 `onTabPress(id)`를 부른 뒤 같은 규칙으로 옮긴다.
+  - Button에 `href` · `external`을 더했다. `href`를 주면 같은 모양의 `<a>`로 그린다. 바깥 주소는 새 탭으로 열고 이름 끝에 "새 창에서 열림"을 붙인다. disabled · loading이면 주소를 뗀다.
+- KpiCard에 추이선 자리를 두고, Icon · Button · IconButton이 앱이 가진 SVG를 받는다(PR-87).
+
+  - KpiCard `trend`: `{ data, label?, color?, area?, animateChanges? }`를 주면 값 · 증감 오른쪽 아래에 Sparkline을 그린다. 카드 높이는 그대로고, 좁은 카드에서는 추이선이 아래 줄로 내려간다. 휴대폰 폭에서는 이름과 값 사이 열에 둔다. loading · error · masked일 때는 그리지 않는다. 크기는 `KPI_TREND_SIZE`(sm 72 × 24, md 96 × 32, lg 112 × 40)다.
+  - 추이선의 이름은 "{지표 이름} 추이. {첫 값}에서 {끝 값}"이고 `trend.label`로 바꾼다. 메시지 키 `kpiCard.trend`를 더했다.
+  - KpiCard spec의 "카드 안에 스파크라인을 넣지 않는다"를 "`trend` 말고 다른 차트를 넣지 않는다"로 바꿨다.
+  - Icon `svg`: Trellis 아이콘에 없는 앱의 로고 · 제품 글리프를 SVG 요소로 주면 같은 칸(16 · 20 · 24)에 그린다. `name`과 `svg`는 하나만 준다. `IconProps`는 `IconNameProps | IconSvgProps`가 됐다.
+  - Button `icon` · `iconEnd`, IconButton `icon`이 아이콘 이름 말고 SVG 요소도 받는다(`IconSource`, 웹 타입 `IconSourceWeb`). 그 밖의 컴포넌트의 `icon`은 이름만 받는다.
+- 회사 테마가 밝은 사이드바를 고를 수 있다(PR-92).
+
+  - `createTheme({ brand, nav: 'light' })` · `<TrellisProvider theme={{ brand, nav: 'light' }}>` · `gen-theme --nav light`. 기본은 `'dark'`(회사 색상의 저채도 짙은 톤)이고 결과는 전과 같다.
+  - `'light'`는 사이드바 변수 9개(`bg.nav` · `nav.*`)만 바꾼다. 라이트 테마는 흰 면에 회색 글자이고 지금 화면 항목은 회사 색의 옅은 면이다. 다크 테마는 화면 면과 같은 짙은 회색이다. 고대비 두 모드도 함께 낸다.
+  - 대비 검사는 짙은 사이드바와 같은 목록에 "지금 화면이 면과 구분됨"을 더했다. theme.css 첫 줄의 고른 값에 `nav`가 남아 `--refresh`와 doctor가 같은 값으로 다시 만든다.
+  - skill 안내(두 방식의 SKILL.md)에 `nav` 입력을 적었다.
+  - 색 값은 D-176에 적었다.
+- QrCode를 더했다: 글자를 QR 코드로 그리는 컴포넌트와 자체 인코더(PR-89).
+
+  - `<QrCode value={url} label="겨울 세일 링크 QR 코드" />`. `size`(기본 160), `level`(L · M · Q · H, 기본 M), `quietZone`(기본 4칸), `foreground` · `background`(사용자가 고른 색을 넘기는 자리. 기본은 테마와 무관한 paper 토큰), `mark`(가운데 표시. 앱 로고 SVG 요소, 있으면 수준이 H로 올라간다).
+  - 값이 비었거나 버전 40에도 들어가지 않으면 같은 크기의 자리에 이유를 적는다.
+  - 인코더는 contracts의 순수 함수다. 바깥 의존이 없어 서버에서도 쓴다: `encodeQr(text, { level, minVersion, mask })`, `qrPath(matrix, quietZone, hole)`, `qrCapacity(level, mode)`, `qrMode`, `qrMarkHole`, `qrPenalty`, `qrSize`. 숫자 · 영숫자 · 바이트(UTF-8) 모드, 버전 1~40.
+  - `downloadQrCode(svg, { name, format, pixels })`가 화면에 그린 코드를 PNG(기본, 1024픽셀) 또는 SVG로 내려받는다. `serializeQrCode(svg, pixels)`는 같은 SVG 글자를 돌려준다. 토큰 색은 계산된 값으로 굳힌다.
+  - 메시지 키 `qrCode.empty` · `qrCode.tooLong`을 더했다.
+
+### Patch Changes
+
+- 동봉 문서(`llms.txt` · `manifest.json`)의 패키지 · 설치 값을 배포 상태에 맞췄다(PR-86).
+
+  - `packages`와 `llms.txt`의 패키지 줄이 npm에 내는 패키지만 적는다. `@terracelab/trellis-native` · `@terracelab/trellis-tailwind`는 npm에 없어서 뺐고 `@terracelab/trellis-skill`을 더했다.
+  - `install.status`가 `registry`, `install.provider`가 `TrellisProvider`다.
+  - `install.htmlAttributes`에 `data-density`의 `touch`와 접근성 · 화면 설정 속성(`data-font-scale` · `data-contrast` · `data-focus` · `data-links` · `data-chart` · `data-motion` · `data-content-width`)을 더했다.
+  - `llms.txt` 설치 절에 Tailwind v4 테마 진입점(`@terracelab/trellis-tokens/tailwind`)을 적었다.
+- Next.js App Router의 서버 컴포넌트에서 import해도 빌드가 된다(PR-83).
+
+  - React를 쓰는 모듈 167개가 `'use client'`로 시작한다. 1.6.0까지는 서버 컴포넌트가 `Badge` 하나만 import해도 `createContext is not a function`으로 빌드가 실패했다.
+  - 진입 파일(`.` · `./core` · `./charts` · `./form`)과 계산 모듈에는 지시어가 없다. 서버 파일은 서식 함수를 `@terracelab/trellis-contracts`에서 가져온다.
+  - 설치 안내에 Next.js App Router 절을 더했다(CSS를 두는 곳 · TrellisProvider와 `navigate` · `<html>` 속성 · 서버에서 회사 색 CSS 넣기 · `'use client'`가 필요한 파일).
+  - Vite 5 ~ 7로 빌드하는 앱은 Trellis 파일에서도 `MODULE_LEVEL_DIRECTIVE` 경고를 본다. 동작은 같다.
+- 함께 올라간 패키지
+  - @terracelab/trellis-contracts@1.7.0
+  - @terracelab/trellis-tokens@1.7.0
+  - @terracelab/trellis-icons@1.7.0
+
 ## 1.6.0
 
 ### Minor Changes

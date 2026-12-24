@@ -1,3 +1,4 @@
+'use client';
 // FileViewer의 CSV · 텍스트 보기(PR-57): 글자 받기 · 줄 모델 · 줄 번호가 있는 표.
 import {
   FILE_VIEWER_MAX_TEXT_BYTES,

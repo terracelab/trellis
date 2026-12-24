@@ -133,7 +133,8 @@
   --color-paper-line: var(--tl-paper-line);
   --color-paper-line-strong: var(--tl-paper-line-strong);
   --color-paper-fill: var(--tl-paper-fill);
-  /* space.* → --spacing-* */
+  /* space.* → --spacing-* (숫자 = px. 기본 배수 --spacing도 1px) */
+  --spacing: 1px;
   --spacing-0: var(--tl-space-0);
   --spacing-2: var(--tl-space-2);
   --spacing-4: var(--tl-space-4);

@@ -1,3 +1,4 @@
+'use client';
 // headless 라이브러리의 유일한 import 지점(D1 · components.md §8). Base UI가 바뀌면 이 파일만 바뀐다.
 // 패키지 이름은 1.0 뒤 @base-ui-components/react → @base-ui/react로 바뀌었다(D-52).
 export { Checkbox } from '@base-ui/react/checkbox';

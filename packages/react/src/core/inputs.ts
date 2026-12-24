@@ -30,3 +30,4 @@ export {
 } from '../CheckboxGroup/CheckboxGroup.js';
 export { AddressInput, AddressSearchProvider } from '../AddressInput/AddressInput.js';
 export { Composer, type ComposerWebProps } from '../Composer/Composer.js';
+export { ColorField, type ColorFieldWebProps } from '../ColorField/ColorField.js';

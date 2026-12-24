@@ -539,3 +539,75 @@ Patrick이 서비스 관리자 화면을 만들다 찾은 41줄을 backlog에 �
 목표: 차트 10종(TrendChart · ComboChart · BarList · WaterfallChart · Histogram · FunnelChart · SegmentedBar · Donut · RadialMeter · Sparkline)에 `animateChanges`(기본 false)를 두어, 켜면 기간을 바꿀 때 값이 이전 값에서 새 값으로 `duration.slower` 동안 옮겨 간다. 기본은 지금처럼 움직이지 않는다. 움직임 줄이기면 바로 새 값이다. 축 · 툴팁 · 표 · ariaLabel은 처음부터 새 값이다. SegmentedBar는 왼쪽에서 드러나고 Donut은 12시에서 시계 방향으로 그리는 첫 그리기를 더한다. 다시 받는 동안 이전 데이터를 두는 법을 안내하고 Card에 `refreshing`을 더한다(D-172).
 완료 조건: 컴포넌트 작업 공통 DoD. contracts 보간 시험 · React 시험(가짜 시계로 끔 · 켬 · 두 가지 움직임 줄이기 · 옮기는 중 내림 · 툴팁과 표, `test/pr82.test.tsx`), spec 한 · 영, 결정 기록, 안내(차트 · 목록 · 움직임, 한 · 영). `pnpm build` · build:docs · check-blocks · 데모 검사 · 건드린 차트와 Card의 Storybook axe(라이트 · 다크) 0. VRT 기존 스냅샷 바뀜 0(바뀌면 사람 승인). Chromium에서 기간을 바꾼 뒤 0 · 150 · 300ms 막대 높이 · 칸 너비 · 호 각도, 움직임 줄이기면 0ms에 새 값.
 넘김: (1) 히트맵 · 코호트 · 트리맵 · 생키 · 지역 타일 · 산점도는 옮기지 않는다(칸 · 띠 배치가 값마다 달라 짝 맞추기를 따로 정해야 한다). (2) BulletBar의 늘 켜진 너비 전환을 animateChanges에 맞추기(spec에 지금 동작을 적었다).
+
+## 단축 링크 콘솔 보강 요청 15줄(2026-12-24)
+
+Patrick이 단축 링크 콘솔(Next.js 16 App Router · Tailwind v4, 아직 Trellis를 들이기 전)에 Trellis를 맞춰 보다 찾은 15줄이다. 줄마다 코드에서 확인했고 이미 있는 기능은 없었다. 들이는 것을 막는 줄(서버 컴포넌트 빌드 실패 · 메뉴를 누르면 문서를 다시 불러옴 · Tailwind 간격이 섞임 · 문서가 틀림)부터 한다. 밝은 사이드바의 색 값(PR-92)과 글꼴 파일을 나눠 싣는 일(PR-93)은 사람이 정한다(둘 다 2026-12-24에 정했다).
+
+### PR-83 Next.js App Router에서 쓰기: `'use client'` · 안내
+상태: ☑ 완료 2026-12-24 — React 런타임 값을 가져오거나 JSX를 그리는 모듈 167개(소스 197개 가운데, 예시 제외) 첫 줄에 `'use client'`를 넣었다. tsc가 그대로 dist에 낸다. 진입 파일 넷과 계산 모듈 30개에는 없다. 지시어를 소스에 둔 이유: 빌드 뒤에 붙이면 소스맵이 어긋나고 `@terracelab/source` 조건으로 소스를 읽는 앱에는 닿지 않는다. 재현: Next.js 16.5.3 스크래치 앱의 서버 컴포넌트가 `Badge` · `Button`을 import하면 1.6.0은 `TypeError: (0 , f.createContext) is not a function`으로 `next build` 실패, 고친 뒤 Turbopack · webpack 모두 통과(서버 컴포넌트에서 Badge · Button · Link · PageHeader · Card · KpiCard · `/charts` Sparkline, 클라이언트 파일에서 `/form`). 시험 `test/use-client.test.ts` 5개(필요한 모듈에 있음 · 필요 없는 모듈에 없음 · 진입 파일 · 지시어 모듈의 `export *` 0 · 지시어 없는 모듈이 지시어 모듈의 값을 쓰지 않음). 안내: setup(한 · 영)에 Next.js App Router 절, install(한 · 영) 한 줄, 스킬 `trellis-npm` setup 참고 문서. 서버에서 만든 회사 색 `<style>`이 CSS 파일 링크 뒤에 놓이는 것도 스크래치 앱의 HTML에서 확인했다. `pnpm lint · typecheck · test`(react 1074) `· build` 통과. Vite 8로 빌드하는 저장소 앱(demo · preview · starter-web)은 Trellis 파일에서도 `MODULE_LEVEL_DIRECTIVE` 경고를 낸다(앱마다 166건, Base UI 313건은 전부터 있었다). 동작은 같고 스킬 문서의 기존 안내대로 둔다.
+의존: 없음
+목표: `@terracelab/trellis-react`를 Next.js App Router의 서버 컴포넌트에서 import해도 빌드가 된다. 빌드 산출물의 React 모듈이 `'use client'`로 시작한다. 설치 안내에 App Router에서 쓰는 법(클라이언트 경계 · Provider를 두는 곳 · `navigate`에 `router.push` 잇기 · CSS import 순서)을 적는다.
+완료 조건: Next.js 16 스크래치 앱에서 서버 컴포넌트가 `Badge` · `Button`을 import한 채 `next build` 통과(고치기 전에는 실패). dist의 지시어를 보는 시험. 안내 한 · 영, 스킬 setup 참고 문서. `pnpm lint · typecheck · test · build`.
+
+### PR-84 `href`는 navigate를 거친다: SideNav · AppShell 탭 · Button
+상태: ☑ 완료 2026-12-24 — `ca014e5`. `_internal/navigate.ts`에 `linkClick`(훅 없이 쓰는 본체)을 두고 `useLinkClick`이 그것을 부른다. SideNav 항목 `href`: `onNavigate(id)`를 부른 뒤 앱 안 주소면 TrellisProvider `navigate`(새 탭 조합 키 · 가운데 단추 · 바깥 주소 · navigate 없음은 브라우저에 맡김). AppShell `tabs` 항목 `href`: 링크로 그리고 `onTabPress(id)` 뒤 같은 규칙. Button `href` · `external`: 같은 모양의 `<a>`, 바깥 주소는 새 탭 + 이름 끝 "새 창에서 열림", disabled · loading이면 주소를 떼고 `aria-disabled`, 이유가 있으면 포커스가 닿는다. `href`와 `onNavigate` 안 라우터 호출을 함께 쓰던 앱은 두 번 옮기게 되어 spec · 안내 · 변경 세트에 적었다(저장소 안에는 그런 곳이 없다). spec 한 · 영(Button · SideNav · AppShell), 예시 2(Button AsLink · SideNav Links), 안내 setup 한 · 영과 스킬 setup. 시험 `test/pr84.test.tsx` 10개. `pnpm lint · typecheck · test`(react 1084 · contracts 276) `· build`(예시 414) 통과, `check:i18n`에 건드린 컴포넌트 없음. VRT: Button · IconButton · Link · SideNav · AppShell 42장 바뀜 0(다른 작업과 함께 돌린 첫 실행은 30초 시간 초과가 섞여 혼자 다시 돌렸다).
+의존: 없음
+목표: SideNav 항목의 `href`가 앱 안 주소면 TrellisProvider `navigate`를 거친다(새 탭 조합 키 · 가운데 단추 · 바깥 주소는 브라우저에 맡긴다. Link와 같은 규칙). AppShell `tabs` 항목이 `href`를 받아 링크로 그린다. Button이 `href`를 받아 버튼 모양 링크로 그린다.
+완료 조건: 컴포넌트 작업 공통 DoD. 항목마다 시험(navigate 호출 · 조합 키 · 바깥 주소 · disabled), spec 한 · 영, 새 예시. VRT 기존 스냅샷 바뀜 0(바뀌면 사람 승인).
+
+### PR-85 Tailwind 테마 간격이 기본 배수와 섞이지 않게
+상태: ☑ 완료 2026-12-24 — 테마가 기본 배수 `--spacing: 1px`를 함께 정의해 숫자 간격이 모두 px다(D-173). 단계에 있는 숫자는 지금처럼 토큰 변수, 없는 숫자는 `calc(1px * n)`. theme.css에서 바뀐 것은 그 한 줄과 주석이다. 같은 내용을 갈래로 나눈 `tailwind/color` · `spacing` · `radius` · `shadow` · `motion` · `type` · `breakpoint`를 내고 `exports`에 `./tailwind/*`를 더했다. 재현과 확인은 Tailwind 4.3.5 `compile()`로 했다: 고치기 전 `p-4` = `var(--tl-space-4)` · `p-3` = `calc(var(--spacing) * 3)`(0.25rem 배수), 고친 뒤 `p-3` = `calc(1px * 3)` · `h-11` = `calc(1px * 11)`, 간격을 뺀 갈래(color · type · radius)만 얹으면 간격은 Tailwind 기본 배수 그대로이고 색 · 글자 · 반경만 토큰. 시험 `test/tailwind.test.ts` 5개(tokens devDependency `tailwindcss` 4.3.5), 산출물 스냅샷 7개 추가 · 1개 갱신. tokens 시험 445. 안내 setup(한 · 영) Tailwind 절, tokens spec §4 표, tokens README. 바뀌는 것: 이 테마를 쓰면서 단계에 없는 숫자를 0.25rem 배수로 쓰던 앱은 값이 px가 된다(변경 세트에 적음).
+의존: 없음
+목표: `@terracelab/trellis-tokens/tailwind`를 쓰는 앱에서 숫자 간격 클래스가 한 가지 뜻만 갖는다. 이미 Tailwind 기본 간격으로 쓴 앱이 간격을 건드리지 않고 색 · 글자 · 반경만 받을 길을 둔다.
+완료 조건: Tailwind v4로 실제 빌드한 CSS에서 `p-3` · `p-4` · `h-10` · `h-11` 값을 보는 시험. 결정 기록. 안내(setup 한 · 영), tokens spec. `pnpm --filter @terracelab/trellis-tokens test`.
+
+### PR-86 동봉 문서의 패키지 · 설치 값
+상태: ☑ 완료 2026-12-24 — `scripts/build-docs.mjs`가 `packages/*/package.json` 가운데 `private`가 아닌 `@terracelab/trellis-*`만 적는다(tokens · icons · contracts · react · skill. native · tailwind · eslint-plugin은 npm에 없어 빠진다). `install.status`는 react 패키지를 내면 `registry`, `install.provider`는 `TrellisProvider`. `install.htmlAttributes`는 `HTML_ATTRIBUTES` 상수 하나에서 온다: `data-theme` 2 · `data-density` 3(`touch` 포함) · `data-font-scale` · `data-contrast` · `data-focus` · `data-links` · `data-chart` · `data-motion` · `data-content-width`. `llms.txt` 설치 절의 `<html …>` 줄을 그 값에서 만들고 Tailwind v4 테마 진입점 한 줄을 더했다(4,806B, 한도 6KB). 시험 `test/docs.test.ts` 3개 추가(패키지 목록 = private가 아닌 package.json · llms.txt에 private 패키지 이름 0 · 전부 같은 버전, install 값과 CSS · Tailwind 진입점이 `exports`에 있음, 속성 값마다 CSS 선택자가 있고 TrellisProvider가 그 속성을 건다). manifest 323KB(한도 340KB). 문서 사이트 첫 화면의 "패키지" 숫자는 6에서 5가 된다. `pnpm lint · typecheck · test`(react 1087) `· build` 통과.
+의존: PR-85(Tailwind 진입점 이름)
+목표: `llms.txt`와 manifest `packages`가 npm에 있는 패키지만 적는다. manifest `install.status`가 배포 상태와 맞고 `htmlAttributes`에 `data-density="touch"`를 비롯해 지금 받는 값이 모두 있다. `install.provider`가 TrellisProvider를 가리킨다.
+완료 조건: `pnpm build:docs` 뒤 manifest · llms.txt를 보는 시험(패키지 목록은 `private`가 아닌 package.json에서 만든다). manifest 크기 한도 안.
+
+### PR-87 KpiCard 추이선 자리 · 앱이 가진 SVG 아이콘
+상태: ☑ 완료 2026-12-24 — KpiCard `trend`(값 · 증감 오른쪽 아래 Sparkline, 카드 높이 그대로, 좁으면 아래 줄, 휴대폰은 이름과 값 사이 열. loading · error · masked에서는 그리지 않는다. 크기 `KPI_TREND_SIZE`). Icon `svg`, Button `icon` · `iconEnd`, IconButton `icon`이 SVG 요소를 받는다(`IconSource`). KpiCard spec의 스파크라인 금지 문장을 바꿨다(D-174, Patrick이 2026-12-24 확정). 시험 13개(`pr87.test.tsx`), 예시 KpiCard WithTrend · Icon AppSvg · Button AppIcon, spec 한 · 영. `pnpm lint` · `typecheck` · `test`(react 1100) · `build` exit 0, VRT " (KpiCard|Icon|Button|IconButton|Sparkline) " 28 통과(스냅샷 변화 0). 표 대체는 두지 않았다: 추이선은 축 · 값이 없는 모양이라 이름에 첫 값 · 끝 값을 넣고, 값을 하나씩 읽는 추이는 ChartCard `table`로 안내했다
+의존: 없음
+목표: KpiCard가 값 옆에 추이선(Sparkline)을 그린다. Icon과 Button `icon` · `iconEnd`가 Trellis 아이콘 이름 말고 앱이 가진 SVG도 받는다(로고 · 제품 글리프).
+완료 조건: 컴포넌트 작업 공통 DoD. 시험, spec 한 · 영, 새 예시. 추이선은 접근성 이름(첫 값 · 끝 값)이 있다.
+
+### PR-88 CopyButton
+상태: ☑ 완료 2026-12-24 — `CopyButton`(contract · spec 한 · 영 · 예시 4 · 스토리 · VRT 4장 새로). 아이콘만(이름 "{label} 복사") · `showLabel`, variant 3 · size 5. 복사하면 2초 동안 체크 + 툴팁 · `role="status"` "복사했습니다", 실패하면 같은 자리에 "복사하지 못했습니다. 값을 직접 선택해 복사하세요" + `onError`. 클립보드 API가 없는 http 화면은 선택 복사로 대신한다(`_internal/clipboard.ts`). DescriptionList · MaskedValue `copyable`이 이 단추를 그린다. 시험 11개(`copy-button-pr88.test.tsx`). `pnpm lint` · `typecheck` · `test`(react 1111) · `build` exit 0, VRT " (CopyButton|DescriptionList|MaskedValue|Tooltip|IconButton|Button|HrRecord|ProfileHeader) " 44 통과(기존 스냅샷 변화 0). Chromium에서 누른 뒤 클립보드 값 · 알림 글자 확인. 새 스냅샷 4장(`CopyButton/matrix-*`)은 Patrick이 승인했다(2026-12-24). Figma 컴포넌트는 만들지 않았다(트랙 G)
+의존: 없음
+목표: 값을 클립보드에 복사하고 복사했음을 알리는 버튼(아이콘만 · 글자와 함께, 표 칸 크기). 실패하면 알린다. DescriptionList · MaskedValue 안에서 하던 복사가 같은 부품을 쓴다.
+완료 조건: 컴포넌트 작업 공통 DoD(spec · contract · 스토리 · VRT).
+
+### PR-89 QrCode
+상태: ☑ 완료 2026-12-24 — 인코더 `packages/contracts/src/_shared/qr.ts`(`encodeQr` · `qrPath` · `qrCapacity` · `qrMode` · `qrMarkHole` · `qrPenalty` · `qrSize`. 버전 1~40, 수준 4, 숫자 · 영숫자 · 바이트(UTF-8), 바깥 의존 0). `QrCode`(contract · spec 한 · 영 · 예시 7 · 스토리 · VRT 4장 새로): `size` · `level` · `quietZone` · `foreground` · `background` · `mark`(가운데 표시, 수준 H로), 만들 수 없는 값의 자리. `downloadQrCode`(PNG · SVG) · `serializeQrCode`. 인코더 시험 15개(`contracts/test/qr.test.ts`): 참조 인코더(시험 전용 devDependency `qrcode` 1.5.4)와 버전 1~40 × 수준 4 × 가림 무늬에서 행렬 704개 같음, 숫자 · 영숫자 · 한글 같음, 경계 길이의 버전 같음, 판독기(`jsqr` 1.4.0)로 다시 읽기(가운데 자리를 비운 것 포함), 규격 표의 버전 40 길이(바이트 2953 · 2331 · 1663 · 1273). 컴포넌트 시험 9개(`qr-code-pr89.test.tsx`). Chromium에서 내려받은 PNG(1024) · 화면 그림(라이트 · 다크 · 가운데 표시 · 색 · 수준 4 · 크기 3)을 판독기로 읽어 원래 주소 확인, SVG 파일은 계산된 색으로 굳음. `pnpm lint` · `typecheck`(문서 경합으로 한 번 다시) · `test`(react 1120 · contracts 291) · `build` exit 0, VRT " (QrCode|CopyButton|Icon|Tooltip) " 16 통과. 새 스냅샷 4장(`QrCode/basic-*`)은 Patrick이 승인했다(2026-12-24). 가림 무늬 고르기는 규격 벌점 4종을 따르고 참조 인코더와 맞추지는 않았다(참조 쪽 비율 벌점이 규격과 다르다). Figma 컴포넌트는 만들지 않았다(트랙 G)
+의존: 없음
+목표: 글자를 QR 코드로 그리는 컴포넌트. 인코딩은 contracts에 자체 구현으로 둔다(바깥 의존 0). 크기 · 오류 복원 수준 · 색(토큰) · 가운데 표시 · 조용한 테두리. SVG · PNG로 내려받는 함수.
+완료 조건: 컴포넌트 작업 공통 DoD. 인코더 시험(버전 · 오류 복원 수준별로 알려진 행렬과 같다, 판독기로 다시 읽기).
+
+### PR-90 ColorField
+상태: ☑ 완료 2026-12-24 — `ColorField`(contract · spec 한 · 영 · 예시 4 · 스토리 · VRT 4장 새로): 견본(브라우저 색 입력을 겹쳐 색 고르는 창을 연다) · 값 글자 칸(`#RRGGBB` 대문자, 비면 null) · `presets`(미리 정한 색, `role="radiogroup"` · 화살표 · 툴팁). 여섯 자리를 다 치면 바로 값, `#` 없는 값 · 소문자 · 세 자리는 칸을 떠날 때 읽고, 읽을 수 없으면 Field 오류 칸(또는 칸 아래)에 문구. `size` 5 · `disabled` · `readOnly` · `invalid` · `required` · `name` · `label`. contracts `parseHexColor` · `isFullHexColor`(`_shared/color.ts`). 시험: contracts 4(`color.test.ts`) · react 19(`color-field-pr90.test.tsx`). Chromium에서 미리 정한 색 누르기 · 화살표, 탭 순서(견본 → 글자 칸 → 미리 정한 색 한 번), 색 입력에 넣은 값, 세 자리 · 잘못된 값 · 가운데 글자 고치기(커서 그대로), 고른 색이 QrCode에 들어가는 것 확인, 콘솔 경고 0. `pnpm lint` · `typecheck` · `test` · `build` exit 0(컴포넌트 131), VRT " (ColorField|QrCode|Input|Field|TimeField|Tooltip) " 28 통과. 새 스냅샷 4장(`ColorField/matrix-*`)은 Patrick이 승인했다(2026-12-24). 색 고르는 창은 브라우저 것을 쓴다(자체 창은 만들지 않았다). Figma 컴포넌트는 만들지 않았다(트랙 G)
+의존: 없음
+목표: 색 하나를 고르는 입력(견본 · hex 값 · 미리 정한 색 목록). 폼 필드 규칙을 따른다.
+완료 조건: 컴포넌트 작업 공통 DoD.
+
+### PR-91 컴포넌트별 CSS
+상태: ☑ 완료 2026-12-24 — `@terracelab/trellis-react/css/<Name>.css` 131개(생성물, `scripts/css-entries.mjs` · `src/css/`에도 쓴다)와 `css/index.json`(컴포넌트별 CSS 목록 · export 이름 → 컴포넌트). 진입점은 안에서 그리는 컴포넌트의 CSS와 공통 CSS 넷을 함께 불러온다(D-175). `styles.css`는 그대로. 시험: react `css-entries.test.ts` 8(생성 결과와 같은지 · 자기 CSS와 공통 CSS · 숨은 의존 · export), skill 52 + doctor가 CSS가 빠진 컴포넌트와 더할 줄을 알린다(JS import 줄 · CSS `@import` 둘 다). 순서: 컴포넌트 CSS가 파일 순서에 기대던 세 곳을 고쳤다(FilterBar · Link · ProfileHeader, KpiCard는 미리). `check:css-entries` 스토리 544 × 순서 2 × 폭 2에서 다른 화면 0, `vrt:css-order`(순서를 뒤집은 빌드) 660장이 모두 보통 순서의 스냅샷과 같다. 한 번에 통과 623장, 다시 시도해 통과 36장, 세 번 다 브라우저가 죽은 Badge 1장은 워커 2개로 따로 돌려 통과했다. 떨어진 시도는 모두 Docker 안 브라우저가 죽거나 시간이 넘은 것이고 화면이 다르다는 결과는 없다. 보통 빌드 VRT ` (FilterBar|ProfileHeader|Link|KpiCard|Select|PageHeader|AppShell|SideNav|TrellisProvider) ` 72장 통과(1장은 다시 시도해 통과). 크기(줄임 · gzip): 전체 427KB · 52.2KB, Button 7KB · 1.7KB, 17종 98KB · 13.7KB. 시험 앱(컴포넌트 11종): Next.js 16은 477KB → 73KB이고 두 쪽의 계산된 스타일 · 캡처가 같다. Vite 8은 73KB(CSS `@import`) · 85KB(JS import 줄). 안내: setup 한 · 영 "쓰는 컴포넌트의 CSS만 싣기", 스킬 참고 문서, react · skill README, spec(components · pipeline §3 · distribution 4.3). `pnpm build` · `lint` · `typecheck` · `test` exit 0
+의존: 없음
+목표: 앱이 쓰는 컴포넌트의 CSS만 실을 수 있게 컴포넌트별 CSS 진입점을 낸다(그 컴포넌트가 안에서 그리는 다른 컴포넌트의 CSS 포함). `styles.css`는 그대로 둔다.
+완료 조건: 진입점마다 필요한 CSS가 빠지지 않았는지 보는 시험(컴포넌트 import 그래프에서 만든다). 안내(setup 한 · 영). 스크래치 앱에서 몇 개만 실은 크기.
+
+### PR-92 밝은 사이드바
+상태: ☑ 완료 2026-12-24 — 색 값은 Patrick이 제안대로 확정했다(2026-12-24). 테마 입력 `nav: 'dark' | 'light'`(기본 dark, 결과는 전과 같다). `createTheme` · TrellisProvider `theme={{ nav }}` · `gen-theme --nav light` · theme.css 첫 줄의 고른 값. `'light'`는 사이드바 변수 9개만 바꾼다: 라이트는 흰 면 · 회색 글자 · 회사 색의 옅은 선택 면, 다크는 화면 면과 같은 짙은 회색, 고대비 두 모드 포함(값은 D-176). 시험: tokens `theme.test.ts`에 밝은 사이드바 묶음(기본과 같음 · 9개만 바뀜 · 검증 색 10 · 극단 색 6 대비 · 선택 면 구분 · 포커스 3:1 · 첫 줄 다시 읽기), react `company-theme.test.tsx` 1, skill `theme-nav.test.ts` 3(허용 변수 · 낡음 검사). 기본 사이드바는 108개 조합에서 고치기 전 엔진과 결과 · CSS가 같다. `check:theme` Chromium 360개 입력 Node와 같다. doctor 허용 목록은 그대로다(사이드바 변수 9개는 이미 들어 있다). 안내: theme 한 · 영, TrellisProvider spec 한 · 영, 스킬 두 방식. 넣지 않은 것: 사이드바와 본문 사이 선(토큰 `nav.edge`가 필요하다), apps/site 테마 패널의 고르는 칸
+의존: 없음
+목표: 테마 엔진과 회사 테마 CSS가 밝은 사이드바를 고를 수 있다(`nav` 입력).
+완료 조건: 엔진 시험(대비 검사 포함), doctor 허용 목록, 안내(theme 한 · 영).
+사람 확인: 밝은 사이드바의 색 값(바탕 · 글자 · 선택 · 선). 에이전트는 값을 제안만 한다.
+
+### PR-93 글꼴을 unicode-range로 나눠 싣기
+상태: ☑ 완료 2026-12-24 — 공식 조각을 tokens 패키지에 그대로 담는 쪽을 Patrick이 골랐고, 아래 두 가지를 더한 지금 구성도 확정했다. `@terracelab/trellis-tokens/fonts-subset.css`: `@font-face` 98개(글꼴 이름 · 굵기 범위 · `font-display`는 `fonts.css`와 같다), 조각은 `fonts/subset/`(3,086KB), 범위 표 `faces.json`은 `scripts/vendor-font-subset.mjs`가 조각의 글자표를 읽어 만든다. `fonts.css`는 그대로다. 처음 고른 안에 더한 것 둘(D-177): (1) 공식 조각 92개에는 통파일 14,336자 가운데 12,029자만 있고 `−`(U+2212) · 악센트 라틴 글자 · 키릴 · 그리스 글자가 빠져 있어, 같은 제작자의 라틴 꾸러미(`pretendard-std` 1.3.9) 조각 6개(198KB)를 함께 담았다. (2) 그래도 남는 1,047자(`⌘` · `↵` · `✓` · 발음 기호 등)는 선언하지 않아 시스템 글꼴로 그린다(`fonts.css`를 앞에 함께 실으면 그 글자가 나올 때만 통파일을 받는다). 완료 조건의 "범위 합이 통파일과 같다"는 공식 조각으로 맞출 수 없어 "맡은 글자 + 남는 글자 = 통파일"로 바꿨다. 시험: tokens `fonts.test.ts` 9개 추가(파일 목록 = 범위 표 = 체크섬 · 맡은 글자에 글리프가 있고 겹치지 않음 · 14,336 = 13,289 + 1,047 · 한글 11,172자와 업무 기호 · 숫자와 `−`가 한 파일 · CSS 규칙 98개와 주소), 산출물 스냅샷 1개 추가, skill doctor 2개 추가(`fonts-subset.css`를 글꼴 줄로 받음 · 둘을 함께 실을 때 순서). 측정(macOS의 Chromium): 데모 앱 화면 83개에서 글 14,605개의 위치와 크기가 통파일 빌드와 모두 같고 화면마다 208~496KB(중앙값 334KB)를 받는다(통파일 2,009KB). Next.js 16 시험 앱 첫 화면 6개 183KB, 바깥 요청 0. 2배 화면에서 문구 4,368줄 가운데 4,353줄이 픽셀까지 같다. 1배 화면에서 20px보다 작은 한글은 획 가장자리의 짙기가 통파일과 다르다(원인은 글리프 이름 표, D-177 (7)). 꾸러미 tarball 2.1MB → 5.3MB. 안내: setup 한 · 영 "글꼴을 나눠 받기", 스킬 참고 문서, tokens · skill README, `fonts/README.md`, spec(tokens §4 · distribution doctor 표), NOTICE 6곳. `pnpm build` · `lint` · `typecheck` · `test` exit 0
+의존: 없음
+목표: `fonts.css` 말고 unicode-range로 나눈 글꼴 CSS를 고를 수 있다. 글꼴 파일은 패키지에 담는다(바깥 네트워크 의존 0).
+완료 조건: 조각이 맡은 글자와 남는 글자를 더하면 통파일과 같다는 시험(처음에는 "나눈 파일의 글자 범위 합이 통파일과 같다"였다. 공식 조각에 없는 글자가 있어 2026-12-24에 바꿨다, D-177). 패키지 크기. 안내.
+사람 확인: 글꼴 파일을 패키지에 더 싣는 것과 나누는 방법은 Patrick이 공식 조각을 그대로 담는 쪽으로 정했다(2026-12-24). 라틴 꾸러미의 조각 6개를 함께 담은 것과 남는 1,047자를 시스템 글꼴에 맡긴 것도 확정했다(2026-12-24, tarball은 2.1MB에서 5.3MB가 된다).

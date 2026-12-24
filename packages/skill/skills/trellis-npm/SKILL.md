@@ -31,7 +31,7 @@ description: 테라스랩 Trellis 디자인 시스템으로 화면 · 컴포넌�
 - props는 문서의 Props 표 그대로 쓴다. 이벤트는 `onPress` · `onChange` · `onOpenChange`다. `className` · `style`로 컴포넌트 안쪽을 덮지 않는다.
 - 상태 어휘 7개(default · hover · active · focus · disabled · loading · error), 결재 5개(기안 · 진행 · 승인 · 반려 · 회수), 수입 빨강 · 지출 파랑은 고정이다. 금액은 원 단위 · 천 단위 구분 · 오른쪽 정렬이고 `formatAmount`로 만든다.
 - 왼쪽 강조 띠, 카운트 알약, 색 바탕 배너, 줄마다 색 알약을 만들지 않는다. Trellis에 있는 부품을 손으로 다시 짜지 않는다. 둘 다 `references/do-dont.md`의 표에 대응이 있다.
-- 회사 색은 `TrellisProvider theme={{ brand: '#RRGGBB' }}`로 입힌다. `--tl-color-brand-*`를 직접 덮지 않는다.
+- 회사 색은 `TrellisProvider theme={{ brand: '#RRGGBB' }}`로 입힌다. `--tl-color-brand-*`를 직접 덮지 않는다. 사이드바를 밝게 두는 서비스는 `nav: 'light'`를 함께 준다. `--tl-color-nav-*`를 직접 덮지 않는다.
 - 화면 문구는 `docs guide content`를 따른다. 느낌표 · 과장 · 비유 없이 무엇을 하는지 쓴다. 에이전트 화면 문구에 모델 · 공급사 이름을 쓰지 않는다.
 
 ## 3. 검증

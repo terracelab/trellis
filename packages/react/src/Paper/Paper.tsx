@@ -1,3 +1,4 @@
+'use client';
 // 종이 서식(D-77): 한 장(Paper)과 서식 조각. 색 · 글자는 paper.* 토큰이라 앱 테마 · 글자 크기 모드와 관계없다.
 // 간격은 고정 토큰(space)이고 앱 밀도는 닿지 않는다. 미리보기는 PaperPreview, 인쇄는 printPapers.
 // 내용이 한 장 높이를 넘으면 data-overflow · onOverflowChange로 알린다(R-35).

@@ -1,3 +1,4 @@
+'use client';
 import {
   SelectableCardContract,
   type SelectableCardMultipleProps,

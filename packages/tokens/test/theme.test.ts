@@ -241,6 +241,115 @@ describe('회사 테마 엔진 — 겹침 경고(D-99)', () => {
   });
 });
 
+describe('회사 테마 엔진 — 밝은 사이드바(nav light, D-176)', () => {
+  const NAV = BRAND_TOKENS.filter((p) => p === 'bg.nav' || p.startsWith('nav.')).map(cssVarOf);
+
+  it('기본은 짙은 사이드바이고 nav를 주지 않은 결과와 같다', () => {
+    const base = createTheme({ brand: '#0B7A5C' });
+    expect(base.nav).toBe('dark');
+    expect(createTheme({ brand: '#0B7A5C', nav: 'dark' })).toEqual(base);
+  });
+
+  it('사이드바 변수 9개만 바뀐다. 주 버튼 · 링크 · 포커스 · 회색은 그대로다', () => {
+    for (const neutral of TONES) {
+      const dark = createTheme({ brand: '#0B7A5C', neutral });
+      const light = createTheme({ brand: '#0B7A5C', neutral, nav: 'light' });
+      expect(light.nav).toBe('light');
+      for (const mode of MODES) {
+        expect(Object.keys(light[mode])).toEqual(Object.keys(dark[mode]));
+        for (const [k, v] of Object.entries(light[mode]))
+          if (!NAV.includes(k)) expect(v, `${mode} ${k}`).toBe(dark[mode][k]);
+        expect(light[mode]['--tl-color-bg-nav']).not.toBe(dark[mode]['--tl-color-bg-nav']);
+      }
+    }
+  });
+
+  it('라이트는 흰 면, 다크는 화면 면과 같은 짙은 회색이다', () => {
+    const t = createTheme({ brand: '#0B7A5C', nav: 'light' });
+    expect(t.light['--tl-color-bg-nav']).toBe('#FFFFFF');
+    expect(t.hcLight['--tl-color-bg-nav']).toBe('#FFFFFF');
+    expect(t.dark['--tl-color-bg-nav']).toBe(BASE_GRAPHITE[900]);
+    expect(t.hcDark['--tl-color-bg-nav']).toBe(BASE_GRAPHITE[900]);
+    expect(t.refs.light['nav.selected']).toMatch(/^brand\./);
+    // 회색 톤을 따른다
+    const warm = createTheme({ brand: '#0B7A5C', neutral: 'warm', nav: 'light' });
+    expect(warm.dark['--tl-color-bg-nav']).toBe(graphiteScale('warm')[900]);
+    expect(warm.light['--tl-color-nav-hover']).toBe(neutralScale('warm')[100]);
+  });
+
+  it.each(Object.entries(VERIFY))(
+    '검증 색 %s(%s): 4모드 · 회색 톤 3 · 버튼 규칙 2 모두 못 넘는 쌍 0',
+    (brand) => {
+      for (const neutral of TONES)
+        for (const buttonText of ['white', 'input'] as const)
+          expect(
+            failed(createTheme({ brand, neutral, buttonText, nav: 'light' })),
+            `${neutral} ${buttonText}`,
+          ).toEqual([]);
+    },
+  );
+
+  it.each(TONES.flatMap((tone) => EXTREMES.map((brand) => ({ tone, brand }))))(
+    '극단 색 $brand · $tone 도 대비를 전부 넘긴다',
+    ({ tone, brand }) => {
+      expect(failed(createTheme({ brand, neutral: tone, nav: 'light' }))).toEqual([]);
+    },
+  );
+
+  it('사이드바 검사를 4모드에서 한다: 글자 · 흐린 글자 · 지금 화면 · 포커스, 지금 화면이 면과 구분됨', () => {
+    const t = createTheme({ brand: '#0B7A5C', nav: 'light' });
+    for (const mode of MODES) {
+      const names = t.checks.filter((c) => c.mode === mode).map((c) => c.name);
+      for (const name of [
+        '사이드바 글자',
+        '사이드바 흐린 글자',
+        '사이드바 흐린 글자 / 하위 메뉴',
+        '사이드바 지금 화면 글자',
+        '사이드바 가리킴 글자',
+        '사이드바 포커스 링',
+        '사이드바 포커스 링 / 선택',
+        '사이드바 지금 화면이 면과 구분됨(ΔEOK)',
+      ])
+        expect(names, `${mode} ${name}`).toContain(name);
+      const text = t.checks.find((c) => c.mode === mode && c.name === '사이드바 글자')!;
+      expect(text.bg).toBe(t[mode]['--tl-color-bg-nav']);
+      expect(text.ratio).toBeGreaterThanOrEqual(mode.startsWith('hc') ? 7 : 4.5);
+    }
+  });
+
+  it('지금 화면 면은 사이드바 면 · 가리킴 면과 구분되고, 포커스 링은 세 면 위에서 3:1을 넘는다', () => {
+    for (const p of THEME_PRESETS) {
+      const t = createTheme({ ...p, nav: 'light' });
+      expect(t.ok, p.id).toBe(true);
+      for (const mode of ['light', 'dark'] as const) {
+        const v = (name: string) => t[mode][`--tl-color-${name}`]!;
+        expect(deltaE(v('nav-selected'), v('bg-nav')), `${p.id} ${mode}`).toBeGreaterThanOrEqual(2);
+        expect(deltaE(v('nav-selected'), v('nav-hover')), `${p.id} ${mode}`).toBeGreaterThanOrEqual(
+          2,
+        );
+        for (const face of ['bg-nav', 'nav-hover', 'nav-selected'])
+          expect(
+            contrast(v('nav-focus'), v(face)),
+            `${p.id} ${mode} ${face}`,
+          ).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('theme.css 첫 줄에 nav를 남기고 다시 읽는다. 기본이면 남기지 않는다', () => {
+    const css = themeCss(createTheme({ brand: '#0B7A5C', nav: 'light' }));
+    expect(css.split('\n')[0]).toContain('"nav":"light"');
+    expect(readThemeChoice(css)).toEqual({ brand: '#0B7A5C', neutral: 'cool', nav: 'light' });
+    expect(themeCss(createTheme({ brand: '#0B7A5C' })).split('\n')[0]).not.toContain('nav');
+    expect(themeCss(createTheme(readThemeChoice(css)!))).toBe(css);
+  });
+
+  it('모르는 값은 던진다', () => {
+    // @ts-expect-error 없는 사이드바 톤
+    expect(() => createTheme({ nav: 'white' })).toThrow('사이드바 톤은 dark · light');
+  });
+});
+
 describe('회사 테마 엔진 — 바꾸는 변수 · CSS', () => {
   it('회사 색 토큰 21개 × 4모드, 허용 변수만(primitive · status · finance · approval · module · chart는 건드리지 않는다)', () => {
     for (const tone of TONES) {

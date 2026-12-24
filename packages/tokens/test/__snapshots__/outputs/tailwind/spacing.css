@@ -1,0 +1,23 @@
+/* 생성물 — 수정 금지. pnpm --filter @terracelab/trellis-tokens build */
+/* theme.css의 한 갈래. 사용: @import "@terracelab/trellis-tokens/tailwind/spacing"; */
+@theme inline {
+  /* space.* → --spacing-* (숫자 = px. 기본 배수 --spacing도 1px) */
+  --spacing: 1px;
+  --spacing-0: var(--tl-space-0);
+  --spacing-2: var(--tl-space-2);
+  --spacing-4: var(--tl-space-4);
+  --spacing-6: var(--tl-space-6);
+  --spacing-8: var(--tl-space-8);
+  --spacing-10: var(--tl-space-10);
+  --spacing-12: var(--tl-space-12);
+  --spacing-14: var(--tl-space-14);
+  --spacing-16: var(--tl-space-16);
+  --spacing-18: var(--tl-space-18);
+  --spacing-20: var(--tl-space-20);
+  --spacing-24: var(--tl-space-24);
+  --spacing-28: var(--tl-space-28);
+  --spacing-32: var(--tl-space-32);
+  --spacing-40: var(--tl-space-40);
+  --spacing-48: var(--tl-space-48);
+  --spacing-64: var(--tl-space-64);
+}

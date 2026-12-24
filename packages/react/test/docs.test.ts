@@ -1,11 +1,12 @@
 // @vitest-environment node
 // 동봉 문서(dist/docs) 생성기 검증 — docs/spec/distribution.md §2.3
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   FORBIDDEN,
+  HTML_ATTRIBUTES,
   LIMITS,
   buildDocs,
   parseExamples,
@@ -18,6 +19,87 @@ const read = (rel: string) => readFileSync(join(out, rel), 'utf8');
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 describe('build-docs', () => {
+  it('packages: npm에 내는 패키지만 적는다(private 제외)', () => {
+    const root = new URL('../../', import.meta.url);
+    const all = readdirSync(root, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && existsSync(new URL(`${e.name}/package.json`, root)))
+      .map((e) => JSON.parse(readFileSync(new URL(`${e.name}/package.json`, root), 'utf8')));
+    const published = all
+      .filter((p) => !p.private && p.name.startsWith('@terracelab/trellis-'))
+      .map((p) => p.name);
+    const m = built.manifest;
+    expect(Object.keys(m.packages).sort()).toEqual([...published].sort());
+    expect(Object.keys(m.packages).slice(0, 4)).toEqual([
+      '@terracelab/trellis-tokens',
+      '@terracelab/trellis-icons',
+      '@terracelab/trellis-contracts',
+      '@terracelab/trellis-react',
+    ]);
+    for (const p of all.filter((p) => p.private)) {
+      expect(m.packages, p.name).not.toHaveProperty(p.name);
+      // 패키지 이름 뒤에 글자가 이어지지 않는 곳만 본다(trellis-tailwind ≠ trellis-tokens/tailwind)
+      expect(read('llms.txt'), p.name).not.toMatch(
+        new RegExp(`${p.name.replace(/[/@.-]/g, '\\$&')}(?![\\w-])`),
+      );
+    }
+    // 전부 같은 버전(fixed group)
+    expect(new Set(Object.values(m.packages)).size).toBe(1);
+  });
+
+  it('install: 배포 상태 · Provider · Tailwind 진입점 · 루트 속성 값', () => {
+    const { install } = built.manifest;
+    expect(install.status).toBe('registry');
+    expect(install.provider).toBe('TrellisProvider');
+    expect(built.manifest.components.map((c) => c.name)).toContain(install.provider);
+    const tokensPkg = JSON.parse(
+      readFileSync(new URL('../../tokens/package.json', import.meta.url), 'utf8'),
+    );
+    expect(install.tailwind).toBe('@terracelab/trellis-tokens/tailwind');
+    expect(tokensPkg.exports).toHaveProperty('./tailwind');
+    for (const css of install.css) {
+      const [, pkg, sub] = /^(@terracelab\/trellis-[a-z]+)\/(.+)$/.exec(css)!;
+      const exportsOf = JSON.parse(
+        readFileSync(
+          new URL(
+            `../../${pkg!.replace('@terracelab/trellis-', '')}/package.json`,
+            import.meta.url,
+          ),
+          'utf8',
+        ),
+      ).exports;
+      expect(exportsOf, css).toHaveProperty(`./${sub}`);
+    }
+    expect(install.htmlAttributes).toEqual(HTML_ATTRIBUTES);
+    expect(install.htmlAttributes['data-density']).toEqual(['compact', 'comfortable', 'touch']);
+    expect(read('llms.txt')).toContain('data-density="compact|comfortable|touch"');
+  });
+
+  it('루트 속성 값마다 CSS 선택자가 있고 TrellisProvider가 그 속성을 건다', () => {
+    const cssFiles = (dir: URL): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory()
+          ? cssFiles(new URL(`${e.name}/`, dir))
+          : e.name.endsWith('.css')
+            ? [readFileSync(new URL(e.name, dir), 'utf8')]
+            : [],
+      );
+    const css = [
+      readFileSync(new URL('../../tokens/dist/css/tokens.css', import.meta.url), 'utf8'),
+      ...cssFiles(new URL('../src/', import.meta.url)),
+      // 본문 너비(data-content-width)는 화면 블록의 Page가 읽는다
+      readFileSync(new URL('../../../blocks/src/_ui/blocks.css', import.meta.url), 'utf8'),
+    ].join('\n');
+    const provider = readFileSync(
+      new URL('../src/TrellisProvider/TrellisProvider.tsx', import.meta.url),
+      'utf8',
+    );
+    for (const [attr, values] of Object.entries(HTML_ATTRIBUTES)) {
+      expect(provider, attr).toContain(`'${attr}'`);
+      for (const v of values)
+        expect(css, `${attr}=${v}`).toMatch(new RegExp(`\\[${attr}=['"]${v}['"]\\]`));
+    }
+  });
+
   it('manifest: 버전 · 컴포넌트 수 = spec 폴더 수 · 토큰', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
     const m = built.manifest;

@@ -4,10 +4,20 @@ export declare const SITE: string;
 export declare const LIMITS: { manifest: number; llms: number; llmsFull: number };
 export declare const FORBIDDEN: string[];
 export declare const CONSUMER_RULES: string[];
+export declare const HTML_ATTRIBUTES: Record<string, string[]>;
 export declare const ManifestSchema: { parse(v: unknown): unknown };
 export interface BuiltManifest {
   version: string;
   docsVersion: string;
+  packages: Record<string, string>;
+  install: {
+    status: 'workspace' | 'registry';
+    npm: string[];
+    css: string[];
+    htmlAttributes: Record<string, string[]>;
+    provider: string | null;
+    tailwind: string;
+  };
   components: {
     name: string;
     summary: string;

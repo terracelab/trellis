@@ -1,3 +1,4 @@
+'use client';
 // 한국 주소 입력: 우편번호 · 도로명(검색으로 채움) · 상세 주소(사람이 친다).
 // 검색은 앱이 넣는다(search prop · AddressSearchProvider · onSearchRequest). Trellis는 네트워크를 쓰지 않으므로
 // 설치형 제품이 오프라인이어도 동작하고, 검색이 없으면 세 칸을 직접 입력한다.

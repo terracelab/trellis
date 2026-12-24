@@ -11,6 +11,8 @@
     "storybook:build": "node scripts/gen-stories.mjs && storybook build --output-dir storybook-static --quiet",
     "vrt": "node vrt/run.mjs",
     "vrt:update": "node vrt/run.mjs --update",
+    "vrt:css-order": "node scripts/gen-stories.mjs && TRELLIS_CSS_ORDER=reverse storybook build --output-dir storybook-static --quiet && node vrt/run.mjs",
+    "check:css-entries": "node scripts/check-css-entries.mjs",
     "typecheck": "node scripts/gen-stories.mjs && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

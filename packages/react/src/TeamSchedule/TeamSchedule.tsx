@@ -1,3 +1,4 @@
+'use client';
 import {
   parseDate,
   SCHEDULE_KINDS,
